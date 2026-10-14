@@ -45,6 +45,7 @@
 *** xref:orchestrate:config-templating.adoc[Config templating]
 *** xref:orchestrate:use-a-github-actions-workflow-file-as-your-pipeline-configuration.adoc[Use a GitHub Actions workflow file as your pipeline configuration]
 *** xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set up multiple configuration files for a project]
+*** xref:orchestrate:centralized-config-management-overview.adoc[Centralized config management overview]
 *** xref:orchestrate:how-to-override-config.adoc[Override configuration]
 *** xref:orchestrate:using-shell-scripts.adoc[Using shell scripts]
 *** xref:orchestrate:migrate-from-deploy-to-run.adoc[Migrate from deploy to run]
