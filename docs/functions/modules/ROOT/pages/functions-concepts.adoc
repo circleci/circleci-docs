@@ -108,6 +108,8 @@ Functions use semantic versioning. Each release has a version led by `v`, in `vM
 
 You pin each function to an exact version. Partial versions such as `v0` and labels such as `latest` are not accepted, so your jobs use the same function version until you change the pin.
 
+Published versions are immutable. After CircleCI publishes a version, its contents never change. A pinned version runs the same code every time. To fix a problem, CircleCI publishes a new version, and you update your pin when you are ready.
+
 [#update-a-function-version]
 === Update a function version
 
@@ -179,7 +181,7 @@ Orbs and functions both help you reuse work across pipelines, and you can use bo
 
 | Versions
 | Pinned to a full or partial semantic version.
-| Pinned to an exact semantic version.
+| Pinned to an exact semantic version. Published versions are immutable.
 |===
 --
 
