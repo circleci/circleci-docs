@@ -6,18 +6,38 @@
 :page-description: Write custom trigger rules to control which repository events trigger a run, and create them with the API v3 Triggers endpoints.
 :experimental:
 
-When a preset trigger option, such as "PR opened", does not match the events you want, write a custom trigger rule. A rule is a boolean expression that CircleCI checks against each incoming repository event. The event triggers a run only when the expression is true.
+When a preset trigger option, such as "PR opened", does not match the events you want, write a custom trigger rule. A rule is a boolean expression that CircleCI checks against each incoming repository event. The event triggers a run only when the expression is true. For example, you can trigger a run only for pushes to release branches, or only when a comment starts with `/run-ci`.
 
-Create custom trigger rules with the link:https://circleci.com/docs/api/v3#tag/triggers[API v3 Triggers Reference]. For the presets, see xref:orchestrate:github-trigger-event-options.adoc[GitHub Trigger Event Options] and xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options].
+This guide shows you how to choose the events to listen to, write a rule for each one, and create the trigger with the API v3 Triggers endpoints. For related information, see:
+
+* xref:orchestrate:github-trigger-event-options.adoc[GitHub Trigger Event Options]: The presets for GitHub.
+* xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options]: The presets for Cursor Origin.
+* link:https://circleci.com/docs/api/v3#tag/triggers[API v3 Triggers Reference]: The endpoints and their schemas.
 
 == Prerequisites
 
 * A CircleCI organization with a GitHub App, GitHub Server, or Cursor Origin integration.
 * A pipeline definition ID. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide.
-* The ID and full name of the repository the trigger listens to.
+* The repository ID and full name of the repository the trigger listens to. The ID is the numeric ID your version control provider assigns to the repository. The full name has the format `<owner>/<repository>`. Get both using one of these methods:
+** CircleCI API: Send a `GET` request to `/api/v3/provider/repositories`. Set `filter[org_id]` to your organization ID and `filter[provider]` to your provider, for example `github_app`. Each repository in the response has `repo_id` and `repo_full_name` attributes. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide for your organization ID.
++
+[source,console]
+----
+$ curl -g "https://circleci.com/api/v3/provider/repositories?filter[org_id]=<organization-id>&filter[provider]=github_app" --header "Authorization: Bearer $CIRCLE_TOKEN"
+----
++
+The response returns one page of repositories. If your repository is not in the first page, send `page[cursor]` with the `page.next` value from the response.
+** GitHub CLI: Replace `<owner>` and `<repository>` with your own values in the following command.
++
+[source,console]
+----
+$ gh api /repos/<owner>/<repository> --jq .id
+----
 * A CircleCI personal API token in the `CIRCLE_TOKEN` environment variable. See xref:toolkit:managing-api-tokens.adoc[Managing API Tokens].
+* Familiarity with CircleCI expressions. A rule is an expression, so keep the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] open for the literals, operators, and precedence.
 
-== Understand how rules work
+[#choose-event-types]
+== 1. Choose the event types and refs
 
 Each VCS trigger holds one rule for each event type. Each rule has three properties:
 
@@ -53,6 +73,27 @@ Each VCS trigger holds one rule for each event type. Each rule has three propert
 
 Use `pr_head_ref` to run on the pull request branch. Use `pr_base_ref` to run on the target branch, for example after a merge.
 
+[#discover-event-types-and-presets]
+== 2. Discover the event types and presets
+
+Use these endpoints to see what a provider supports before you write a rule. Both require `filter[provider]`.
+
+* `GET /api/v3/provider/event-types`: The event types a custom rule can name, with the fields each can reference.
+* `GET /api/v3/provider/event-presets`: Each preset and the rules it stands for. Use these rules as a starting point.
+
+[source,shell]
+----
+curl --globoff "https://circleci.com/api/v3/provider/event-presets?filter[provider]=github_app" \
+  --header "Authorization: Bearer $CIRCLE_TOKEN"
+----
+
+[#write-a-rule]
+== 3. Write a rule for each event type
+
+Rules use the CircleCI expression syntax. See the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] for the operators, literals, and how CircleCI evaluates an expression.
+
+Fields are dot-separated paths on `event`, for example `event.action` or `event.pull_request.draft`.
+
 CircleCI rejects a trigger with a `400` error when a rule has one of these problems:
 
 * The expression is longer than 500 characters.
@@ -62,13 +103,11 @@ CircleCI rejects a trigger with a `400` error when a rule has one of these probl
 
 CircleCI never triggers a run for branch or tag deletions.
 
-== Write a rule
+=== Example rules
 
-Rules use the expression language from the link:https://github.com/CircleCI-Public/expr[CircleCI-Public/expr] repository. See its README for the operators, literals, and grammar.
+Each example names the `event_type` it belongs to. Copy only the expression into the `rule` property, not the comment line.
 
-Fields are dot-separated paths on `event`, for example `event.action` or `event.pull_request.draft`.
-
-.Example rules
+.Example rules for push events (GitHub and Cursor Origin)
 [source,text]
 ----
 # Push: default branch only (event_type: push)
@@ -76,21 +115,37 @@ event.branch == event.repository.default_branch
 
 # Push: release branches (event_type: push)
 event.branch matches /release\/.*/
+----
 
+The `event.action` values differ between providers, so pull request rules for GitHub and Cursor Origin are not interchangeable. For example, GitHub reports `opened` where Cursor Origin reports `created`.
+
+.Example rules for GitHub
+[source,text]
+----
 # Pull request: opened and not a draft (event_type: pull_request)
 event.action == "opened" and event.pull_request.draft == false
 
-# Pull request: merged on GitHub (event_type: pull_request, event_ref: pr_base_ref)
+# Pull request: merged (event_type: pull_request, event_ref: pr_base_ref)
 event.action == "closed" and event.pull_request.merged == true
 
-# Pull request: not from a bot, GitHub only (event_type: pull_request)
+# Pull request: not from a bot (event_type: pull_request)
 event.action == "opened" and event.pull_request.user.type != "Bot"
 
 # Comment: starts with a phrase (event_type: issue_comment)
 event.action == "created" and event.comment.body starts-with "/run-ci"
 ----
 
-== Reference event fields
+.Example rules for Cursor Origin
+[source,text]
+----
+# Pull request: created and not a draft (event_type: pull_request)
+event.action == "created" and event.pull_request.draft == false
+
+# Pull request: merged (event_type: pull_request, event_ref: pr_base_ref)
+event.action == "merged"
+----
+
+=== Fields you can reference
 
 A rule can reference only the fields listed for its event type.
 
@@ -149,21 +204,24 @@ a|
 
 | `pull_request_review_comment`
 a|
-* `event.pull_request.stack.position`
-* `event.pull_request.stack.size`
+* `event.pull_request.stack.position` (number)
+* `event.pull_request.stack.size` (number)
 * `event.pull_request.stack.base.ref`
 | GitHub
 |===
 --
 
-Fields are strings unless noted. The `event.action` values are:
+Fields are strings unless noted. Compare boolean and number fields without quotes. For example, write `event.pull_request.draft == false`, not `event.pull_request.draft == "false"`. A value of a different type never matches, because `==` evaluates to `false` when the operands have different types. See the xref:reference:ROOT:expressions-reference.adoc#operators[Operators] section of the Expressions Reference.
+
+The `event.action` values are:
 
 * GitHub: The `action` from the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[pull request webhook event]. Common values are `opened`, `synchronize`, `labeled`, `ready_for_review`, and `closed`.
 * Cursor Origin: `created`, `published`, `head_ref.pushed`, `base_ref.updated`, `merged`, `closed`, or `reopened`.
 
 To list the fields for a provider from the API, see <<discover-event-types-and-presets>>.
 
-== Create a trigger with custom rules
+[#create-a-trigger]
+== 4. Create a trigger with custom rules
 
 Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rules`.
 
@@ -172,7 +230,8 @@ Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rule
 ** `github_app`
 ** `github_server`
 ** `origin`
-* For `origin`, `repo_full_name` is required.
+* Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for every provider.
+* In the JSON body, escape each `"` in a rule as `\"` and each `\` as `\\`. For example, write the rule `event.branch matches /release\/.*/` as `"event.branch matches /release\\/.*/"`. Without the second backslash, JSON removes the first one and CircleCI rejects the rule with a `400` error.
 * Replace the values in `< >` with your own.
 
 [source,shell]
@@ -216,7 +275,7 @@ curl --request POST https://circleci.com/api/v3/triggers \
 
 The `201` response returns the trigger with its `rules`.
 
-== Update, read, and delete a trigger
+== 5. Update, read, and delete a trigger
 
 Use these endpoints to manage a trigger after you create it.
 
@@ -247,20 +306,12 @@ curl --request POST https://circleci.com/api/v3/triggers/<trigger-id>/update \
   }'
 ----
 
-== Discover event types and presets
+== Conclusion
 
-Use these endpoints to see what a provider supports before you write a rule. Both require `filter[provider]`.
-
-* `GET /api/v3/provider/event-types`: The event types a custom rule can name, with the fields each can reference.
-* `GET /api/v3/provider/event-presets`: Each preset and the rules it stands for. Use these rules as a starting point.
-
-[source,shell]
-----
-curl --globoff "https://circleci.com/api/v3/provider/event-presets?filter[provider]=github_app" \
-  --header "Authorization: Bearer $CIRCLE_TOKEN"
-----
+You now have a trigger that starts a run only for the repository events your rules match. To change which events match, replace the rules on the trigger. To go back to a preset, create a trigger with `event.filter.preset` instead of `rules`.
 
 == Next steps
 
+* xref:reference:ROOT:expressions-reference.adoc[Expressions Reference]
 * xref:orchestrate:trigger-recipes.adoc[Trigger and Event Recipes]
 * xref:orchestrate:set-up-triggers.adoc[Set Up Triggers]
