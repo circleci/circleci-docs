@@ -88,7 +88,7 @@ workflows:
 [#list-of-ip-address-ranges]
 == List of IP address ranges associated with the IP ranges feature
 
-_Last updated_: 2026-10-28
+_Last updated_: 2026-11-30
 
 Jobs that have been opted into the IP ranges feature will have one of the following IP address ranges associated with them:
 
@@ -96,22 +96,38 @@ Jobs that have been opted into the IP ranges feature will have one of the follow
 * 3.228.39.90
 * 13.216.76.60
 * 18.213.67.41
+* 32.188.157.58
+* 32.188.171.127
+* 32.190.109.147
 * 32.199.15.111
 * 34.194.94.201
 * 34.194.144.202
 * 34.197.6.234
 * 34.203.182.179
+* 34.208.87.244
+* 34.214.119.110
 * 34.231.217.224
 * 34.233.141.181
+* 35.80.140.147
+* 35.80.151.158
 * 35.169.17.173
 * 35.174.253.146
 * 44.214.209.165
+* 44.225.54.69
+* 44.233.104.141
+* 44.237.139.100
+* 44.245.197.95
+* 44.253.2.147
 * 52.3.128.216
 * 52.4.195.249
 * 52.5.58.121
 * 52.21.153.129
+* 52.32.4.119
+* 52.39.30.235
 * 52.72.72.233
+* 52.88.100.253
 * 52.203.234.139
+* 54.69.225.204
 * 54.80.154.85
 * 54.92.235.88
 * 54.92.251.216
