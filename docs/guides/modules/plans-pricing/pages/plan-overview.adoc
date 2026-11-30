@@ -65,11 +65,9 @@ For current network and storage allowances, refer to the link:https://circleci.c
 [#cancel-performance-plan]
 === Cancel a Performance plan
 
-You must be an org admin in your CircleCI organization to cancel your Performance plan subscription. Your role depends on your VCS:
+You must be an organization admin to cancel your Performance plan subscription.
 
-* GitHub: your account has the "Owner" role in your GitHub organization.
-* Bitbucket Cloud: your account has "Admin" permissions in your Bitbucket repository.
-* GitLab: the CircleCI web app shows your account as "Org Admin" under menu:Org[People].
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
 
 To cancel your subscription:
 

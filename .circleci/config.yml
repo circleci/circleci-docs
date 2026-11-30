@@ -92,11 +92,13 @@ jobs:
           key: npm-deps-{{ checksum "package-lock.json" }}
           paths:
             - node_modules
+      - run:
+          name: Checksum UI source
+          command: find ui/src -type f -print0 | sort -z | xargs -0 sha256sum > .ui-src-checksum
       - restore_cache:
           name: Restore UI bundle cache
           keys:
-            - ui-bundle-v3-{{ checksum "ui/package-lock.json" }}-{{ checksum "ui/gulpfile.js" }}
-            - ui-bundle-v3-{{ checksum "ui/package-lock.json" }}
+            - ui-bundle-v4-{{ checksum "ui/package-lock.json" }}-{{ checksum "ui/gulpfile.js" }}-{{ checksum ".ui-src-checksum" }}
       - run:
           name: Check if UI rebuild needed
           command: |
@@ -171,7 +173,7 @@ jobs:
             fi
       - save_cache:
           name: Save UI bundle cache
-          key: ui-bundle-v3-{{ checksum "ui/package-lock.json" }}-{{ checksum "ui/gulpfile.js" }}
+          key: ui-bundle-v4-{{ checksum "ui/package-lock.json" }}-{{ checksum "ui/gulpfile.js" }}-{{ checksum ".ui-src-checksum" }}
           paths:
             - ui-bundle.zip
             - ui/node_modules

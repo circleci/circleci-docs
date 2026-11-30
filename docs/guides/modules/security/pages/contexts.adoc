@@ -525,6 +525,10 @@ To invoke a workflow that uses a restricted context, the workflow must be part o
 
 You must be an *organization admin* to restrict a context through the method detailed below.
 
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
+endif::server[]
+
 [tabs%sync,sync-group-id=method]
 ====
 ifndef::server[]
@@ -655,6 +659,10 @@ Only workflows under the specified projects may now use the context and its envi
 === Remove project restrictions from contexts
 
 You must be an *organization admin* to remove projects from contexts through the method detailed below.
+
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
+endif::server[]
 
 [tabs%sync,sync-group-id=method]
 ====
@@ -794,7 +802,11 @@ Rules are expressed in a small language that supports equality checks, numeric c
 [#set-an-expression-restriction]
 === Set an expression restriction
 
-NOTE: You must be an organization administrator to set an expression restriction.
+You must be an organization administrator to set an expression restriction.
+
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
+endif::server[]
 
 Follow these steps to set an expression restriction on a context:
 

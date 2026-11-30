@@ -38,7 +38,7 @@ Every member of your organization can still view certificates and signing bundle
 
 Your role depends on your organization type:
 
-* `github` and `bitbucket` type organizations: CircleCI uses your role in the VCS provider. GitHub organization owners and Bitbucket workspace owners are organization admins. Other members of the organization or workspace are contributors.
+* `github` and `bitbucket` type organizations: CircleCI uses your role in the VCS provider. GitHub organization owners and Bitbucket workspace admins are organization admins. Other members of the organization or workspace are contributors.
 * `circleci` type organizations: You manage roles in CircleCI.
 
 For more information, see the xref:guides:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Users, Organizations, and Integrations Guide] and the xref:guides:permissions-authentication:roles-and-permissions-overview.adoc#organization-role-permissions-matrix[Organization Role Permissions Matrix].

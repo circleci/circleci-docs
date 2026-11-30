@@ -12,6 +12,8 @@ CircleCI logs important events in the system for audit and forensic analysis pur
 
 All CircleCI organizations can request audit logs. You need to be an organization admin to access the **Request audit logs** feature from the link:https://app.circleci.com/[CircleCI web app].
 
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
+
 === How to request audit logs
 
 . Navigate to menu:Org[Security].
