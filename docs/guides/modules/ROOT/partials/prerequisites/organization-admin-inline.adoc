@@ -1,0 +1,3 @@
+What counts as an organization admin depends on your organization type. To find your type, check your organization slug at menu:Org[Overview].
+
+include::guides:ROOT:partial$prerequisites/organization-admin-table.adoc[]

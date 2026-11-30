@@ -8,10 +8,7 @@
 :experimental:
 
 ifndef::server[]
-NOTE: The config policies feature is available on the **Scale** Plan and from CircleCI Server v4.2. You must be an organization admin in order to create and manage config policies.
-endif::server[]
-ifdef::server[]
-NOTE: You must be an organization admin to create and manage config policies.
+NOTE: The config policies feature is available on the **Scale** Plan and from CircleCI Server v4.2.
 endif::server[]
 
 Follow the how-to guides on this page to manage, create, and use config policies.
@@ -33,6 +30,16 @@ When using the `circleci policy` commands, use the `policy-base-url` flag to pro
 circleci policy settings --enabled=true --owner-id <your-organization-ID> --policy-base-url <your-circleci-server-domain>
 ----
 ****
+endif::server[]
+
+[#config-policies-prerequisites]
+== Prerequisites
+
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
+endif::server[]
+ifdef::server[]
+* Organization admin permissions.
 endif::server[]
 
 [#config-policy-management-enablement]

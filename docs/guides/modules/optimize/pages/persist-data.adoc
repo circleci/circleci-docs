@@ -162,6 +162,8 @@ To access custom storage controls from the link:https://app.circleci.com/[Circle
 Once you save your preferences, they take effect immediately. Previously created objects that are stored with a different retention period will continue to persist for the retention period set when the object was created.
 
 Anyone in the organization can view the custom usage controls, but you must be an admin to make changes to the storage periods.
+
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
 endif::server[]
 
 ifndef::server[]
