@@ -162,7 +162,7 @@ The OpenTelemetry resource of the runner has the attribute `service.name` set to
 [#shutdown]
 == Metrics when the runner stops
 
-The runner sends its last metrics when it stops. If it cannot send them, for example because the collector is down, it logs a warning and exits normally.
+The runner sends its last metrics when it stops. If it cannot send them, for example because the collector is down, it logs a warning and exits without an error.
 
 [#next-steps]
 == Next steps
