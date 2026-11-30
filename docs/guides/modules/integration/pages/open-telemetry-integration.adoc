@@ -3,11 +3,17 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:experimental:
 :page-description: Configure CircleCI to export OpenTelemetry spans for your pipelines, workflows, jobs, and steps.
 
 CircleCI supports sending OpenTelemetry spans for your pipelines as they
 execute. CircleCI emits spans for pipelines, workflows, jobs, tasks, and steps,
 allowing you to understand and visualize the behavior of your pipelines.
+
+== Prerequisites
+
+* An OpenTelemetry collector that accepts OTLP over `grpc` or `http`.
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
 
 == Configure OpenTelemetry export via the UI
 
@@ -36,7 +42,7 @@ to the collector of your choice.
 
 == Configure OpenTelemetry export via the API
 
-The API has the following endpoints. All endpoints require organization admin privileges.
+The API has the following endpoints.
 
 * `GET /api/v2/otel/exporters?org-id=...` - List the exporter configurations for the given organization ID.
 * `POST /api/v2/otel/exporters` - Add an exporter configuration.
