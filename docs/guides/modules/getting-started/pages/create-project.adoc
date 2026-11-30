@@ -165,6 +165,8 @@ For guidance on creating a `config.yml` file, see the following pages:
 Forgejo::
 +
 --
+NOTE: The Forgejo integration is in beta.
+
 include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from selecting Create project up to setting up a pipeline]
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
