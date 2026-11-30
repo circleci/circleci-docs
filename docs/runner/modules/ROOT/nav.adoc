@@ -22,6 +22,7 @@
 ** xref:migrate-from-launch-agent-to-machine-runner-3-on-macos.adoc[Migrate from launch agent to machine runner 3 on macOS]
 ** xref:migrate-from-launch-agent-to-machine-runner-3-on-windows.adoc[Migrate from launch agent to machine runner 3 on Windows]
 ** xref:machine-runner-3-configuration-reference.adoc[Machine runner 3 configuration reference]
+** xref:send-machine-runner-3-metrics.adoc[Send machine runner 3 metrics to OpenTelemetry]
 
 * Self-hosted runner reference
 ** xref:reference:ROOT:runner-api.adoc[Self-hosted runner API]
