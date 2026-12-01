@@ -59,7 +59,13 @@
     "pbkdf2": "~3.1.7",
     "semver-regex": "~4.0.5",
     "shell-quote": "~1.12.0",
-    "trim-newlines": "~5.0.0"
+    "trim-newlines": "~5.0.0",
+    "browserify": {
+      "glob": "~13.0.0"
+    },
+    "flat-cache": {
+      "rimraf": "^6.1.4"
+    }
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",
