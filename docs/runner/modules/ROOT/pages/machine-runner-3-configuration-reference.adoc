@@ -281,7 +281,7 @@ runner:
 
 `$CIRCLECI_RUNNER_CACHE_TASK_AGENT`
 
-When set to true, machine runner will not clear the task-agent cache when the agent shuts down. On startup, the machine agent checks for an already downloaded task agent. It uses that task-agent unless a newer version is available for download. This feature is off by default. This may be particularly useful for Windows which relies on `single-task` mode.
+When set to true, machine runner will not clear the task-agent cache when the agent shuts down. On startup, the machine agent checks for an already downloaded task agent. It uses that task-agent unless a newer version is available for download. This feature is off by default. This may be particularly useful for Windows installs that use `single-task` mode, such as installs from the legacy Windows Server install script.
 
 Example:
 
