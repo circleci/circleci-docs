@@ -38,9 +38,25 @@ Select a trigger event from the event dropdown. The following preset options are
 * **PR marked ready for review**: Trigger a pipeline when a pull request is taken out of draft mode and marked ready for review.
 * **Pushes to open non-draft PRs**: Trigger a pipeline when there is a push to a branch with an open pull request that is not in draft mode.
 
-// TODO(DOC-400): add an "Other ways to trigger a Forgejo pipeline" section (schedule triggers, custom webhooks) once support is verified.
+== Other ways to trigger a Forgejo pipeline
 
-// TODO(DOC-400): add a "Configuration files in Forgejo" section once config file handling is verified.
+As well as Forgejo events, you can start a Forgejo pipeline using:
+
+* xref:schedule-triggers.adoc[Schedule Triggers], to run a pipeline on a schedule.
+* xref:triggers-overview.adoc#run-a-pipeline-from-the-circleci-web-app[Run a Pipeline From the CircleCI Web App], to run a pipeline manually.
+// TODO(DOC-400): add custom webhooks and API triggers once tested.
+
+For the full list of events that can trigger a pipeline, see the xref:triggers-overview.adoc[Trigger a Pipeline] page.
+
+== Configuration files in Forgejo
+
+Your trigger runs a pipeline defined by a config file in your repository. You set the config file path when you create your project. You can change the path later in menu:Project settings[Project Setup]. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page.
+
+For guidance on creating a config file, see the following pages:
+
+* xref:getting-started:config-intro.adoc[Configuration Introduction]
+* xref:toolkit:sample-config.adoc[Sample Config.yml Files]
+* xref:reference:ROOT:configuration-reference.adoc[Configuration Reference]
 
 [#see-also]
 == See also
