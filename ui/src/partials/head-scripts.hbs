@@ -64,6 +64,19 @@
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
   });
+
+  // GPC states (WBCT-1564). Visitors here arrive with implied consent (no banner).
+  // With GPC set, turn off Marketing only, before Cookiebot releases any tag.
+  // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
+  var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
+                     'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  window.addEventListener('CookiebotOnLoad', function () {
+    var cb = window.Cookiebot, c = cb && cb.consent;
+    if (!c || !c.marketing || c.method !== 'implied') return;
+    if (navigator.globalPrivacyControl !== true) return;
+    if (GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) === -1) return;
+    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+  });
 </script>
 {{#with site.keys.cookiebot}}
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{this}}" data-blockingmode="auto" type="text/javascript"></script>
