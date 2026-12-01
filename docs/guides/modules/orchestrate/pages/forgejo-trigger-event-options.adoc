@@ -4,7 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-badge: Beta
-:page-description: A guide to the options available for triggering Forgejo pipelines.
+:page-description: A guide to the options available for triggering Forgejo pipelines. Trigger pipelines on pushes, tags, and pull request events.
 :experimental:
 
 When you create a trigger for a Forgejo pipeline, you choose the event that runs your pipeline from a set of preset options.
