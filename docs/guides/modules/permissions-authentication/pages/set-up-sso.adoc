@@ -70,4 +70,9 @@ SSO can be disabled for an organization. This reverts an organization to the sta
 [#delete-connection]
 == Delete SSO connection
 
-It is possible to delete an SSO Connection for an organization. This will delete the SSO connection and your organization will no longer require users to be authenticated via SSO. SSO configuration details will permanently be deleted and users revert to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
+You can delete an SSO connection for an organization. Deleting a connection removes it permanently, along with its configuration details, and your organization no longer requires users to authenticate using SSO. Users revert to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
+
+. In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
+. Select **Org** in the sidebar.
+. Select **Single sign-on (SSO)** from the sidebar.
+. Select **Delete connection**.
