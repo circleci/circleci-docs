@@ -38,7 +38,7 @@ Using SSO for authentication can result in improved security and user experience
 
 == Share an SSO connection across organizations
 
-Suppose you run several CircleCI organizations that authenticate against the same identity provider. You can configure SSO once and share that connection with other organizations you administer, rather than setting up a separate connection for each. For how to share a connection and how to use one shared with your organization, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
+You can configure SSO once and share that connection with other organizations you administer, rather than setting up a separate connection for each. For how to share a connection and how to use one shared with your organization, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
 
 == Personal API tokens with SSO
 
