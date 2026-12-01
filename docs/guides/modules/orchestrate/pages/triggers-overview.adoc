@@ -18,7 +18,7 @@ For steps to add a trigger for a project, see the xref:set-up-triggers.adoc[Set 
 endif::server[]
 
 ifndef::server[]
-For the full list of event options per integration, see the xref:github-trigger-event-options.adoc[GitHub Trigger Event Options], xref:gitlab-trigger-options.adoc[GitLab Trigger Options], and xref:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options] pages.
+For the full list of event options per integration, see the xref:github-trigger-event-options.adoc[GitHub Trigger Event Options], xref:gitlab-trigger-options.adoc[GitLab Trigger Options], xref:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options], and xref:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] pages.
 endif::server[]
 
 Once triggered, a running pipeline appears on the pipelines dashboard, which is accessible by selecting **Pipelines** from the left hand sidebar in the CircleCI web app. This option is called *Dashboard* if you are using CircleCI Server.
@@ -42,6 +42,7 @@ endif::server[]
 
 . Select your config source branch. This tells CircleCI where (repo and branch) to find your pipeline config.
 
+// TODO(DOC-400): check whether Forgejo applies here after testing.
 . If your code is integrated via the **GitHub App or Cursor Origin**, select your checkout source and branch. This tells CircleCI which code to check out when running a xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step]. If your code is integrated via **GitHub OAuth or Bitbucket Cloud**, you can skip this step, the same location is used for both config and checkout source.
 
 . If you would like to specify any pipeline parameters, select **Add +** and enter the required fields.
@@ -58,6 +59,7 @@ NOTE: If your GitHub user account connection to CircleCI is not yet authorized, 
 ifndef::server[]
 NOTE: Triggering a pipeline run using the API is not currently supported for GitLab projects.
 
+// TODO(DOC-400): check whether Forgejo applies here after testing.
 This method is supported for GitHub, Bitbucket, and Cursor Origin pipelines.
 
 Trigger a pipeline run using the link:https://circleci.com/docs/api/v3#tag/runs/POST/api/v3/runs[API v3 Runs Endpoint].
@@ -119,6 +121,7 @@ ifndef::server[]
 [#trigger-a-pipeline-from-a-custom-webhook]
 == Trigger a pipeline from a custom webhook
 
+// TODO(DOC-400): check whether Forgejo applies here after testing.
 NOTE: Custom webhooks are available for projects integrated via the GitHub App or Cursor Origin. Custom webhooks are not available on CircleCI Server.
 
 Follow these steps to set up and test a custom webhook trigger for a pipeline from anywhere that can emit a webhook or run a curl command:

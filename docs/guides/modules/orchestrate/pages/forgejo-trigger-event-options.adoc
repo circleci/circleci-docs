@@ -1,0 +1,45 @@
+= Forgejo trigger event options
+:page-platform: Cloud
+:page-vcs: forgejo
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:page-badge: Beta
+:page-description: A guide to the options available for triggering Forgejo pipelines.
+:experimental:
+
+When you create a trigger for a Forgejo pipeline, you choose the event that runs your pipeline from a set of preset options.
+
+NOTE: The Forgejo integration is in beta. Forgejo is available for `circleci` type organizations only. For an overview of the integration, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#vcs-integration[Users, Organizations, and Integrations Guide].
+
+== Introduction
+
+CircleCI projects have pipelines and triggers.
+
+* Pipelines define the various CI/CD 'units' of work that make up your project.
+* Triggers define when and how to initiate a pipeline.
+
+When you create a Forgejo project, CircleCI sets up your first pipeline and one Forgejo trigger. That first trigger uses the **All pushes** event by default. Pipelines start from the webhook you add in Forgejo when you connect your instance. For the project creation steps, see the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page.
+
+You set up one trigger during project creation. Once your project exists, you can configure additional triggers under menu:Project settings[Project Setup]. See the xref:set-up-triggers.adoc[Set Up Triggers] page for more information.
+
+[#supported-trigger-options]
+== Supported trigger options
+
+// TODO(DOC-400): verify the dropdown label. Copied from the Cursor Origin page.
+Select a trigger event from the dropdown under "When would you like to run your pipeline?". The following preset options are available:
+
+* **All pushes**: Trigger your pipeline on all pushes to your repository. CircleCI selects this option by default.
+
+// TODO(DOC-400): add the remaining events from the trigger dropdown after testing
+
+// TODO(DOC-400): add an "Other ways to trigger a Forgejo pipeline" section (schedule triggers, custom webhooks) once support is verified.
+
+// TODO(DOC-400): add a "Configuration files in Forgejo" section once config file handling is verified.
+
+[#see-also]
+== See also
+
+* xref:getting-started:create-project.adoc[Create a Project]
+* xref:set-up-triggers.adoc[Set Up Triggers]
+* xref:triggers-overview.adoc[Trigger a Pipeline]
+* xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide]

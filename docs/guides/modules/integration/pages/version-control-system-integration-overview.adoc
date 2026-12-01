@@ -16,6 +16,7 @@ CircleCI supports various pipeline types which map directly to the version contr
 * GitLab self-managed
 * Bitbucket
 * Cursor Origin
+* Forgejo
 
 CircleCI Server has a single pipeline type, which uses GitHub OAuth and has no badge. It supports code hosted on GitHub.com, GitHub Enterprise Cloud, and GitHub Enterprise Server.
 
@@ -23,7 +24,7 @@ If your code is hosted on GitHub Enterprise Server, the pipeline type depends on
 
 This guide provides an overview of the VCS options, organization types, and pipeline types supported by CircleCI and the features available to each.
 
-NOTE: The Cursor Origin integration is in beta. Cursor Origin is available on CircleCI Cloud, for `circleci` type organizations only.
+NOTE: The Cursor Origin and Forgejo integrations are in beta. Both are available on CircleCI Cloud, for `circleci` type organizations only.
 
 == Which version control systems are supported?
 
@@ -36,6 +37,7 @@ link:https://circleci.com/pricing/[CircleCI Cloud] pipelines can be integrated w
 * GitLab self-managed
 * Bitbucket Cloud
 * Cursor Origin
+* Forgejo
 
 link:https://circleci.com/pricing/server/[CircleCI Server] supports the following:
 
@@ -55,6 +57,7 @@ For a full guide to organization types, see the xref:permissions-authentication:
 * GitLab
 * GitLab self-managed
 * Cursor Origin
+* Forgejo
 
 `github` type organizations can be integrated with:
 
@@ -380,7 +383,7 @@ The following table shows feature support for each organization type. This list 
 
 For a guide to organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
 
-NOTE: Cursor Origin organizations are `circleci` type organizations, so the **CircleCI** column applies to them.
+NOTE: Cursor Origin and Forgejo organizations are `circleci` type organizations, so the **CircleCI** column applies to them.
 
 [.table-scroll]
 --

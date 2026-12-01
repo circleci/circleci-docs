@@ -132,6 +132,23 @@ NOTE: The Cursor Origin integration is in beta.
 
 *Disconnect*: You can remove a Cursor Origin connection from menu:Org[VCS Connections], or uninstall the CircleCI app from the Origin side. Removing the connection does not delete your CircleCI organization or your projects.
 --
+Forgejo::
++
+--
+NOTE: The Forgejo integration is in beta.
+
+*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL.
+
+*Configure*: From menu:Org[VCS Connections], select the **Forgejo** card under "Available Providers". Enter your Forgejo instance URL and owner, and create a CircleCI bot user in Forgejo. Then create the connection and checkout integrations for the bot user, and select btn:[Connect Forgejo]. Last, add the CircleCI webhook in Forgejo. You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
+
+*View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections].
+
+*Triggers*: For the trigger events available to Forgejo pipelines, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
+// TODO(DOC-400): verify that push and pull request events trigger pipelines
+
+*Disconnect*: You can remove a Forgejo connection from menu:Org[VCS Connections].
+// TODO(DOC-400): verify how to disconnect Forgejo, and whether disconnecting deletes projects
+--
 ====
 
 == One GitHub organization per CircleCI organization
