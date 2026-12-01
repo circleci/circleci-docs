@@ -42,8 +42,7 @@ endif::server[]
 
 . Select your config source branch. This tells CircleCI where (repo and branch) to find your pipeline config.
 
-// TODO(DOC-400): check whether Forgejo applies here after testing.
-. If your code is integrated via the **GitHub App or Cursor Origin**, select your checkout source and branch. This tells CircleCI which code to check out when running a xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step]. If your code is integrated via **GitHub OAuth or Bitbucket Cloud**, you can skip this step, the same location is used for both config and checkout source.
+. If your code is integrated via the **GitHub App, Cursor Origin, or Forgejo**, select your checkout source and branch. This tells CircleCI which code to check out when running a xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step]. If your code is integrated via **GitHub OAuth or Bitbucket Cloud**, you can skip this step, the same location is used for both config and checkout source.
 
 . If you would like to specify any pipeline parameters, select **Add +** and enter the required fields.
 
