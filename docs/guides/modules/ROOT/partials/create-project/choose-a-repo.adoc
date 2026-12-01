@@ -1,4 +1,5 @@
-. Choose a repo for your pipeline. CircleCI checks out the code from this repo when your pipeline runs:
-** If you *already have a connection*, select your repo from the list.
-** To connect an additional provider, select btn:[+] and then choose its tile.
-** If you have *no connection* yet, select your provider's tile and follow that provider's instructions. Granting access applies to any project in your organization, and you can update repo access at any time.
+. Choose a repo for your pipeline. CircleCI checks out the code from this repo when your pipeline runs.
++
+If you already have a connection, the repo list shows your repos. Use the provider labels above the list to filter it, or search by name, then select your repo. You can skip the connection steps that follow.
++
+If you have no connection yet, you see a tile for each provider instead of a list. To connect an additional provider when you already have a connection, select btn:[+] to open the *Add a provider* window, then choose its tile. Granting access applies to any project in your organization, and you can update repo access at any time.
