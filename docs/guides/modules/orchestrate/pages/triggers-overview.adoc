@@ -58,8 +58,7 @@ NOTE: If your GitHub user account connection to CircleCI is not yet authorized, 
 ifndef::server[]
 NOTE: Triggering a pipeline run using the API is not currently supported for GitLab projects.
 
-// TODO(DOC-400): check whether Forgejo applies here after testing.
-This method is supported for GitHub, Bitbucket, and Cursor Origin pipelines.
+This method is supported for GitHub, Bitbucket, Cursor Origin, and Forgejo pipelines.
 
 Trigger a pipeline run using the link:https://circleci.com/docs/api/v3#tag/runs/POST/api/v3/runs[API v3 Runs Endpoint].
 
