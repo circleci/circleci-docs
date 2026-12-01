@@ -63,7 +63,7 @@ When a source organization shares its connection with your organization, your or
 
 You can enforce SSO only when the source connection is ready. If the source organization's connection is not ready, the enforce toggle is unavailable and the page shows the source connection's state so you can see why. Ask the source organization's admin to finish or fix their connection, then enforce SSO.
 
-If your organization also has its own SSO connection, enforcing the shared connection enforces it in place of your own. Your organization enforces one connection at a time, so turning on enforcement for one connection turns it off for the other.
+If your organization has its own SSO connection, enforcing a shared connection enforces it in place of its own. Organizations enforce one connection at a time. Enforcing one connection turns off the other.
 
 === Manage group mappings and session timeout for a shared connection
 
