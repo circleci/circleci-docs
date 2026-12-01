@@ -1,0 +1,37 @@
+= Configure CircleCI for SSO group mapping
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Performance, Scale
+:page-audience: developer
+:page-description: Map your identity provider's SAML groups to CircleCI groups so SSO sign-in assigns users automatically.
+:experimental:
+
+After your identity provider (IdP) sends a SAML group attribute statement, map those groups to groups in CircleCI. CircleCI assigns users to the mapped groups automatically when they authenticate through SSO.
+
+If your organization sets up its own SSO connection, first configure your IdP. See xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping] for the Okta steps. If your organization uses an SSO connection shared from another organization, the source organization already configures the IdP, so you only need the steps on this page. See the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page for more information.
+
+== Prerequisites
+
+* SSO is configured in your CircleCI organization, and your IdP sends a SAML group attribute statement.
+* You have the organization admin role in CircleCI. For information on roles and permissions, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview].
+* Your CircleCI organization has one or more groups. For more information on groups, see xref:manage-groups.adoc[Manage Groups].
+
+== Map a SAML group to a CircleCI group
+
+. In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
+. Select **Org** in the sidebar.
+. Select **Single sign-on (SSO)** from the sidebar.
+. Go to the Group Mappings section and select btn:[Add mapping]. This opens a form in a dropdown.
+. Enter the name of your IdP group under "SAML group name" and select the corresponding CircleCI group you want to map it to.
+. Select btn:[Add mapping] in the form to save your configuration.
+
+.SSO group attribute settings in CircleCI
+image::guides:ROOT:authentication/sso-group-mapping-open.png[Screenshot of the SSO group attribute settings]
+
+Once you have completed these steps, user assignments for any groups you have added to group mappings are automatically updated when users authenticate through SSO into CircleCI.
+
+== Next steps
+
+* xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping]
+* xref:manage-groups.adoc[Manage Groups]
+* xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations]

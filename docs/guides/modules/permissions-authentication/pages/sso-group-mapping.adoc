@@ -1,31 +1,27 @@
-= Set up SSO group mapping with Okta
+= Configure your identity provider for SSO group mapping
 :page-platform: Cloud
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
-:page-description: Follow this guide to set up SSO (Single sign-on) group mapping with Okta and CircleCI.
+:page-description: Configure your identity provider's SAML group attribute statement so CircleCI can map SSO users to CircleCI groups.
 :experimental:
 
-SSO Group Mapping automatically assigns users from your identity provider (IdP) to groups in CircleCI. Group assignments are updated in real-time when users authenticate through SSO.
-This feature enables you to manage both groups and their members directly within your identity provider, streamlining user administration across your organization.
+SSO group mapping automatically assigns users from your identity provider (IdP) to groups in CircleCI. Group assignments are updated in real-time when users authenticate through SSO. This feature enables you to manage both groups and their members directly within your identity provider, streamlining user administration across your organization.
 
-NOTE: Once SSO Group Mapping is configured, your IdP will have complete control over group management. Any group assignments created manually within CircleCI will be overwritten when users authenticate via SSO. All group management must be performed through your identity provider.
+NOTE: Once SSO group mapping is configured, your IdP has complete control over group management. SSO authentication overwrites any group assignments created manually within CircleCI. Perform all group management through your identity provider.
 
-If your organization uses an SSO connection shared from another organization, you manage your own group mappings for that connection, but the source organization configures the IdP. Complete only the CircleCI steps in the <<configure-circleci>> section. For more information, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
+Group mapping works with any SAML IdP. This page shows the configuration steps for Okta. If you use a different IdP, configure an equivalent SAML group attribute statement, then continue to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping].
+
+If your organization uses an SSO connection shared from another organization, the source organization configures the IdP, and you only need the CircleCI-side steps. Skip this page and go straight to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping]. For more information, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
 
 == Prerequisites
 
-Before you begin, ensure you have the following:
-
 * You are using Okta as your IdP and have access to your Okta admin console.
-* SSO is configured in your CircleCI organization and you have the organization admin role in CircleCI. For information on roles and permissions, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview].
-* Your CircleCI organization has one or more groups. For more information on groups, see xref:manage-groups.adoc[Manage Groups].
+* SSO is configured in your CircleCI organization.
 
-== How to set up group mapping with Okta
+== Configure Okta
 
-=== 1. Configure Okta
-
-First, you will need to configure your Okta settings. Follow the steps below, or refer to link:https://help.okta.com/oie/en-us/content/topics/apps/define-group-attribute-statements.htm[Okta's group attribute statements documentation] for more detailed information.
+Configure your Okta settings to add a group attribute statement. Follow the steps below, or refer to link:https://help.okta.com/oie/en-us/content/topics/apps/define-group-attribute-statements.htm[Okta's group attribute statements documentation] for more detailed information.
 
 . Open your Okta admin console and navigate to Applications.
 . Select your CircleCI application.
@@ -33,18 +29,9 @@ First, you will need to configure your Okta settings. Follow the steps below, or
 . Add a group attribute statement with the name 'groups'.
 . Use the filter to limit which groups will sync to CircleCI. Use the regex value `.*` to capture all groups.
 
-[#configure-circleci]
-=== 2. Configure CircleCI
+Once your IdP is configured, continue to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping].
 
-. In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
-. Select **Org** in the sidebar.
-. Select **Single sign-on (SSO)** from the sidebar.
-. Go to the Group Mappings section and select btn:[Add mapping]. This will open a form in a dropdown.
-. Enter the name of your Okta group under "SAML group name" and select the corresponding CircleCI group you want to map it to.
-. Select btn:[Add mapping] in the form to save your configuration.
+== Next steps
 
-.Okta SSO group attribute settings in CircleCI
-image::guides:ROOT:authentication/sso-group-mapping-open.png[Screenshot of the Okta SSO group attribute settings]
-
-
-Once you have completed these steps, user assignments for any groups you have added to group mappings will be automatically updated when users authenticate via SSO into CircleCI.
+* xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping]
+* xref:manage-groups.adoc[Manage Groups]

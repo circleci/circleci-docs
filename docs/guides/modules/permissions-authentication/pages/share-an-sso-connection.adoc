@@ -23,7 +23,7 @@ A single source organization can share its connection with up to five target org
 == Prerequisites
 
 * You have the _Organization Admin_ role in each organization you want to share from or to. For information on roles, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview] page.
-* The source organization is on the Performance or Scale plan.
+* The source organization is on the Performance or Scale plan. A target organization has no plan requirement of its own, because it uses the source organization's connection.
 * The source organization has a ready SSO connection. A connection is ready once it is set up and marked as **Connected**. You can share a connection only when it is ready. To set one up, see the xref:set-up-sso.adoc[Set Up SSO] page.
 * A target organization can receive a connection from only one source, so it cannot already be a target of another shared connection. A target organization can keep its own SSO connection. The target organization enforces one connection at a time, either its own or the shared connection.
 
@@ -34,7 +34,9 @@ Share your connection from the source organization, the organization that owns t
 . In the link:https://app.circleci.com/home/[CircleCI web app], select the source organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
-. In the sharing section, select the organization you want to share the connection with. The list shows the organizations you administer that can receive the connection. An organization that is already a target of another shared connection does not appear.
+. Select the icon:settings[Settings icon].
+. Expand the **Share Identity Provider** section in the modal.
+. Select the organization you want to share the connection with from the dropdown. The dropdown lists the organizations you administer that can receive the connection. An organization that is already a target of another shared connection does not appear.
 . Confirm to share the connection. The target organization appears in the list of organizations your connection is shared with.
 
 Sharing a connection makes it available to the target organization. It does not enforce SSO for that organization. An admin of the target organization chooses whether to enforce SSO, as described in <<use-a-shared-sso-connection>>.
@@ -42,12 +44,14 @@ Sharing a connection makes it available to the target organization. It does not 
 [#stop-sharing-an-sso-connection]
 === Stop sharing an SSO connection
 
+CAUTION: Confirm with the target organization's admin before you remove the share. If the target organization has no SSO connection of its own, removing the share leaves it with no enforced SSO. The org reverts to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
+
 . In the link:https://app.circleci.com/home/[CircleCI web app], select the source organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
-. In the list of organizations your connection is shared with, remove the organization you no longer want to share with.
-
-CAUTION: Confirm with the target organization's admin before you remove the share. If the target organization has no SSO connection of its own, removing the share leaves it with no enforced SSO. The org reverts to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
+. Select the icon:settings[Settings icon].
+. Expand the **Share Identity Provider** section in the modal.
+. Select the organization you no longer want to share with, then select **Stop Sharing**.
 
 [#use-a-shared-sso-connection]
 == Use an SSO connection shared with your organization
@@ -74,7 +78,7 @@ The IdP configuration belongs to the source organization, but group mappings and
 . Select **Single sign-on (SSO)** from the sidebar.
 . In the group mappings section for the shared connection, add, change, or remove mappings between the IdP's group names and your CircleCI groups. Set your session timeout in the same settings.
 
-Your group mappings apply when a user signs in through the shared connection and SSO is enforced for your organization. For how group mappings work and how to configure the IdP group attribute, see the xref:sso-group-mapping.adoc[Set Up SSO Group Mapping With Okta] page. The IdP steps on that page are carried out once by the source organization. As a target organization, you complete only the CircleCI group mapping steps.
+Your group mappings apply when a user signs in through the shared connection and SSO is enforced for your organization. The source organization configures the IdP group attribute once, so as a target organization you only need the CircleCI steps on the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
 
 [#stop-using-a-shared-sso-connection]
 === Stop using a shared connection
@@ -95,5 +99,6 @@ Suppose the source organization's connection stops being ready while your organi
 
 * xref:sso-overview.adoc[SSO Overview]
 * xref:set-up-sso.adoc[Set Up SSO]
-* xref:sso-group-mapping.adoc[Set Up SSO Group Mapping With Okta]
+* xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping]
+* xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping]
 * xref:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-Enabled Organization]
