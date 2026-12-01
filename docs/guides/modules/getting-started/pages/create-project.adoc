@@ -170,16 +170,27 @@ NOTE: The Forgejo integration is in beta.
 include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from selecting Create project up to setting up a pipeline]
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
+
+. Enter your Forgejo instance URL and owner. The instance URL is the base of the  Forgejo server with no path. The owner is the user or org that your repos sit under. Select btn:[Continue].
+
+. Create a CircleCI bot user in Forgejo. CircleCI connects to your instance as this user, so CircleCI can only access the repos you give the bot access to. For repos in an organization, add the bot to a team that has access to the repos CircleCI builds. For a repo owned by a user, add the bot as a collaborator.
 +
-Select the **Forgejo** tile and enter your Forgejo instance URL. Complete setup by creating a CircleCI bot user, a connection integration, a checkout integration, and request headers (if your instance needs extra headers on every request).
+If you are connecting a small personal project, you can use your own Forgejo account as the bot user and skip this step. CircleCI then has access to everything that account can reach, so use a dedicated bot user for anything beyond a personal project.
+
+. Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
+
+. When the connection is registered you will see instructions to add a webhook in Forgejo. Follow these now.
+
+. Once you are set up, Select the Forgejo label at the top of the repo picker and select your repository.
+
 
 . Set up the trigger for your pipeline. CircleCI creates one Forgejo trigger to get you started. The default is **All pushes**.
 +
 You set up one trigger during project creation. You can configure additional triggers once your project is created. See the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page for more information.
++
+Select btn:[Next]
 
-. If your repo does not already contain a CircleCI config file, CircleCI provides an AI prompt for you to use with your preferred agent. The agent generates a config and commits it to your repo on a new branch. If you do already have a CircleCI config file in your repo, it will be displayed. Once you have your config, select btn:[Review].
-
-. Next, review everything you have just set up. Then, if you have not already, commit your config to your repo to start your pipeline run.
+. Follow the instructions in the "Set up your config" section. If your repo does not already contain a CircleCI config file, CircleCI provides an AI prompt for you to use with your preferred agent. The agent generates a config and commits it to your repo on a new branch. If you do already have a CircleCI config file in your repo, it will be displayed. Once you have your config, select btn:[Review].
 
 Once your project is created you will land on your pipelines page.
 --
