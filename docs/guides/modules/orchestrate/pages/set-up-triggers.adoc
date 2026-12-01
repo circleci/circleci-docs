@@ -133,7 +133,7 @@ When you connect Forgejo, you add a webhook in Forgejo. CircleCI receives events
 include::guides:ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 +
 . Select *Project Setup* in the sidebar.
-// TODO(DOC-400): verify button label and the Event menu name
+// TODO(DOC-400): verify the Event menu name
 . Select btn:[Forgejo trigger +] at the bottom of the pipeline box.
 . Choose when to run the pipeline by selecting an option from the *Event* menu. The default is *All pushes*.
 +
