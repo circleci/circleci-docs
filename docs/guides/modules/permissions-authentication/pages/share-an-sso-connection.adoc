@@ -47,7 +47,7 @@ Sharing a connection makes it available to the target organization. It does not 
 . Select **Single sign-on (SSO)** from the sidebar.
 . In the list of organizations your connection is shared with, remove the organization you no longer want to share with.
 
-CAUTION: Suppose the target organization enforces SSO through the shared connection and has no connection of its own. Removing the share then leaves that organization with no enforced SSO. It reverts to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket. Confirm with the target organization's admin before you remove the share.
+CAUTION: Confirm with the target organization's admin before you remove the share. If the target organization has no SSO connection of its own, removing the share leaves it with no enforced SSO. The org reverts to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
 
 [#use-a-shared-sso-connection]
 == Use an SSO connection shared with your organization
