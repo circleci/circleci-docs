@@ -468,3 +468,4 @@ setup-(aws|browser-tools|docker|dotnet|github-cli|go|java|node|python|ruby)
 NuGet
 Chrome for Testing
 [Tt]emporality
+[Aa]utologon

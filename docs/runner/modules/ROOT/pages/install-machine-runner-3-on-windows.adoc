@@ -10,6 +10,8 @@
 :machine:
 :windows:
 
+NOTE: This page documents the legacy install script for Windows Server. To install on Windows Desktop or Windows Server, on AMD64 or ARM64, use the unified install script described in xref:install-machine-runner-3-on-windows-unified.adoc[Install Machine Runner 3 on Windows Desktop and Server].
+
 This page describes how to install CircleCI's machine runner 3 on Windows. Windows Server 2016 and older are not compatible with machine runner 3. CircleCI tests machine runner 3 against Windows Server 2019, 2022, and 2025. Server SKUs with Desktop Experience and Remote Desktop Services (RDS) are compatible.
 
 The following table shows machine runner 3 compatibility by Windows Server version:

@@ -46,6 +46,15 @@
     "handlebars": "^4.7.10",
     "shell-quote": "^1.11.0",
     "brace-expansion": "^5.0.12",
-    "pbkdf2": "^3.1.7"
+    "pbkdf2": "^3.1.7",
+    "browserify": {
+      "glob": "~13.0.0"
+    },
+    "asciidoctor-opal-runtime": {
+      "glob": {
+        ".": "^12.0.0",
+        "minimatch": "^10.1.1"
+      }
+    }
   }
 }

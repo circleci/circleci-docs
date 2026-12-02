@@ -14,7 +14,8 @@
 * Machine runner 3
 ** xref:install-machine-runner-3-on-linux.adoc[Install machine runner 3 on Linux]
 ** xref:install-machine-runner-3-on-macos.adoc[Install machine runner 3 on macOS]
-** xref:install-machine-runner-3-on-windows.adoc[Install machine runner 3 on Windows]
+** xref:install-machine-runner-3-on-windows-unified.adoc[Install machine runner 3 on Windows Desktop and Server]
+** xref:install-machine-runner-3-on-windows.adoc[Install machine runner 3 on Windows Server (legacy)]
 ** xref:install-machine-runner-3-on-docker.adoc[Install machine runner 3 on Docker]
 ** xref:machine-runner-3-manual-installation.adoc[Manual install on Linux and macOS]
 ** xref:machine-runner-3-manual-installation-on-windows.adoc[Manual install on Windows]
