@@ -3067,7 +3067,9 @@ workflows:
 [#schedule]
 ==== *`schedule`*
 
-NOTE: Scheduled workflows are not available for projects integrated through the GitHub App or GitLab.
+ifndef::server[]
+NOTE: Scheduled workflows are not available for projects integrated through the GitHub App, GitHub Enterprise Server, GitLab, Cursor Origin, or Forgejo.
+endif::server[]
 
 NOTE: Using *schedule triggers* rather than scheduled workflows offers several benefits. Visit the schedule triggers xref:guides:orchestrate:migrate-scheduled-workflows-to-schedule-triggers.adoc[Migration Guide] to find out how to migrate existing scheduled workflows to schedule triggers. If you would like to set up schedule triggers from scratch, visit the xref:guides:orchestrate:schedule-triggers.adoc[Schedule Triggers] page.
 
