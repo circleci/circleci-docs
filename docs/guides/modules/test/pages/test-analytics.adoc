@@ -1,0 +1,37 @@
+= Test Analytics
+:page-description: See the health of a project's tests in one place: success rate, flaky tests, run times and time saved. Free for projects that run tests with circleci testsuite run.
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:experimental:
+
+Test Analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
+
+Test Analytics is free on every plan. It's available for projects that run tests with `circleci testsuite run`. Projects that run tests another way keep the xref:insights:insights-tests.adoc[Test Insights] page.
+
+== Open Test Analytics
+
+Open your project's *Insights* page and follow the link to *Test Analytics*, or go to `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>`.
+
+== What Test Analytics shows
+
+Use the job and date range filters at the top of the page to choose which test runs it covers.
+
+* *Success rate*: the share of test runs that passed.
+* *Flaky test runs*: the share of test runs flagged as flaky.
+* *Test runs over time*: test runs per day, by status (passed, failed, skipped and flaky).
+* *Average runtime per job*.
+* *Time saved*: with test impact analysis on, how much shorter the runs that selected tests were than full runs of the same test suite in the same date range. It shows 0 when the date range has no full run.
+* *Tests* tab: each test's file, job, duration, flakiness and success rate, with search.
+* *Jobs* tab: the same metrics for each job.
+
+== How far back the data goes
+
+Test Analytics shows up to the last 30 days of test results.
+
+== Next steps
+
+* xref:getting-started-with-smarter-testing.adoc[Get started with Smarter Testing]
+* xref:set-up-test-impact-analysis.adoc[Set up test impact analysis]
+* xref:auto-rerun-failed-tests.adoc[Auto rerun failed tests]
