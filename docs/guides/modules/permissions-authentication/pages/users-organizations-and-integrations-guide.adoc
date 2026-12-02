@@ -357,7 +357,7 @@ The trigger options available to you depend on your pipeline type. These options
 
 [.table-scroll]
 --
-[options="header",cols="9*"]
+[options="header",cols="10*"]
 |===
 |Pipeline type
 ^|GitHub OAuth trigger
@@ -365,8 +365,8 @@ The trigger options available to you depend on your pipeline type. These options
 ^|GitLab trigger
 ^|Schedule trigger
 ^|GitHub App trigger
-// TODO(DOC-400): add a Forgejo trigger column and row once the supported trigger types are verified
 ^|Cursor Origin trigger
+^|Forgejo trigger
 ^|Custom Webhook
 ^|API / Manual triggering
 
@@ -375,6 +375,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
@@ -387,6 +388,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|Zero, one, many
 ^|Zero, one, many
 ^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
 ^|Zero, one, many
 ^|[.circle-green]#*Yes*#
 
@@ -395,6 +397,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^| One
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
@@ -408,6 +411,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
 ^|[.circle-green]#*Yes*#
 
 |Cursor Origin
@@ -415,6 +419,18 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-green]#*Yes*#
+
+|Forgejo
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
 ^|Zero, one, many

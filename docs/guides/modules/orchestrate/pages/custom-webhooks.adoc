@@ -1,6 +1,6 @@
 = Custom webhooks
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, cursor-origin
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Use webhooks to integrate with third-party services and subscribe to CircleCI events
@@ -10,7 +10,7 @@ Setting up an inbound webhook (as a **custom webhook** trigger) on CircleCI enab
 
 == Introduction
 
-NOTE: Custom webhooks are available for projects integrated via the GitHub App. Custom webhooks are not available on CircleCI Server.
+NOTE: Custom webhooks are available for projects integrated via the GitHub App, Cursor Origin, or Forgejo. Custom webhooks are not available on CircleCI Server.
 
 Use **custom webhooks** to trigger a pipeline from anywhere that can emit a webhook or run a curl command.
 
@@ -23,13 +23,13 @@ Follow these steps to set up and test a custom webhook trigger. Trigger from any
 
 include::ROOT:partial$pipelines-and-triggers/custom-webhook-setup.adoc[]
 
-. You can now test your custom webhook trigger with `curl`. To trigger your pipeline, copy and paste the following sample request and replace `<your-URL>` and `<your-secret>` with the URL and secret that you generated in the previous step:
+. You can now test your custom webhook trigger with `curl`. To trigger your pipeline, copy and paste the following sample request and replace `<your-webhook-URL>` with the webhook URL you copied in the previous step. The copied URL already includes the secret:
 +
 NOTE: When triggering via `curl`, you must use a `POST` request with `content-type: application/json`.
 +
 [,shell]
 ----
-curl -X POST -H "content-type: application/json" '<your-URL>?secret=<your-secret>'
+curl -X POST -H "content-type: application/json" '<your-webhook-URL>'
 ----
 
 See our link:https://discuss.circleci.com/t/trigger-pipelines-from-anywhere-inbound-webhooks-now-in-preview/49864[community forum] for more details on how to use this functionality with a link:https://discuss.circleci.com/t/re-build-automatically-when-new-image-is-available-on-dockerhub/50350[third-party service like DockerHub].
@@ -58,7 +58,7 @@ include::ROOT:partial$pipelines-and-triggers/custom-webhook-setup.adoc[]
 
 === 2. Configure Project A to trigger a pipeline in Project B
 
-Navigate to Project A in the CircleCI web app and set up an environment variable. The value of the environment variable will be the secret from the custom webhook you just set up for Project B.
+Navigate to Project A in the CircleCI web app and set up an environment variable. The value of the environment variable will be the secret from the custom webhook you just set up for Project B. Use the value you copied from the **Secret** field, not the full webhook URL.
 
 TIP: As an alternative, you can add an environment variable using a xref:security:contexts.adoc[Context].
 
@@ -100,6 +100,8 @@ workflows:
 The custom webhook body is available by using the `pipeline.trigger_parameters.webhook.body` xref:reference:ROOT:variables.adoc#pipeline-values[Pipeline Value].
 
 The following example shows how you can use `jq` to extract values from the webhook payload into environment variables when you want to use them in your configuration.
+
+This example is for a GitHub App pipeline. For other pipeline types, replace the GitHub CLI clone command with a clone command for your VCS.
 
 In this example the webhook body contains a property called `branch`. `jq` is installed and used to extract the `branch` value into an environment variable named `WEBHOOK_BRANCH`, which is then used in a GitHub clone command.
 

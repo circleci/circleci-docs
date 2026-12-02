@@ -45,7 +45,7 @@ As well as Forgejo events, you can start a Forgejo pipeline using:
 * xref:schedule-triggers.adoc[Schedule Triggers], to run a pipeline on a schedule.
 * xref:triggers-overview.adoc#run-a-pipeline-from-the-circleci-web-app[Run a Pipeline From the CircleCI Web App], to run a pipeline manually.
 * xref:triggers-overview.adoc#run-a-pipeline-using-the-api[Trigger a Pipeline Using the API], to run a pipeline from a script or another service.
-// TODO(DOC-400): add custom webhooks once tested.
+* xref:custom-webhooks.adoc[Custom Webhooks], to run a pipeline from events sent by a third party.
 
 For the full list of events that can trigger a pipeline, see the xref:triggers-overview.adoc[Trigger a Pipeline] page.
 

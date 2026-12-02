@@ -119,20 +119,19 @@ ifndef::server[]
 [#trigger-a-pipeline-from-a-custom-webhook]
 == Trigger a pipeline from a custom webhook
 
-// TODO(DOC-400): check whether Forgejo applies here after testing.
-NOTE: Custom webhooks are available for projects integrated via the GitHub App or Cursor Origin. Custom webhooks are not available on CircleCI Server.
+NOTE: Custom webhooks are available for projects integrated via the GitHub App, Cursor Origin, or Forgejo. Custom webhooks are not available on CircleCI Server.
 
 Follow these steps to set up and test a custom webhook trigger for a pipeline from anywhere that can emit a webhook or run a curl command:
 
 include::ROOT:partial$pipelines-and-triggers/custom-webhook-setup.adoc[]
 
-. You can now test your custom webhook trigger with `curl`. To trigger your pipeline, copy and paste the following sample request and replace `<your-URL>` and `<your-secret>` with the URL and secret that you generated in the previous step:
+. You can now test your custom webhook trigger with `curl`. To trigger your pipeline, copy and paste the following sample request and replace `<your-webhook-URL>` with the webhook URL you copied in the previous step. The copied URL already includes the secret:
 +
 NOTE: When triggering via `curl`, you must use a `POST` request with `content-type: application/json`.
 +
 [,shell]
 ----
-curl -X POST -H "content-type: application/json" 'https://internal.circleci.com/private/soc/e/<your-URL>?secret=<your-secret>'
+curl -X POST -H "content-type: application/json" '<your-webhook-URL>'
 ----
 
 For more information on using custom and outbound webhooks, see the xref:custom-webhooks.adoc[Custom Webhooks] and xref:integration:outbound-webhooks.adoc[Outbound Webhooks] pages. Also, see our link:https://discuss.circleci.com/t/trigger-pipelines-from-anywhere-inbound-webhooks-now-in-preview/49864[community forum] for more details on how to use this functionality with a link:https://discuss.circleci.com/t/re-build-automatically-when-new-image-is-available-on-dockerhub/50350[third-party service like DockerHub].
