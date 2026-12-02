@@ -219,7 +219,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
-| TBC
+| [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | *Cross-repo pipeline and trigger setups*
