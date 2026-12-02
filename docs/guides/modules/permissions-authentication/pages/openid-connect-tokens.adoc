@@ -220,6 +220,54 @@ workflows:
           context: aws
 ----
 
+[#authenticate-without-the-aws-cli-orb]
+==== Authenticate without the AWS CLI orb
+
+To use `$CIRCLE_OIDC_TOKEN_V3` without the AWS CLI orb, pass the token to `aws sts assume-role-with-web-identity` in your job. The first step exchanges the token for temporary credentials and saves them for the rest of the job. Later steps run AWS commands as the role.
+
+.Authenticate with AWS using the V3 token
+[source,yaml]
+----
+version: 2.1
+
+jobs:
+  deploy:
+    docker:
+      - image: cimg/aws:2024.03
+    steps:
+      - run:
+          name: Log in to AWS with the V3 token
+          command: |
+            # Exchange the V3 token for temporary AWS credentials
+            creds=$(aws sts assume-role-with-web-identity \
+              --role-arn "<your-role-arn>" \
+              --role-session-name "circleci-${CIRCLE_BUILD_NUM}" \
+              --web-identity-token "$CIRCLE_OIDC_TOKEN_V3" \
+              --region "<your-region>" \
+              --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' \
+              --output text)
+            # CircleCI config requires the backslash before the here-string
+            read -r key secret session \<<< "$creds"
+            # Make the credentials available to later steps
+            echo "export AWS_ACCESS_KEY_ID=$key" >> "$BASH_ENV"
+            echo "export AWS_SECRET_ACCESS_KEY=$secret" >> "$BASH_ENV"
+            echo "export AWS_SESSION_TOKEN=$session" >> "$BASH_ENV"
+            echo "export AWS_DEFAULT_REGION=<your-region>" >> "$BASH_ENV"
+      - run:
+          name: Check the assumed role
+          command: aws sts get-caller-identity
+
+workflows:
+  deploy:
+    jobs:
+      - deploy:
+          context: aws
+----
+
+Replace `<your-role-arn>` with the ARN of the IAM role you created, and `<your-region>` with your AWS region, for example `us-east-1`. The trust policy of the role must accept the V3 `sub` format. See <<limit-role-access-based-on-branch>>.
+
+Do not print environment variables or use `set -x` in this job. CircleCI does not mask these credentials in job output.
+
 [#advanced-usage]
 === Advanced usage
 
@@ -503,7 +551,7 @@ If your token comes from an API response, it might be useful to set up the confi
   }
 ----
 
-You will need to write one of CircleCI's OIDC tokens to a file in your job. You can use `$CIRCLE_OIDC_TOKEN`, `$CIRCLE_OIDC_TOKEN_V2`, or `$CIRCLE_OIDC_TOKEN_V3`. The V2 and V3 tokens include additional VCS information (repository and branch) which allows for more granular access control in GCP. See <<format-of-the-openid-connect-id-token>> for details on the differences. For example:
+You will need to write one of CircleCI's OIDC tokens to a file in your job. You can use `$CIRCLE_OIDC_TOKEN`, `$CIRCLE_OIDC_TOKEN_V2`, or `$CIRCLE_OIDC_TOKEN_V3`. The V2 and V3 tokens include additional VCS information (repository and branch) which allows for more granular access control in GCP. Both tokens include the same `checkout-source`, `checkout-ref`, `config-source`, and `config-ref` claims. When a pipeline has no config source, V2 leaves out the `config-source` and `config-ref` claims, and V3 sets them to `unknown`. See <<format-of-the-openid-connect-id-token>> for details on the differences. For example:
 
 .Write the OIDC token to a file
 [source,shell]
@@ -904,12 +952,57 @@ To check both, use `$CIRCLE_OIDC_TOKEN_V3`. For AWS, see <<limit-role-access-bas
 [#migrate-to-the-v3-token]
 === Migrate to the V3 token
 
-To move a trust policy from `$CIRCLE_OIDC_TOKEN_V2` to `$CIRCLE_OIDC_TOKEN_V3`, follow these steps.
+To move a trust policy from `$CIRCLE_OIDC_TOKEN_V2` to `$CIRCLE_OIDC_TOKEN_V3` without breaking jobs, first let the policy accept both tokens. Then switch your jobs to `$CIRCLE_OIDC_TOKEN_V3`, and remove the V2 patterns last. If you replace a V2 pattern before every job sends `$CIRCLE_OIDC_TOKEN_V3`, the jobs that still send `$CIRCLE_OIDC_TOKEN_V2` fail.
 
-. Rewrite each `sub` pattern to use `:` as the separator, and add the `config-source` and `config-ref` parts.
-. Replace `vcs-origin` and `vcs-ref` with `checkout-source` and `checkout-ref`.
-. Replace any condition on `pipeline-id` with `run-id`, and any condition on `pipeline-definition-id` with `pipeline-id`.
-. Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in your job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version].
+. Update your trust policy to accept both tokens:
+** Next to each V2 `sub` pattern, add a V3 `sub` pattern. In the V3 pattern, use `:` as the separator, replace `vcs-origin` and `vcs-ref` with `checkout-source` and `checkout-ref`, and add the `config-source` and `config-ref` parts.
+** Change any condition on the `vcs-origin` or `vcs-ref` claim to `checkout-source` or `checkout-ref`. Both tokens include these claims, so one condition covers both. This does not apply to AWS, because AWS trust policies cannot check these claims.
+** For any condition on `pipeline-id`, add `run-id` as an alternative. For any condition on `pipeline-definition-id`, add `pipeline-id` as an alternative. This does not apply to AWS, because AWS trust policies cannot check these claims.
+. Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in each job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version].
+. Confirm that each job passes `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider. If a job fails, see <<troubleshoot-the-v3-token>>.
+. Remove the V2 `sub` patterns and the V2 alternatives from your trust policy.
+
+The following AWS trust policy accepts both tokens during the migration. Both patterns allow only the `main` branch of `my-org/my-repo`:
+
+.AWS trust policy that accepts V2 and V3 tokens
+[source,json]
+----
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "arn:aws:iam::123456789012:oidc-provider/oidc.circleci.com/org/<organization_id>"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringLike": {
+                    "oidc.circleci.com/org/<organization_id>:sub": [
+                        "org/<organization_id>/project/*/user/*/vcs-origin/github.com/my-org/my-repo/vcs-ref/refs/heads/main",
+                        "org:<organization_id>:project:*:user:*:checkout-source:github.com/my-org/my-repo:checkout-ref:refs/heads/main:config-source:github.com/my-org/my-repo:config-ref:refs/heads/main"
+                    ]
+                }
+            }
+        }
+    ]
+}
+----
+
+Replace `<organization_id>` with your CircleCI organization ID, and `github.com/my-org/my-repo` with your repository. After every job sends `$CIRCLE_OIDC_TOKEN_V3`, delete the first pattern, which is the V2 pattern.
+
+[#troubleshoot-the-v3-token]
+=== Troubleshoot the V3 token
+
+If a job fails after you switch to `$CIRCLE_OIDC_TOKEN_V3`, check the following common problems:
+
+* **`$CIRCLE_OIDC_TOKEN_V3` is empty.** The pipeline has no checkout source.
+* **`$CIRCLE_OIDC_TOKEN_V3` is not set.** Your Server installation is older than v4.9.9 or v4.10.4.
+* **AWS returns `Not authorized to perform sts:AssumeRoleWithWebIdentity`.** The `sub` claim does not match any pattern in your trust policy. Compare your patterns with the V3 format in <<sub-claim-format,Sub Claim Format>>. Common causes:
+** The pattern uses `/` as the separator instead of `:`.
+** The pipeline configuration comes from a different repository or branch than the code the job checks out, so `config-source` or `config-ref` does not match.
+** A value contains `:`, which CircleCI replaces with `%3A` in the V3 `sub` claim.
+* **GCP rejects the token.** The V3 `sub` claim exceeds the 127-byte limit for `google.subject`. Map `google.subject` to a shorter value. See <<google-cloud-platform>>.
 
 [#forked-builds-and-oidc-tokens]
 == OIDC in open source projects
