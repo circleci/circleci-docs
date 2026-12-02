@@ -120,12 +120,26 @@ The runner sends the following metrics. Every metric name starts with `circleci.
 
 The runner sends no metric about the task itself, such as its duration or result.
 
-The runner also sends metrics that start with `backplane.`. This page does not describe them.
+The runner also sends internal metrics with names that start with `backplane.`. These metrics can change or go away in any release without notice. Do not use them in dashboards or alerts.
+
+To drop the internal metrics, add a filter processor to your collector:
+
+[source,yaml]
+----
+processors:
+  filter/backplane:
+    error_mode: ignore
+    metrics:
+      metric:
+        - 'IsMatch(name, "^backplane\\.")'
+----
+
+Then add `filter/backplane` to the `processors` list of your metrics pipeline.
 
 [#tags]
 === Tags
 
-Each data point has the tags in the following table. A tag that does not apply to a data point is empty.
+The data points have the tags in the following table. A tag that does not apply to a data point is empty. The `circleci.runner.download.duration` metric has no tags.
 
 [.table-scroll]
 --
@@ -136,7 +150,7 @@ Each data point has the tags in the following table. A tag that does not apply t
 | Description
 
 | `com.circleci.runner.name`
-| All
+| `circleci.runner.claim`, `circleci.runner.task.startup`, `circleci.runner.task.running`
 | The name of the runner, from `runner.name` in the configuration file.
 
 | `com.circleci.runner.resource_class`
@@ -153,7 +167,11 @@ Each data point has the tags in the following table. A tag that does not apply t
 
 | `result`
 | `circleci.runner.claim`
-| The result of the poll, for example `success`.
+| The result of the poll: `success`, `warning`, or `error`. A poll that finds no task is a `success`. A shared library adds this tag, so it does not have the `com.circleci.runner.` prefix.
+
+| `error.type`
+| `circleci.runner.claim`
+| A short name for the type of error, when `result` is `warning` or `error`. It can be empty.
 |===
 --
 
