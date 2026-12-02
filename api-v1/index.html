@@ -45,8 +45,21 @@
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
   });
+
+  // GPC states (WBCT-1564). Visitors here arrive with implied consent (no banner).
+  // With GPC set, turn off Marketing only, before Cookiebot releases any tag.
+  // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
+  var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
+                     'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  window.addEventListener('CookiebotOnLoad', function () {
+    var cb = window.Cookiebot, c = cb && cb.consent;
+    if (!c || !c.marketing || c.method !== 'implied') return;
+    if (navigator.globalPrivacyControl !== true) return;
+    if (GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) === -1) return;
+    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+  });
 </script>
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="a28b71f3-4d2e-4eac-93bc-34929948dd7d" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="a28b71f3-4d2e-4eac-93bc-34929948dd7d" type="text/javascript"></script>
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="description" content="The CircleCI API is a full-featured RESTful API that allows you to access all information and trigger all actions in CircleCI.">
