@@ -266,7 +266,7 @@ workflows:
 
 Replace `<your-role-arn>` with the ARN of the IAM role you created, and `<your-region>` with your AWS region, for example `us-east-1`. The trust policy of the role must accept the V3 `sub` format. See <<limit-role-access-based-on-branch>>.
 
-Do not print environment variables or use `set -x` in this job. CircleCI does not mask these credentials in job output.
+Do not print environment variables or use `set -x` in this job. CircleCI does not mask these credentials in job output. See xref:security:env-vars.adoc#secrets-masking[Secrets Masking].
 
 [#advanced-usage]
 === Advanced usage
