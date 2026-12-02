@@ -40,7 +40,6 @@ CircleCI reports status updates to your VCS at the job level or the workflow lev
 | Cursor Origin
 | On by default.
 
-// TODO(DOC-400): confirm job level (one status for each job) with a multi-job workflow
 | <<forgejo-commit-statuses,Forgejo Commit Statuses>>
 | Job
 | Forgejo
@@ -247,7 +246,6 @@ NOTE: The Forgejo integration is in beta.
 
 For Forgejo projects, CircleCI reports a commit status for each job. Forgejo has no checks, so CircleCI uses commit statuses only. Commit statuses are on by default.
 
-// TODO(DOC-400): confirm the name uses the job name, not the workflow name
 Each status is named `ci/circleci: <job_name>`, for example `ci/circleci: build`. Statuses appear in the following locations in Forgejo:
 
 * On a pull request, next to each commit.
