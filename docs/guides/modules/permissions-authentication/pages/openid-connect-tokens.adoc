@@ -956,7 +956,7 @@ To move a trust policy from `$CIRCLE_OIDC_TOKEN_V2` to `$CIRCLE_OIDC_TOKEN_V3` w
 ** Change any condition on the `vcs-origin` or `vcs-ref` claim to `checkout-source` or `checkout-ref`. Both tokens include these claims, so one condition covers both. This does not apply to AWS, because AWS trust policies cannot check these claims.
 ** For any condition on `pipeline-id`, add `run-id` as an alternative. For any condition on `pipeline-definition-id`, add `pipeline-id` as an alternative. This does not apply to AWS, because AWS trust policies cannot check these claims.
 . Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in each job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version].
-. Confirm that each job passes `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider. If a job fails, see <<troubleshoot-the-v3-token>>.
+. Confirm that each job passes `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider. If a job fails, see <<troubleshoot-common-problems-with-the-v3-token>>.
 . Remove the V2 `sub` patterns and the V2 alternatives from your trust policy.
 
 The following AWS trust policy accepts both tokens during the migration. Both patterns allow only the `main` branch of `my-org/my-repo`:
@@ -988,8 +988,8 @@ The following AWS trust policy accepts both tokens during the migration. Both pa
 
 Replace `<organization_id>` with your CircleCI organization ID, and `github.com/my-org/my-repo` with your repository. After every job sends `$CIRCLE_OIDC_TOKEN_V3`, delete the first pattern, which is the V2 pattern.
 
-[#troubleshoot-the-v3-token]
-=== Troubleshoot the V3 token
+[#troubleshoot-common-problems-with-the-v3-token]
+=== Troubleshoot common problems with the V3 token
 
 If a job fails after you switch to `$CIRCLE_OIDC_TOKEN_V3`, check the following common problems:
 
