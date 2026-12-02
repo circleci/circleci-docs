@@ -375,7 +375,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
-| TBC
+| [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 
 | xref:pull-request-build-settings.adoc#pass-secrets-to-builds-from-forked-pull-requests[Pass Secrets to Builds From Forked Pull Requests]
@@ -387,7 +387,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
-| TBC
+| [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 
 | *Chunk, CircleCI's AI CI/CD agent. Learn more in the xref:toolkit:chunk-setup-and-overview.adoc[Chunk Setup Guide]*

@@ -95,7 +95,7 @@ endif::server[]
 == Build pull requests from forked repositories
 
 ifndef::server[]
-include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, or Cursor Origin]
+include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, Cursor Origin, or Forgejo]
 endif::server[]
 
 Many open source projects accept PRs from forked repositories. Building these PRs is an effective way to catch bugs before manually reviewing changes.
@@ -110,7 +110,7 @@ Sometimes a user submits a pull request to your repository from a fork, but no p
 == Pass secrets to builds from forked pull requests
 
 ifndef::server[]
-include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, or Cursor Origin]
+include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, Cursor Origin, or Forgejo]
 endif::server[]
 
 Running an unrestricted build in a parent repository can be dangerous. Projects often contain sensitive information, and this information is freely available to anyone who can push code that triggers a build.
