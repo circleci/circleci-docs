@@ -133,11 +133,11 @@ When you connect Forgejo, you add a webhook in Forgejo. CircleCI receives events
 include::guides:ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 +
 . Select *Project Setup* in the sidebar.
-// TODO(DOC-400): verify the Event menu name
 . Select btn:[Forgejo trigger +] at the bottom of the pipeline box.
 . Choose when to run the pipeline by selecting an option from the *Event* menu. The default is *All pushes*.
 +
 For the full list of event options, see the xref:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
+* The *Event Source* defaults to the repository associated with the pipeline. You can change the event source to a different repository if you wish. If the event source does not match the pipeline's config or checkout source, an option appears to specify which branch to use for the trigger.
 . Select btn:[Save].
 
 To verify your trigger is set up correctly, push a commit to your repository. Your config file must already be committed there. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page.

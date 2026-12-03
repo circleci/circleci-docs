@@ -81,7 +81,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[Insert steps
 
 . In the sidebar, click *Project Setup*.
 . Find your pipeline and select the trigger you want to edit, or add a new trigger.
-. In the *Run on* dropdown list, select *PR opened or pushed to, default branch and tag pushes*.
+. In the *Event* menu, select *PR opened or pushed to, default branch and tag pushes*.
 
 For the full list of trigger event options available for Forgejo, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
 --
