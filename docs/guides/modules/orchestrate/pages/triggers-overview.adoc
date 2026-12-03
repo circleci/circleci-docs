@@ -42,7 +42,7 @@ endif::server[]
 
 . Select your config source branch. This tells CircleCI where (repo and branch) to find your pipeline config.
 
-. If your code is integrated via the **GitHub App, Cursor Origin, or Forgejo**, select your checkout source and branch. This tells CircleCI which code to check out when running a xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step]. If your code is integrated via **GitHub OAuth or Bitbucket Cloud**, you can skip this step, the same location is used for both config and checkout source.
+. If your code is integrated using the **GitHub App, Cursor Origin, or Forgejo**, select your checkout source and branch. This tells CircleCI which code to check out when running a xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step]. If your code is integrated using **GitHub OAuth or Bitbucket Cloud**, you can skip this step, the same location is used for both config and checkout source.
 
 . If you would like to specify any pipeline parameters, select **Add +** and enter the required fields.
 
@@ -119,7 +119,7 @@ ifndef::server[]
 [#trigger-a-pipeline-from-a-custom-webhook]
 == Trigger a pipeline from a custom webhook
 
-NOTE: Custom webhooks are available for projects integrated via the GitHub App, Cursor Origin, or Forgejo. Custom webhooks are not available on CircleCI Server.
+NOTE: Custom webhooks are available for projects integrated using the GitHub App, Cursor Origin, or Forgejo. Custom webhooks are not available on CircleCI Server.
 
 Follow these steps to set up and test a custom webhook trigger for a pipeline from anywhere that can emit a webhook or run a curl command:
 
