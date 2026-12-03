@@ -145,8 +145,7 @@ NOTE: The Forgejo integration is in beta.
 
 *Triggers*: For the trigger events available to Forgejo pipelines, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
 
-*Disconnect*: To remove a Forgejo connection, navigate to menu:Org[VCS Connections] and select the delete icon on the connection.
-// TODO(DOC-400): verify whether removing the connection deletes the CircleCI organization or projects
+*Disconnect*: To remove a Forgejo connection, navigate to menu:Org[VCS Connections] and select the delete icon on the connection. Removing the connection does not delete your CircleCI organization or your projects.
 --
 ====
 

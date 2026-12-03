@@ -252,7 +252,7 @@ Each status is named `ci/circleci: <job_name>`, for example `ci/circleci: build`
 * On a pull request, in the merge box above the merge button.
 
 Select **Details** on a status to open the job in the CircleCI web app.
-// TODO(DOC-400): verify that Details opens the job, and whether the VCS Status Updates setting affects Forgejo
+// TODO(DOC-400): verify whether the VCS Status Updates setting in Project Settings affects Forgejo
 endif::server[]
 
 ifndef::server[]
