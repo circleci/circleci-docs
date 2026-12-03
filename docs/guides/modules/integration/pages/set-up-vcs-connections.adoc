@@ -144,7 +144,6 @@ NOTE: The Forgejo integration is in beta.
 *View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections].
 
 *Triggers*: For the trigger events available to Forgejo pipelines, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
-// TODO(DOC-400): verify that push and pull request events trigger pipelines
 
 *Disconnect*: You can remove a Forgejo connection from menu:Org[VCS Connections].
 // TODO(DOC-400): verify how to disconnect Forgejo, and whether disconnecting deletes projects
