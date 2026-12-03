@@ -19,6 +19,7 @@ ifndef::server[]
 For role definitions, see the xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and Permissions Overview] page. Tokens created through the xref:oauth-dynamic-client-registration.adoc[OAuth 2.0 Dynamic Client Registration] flow are scoped to the access level chosen by the user during authorization.
 endif::server[]
 Manually-created tokens expire on a date you set when you create them. An expired token stops working, so you must replace it with a new token. Personal API tokens have three access levels:
+
 * _Read_ grants read-only access to all resources the token owner can read.
 * _Write_ grants read and write access to all resources the token owner can read and write.
 * _Admin_ grants full access to all permissions the token owner holds, which can include organization management and billing settings for organizations where the owner is an admin.
