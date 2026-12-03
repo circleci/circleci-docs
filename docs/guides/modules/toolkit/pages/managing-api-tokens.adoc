@@ -22,6 +22,7 @@ Manually-created tokens expire on a date you set when you create them. An expire
 * _Read_ grants read-only access to all resources the token owner can read.
 * _Write_ grants read and write access to all resources the token owner can read and write.
 * _Admin_ grants full access to all permissions the token owner holds, which can include organization management and billing settings for organizations where the owner is an admin.
+
 *Project API tokens*:: These tokens allow you to read/write information for specific projects. Project tokens have three scope options: _Status_, _Read Only_, and _Admin_.
 * _Status_ tokens grant read access to the project's build statuses. Used for xref:integration:status-badges.adoc[Embedding Status Badges].
 * _Read Only_ tokens grant read only access to the project's API (v1 only).
