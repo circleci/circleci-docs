@@ -187,10 +187,6 @@ Content for Tab B
 
 Use tabs to show options for a single task when there are multiple ways to achieve the same outcome, or to show how to configure a thing in multiple ways.
 
-== Conclusion
-
-End the guide with a conclusion section that summarizes what was covered.
-
 == Next steps
 
 // Here you can inlude links to other pages in docs or the blog etc. where the reader should head next.
