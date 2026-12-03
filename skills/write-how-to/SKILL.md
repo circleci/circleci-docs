@@ -19,11 +19,19 @@ Use it when the user:
 
 Do not use it for tutorials, concept pages, or reference pages. Use the matching template in `docs/contributors/modules/templates/pages/` instead.
 
-## Step 1: Pin down the goal
+## Step 1: Pin down the goal and the audience
 
 Write one sentence that finishes "After this guide, the reader has ...". If you need "and" to finish it, the page has two goals. Split it, or move the second goal to its own section after the steps.
 
-Ask the user only if you can't tell the goal from the request or the source material.
+Then name the audience. Use the values `:page-audience:` accepts: `developer` or `admin`, or both when the page serves both. The audience decides:
+
+- What Prerequisites can assume. An admin page can assume access to the server and its settings. A developer page can't.
+- Which tone to use. See "Match tone to the audience" in `AGENTS.md`.
+- Which steps to include. If two audiences need different steps, use tabs or separate pages. Don't mix both procedures in one list.
+
+Set `:page-audience:` to match. If the page needs an audience that isn't `developer` or `admin`, say so to the user instead of inventing a value. The list of audiences may grow.
+
+Ask the user only if you can't tell the goal or the audience from the request or the source material.
 
 ## Step 2: Draft the outline
 
@@ -35,7 +43,7 @@ Write the outline as a list before any prose. For each step, give:
 
 Add a final step that checks the result worked, such as a request that returns the new resource or a pipeline that runs.
 
-Show the outline to the user and wait for their go-ahead before you write the page. If the user already supplied a full draft, build the outline from the draft instead and compare.
+Show the goal, the audience, and the outline to the user and wait for their go-ahead before you write the page. If the user already supplied a full draft, build the outline from the draft instead and compare.
 
 ## Step 3: Check the outline
 
