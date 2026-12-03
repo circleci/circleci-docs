@@ -16,7 +16,7 @@ This guide shows you how to choose the events to listen to, write a rule for eac
 
 == Prerequisites
 
-* A CircleCI organization with a GitHub App, GitHub Server, or Cursor Origin integration.
+* A CircleCI organization with a GitHub App, GitHub Enterprise Server, or Cursor Origin integration.
 * A pipeline definition ID. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide.
 * The repository ID and full name of the repository the trigger listens to. The ID is the repository ID your provider assigns. On GitHub it is a number, for example `119536878`. On Cursor Origin it is a string that starts with `r_`. The full name has the format `<owner>/<repository>`. Get both using one of these methods:
 ** CircleCI API: Send a `GET` request to `/api/v3/provider/repositories`. Set `filter[org_id]` to your organization ID and `filter[provider]` to your provider, for example `github_app`. This method works for every provider. Each repository in the response has `repo_id` and `repo_full_name` attributes. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide for your organization ID.
@@ -34,7 +34,7 @@ The response returns one page of repositories. If your repository is not in the 
 $ gh api /repos/<owner>/<repository> --jq .id
 ----
 * A CircleCI personal API token in the `CIRCLE_TOKEN` environment variable. See xref:toolkit:managing-api-tokens.adoc[Managing API Tokens].
-* Familiarity with CircleCI expressions. A rule is an expression, so keep the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] open for the literals, operators, and precedence.
+* Familiarity with CircleCI expressions. See the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] for full details.
 
 [#choose-event-types]
 == 1. Choose the event types and refs
@@ -78,8 +78,8 @@ Use `pr_head_ref` to run on the pull request branch. Use `pr_base_ref` to run on
 
 Use these endpoints to see what a provider supports before you write a rule. Both require `filter[provider]`.
 
-* `GET /api/v3/provider/event-types`: The event types a custom rule can name, with the fields each can reference.
-* `GET /api/v3/provider/event-presets`: Each preset and the rules it stands for. Use these rules as a starting point.
+* `GET /api/v3/provider/event-types`: The event types a custom rule can name, with the fields each can reference. See the link:https://circleci.com/docs/api/v3#get-provider-event-types[API v3 Provider Event Types Reference].
+* `GET /api/v3/provider/event-presets`: Each preset and the rules it stands for. Use these rules as a starting point. See the link:https://circleci.com/docs/api/v3#get-provider-event-presets[API v3 Provider Event Presets Reference].
 
 [source,shell]
 ----
@@ -227,7 +227,7 @@ Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rule
 ** `github_server`
 ** `origin`
 * Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for each of these providers.
-* In the JSON body, escape each `"` in a rule as `\"` and each `\` as `\\`. For example, write the rule `event.branch matches /release\/.*/` as `"event.branch matches /release\\/.*/"`. Without the second backslash, JSON removes the first one and CircleCI rejects the rule with a `400` error.
+* In the JSON body, escape each `+"+` in a rule as `+\"+` and each `+\+` as `+\\+`. For example, write the rule `+event.branch matches /release\/.*/+` as `+"event.branch matches /release\\/.*/"+`. Without the second backslash, JSON removes the first one and CircleCI rejects the rule with a `400` error.
 * Replace the values in `< >` with your own.
 
 [source,shell]
@@ -308,7 +308,7 @@ curl --request POST https://circleci.com/api/v3/triggers/<trigger-id>/update \
 
 == Conclusion
 
-You now have a trigger that starts a run only for the repository events your rules match. To change which events match, replace the rules on the trigger. To go back to a preset, create a trigger with `event.filter.preset` instead of `rules`.
+You now have a trigger that starts a run only for the repository events your rules match. To change which events match, replace the rules on the trigger. To go back to a preset, send `event.filter.preset` to the update endpoint, or create a trigger with `event.filter.preset` instead of `rules`.
 
 == Next steps
 
