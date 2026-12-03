@@ -2,7 +2,7 @@
 :page-platform: Cloud
 :page-vcs: all
 :page-plan: Performance, Scale
-:page-audience: developer
+:page-audience: developer, admin
 :page-content-type: how-to
 :page-description: Share one SAML SSO connection across multiple CircleCI organizations, so a single identity provider governs sign-in for every organization that uses it.
 :experimental:
@@ -79,7 +79,7 @@ The IdP configuration belongs to the source organization, but group mappings and
 . Select the icon:settings[Settings icon].
 . In the group mappings section for the shared connection, add, change, or remove mappings between the IdP's group names and your CircleCI groups. Set your session timeout in the same settings.
 
-Your group mappings apply when a user signs in through the shared connection and SSO is enforced for your organization. The source organization configures the IdP group attribute once, so as a target organization you only need the CircleCI steps on the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
+The source organization and each target organization keep their own group mappings. Your mappings apply only to your organization, and only when a user signs in through the shared connection with SSO enforced for your organization. As a target organization, you do not configure the IdP, because the source organization already set up the IdP's group attribute. For the steps to map SAML groups to your CircleCI groups, see the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
 
 [#stop-using-a-shared-sso-connection]
 === Stop using a shared connection
