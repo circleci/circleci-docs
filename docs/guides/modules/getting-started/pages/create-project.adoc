@@ -182,7 +182,7 @@ If you are connecting a small personal project, you can use your own Forgejo acc
 
 .. Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
 
-.. When the connection is registered you will see instructions to add a webhook in Forgejo. Follow these now.
+.. When the connection is registered, CircleCI shows instructions to add a webhook in Forgejo. Follow these now.
 
 .. Once you are set up, select the Forgejo label at the top of the repo picker, select your repository.
 
@@ -192,9 +192,9 @@ You set up one trigger during project creation. You can configure additional tri
 +
 Select btn:[Next].
 
-. Follow the instructions in the "Set up your config" section. If your repo does not already contain a CircleCI config file, CircleCI provides an AI prompt for you to use with your preferred agent. The agent generates a config and commits it to your repo on a new branch. If you do already have a CircleCI config file in your repo, it will be displayed. Once you have your config, select btn:[Review].
+include::ROOT:partial$create-project/set-up-config.adoc[]
 
-Once your project is created you will land on your pipelines page.
+Once your project is created, you land on your pipelines page.
 --
 ====
 
