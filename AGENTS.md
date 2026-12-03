@@ -202,6 +202,9 @@ Readers and agents often reach a page, a section, or a single code block without
 - **Make each tab complete.** Use tabs for alternatives, such as one tab per VCS. Each tab holds the full steps for its option. Required information never appears in only one tab.
 - **Make code blocks self-contained.** Put the key explanation in comments inside the block, not only in the text around it. Show the full job or workflow, not fragments.
 - **Put a Prerequisites section before the first step** on a how-to page.
+- **Order how-to steps as the reader does them.** A step uses only what the prerequisites and earlier steps gave the reader. Give information before the decision that needs it, for example list the options before you ask the reader to choose one.
+- **Start each how-to step heading with a verb and state the outcome.** Open the step with what the reader does and what they have at the end of it.
+- **Keep the procedure and the reference apart.** A how-to has one goal. Put long tables of fields or options in a reference section and link to them from the step. Put update and delete tasks after the steps. End the steps with a check that the result worked. The full rules are in `docs/contributors/modules/templates/pages/template-how-to.adoc`.
 - **Do not repeat an explanation** without a purpose. Link to it, or use a partial if it must appear in more than one place. See [Reusable Partials](#reusable-partials).
 - **Match tone to the audience in `:page-audience:`.** Pages for `admin` readers, such as Server administration, use a professional, technical tone. All other pages use a friendly, authoritative tone for a junior engineer.
 

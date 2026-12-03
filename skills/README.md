@@ -35,7 +35,7 @@ Reviews CircleCI documentation pages for quality, clarity, and adherence to styl
 - Section introductions
 - Consistency (internal and with related docs)
 - Repetition
-- Flow and structure, including Prerequisites on how-to pages
+- Flow and structure, including Prerequisites on how-to pages and step order, step outcomes, and a check at the end of a how-to
 - Partial and example reuse (hand-written content that should use, or become, a shared partial or example)
 
 **Output:** Saves a markdown report to the repository root as `content-review-[page-name].md`
