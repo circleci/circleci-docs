@@ -51,7 +51,7 @@ CAUTION: Confirm with the target organization's admin before you remove the shar
 . Select **Single sign-on (SSO)** from the sidebar.
 . Select the icon:settings[Settings icon].
 . Expand the **Share Identity Provider** section in the modal.
-. Select the organization you no longer want to share with, then select **Stop Sharing**.
+. Select the organization you no longer want to share with, then select btn:[Stop Sharing].
 
 [#use-a-shared-sso-connection]
 == Use an SSO connection shared with your organization
