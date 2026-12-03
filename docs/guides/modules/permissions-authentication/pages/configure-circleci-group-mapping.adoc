@@ -21,6 +21,7 @@ If your organization sets up its own SSO connection, first configure your IdP. S
 . In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
+. Select the icon:settings[Settings icon].
 . Go to the Group Mappings section and select btn:[Add mapping]. This opens a form in a dropdown.
 . Enter the name of your IdP group under "SAML group name" and select the corresponding CircleCI group you want to map it to.
 . Select btn:[Add mapping] in the form to save your configuration.

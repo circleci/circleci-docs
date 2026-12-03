@@ -76,6 +76,7 @@ The IdP configuration belongs to the source organization, but group mappings and
 . In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
+. Select the icon:settings[Settings icon].
 . In the group mappings section for the shared connection, add, change, or remove mappings between the IdP's group names and your CircleCI groups. Set your session timeout in the same settings.
 
 Your group mappings apply when a user signs in through the shared connection and SSO is enforced for your organization. The source organization configures the IdP group attribute once, so as a target organization you only need the CircleCI steps on the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.

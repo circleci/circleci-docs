@@ -75,4 +75,5 @@ You can delete an SSO connection for an organization. Deleting a connection remo
 . In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
+. Select the icon:settings[Settings icon].
 . Select **Delete connection**.
