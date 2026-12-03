@@ -271,11 +271,15 @@ curl --request POST https://circleci.com/api/v3/triggers \
 
 The `201` response returns the trigger with its `rules`.
 
+If your rules match a preset, the response also returns the preset name in `event.filter.preset`. The rules match a preset when they have the same event types, the same rule text, and the same number of rules. For example, a trigger with only the Cursor Origin merged rule returns `"preset": "only-merged-prs"`.
+
 == 5. Update, read, and delete a trigger
 
 Use these endpoints to manage a trigger after you create it.
 
-* Update: `POST /api/v3/triggers/<trigger-id>/update` with a new `event.filter.rules` array. The new rules replace all existing rules.
+* Update: `POST /api/v3/triggers/<trigger-id>/update` with a new `event.filter.rules` array. The new rules replace all existing rules, and the trigger no longer has a preset.
+* Update to a preset: send `event.filter.preset` to the update endpoint, without `rules`.
+* Do not send `preset` together with edited `rules`. The API returns a `400` error unless the rules match the preset. If you copy a trigger from the `GET` response, remove `preset` before you edit its rules.
 * Disable: send `{"is_disabled": true}` to the update endpoint.
 * Read: `GET /api/v3/triggers/<trigger-id>`.
 * List: `GET /api/v3/triggers?filter[project_id]=<project-id>`. You can also filter by `filter[pipeline_id]`. Supply at least one of the two filters.
