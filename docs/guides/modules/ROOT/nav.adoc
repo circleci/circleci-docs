@@ -319,6 +319,7 @@
 *** xref:guides:toolkit:chunk-setup-and-overview.adoc[Chunk Setup and Overview]
 *** xref:toolkit:install-and-configure-the-chunk-cli.adoc[Install and configure the Chunk CLI]
 *** xref:toolkit:how-to-use-chunk-cli.adoc[How to use the Chunk CLI]
+** xref:toolkit:get-started-with-chunk-factory.adoc[Get started with Chunk Factory]
 
 * Developer toolkit
 ** xref:toolkit:how-to-find-ids.adoc[How to find IDs]
