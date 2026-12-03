@@ -14,7 +14,7 @@ To use the CircleCI API or view details about your pipelines, you will need API 
 
 In CircleCI you can create personal and project API tokens:
 
-*Personal API tokens*:: These tokens are used to interact with the CircleCI APIs (v1 and v2). When you create a personal API token through the web app, you choose its access level. An access level is a ceiling on the token, not a grant of new permissions. A token cannot do more than its owner can do, based on that user's organization and project roles.
+*Personal API tokens*:: These tokens are used to interact with the CircleCI APIs (v1, v2, and v3). When you create a personal API token through the web app, you choose its access level. An access level is a ceiling on the token, not a grant of new permissions. A token cannot do more than its owner can do, based on that user's organization and project roles.
 ifndef::server[]
 For role definitions, see the xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and Permissions Overview] page. Tokens created through the xref:oauth-dynamic-client-registration.adoc[OAuth 2.0 Dynamic Client Registration] flow are scoped to the access level chosen by the user during authorization.
 endif::server[]
