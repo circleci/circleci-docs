@@ -162,13 +162,9 @@ a|
 * `event.branch`
 * `event.tag`
 * `event.repository.default_branch`
-| GitHub, Cursor Origin
-
-| `push`
-a|
 * `event.sender.login`
 * `event.head_commit.message`
-| GitHub
+| GitHub, Cursor Origin
 
 | `pull_request`
 a|
@@ -230,7 +226,7 @@ Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rule
 ** `github_app`
 ** `github_server`
 ** `origin`
-* Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for every provider.
+* Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for each of these providers.
 * In the JSON body, escape each `"` in a rule as `\"` and each `\` as `\\`. For example, write the rule `event.branch matches /release\/.*/` as `"event.branch matches /release\\/.*/"`. Without the second backslash, JSON removes the first one and CircleCI rejects the rule with a `400` error.
 * Replace the values in `< >` with your own.
 
