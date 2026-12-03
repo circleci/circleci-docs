@@ -41,7 +41,7 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-Select the **GitHub Cloud** tile if you do not already have a connection. CircleCI redirects you to GitHub, where you install and authorize the CircleCI GitHub App. Installing the app is a one-time step.
+**First time connecting GitHub Cloud?** Select the **GitHub Cloud** tile. CircleCI redirects you to GitHub, where you install and authorize the CircleCI GitHub App. Installing the app is a one-time step. When you return to CircleCI, select your repo.
 
 . On the *Select your config source* step, select **Use existing GitHub Actions workflow file**, enter the path to the GitHub Actions workflow file, then select btn:[Continue].
 
