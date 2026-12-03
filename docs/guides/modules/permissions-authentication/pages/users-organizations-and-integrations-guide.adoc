@@ -504,8 +504,11 @@ Forgejo::
 --
 NOTE: The Forgejo integration is in beta.
 
-// TODO(DOC-400): verify the Forgejo checkout method (HTTPS with a read-only token, no SSH or deploy key)
-You create a checkout integration for your CircleCI bot user when you connect Forgejo.
+When using the Forgejo integration, CircleCI uses HTTPS-based authentication to check out your code. No SSH keys or deploy keys are required.
+
+CircleCI checks out code with read-only tokens from the checkout integration. You create this integration for your CircleCI bot user when you connect Forgejo. These tokens can read every repository that the checkout integration has access to. The integration can only access repositories that the bot user can access.
+
+To limit which repositories CircleCI can read, give the bot user access to only those repositories. For repositories in a Forgejo organization, add the bot user to a team that has access to the repositories you want to build.
 --
 ====
 endif::server[]

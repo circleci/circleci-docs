@@ -84,7 +84,6 @@ The table below is not a full list of CircleCI features. Only features where the
 
 [.table-scroll]
 --
-// TODO(DOC-400): replace each TBC in the Forgejo column once tested or confirmed by engineering
 [.datatable,cols="11*", options="header"]
 |===
 | Feature | Category | GitHub App | GitHub Enterprise Server (CircleCI Cloud, Preview) | GitHub OAuth | GitLab.com | GitLab self-managed | Bitbucket Cloud | Cursor Origin (beta) | Forgejo (beta) | GitHub OAuth (CircleCI Server)
@@ -98,7 +97,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | SSH
 | SSH
 | HTTPS
-| TBC
+| HTTPS
 | SSH
 
 | *Deploy key required for code checkout. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#how-circleci-checks-out-your-code[Users, Organizations, and Integrations] guide for more information.*
@@ -110,7 +109,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
-| TBC
+| [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
 
 | *Fine-grained permissions when integrating with CircleCI. Select a subset of repositories to be used with CircleCI.*
@@ -122,7 +121,7 @@ The table below is not a full list of CircleCI features. Only features where the
 | [.circle-red]#**No**#
 | [.circle-red]#**No**#
 | [.circle-green]#**Yes**#
-| TBC
+| [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | *Custom configuration file path. If _No_ then CircleCI config is stored at `.circleci/config.yml` in the repository.*
