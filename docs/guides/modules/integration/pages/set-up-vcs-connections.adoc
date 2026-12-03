@@ -141,12 +141,12 @@ NOTE: The Forgejo integration is in beta.
 
 *Configure*: From menu:Org[VCS Connections], select the **Forgejo** card under "Available Providers". Enter your Forgejo instance URL and owner, and create a CircleCI bot user in Forgejo. Then create the connection and checkout integrations for the bot user, and select btn:[Connect Forgejo]. Last, add the CircleCI webhook in Forgejo. You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
 
-*View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections].
+*View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections]. The connection is listed under "Connected" with the host name of your Forgejo instance. Expand it to see the instance URL, connection audience, checkout audience, request headers, and webhook secret. From here you can replace the audiences and request headers, and rotate the webhook secret.
 
 *Triggers*: For the trigger events available to Forgejo pipelines, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
 
-*Disconnect*: You can remove a Forgejo connection from menu:Org[VCS Connections].
-// TODO(DOC-400): verify how to disconnect Forgejo, and whether disconnecting deletes projects
+*Disconnect*: To remove a Forgejo connection, navigate to menu:Org[VCS Connections] and select the delete icon on the connection.
+// TODO(DOC-400): verify whether removing the connection deletes the CircleCI organization or projects
 --
 ====
 
