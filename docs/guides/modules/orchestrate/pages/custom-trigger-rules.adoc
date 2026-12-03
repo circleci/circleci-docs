@@ -19,7 +19,7 @@ This guide shows you how to choose the events to listen to, write a rule for eac
 * A CircleCI organization with a GitHub App, GitHub Enterprise Server, or Cursor Origin integration.
 * A pipeline definition ID. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide.
 * The repository ID and full name of the repository the trigger listens to. The ID is the repository ID your provider assigns. On GitHub it is a number, for example `119536878`. On Cursor Origin it is a string that starts with `r_`. The full name has the format `<owner>/<repository>`. Get both using one of these methods:
-** CircleCI API: Send a `GET` request to `/api/v3/provider/repositories`. Set `filter[org_id]` to your organization ID and `filter[provider]` to your provider, for example `github_app`. This method works for every provider. Each repository in the response has `repo_id` and `repo_full_name` attributes. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide for your organization ID.
+** CircleCI API: Send a `GET` request to `/api/v3/provider/repositories`. See the link:https://circleci.com/docs/api/v3#get-provider-repositories[API v3 Provider Repositories Reference]. Set `filter[org_id]` to your organization ID and `filter[provider]` to your provider, for example `github_app`. This method works for every provider. Each repository in the response has `repo_id` and `repo_full_name` attributes. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide for your organization ID.
 +
 [source,console]
 ----
@@ -219,7 +219,7 @@ To list the fields for a provider from the API, see <<discover-event-types-and-p
 [#create-a-trigger]
 == 4. Create a trigger with custom rules
 
-Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rules`.
+Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rules`. See the link:https://circleci.com/docs/api/v3#post-triggers[API v3 Create Trigger Reference].
 
 * Omit `event.filter.preset`. If you set `preset`, CircleCI ignores `rules`.
 * Set `vcs.provider` to one of:
@@ -277,13 +277,13 @@ If your rules match a preset, the response also returns the preset name in `even
 
 Use these endpoints to manage a trigger after you create it.
 
-* Update: `POST /api/v3/triggers/<trigger-id>/update` with a new `event.filter.rules` array. The new rules replace all existing rules, and the trigger no longer has a preset.
+* Update: `POST /api/v3/triggers/<trigger-id>/update` with a new `event.filter.rules` array. The new rules replace all existing rules, and the trigger no longer has a preset. See the link:https://circleci.com/docs/api/v3#post-triggers-by-id-update[API v3 Update Trigger Reference].
 * Update to a preset: send `event.filter.preset` to the update endpoint, without `rules`.
 * Do not send `preset` together with edited `rules`. The API returns a `400` error with the message `rules must match the preset or be omitted`, unless the rules match the preset. If you copy a trigger from the `GET` response, remove `preset` before you edit its rules.
 * Disable: send `{"is_disabled": true}` to the update endpoint.
-* Read: `GET /api/v3/triggers/<trigger-id>`.
-* List: `GET /api/v3/triggers?filter[project_id]=<project-id>`. You can also filter by `filter[pipeline_id]`. Supply at least one of the two filters.
-* Delete: `DELETE /api/v3/triggers/<trigger-id>`.
+* Read: `GET /api/v3/triggers/<trigger-id>`. See the link:https://circleci.com/docs/api/v3#get-triggers-by-id[API v3 Get Trigger Reference].
+* List: `GET /api/v3/triggers?filter[project_id]=<project-id>`. You can also filter by `filter[pipeline_id]`. Supply at least one of the two filters. See the link:https://circleci.com/docs/api/v3#get-triggers[API v3 List Triggers Reference].
+* Delete: `DELETE /api/v3/triggers/<trigger-id>`. See the link:https://circleci.com/docs/api/v3#delete-triggers-by-id[API v3 Delete Trigger Reference].
 
 .Replace a trigger's rules
 [source,shell]
@@ -305,10 +305,6 @@ curl --request POST https://circleci.com/api/v3/triggers/<trigger-id>/update \
     }
   }'
 ----
-
-== Conclusion
-
-You now have a trigger that starts a run only for the repository events your rules match. To change which events match, replace the rules on the trigger. To go back to a preset, send `event.filter.preset` to the update endpoint, or create a trigger with `event.filter.preset` instead of `rules`.
 
 == Next steps
 
