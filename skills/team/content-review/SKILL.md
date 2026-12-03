@@ -44,7 +44,12 @@ Find 3-5 related pages: grep for key terms, follow the page's xrefs, and prefer 
 7. **Consistency**:
    - Internal terminology and patterns are consistent, and they match the related pages.
 8. **Repetition**: Flag repeated explanations that serve no purpose.
-9. **Flow and structure**: The order makes sense and transitions are clear. A how-to page has a Prerequisites section before the first step.
+9. **Flow and structure**: The order makes sense and transitions are clear. A how-to page has a Prerequisites section before the first step. For a how-to, read the step headings in order and check each of these. Flag a failure as **High**, with the step quoted:
+    - Every step uses only what the prerequisites and earlier steps gave the reader. Flag a step that asks the reader to choose or use something that a later step explains.
+    - Each step heading starts with a verb and states an outcome. The step opens with what the reader does and what they have at the end of it.
+    - Long tables and option lists are not inside the procedure. They sit in a reference section, and the step links to them.
+    - The page has one goal. Update, list, and delete tasks are in their own section after the steps.
+    - The steps end with a way to check that the result worked.
 10. **Partial and example reuse**:
     - Search `docs/guides/modules/ROOT/partials/` and `docs/guides/modules/ROOT/examples/` (Grep or Glob) rather than guessing.
     - Flag hand-written prose or config that an existing partial or example already covers, and say which one should replace it.
@@ -94,7 +99,7 @@ Use this structure:
 **Priorities:**
 
 - **Critical**: Breaks comprehension or accessibility (missing "why", code without context, essential information buried).
-- **High**: Significant usability problems (poor headings, confusing flow, major inconsistencies, a how-to with no Prerequisites, outdated image or orb versions that break the example).
+- **High**: Significant usability problems (poor headings, confusing flow, a how-to whose steps are out of order, major inconsistencies, a how-to with no Prerequisites, outdated image or orb versions that break the example).
 - **Medium**: Reduces quality (minor inconsistencies, repetition, wrong admonition type, an existing partial or example that should replace hand-written content).
 - **Low**: Nice to have (content that could become a new partial or example).
 
