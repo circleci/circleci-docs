@@ -670,7 +670,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
 
 - `:page-content-type:` - Optional. One or more Diátaxis types, comma-separated: `tutorial`, `how-to`, `reference`, `explanation`. A page can legitimately carry more than one.
 
-- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`. Use `all` on its own — never combine it with specific providers.
+- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`, `forgejo`. Use `all` on its own — never combine it with specific providers.
 
 - `:page-badge:` - Optional. One of `Beta`, `Preview`, `Deprecated`. Never `New` — it's date-relative and goes stale as soon as someone forgets to remove it.
 

@@ -1,6 +1,6 @@
 = Pull request build settings
 :page-platform: Cloud, Server
-:page-vcs: github, github-enterprise, gitlab, bitbucket, cursor-origin
+:page-vcs: github, github-enterprise, gitlab, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
@@ -72,6 +72,19 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[Insert steps
 
 For the full list of trigger event options available for Cursor Origin, see the xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options] page.
 --
+Forgejo::
++
+--
+NOTE: The Forgejo integration is in beta.
+
+include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[Insert steps from selecting an organization up to the Project Settings page]
+
+. In the sidebar, click *Project Setup*.
+. Find your pipeline and select the trigger you want to edit, or add a new trigger.
+. In the *Event* menu, select *PR opened or pushed to, default branch and tag pushes*.
+
+For the full list of trigger event options available for Forgejo, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
+--
 ====
 endif::server[]
 ifdef::server[]
@@ -82,7 +95,7 @@ endif::server[]
 == Build pull requests from forked repositories
 
 ifndef::server[]
-include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, or Cursor Origin]
+include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, Cursor Origin, or Forgejo]
 endif::server[]
 
 Many open source projects accept PRs from forked repositories. Building these PRs is an effective way to catch bugs before manually reviewing changes.
@@ -97,7 +110,7 @@ Sometimes a user submits a pull request to your repository from a fork, but no p
 == Pass secrets to builds from forked pull requests
 
 ifndef::server[]
-include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, or Cursor Origin]
+include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supported for GitLab, GitHub App, Cursor Origin, or Forgejo]
 endif::server[]
 
 Running an unrestricted build in a parent repository can be dangerous. Projects often contain sensitive information, and this information is freely available to anyone who can push code that triggers a build.

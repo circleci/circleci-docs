@@ -186,7 +186,7 @@ If you are connecting a small personal project, you can use your own Forgejo acc
 
 .. Once you are set up, select the Forgejo label at the top of the repo picker, select your repository.
 
-. Set up the trigger for your pipeline. CircleCI creates one Forgejo trigger to get you started. The default is **All pushes**.
+. Set up the trigger for your pipeline. CircleCI creates one Forgejo trigger to get you started. The default is **All pushes**. For the full list of options, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
 +
 You set up one trigger during project creation. You can configure additional triggers once your project is created. See the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page for more information.
 +
