@@ -74,6 +74,8 @@ To set the default role:
 . In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
+. Select the icon:settings[Settings icon].
+. Select **Advanced Settings**.
 . Select the default role for new SSO users, then save your change.
 
 You can change the default role at any time from the same settings. A change applies only to users who sign in for the first time after you make it.
