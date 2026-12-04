@@ -6,7 +6,7 @@
 :page-description: Map your identity provider's SAML groups to CircleCI groups so SSO sign-in assigns users automatically.
 :experimental:
 
-After your identity provider (IdP) sends a SAML group attribute statement, map those groups to groups in CircleCI. CircleCI assigns users to the mapped groups automatically when they authenticate through SSO.
+After an identity provider (IdP) sends a SAML group attribute statement, map those groups to groups in CircleCI. CircleCI assigns users to the mapped groups automatically when they authenticate through SSO. If your organization uses its own SSO connection, your IdP sends this attribute after you configure it. If your organization uses a connection shared from another organization, the source organization's IdP sends it, so you complete only the steps on this page.
 
 == Prerequisites
 
