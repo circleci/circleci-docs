@@ -1,10 +1,10 @@
 'use strict'
 
 /**
- * Shared source of truth for the generated availability sidebar (see
- * page-availability-extension.js) and its markdown-mirror counterpart (see
- * markdown-export-extension.js). Wording and display names live here so
- * they're a one-file edit.
+ * Shared source of truth for the page availability data (see
+ * page-availability-data-extension.js) and the markdown mirror's availability
+ * lines (see markdown-export-extension.js). Wording and display names live
+ * here so they're a one-file edit.
  */
 
 const { versionNum } = require('./guides-server')
@@ -168,13 +168,10 @@ module.exports = {
   getPlatforms,
   getVcsItems,
   getPlanBadge,
-  ALL_PLANS,
-  VCS_DISPLAY_NAMES,
   LABELS,
   VCS_ALL_TEXT,
   VCS_OVERVIEW_PATH,
   SCOPED_COMPONENTS,
-  parseList,
   getPlanAvailability,
   getVcsAvailability,
   getServerVersionAvailability,

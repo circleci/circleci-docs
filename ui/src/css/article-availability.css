@@ -1,1 +1,183 @@
-/* Platform and VCS panel under the meta row (DOC-377 chunk 4) */
+/* Platform and VCS panel under the meta row (DOC-377). The chips layout shows
+   from 768px up; below that the text layout shows. The hidden one uses
+   display:none, so assistive technology only reads one. */
+
+.availability {
+  --availability-bg: var(--color-white);
+  --availability-border: var(--color-vapor);
+  --availability-text: var(--body-font-color);
+  --availability-chip-bg: #F4F6F9;
+  --availability-chip-border: #D7DBE3;
+  --availability-chip-text: var(--color-terminal-black);
+  --availability-tooltip-bg: #1C273A;
+  --availability-tooltip-text: #F4F6F9;
+  margin: 1.25rem 0 1.5rem;
+  color: var(--availability-text);
+}
+
+html[data-theme="dark"] .availability {
+  --availability-bg: var(--dark-surface-primary);
+  --availability-border: var(--dark-border-secondary);
+  --availability-chip-bg: var(--dark-surface-tertiary);
+  --availability-chip-border: var(--dark-border-secondary);
+  --availability-chip-text: var(--dark-text-primary);
+  --availability-tooltip-bg: #E5E7EB;
+  --availability-tooltip-text: #161616;
+}
+
+.availability-panel {
+  background: var(--availability-bg);
+  border: 1px solid var(--availability-border);
+  border-radius: 12px;
+  letter-spacing: 0.1px;
+}
+
+.availability-row {
+  margin: 0;
+}
+
+.availability-row + .availability-row {
+  border-top: 1px solid var(--availability-border);
+}
+
+/* Chips layout (desktop) */
+.availability-text-layout {
+  display: none;
+}
+
+.availability-chips-layout .availability-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 14px 16px;
+}
+
+.availability-label {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  width: 67px;
+  min-height: calc(1.6em + 6px);
+  line-height: 1.6;
+}
+
+.availability-chips {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.availability-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 8px;
+  background: var(--availability-chip-bg);
+  border: 1px solid var(--availability-chip-border);
+  border-radius: 100px;
+  color: var(--availability-chip-text);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.availability-chip::marker {
+  content: none;
+}
+
+.availability-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* Help button and tooltip */
+.availability-help {
+  position: relative;
+  display: inline-flex;
+}
+
+.availability-help-button {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  cursor: help;
+}
+
+.availability-help-button:focus-visible {
+  outline: 2px solid var(--availability-tooltip-bg);
+  outline-offset: 2px;
+}
+
+.availability-tooltip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: min(356px, calc(100vw - 32px));
+  padding: 12px;
+  background: var(--availability-tooltip-bg);
+  border-radius: 8px;
+  color: var(--availability-tooltip-text);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  /* --availability-shift is set by 18-help-tooltip.js to keep the box on screen. */
+  transform: translateX(calc(-50% + var(--availability-shift, 0px)));
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out, visibility 0.1s;
+}
+
+.availability-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - var(--availability-shift, 0px));
+  transform: translateX(-50%);
+  border-top: 5px solid var(--availability-tooltip-bg);
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+
+/* Bridges the gap so the pointer can move onto the tooltip without closing it. */
+.availability-tooltip::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 9px;
+}
+
+.availability-help.is-open .availability-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Text layout (mobile) */
+@media screen and (max-width: 767.5px) {
+  .availability-chips-layout {
+    display: none;
+  }
+
+  .availability-text-layout {
+    display: block;
+  }
+
+  .availability-text-layout .availability-row {
+    padding: 16px;
+    line-height: 1.6;
+  }
+}
