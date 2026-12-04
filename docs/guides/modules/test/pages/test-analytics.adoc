@@ -1,0 +1,39 @@
+= Test Analytics
+:page-description: See the health of a project's tests in one place: success rate, flaky tests, run times and time saved. Free for projects that run tests with circleci testsuite run.
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:experimental:
+
+Test Analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
+
+Test Analytics is free on every plan. It's available for projects that run tests with `circleci testsuite run`, and it stays empty until a project does.
+
+Projects that run tests another way keep xref:insights:insights-tests.adoc[Test Insights], on the *Tests* tab of the *Insights* page. Test Insights is only available for organizations connected through GitHub OAuth or Bitbucket. To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
+
+== Open Test Analytics
+
+Open your project's *Insights* page and follow the link to *Test Analytics*, or go to `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>`.
+
+== What Test Analytics shows
+
+The summary cards and charts cover the last 7 days. Use the job filter to focus the page on one job, and the date range filter to choose which test runs the *Tests* and *Jobs* tabs cover.
+
+* *Success rate*: the share of test runs that passed.
+* *Flaky test runs*: the share of test runs flagged as flaky.
+* *Estimated time saved*: with test impact analysis on, how much shorter the runs that selected tests were than full runs of the same test suite. It shows 0 when there was no full run to compare with.
+* *Test runs over time*: test runs per day, by status (passed, failed, skipped and flaky).
+* *Average test job runtime trend*.
+* *Tests* tab: each test's file, job, duration, flakiness and success rate, with search.
+* *Jobs* tab: the same metrics for each job.
+
+== How far back the data goes
+
+Test Analytics shows up to the last 30 days of test results.
+
+== Next steps
+
+* xref:getting-started-with-smarter-testing.adoc[Get started with Smarter Testing]
+* xref:set-up-test-impact-analysis.adoc[Set up test impact analysis]
+* xref:auto-rerun-failed-tests.adoc[Auto rerun failed tests]

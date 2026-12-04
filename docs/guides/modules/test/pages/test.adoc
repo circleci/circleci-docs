@@ -137,6 +137,8 @@ include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supp
 When test results are stored, test analytics also become available on the *Tests* tab of the *Insights* page in the web app. Metrics for flaky tests, tests with the lowest success rates, and slow tests help you identify opportunities to optimize pipelines as well as further improve your testing strategy.
 
 More information is available on the xref:insights:insights-tests.adoc[Test Insights] page.
+
+Projects that run tests with `circleci testsuite run` also get xref:test-analytics.adoc[Test Analytics], a project-level view of test health, flaky tests and time saved.
 endif::server[]
 
 [#store-test-results-as-artifacts]
