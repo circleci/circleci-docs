@@ -90,9 +90,9 @@ You can stop using a shared connection in any of these ways, from your organizat
 
 * To turn off SSO for your organization, switch the enforcement toggle on the shared connection to **Not Enforced**. Your organization reverts to the standard authentication methods, such as email and password or social login with GitHub or Bitbucket.
 * To switch to your own connection instead, set up your own SSO connection and enforce it. Enforcing your own connection turns off enforcement of the shared connection. To set one up, see the xref:set-up-sso.adoc[Set Up SSO] page.
-* To remove the shared connection from your organization, remove it on the shared connection. Your organization no longer has access to it.
+* To remove the shared connection from your organization, remove it from your organization's **Single sign-on (SSO)** settings page. Your organization no longer has access to it unless the source organization shares it again.
 
-Either organization can remove the shared connection. A target organization removes it from its own **Single sign-on (SSO)** settings page, and the source organization removes it as described in <<stop-sharing-an-sso-connection>>.
+Either the source or the target organization can remove a shared connection. A target organization removes it from its own **Single sign-on (SSO)** settings page, which removes it from that target organization only. The source organization removes it as described in <<stop-sharing-an-sso-connection>>, which removes it from the target organizations it chooses.
 
 == What happens if the source connection stops working
 
