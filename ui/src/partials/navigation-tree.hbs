@@ -17,8 +17,7 @@
             {{~else}}{{{./url}}}{{~/if}}">
             <span class="nav-link-text flex-1 min-w-0">{{{./content}}}</span>
             {{#with (get-page-badge ./url)}}
-              <span class="nav-badge text-[10px] rounded-full py-0.5 px-1.5 flex-shrink-0 {{classes}}"
-                    style="{{style}}"
+              <span class="nav-badge"
                     role="status"
                     aria-label="{{text}} status">
                 {{text}}
@@ -29,8 +28,7 @@
           <span class="flex items-center justify-between gap-1.5">
             <span class="nav-link-text flex-1 min-w-0">{{{./content}}}</span>
             {{#with (get-page-badge ./url)}}
-              <span class="nav-badge text-[10px] rounded-full py-0.5 px-1.5 flex-shrink-0 {{classes}}"
-                    style="{{style}}"
+              <span class="nav-badge"
                     role="status"
                     aria-label="{{text}} status">
                 {{text}}

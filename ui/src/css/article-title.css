@@ -1,1 +1,109 @@
-/* Page title and badges (DOC-377 chunk 2) */
+/* Page title and badges: the plan badge (availability-plan) and the Preview/Beta
+   badge (page-badge) sit after the last word of the title on tablet and desktop,
+   and above the title on mobile. The badges are outside the h1 so its accessible
+   name stays the page title. */
+
+:root {
+  --badge-plan-bg: #f5edff;
+  --badge-plan-border: #d6bdf5;
+  --badge-plan-text: #3d1f6e;
+  --badge-status-bg: var(--color-smoke-50);
+  --badge-status-border: var(--color-vapor);
+  --badge-status-text: var(--color-terminal-black);
+}
+
+html[data-theme="dark"] {
+  --badge-plan-bg: rgb(180 140 240 / 16%);
+  --badge-plan-border: #6b4aa3;
+  --badge-plan-text: #e6d8fb;
+  --badge-status-bg: var(--dark-surface-secondary);
+  --badge-status-border: var(--dark-border-primary);
+  --badge-status-text: var(--dark-text-primary);
+}
+
+/* Mobile: badges above the title */
+.doc .page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0 16px;
+}
+
+.doc .page-title h1.page {
+  display: block;
+  margin: 0;
+  order: 2;
+}
+
+.page-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  order: 1;
+}
+
+/* Tablet and desktop: badges flow inline after the last word of the title */
+@media screen and (min-width: 768px) {
+  .doc .page-title {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .doc .page-title h1.page {
+    display: inline;
+  }
+
+  .page-badges {
+    display: inline;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .page-badges .page-badge {
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .page-badges .page-badge:last-child {
+    margin-right: 0;
+  }
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--badge-status-border);
+  border-radius: 100px;
+  background: var(--badge-status-bg);
+  color: var(--badge-status-text);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.page-badge-plan {
+  border-color: var(--badge-plan-border);
+  background: var(--badge-plan-bg);
+  color: var(--badge-plan-text);
+}
+
+.page-badge-icon {
+  flex-shrink: 0;
+}
+
+/* Compact version of the neutral badge, used in the navigation */
+.nav-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--badge-status-border);
+  border-radius: 100px;
+  background: var(--badge-status-bg);
+  color: var(--badge-status-text);
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
