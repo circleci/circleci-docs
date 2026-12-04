@@ -4,7 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-description: Run and debug browser tests on CircleCI with Selenium, TestMu AI, Sauce Labs, BrowserStack, Appium or Cypress, using screenshots, artifacts and VNC.
+:page-description: Run and debug Playwright, Selenium, and other browser tests on CircleCI. Connect to hosted browsers and collect test results.
 :experimental:
 
 This page describes common methods for running and debugging browser testing in your CircleCI config.
@@ -19,9 +19,68 @@ Every time you commit and push code, CircleCI automatically runs your tests agai
 * On a specified branch
 
 [#prerequisites]
-== Prerequisites
+== Prerequisites for local browsers
 
 Refer to the xref:execute:circleci-images.adoc[Pre-Built CircleCI Convenience Images] and add `-browsers:` to the image name. This will give you a variant that includes Java 8, geckodriver, Firefox, and Chrome. Add  `-browsers-legacy` to the image name for a variant which includes PhantomJS.
+
+[#playwright-hosted-chromium]
+== Playwright with hosted Chromium
+
+If your provider issues a Chrome DevTools Protocol (CDP) endpoint, your job can run Playwright Test against that hosted Chromium browser from a Node.js image. Make sure the browser can reach the application under test. A server bound to `localhost` in the job is local to the job container.
+
+Store the complete browser WebSocket URL as `BROWSER_CDP_URL` in a xref:security:contexts.adoc[restricted context]. Use the full URL, including its path and query string. For an example of obtaining a provider-issued endpoint, see the link:https://cloudbrowser.tv/docs/connections[Cloudbrowser connection guide].
+
+Define a worker-scoped browser fixture and import `test` from that fixture in your Chromium tests. Playwright still creates a separate browser context for each test.
+
+[,typescript]
+----
+import { chromium, test as base } from '@playwright/test';
+
+export const test = base.extend({
+  browser: [
+    async ({ browserName }, use) => {
+      if (browserName !== 'chromium') throw new Error('Use a Chromium project for CDP.');
+      const endpoint = process.env.BROWSER_CDP_URL;
+      if (!endpoint) throw new Error('Set BROWSER_CDP_URL in the job environment.');
+      const browser = await chromium.connectOverCDP(endpoint).catch(() => {
+        throw new Error('Could not connect to the remote browser.');
+      });
+      try {
+        await use(browser);
+      } finally {
+        await browser.close();
+      }
+    },
+    { scope: 'worker' },
+  ],
+});
+----
+
+This job runs the Chromium suite and xref:test:collect-test-data.adoc[uploads the JUnit results]. Replace `browser-test-secrets` with your context name.
+
+[,yaml]
+----
+version: 2.1
+jobs:
+  browser-smoke:
+    docker:
+      - image: cimg/node:24.22.0
+    environment:
+      PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npx playwright test --workers=2 --reporter=list,junit
+      - store_test_results:
+          path: test-results
+workflows:
+  browser-tests:
+    jobs:
+      - browser-smoke:
+          context: browser-test-secrets
+----
+
+Use your provider's lifecycle controls to stop or release the remote browser when the job is finished.
 
 [#selenium]
 == Selenium
