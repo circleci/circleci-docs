@@ -12,12 +12,20 @@
     var tip = document.getElementById(button.getAttribute('aria-describedby'))
 
     function open () {
-      // Measure unshifted, then nudge the box back inside the viewport.
+      // Measure unshifted, then nudge the box back inside the viewport and
+      // inside the article, which hides horizontal overflow.
       tip.style.removeProperty('--availability-shift')
       var rect = tip.getBoundingClientRect()
+      var min = MARGIN
       var max = document.documentElement.clientWidth - MARGIN
+      var clip = wrap.closest('.doc')
+      if (clip) {
+        var bounds = clip.getBoundingClientRect()
+        min = Math.max(min, bounds.left)
+        max = Math.min(max, bounds.right)
+      }
       var shift = 0
-      if (rect.left < MARGIN) shift = MARGIN - rect.left
+      if (rect.left < min) shift = min - rect.left
       else if (rect.right > max) shift = max - rect.right
       tip.style.setProperty('--availability-shift', shift + 'px')
       wrap.classList.add('is-open')

@@ -102,7 +102,7 @@
 
 .availability-tooltip {
   position: absolute;
-  bottom: calc(100% + 9px);
+  top: calc(100% + 9px);
   left: 50%;
   z-index: 10;
   width: max-content;
@@ -115,7 +115,8 @@
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.4;
-  /* --availability-shift is set by 18-help-tooltip.js to keep the box on screen. */
+  /* Below the help icon, as in the design. --availability-shift is set by
+     18-help-tooltip.js to keep the box inside the article, which clips overflow. */
   transform: translateX(calc(-50% + var(--availability-shift, 0px)));
   visibility: hidden;
   opacity: 0;
@@ -125,10 +126,10 @@
 .availability-tooltip::after {
   content: '';
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   left: calc(50% - var(--availability-shift, 0px));
   transform: translateX(-50%);
-  border-top: 5px solid var(--availability-tooltip-bg);
+  border-bottom: 5px solid var(--availability-tooltip-bg);
   border-right: 5px solid transparent;
   border-left: 5px solid transparent;
 }
@@ -137,7 +138,7 @@
 .availability-tooltip::before {
   content: '';
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   right: 0;
   left: 0;
   height: 9px;

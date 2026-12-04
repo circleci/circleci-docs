@@ -12,15 +12,17 @@
     {{/if}}
     {{/with}}
     {{#each page.breadcrumbs}}
-    {{#unless @last}}
+    {{#if @last}}
+    <li class="inline"><span class="font-normal cursor-default" style="color: var(--breadcrumb-font-color)" aria-current="page">{{{./content}}}</span></li>
+    {{else}}
     <li class="inline after:text-[var(--breadcrumb-separator-color)] after:content-['/'] after:px-2">
       {{#if (and ./url (eq ./urlType 'internal'))}}
         <a class="font-medium" style="color: var(--breadcrumb-link-color)" href="{{{relativize ./url}}}">{{{./content}}}</a>
-              {{else}}
-          <span class="font-normal cursor-default" style="color: var(--breadcrumb-font-color)">{{{./content}}}</span>
-        {{/if}}
+      {{else}}
+        <span class="font-normal cursor-default" style="color: var(--breadcrumb-font-color)">{{{./content}}}</span>
+      {{/if}}
     </li>
-    {{/unless}}
+    {{/if}}
     {{/each}}
   </ul>
   {{/if}}
