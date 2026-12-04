@@ -158,7 +158,7 @@ helm upgrade circleci-server oci://cciserver.azurecr.io/circleci-server -n <name
 $ kubectl -n <namespace> exec -it postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -c 'SELECT version();'
 ----
 
-. Check the integrity of the `btree` indexes with the `amcheck` extension. Run the following in each database, for example `circle` and `conductor_production`. To list your databases, run `\l` in `psql`. The query raises an error that names the first inconsistent index it finds.
+. Check the integrity of the `btree` indexes with the `amcheck` extension. Run the following in each database, for example `conductor_production` and `insights`. To list your databases, run `\l` in `psql`. The query raises an error that names the first inconsistent index it finds.
 +
 [source,console]
 ----
@@ -175,6 +175,7 @@ JOIN pg_class c ON c.oid = i.indexrelid
 JOIN pg_am am ON am.oid = c.relam
 JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE am.amname = 'btree'
+  AND c.relkind = 'i'  -- skip partitioned (parent) indexes
   AND i.indisvalid
   AND n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast');
 ----
