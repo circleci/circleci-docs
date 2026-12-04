@@ -69,26 +69,6 @@ Configure Slack notifications for your project...
 
 The badge appears next to the section heading with the same visual styling as page-level badges.
 
-=== Custom styling with Tailwind classes
-
-[source,asciidoc]
-----
-[badge="Beta",badge-classes="text-white bg-blue-500 border border-blue-600"]
-=== New feature
-
-This feature is currently in beta...
-----
-
-=== Custom colors with hex values
-
-[source,asciidoc]
-----
-[badge="Deprecated",badge-bg="#ff0000",badge-border="#cc0000"]
-==== Old approach
-
-NOTE: This approach is deprecated. See xref:modern-approach.adoc[] instead.
-----
-
 === Badge types
 
 Common badge types for subsections include:
@@ -103,9 +83,6 @@ Common badge types for subsections include:
 === Subsection badge attributes reference
 
 - **`badge`** - The text to display in the badge (required)
-- **`badge-classes`** - Tailwind CSS classes for styling (optional, defaults to `text-[10px] rounded-full py-1 px-1.5 text-terminal-black border`)
-- **`badge-bg`** - Hex color code for background (optional, overrides classes)
-- **`badge-border`** - Hex color code for border (optional, works with `badge-bg`)
 
 === Best practices
 

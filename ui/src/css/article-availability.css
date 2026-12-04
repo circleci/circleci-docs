@@ -3,26 +3,8 @@
    display:none, so assistive technology only reads one. */
 
 .availability {
-  --availability-bg: var(--color-white);
-  --availability-border: var(--color-vapor);
-  --availability-text: var(--body-font-color);
-  --availability-chip-bg: #F4F6F9;
-  --availability-chip-border: #D7DBE3;
-  --availability-chip-text: var(--color-terminal-black);
-  --availability-tooltip-bg: #1C273A;
-  --availability-tooltip-text: #F4F6F9;
-  margin: 1.25rem 0 1.5rem;
-  color: var(--availability-text);
-}
-
-html[data-theme="dark"] .availability {
-  --availability-bg: var(--dark-surface-primary);
-  --availability-border: var(--dark-border-secondary);
-  --availability-chip-bg: var(--dark-surface-tertiary);
-  --availability-chip-border: var(--dark-border-secondary);
-  --availability-chip-text: var(--dark-text-primary);
-  --availability-tooltip-bg: #E5E7EB;
-  --availability-tooltip-text: #161616;
+  margin: 0 0 1.5rem;
+  color: var(--body-font-color);
 }
 
 .availability-panel {
@@ -32,7 +14,7 @@ html[data-theme="dark"] .availability {
   letter-spacing: 0.1px;
 }
 
-.availability-row {
+.doc .availability-row {
   margin: 0;
 }
 
@@ -62,7 +44,7 @@ html[data-theme="dark"] .availability {
   line-height: 1.6;
 }
 
-.availability-chips {
+.doc .availability-chips {
   display: flex;
   flex: 1 1 0;
   flex-wrap: wrap;
@@ -73,7 +55,7 @@ html[data-theme="dark"] .availability {
   list-style: none;
 }
 
-.availability-chip {
+.doc .availability-chip {
   display: flex;
   align-items: center;
   gap: 8px;

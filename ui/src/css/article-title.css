@@ -3,24 +3,6 @@
    and above the title on mobile. The badges are outside the h1 so its accessible
    name stays the page title. */
 
-:root {
-  --badge-plan-bg: #f5edff;
-  --badge-plan-border: #d6bdf5;
-  --badge-plan-text: #3d1f6e;
-  --badge-status-bg: var(--color-smoke-50);
-  --badge-status-border: var(--color-vapor);
-  --badge-status-text: var(--color-terminal-black);
-}
-
-html[data-theme="dark"] {
-  --badge-plan-bg: rgb(180 140 240 / 16%);
-  --badge-plan-border: #6b4aa3;
-  --badge-plan-text: #e6d8fb;
-  --badge-status-bg: var(--dark-surface-secondary);
-  --badge-status-border: var(--dark-border-primary);
-  --badge-status-text: var(--dark-text-primary);
-}
-
 /* Mobile: badges above the title */
 .doc .page-title {
   display: flex;
