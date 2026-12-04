@@ -33,7 +33,7 @@ Before following this how-to guide, ensure you have met the following prerequisi
 * A CircleCI account, xref:getting-started:first-steps.adoc#[Sign Up and Try CircleCI].
 * Familiarity with CircleCI configuration files. See the xref:getting-started:introduction-to-yaml-configurations.adoc[Introduction to YAML Configurations] guide for more information.
 * Familiarity with the concepts of URL and registry orbs, and the URL orb allow-list. See the xref:orbs:use:orb-intro.adoc[Orbs Intro] and the xref:orbs:use:managing-url-orbs-allow-lists.adoc[Managing URL Orb Allow-Lists] guide for more information.
-* A GitHub App, Cursor Origin, or Forgejo integration. These integrations are optional but recommended. Only GitHub App, Cursor Origin, and Forgejo pipelines can store the configuration file outside the project repository. That is what makes centralized config worthwhile. Cursor Origin and Forgejo are in beta. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for more information.
+* A GitHub App, Cursor Origin, or Forgejo integration. These integrations are optional but recommended. Only GitHub App, Cursor Origin, and Forgejo pipelines can store the configuration file outside the project repository. That is what makes centralized config worthwhile. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for more information.
 
 == Simple config override example
 

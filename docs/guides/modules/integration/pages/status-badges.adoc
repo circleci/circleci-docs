@@ -42,11 +42,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 == Manually generate status badge code
 
 ifndef::server[]
-If your project is integrated with CircleCI through GitHub OAuth or Bitbucket Cloud, you can manually generate a status badge for your project. To check which method of GitHub authorization you have, see the xref:github-integration.adoc[GitHub Integration] guide.
-endif::server[]
-
-ifndef::server[]
-The manual steps in this section work for GitHub OAuth and Bitbucket Cloud projects only. For all other pipeline types, use the steps in the Generate status badge code section.
+If your project is integrated with CircleCI through GitHub OAuth or Bitbucket Cloud, you can manually generate a status badge for your project. For all other pipeline types, use the steps in the Generate status badge code section. To check which method of GitHub authorization you have, see the xref:github-integration.adoc[GitHub Integration] guide.
 endif::server[]
 
 [#generating-a-status-badge]
