@@ -149,9 +149,6 @@ If you are connecting a small personal project, you can use your own Forgejo acc
 . Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
 . When the connection is registered, CircleCI shows instructions to add a webhook in Forgejo. Follow these now.
 
-.The Connect Forgejo page in the CircleCI web app
-image::guides:ROOT:forgejo-connect-vcs-connections.png[Connect Forgejo page with five steps: your Forgejo instance, create a CircleCI bot user, create the connection integration, create the checkout integration, and request headers]
-
 You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
 
 *View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections]. The connection is listed under "Connected" with the host name of your Forgejo instance. Expand it to see the instance URL, connection audience, checkout audience, request headers, and webhook secret. From here you can replace the audiences and request headers, and rotate the webhook secret.
