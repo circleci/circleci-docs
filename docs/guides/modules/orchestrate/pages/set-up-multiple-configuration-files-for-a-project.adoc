@@ -21,7 +21,11 @@ Using multiple pipelines and triggers, you can build different pipelines for dif
 .Screenshot showing trigger event options in the CircleCI web app
 image::guides:ROOT:triggers/select-when-to-run.png[Triggers page with Run on menu open]
 
-For a full list, see the xref:github-trigger-event-options.adoc[GitHub Trigger Event Options], xref:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options], and xref:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] pages.
+For a full list of trigger events, see the page for your integration:
+
+* xref:github-trigger-event-options.adoc[GitHub Trigger Event Options]
+* xref:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options]
+* xref:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options]
 
 [#prerequisites]
 == Prerequisites
