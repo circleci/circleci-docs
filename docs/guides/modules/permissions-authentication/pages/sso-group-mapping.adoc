@@ -6,30 +6,39 @@
 :page-description: Configure your identity provider's SAML group attribute statement so CircleCI can map SSO users to CircleCI groups.
 :experimental:
 
-SSO group mapping automatically assigns users from your identity provider (IdP) to groups in CircleCI. Group assignments are updated in real-time when users authenticate through SSO. This feature enables you to manage both groups and their members directly within your identity provider, streamlining user administration across your organization.
+SSO group mapping automatically assigns users from your identity provider (IdP) to groups in CircleCI. Group assignments update in real time when users authenticate through SSO, so you manage both groups and their members in your IdP rather than in CircleCI.
 
 NOTE: Once SSO group mapping is configured, your IdP has complete control over group management. SSO authentication overwrites any group assignments created manually within CircleCI. Perform all group management through your identity provider.
 
-Group mapping works with any SAML IdP. This page shows the configuration steps for Okta. If you use a different IdP, configure an equivalent SAML group attribute statement, then continue to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping].
+Group mapping works with any SAML IdP. This page describes the SAML group attribute statement CircleCI expects, with Okta as a worked example. After you configure your IdP, you map the IdP groups to CircleCI groups on the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
 
-If your organization uses an SSO connection shared from another organization, the source organization configures the IdP, and you only need the CircleCI-side steps. Skip this page and go straight to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping]. For more information, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
+Configure your IdP only if your organization uses its own SSO connection. If your organization uses an SSO connection shared from another organization, the source organization already configures the IdP. Skip this page and go to the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page. For more information, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
 
 == Prerequisites
 
-* You are using Okta as your IdP and have access to your Okta admin console.
-* SSO is configured in your CircleCI organization.
+* You have administrator access to your IdP's SAML configuration.
+* Your organization has its own SSO connection configured in CircleCI. To set one up, see the xref:set-up-sso.adoc[Set Up SSO] page.
 
-== Configure Okta
+== Add a SAML group attribute statement
 
-Configure your Okta settings to add a group attribute statement. Follow the steps below, or refer to link:https://help.okta.com/oie/en-us/content/topics/apps/define-group-attribute-statements.htm[Okta's group attribute statements documentation] for more detailed information.
+CircleCI reads your IdP's SAML group attribute statement to map IdP groups to CircleCI groups. In your IdP's SAML application for CircleCI, add a group attribute statement that meets these requirements:
+
+* Name the attribute `groups`.
+* Add a filter that controls which of your IdP's groups sync to CircleCI. To sync all groups, use a filter that matches every group name, such as the regular expression `.*`.
+
+The exact steps depend on your IdP. The following example shows how to configure a group attribute statement in Okta.
+
+=== Example: Okta
+
+Configure your Okta settings to add a group attribute statement. For more detail, see link:https://help.okta.com/oie/en-us/content/topics/apps/define-group-attribute-statements.htm[Okta's group attribute statements documentation].
 
 . Open your Okta admin console and navigate to Applications.
 . Select your CircleCI application.
 . Navigate to the Sign On tab and scroll down to SAML Attributes.
-. Add a group attribute statement with the name 'groups'.
-. Use the filter to limit which groups will sync to CircleCI. Use the regex value `.*` to capture all groups.
+. Add a group attribute statement with the name `groups`.
+. Use the filter to limit which groups sync to CircleCI. Use the regex value `.*` to capture all groups.
 
-Once your IdP is configured, continue to xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping].
+Once your IdP is configured, continue to the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
 
 == Next steps
 
