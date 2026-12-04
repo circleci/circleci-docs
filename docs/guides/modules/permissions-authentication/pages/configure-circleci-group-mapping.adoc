@@ -8,6 +8,8 @@
 
 After an identity provider (IdP) sends a SAML group attribute statement, map those groups to groups in CircleCI. CircleCI assigns users to the mapped groups automatically when they authenticate through SSO. If your organization uses its own SSO connection, your IdP sends this attribute after you configure it. If your organization uses a connection shared from another organization, the source organization's IdP sends it, so you complete only the steps on this page.
 
+SSO group mapping works only for standalone organizations (those of type `circleci`). It does not work for `github` or `bitbucket` organizations, whether they own the SSO connection or use one shared from another organization.
+
 == Prerequisites
 
 * SSO is configured in your CircleCI organization, through either its own connection or one shared from another organization, and your IdP sends a SAML group attribute statement. If your organization configures its own connection, first configure your IdP. See the xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping] page. If your organization uses a shared connection, the source organization already configures the IdP. See the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.

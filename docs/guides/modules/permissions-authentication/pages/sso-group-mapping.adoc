@@ -8,6 +8,8 @@
 
 SSO group mapping automatically assigns users from your identity provider (IdP) to groups in CircleCI. Group assignments update in real time when users authenticate through SSO, so you manage both groups and their members in your IdP rather than in CircleCI.
 
+SSO group mapping works only for standalone organizations (those of type `circleci`). It does not work for `github` or `bitbucket` organizations, whether they own the SSO connection or use one shared from another organization.
+
 NOTE: Once SSO group mapping is configured, your IdP has complete control over group management. SSO authentication overwrites any group assignments created manually within CircleCI. Perform all group management through your identity provider.
 
 Group mapping works with any SAML IdP. This page describes the SAML group attribute statement CircleCI expects, with Okta as a worked example. After you configure your IdP, you map the IdP groups to CircleCI groups on the xref:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO Group Mapping] page.
