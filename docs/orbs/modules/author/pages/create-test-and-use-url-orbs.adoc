@@ -1,6 +1,6 @@
 = Create, test, and use URL orbs
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, bitbucket, cursor-origin
+:page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-audience: developer
 :page-description: Create URL orbs to share reusable CircleCI configuration across your organization from a location such as a Git repository. Test, update and version them.
 :experimental:
@@ -138,7 +138,7 @@ Store your orb file in a location accessible via HTTPS. Common options include:
 * GitHub repository.
 * GitLab repository.
 * Bitbucket repository.
-* Forgejo repository.
+* Forgejo repository (public repositories only).
 * AWS S3 bucket.
 * Other object storage.
 

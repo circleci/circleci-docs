@@ -137,7 +137,7 @@ Forgejo::
 --
 NOTE: The Forgejo integration is in beta.
 
-*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL.
+*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL. Codeberg is supported as a Forgejo instance. To connect Codeberg, use `\https://codeberg.org` as the instance URL.
 
 *Configure*: From menu:Org[VCS Connections], select the **Forgejo** card under "Available Providers". Enter your Forgejo instance URL and owner, and create a CircleCI bot user in Forgejo. Then create the connection and checkout integrations for the bot user, and select btn:[Connect Forgejo]. Last, add the CircleCI webhook in Forgejo. You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
 
