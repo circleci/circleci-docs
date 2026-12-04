@@ -233,7 +233,7 @@ version: 2.1
 jobs:
   deploy:
     docker:
-      - image: cimg/aws:2024.03
+      - image: cimg/aws:2025.01
     steps:
       - run:
           name: Log in to AWS with the V3 token
@@ -956,7 +956,10 @@ To move a trust policy from `$CIRCLE_OIDC_TOKEN_V2` to `$CIRCLE_OIDC_TOKEN_V3` w
 
 . Update your trust policy to accept both tokens:
 ** Next to each V2 `sub` pattern, add a V3 `sub` pattern. In the V3 pattern, use `:` as the separator, replace `vcs-origin` and `vcs-ref` with `checkout-source` and `checkout-ref`, and add the `config-source` and `config-ref` parts.
-** Change any condition on the `vcs-origin` or `vcs-ref` claim to `checkout-source` or `checkout-ref`. Both tokens include these claims, so one condition covers both. This does not apply to AWS, because AWS trust policies cannot check these claims.
+** Change any condition on the `vcs-origin` or `vcs-ref` claim to `checkout-source` or `checkout-ref`. Both tokens include these claims, so one condition covers both.
+** Add exact-match conditions on `config-source` and `config-ref`, set to the repository and branch that hold your pipeline configuration. Both tokens include these claims. If your configuration comes from a different repository than your code, see <<limit-role-access-based-on-branch>>.
++
+These two steps do not apply to AWS. AWS trust policies cannot check these claims, so the V3 `sub` pattern covers them instead.
 ** For any condition on `pipeline-id`, add `run-id` as an alternative. For any condition on `pipeline-definition-id`, add `pipeline-id` as an alternative. This does not apply to AWS, because AWS trust policies cannot check these claims.
 . Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in each job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version].
 . Confirm that each job passes `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider. If a job fails, see <<troubleshoot-common-problems-with-the-v3-token>>.
