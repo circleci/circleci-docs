@@ -98,7 +98,76 @@ function getVcsAvailability(rawValue, logWarning = console.warn) {
   return { restricted: true, text: known.join(', '), isAll: false }
 }
 
+const PLATFORM_LABELS = { cloud: 'Cloud', server: 'Server' }
+
+/**
+ * Structured platform data for the page header.
+ * @param {string} rawPlatform - the page-platform attribute value
+ * @param {string} rawMinVersion - the page-server-min-version attribute value
+ * @param {string} rawBaseline - the Server baseline version
+ * @returns {Array<{ key: string, label: string }>} empty when nothing usable.
+ *   The Server label is "Server X.Y" when the minimum version is later than
+ *   the baseline, otherwise "Server".
+ */
+function getPlatforms(rawPlatform, rawMinVersion, rawBaseline) {
+  const items = []
+  parseList(rawPlatform).forEach((value) => {
+    const key = value.toLowerCase()
+    if (!PLATFORM_LABELS[key] || items.some((i) => i.key === key)) return
+    let label = PLATFORM_LABELS[key]
+    if (key === 'server' && getServerVersionAvailability(rawMinVersion, rawBaseline)) {
+      label = `${label} ${String(rawMinVersion).replace(/"/g, '').trim()}`
+    }
+    items.push({ key, label })
+  })
+  return items
+}
+
+/**
+ * Structured VCS data for the page header.
+ * @param {string} rawValue - the page-vcs attribute value
+ * @param {(msg: string) => void} [logWarning]
+ * @returns {{ isAll: boolean, items: Array<{ key: string, label: string }> } | null}
+ *   null when the attribute is missing or has no usable value. For "all",
+ *   items lists every provider.
+ */
+function getVcsItems(rawValue, logWarning = console.warn) {
+  const values = parseList(rawValue)
+  if (values.length === 0) return null
+  const toItem = (key) => ({ key, label: VCS_DISPLAY_NAMES[key] })
+  if (values.length === 1 && values[0] === 'all') {
+    return { isAll: true, items: Object.keys(VCS_DISPLAY_NAMES).map(toItem) }
+  }
+  const items = values
+    .filter((v) => {
+      if (VCS_DISPLAY_NAMES[v]) return true
+      logWarning(`page-availability: unknown page-vcs value "${v}"`)
+      return false
+    })
+    .map(toItem)
+  if (items.length === 0) return null
+  return { isAll: false, items }
+}
+
+/**
+ * Plan badge text for the page header (Cloud build only; the caller decides).
+ * @param {string} rawValue - the page-plan attribute value
+ * @returns {string | null} "Performance & Scale", "Scale", or null for any
+ *   other combination, including any list containing Free.
+ */
+function getPlanBadge(rawValue) {
+  const values = parseList(rawValue)
+  if (values.length === 0 || values.includes('Free')) return null
+  const set = new Set(values)
+  if (set.size === 1 && set.has('Scale')) return 'Scale'
+  if (set.size === 2 && set.has('Performance') && set.has('Scale')) return 'Performance & Scale'
+  return null
+}
+
 module.exports = {
+  getPlatforms,
+  getVcsItems,
+  getPlanBadge,
   ALL_PLANS,
   VCS_DISPLAY_NAMES,
   LABELS,
