@@ -14,6 +14,9 @@
 @import "tabs.css";
 @import "datatables.css";
 @import "theme-toggle.css";
+@import "article-title.css";
+@import "article-meta.css";
+@import "article-availability.css";
 
 @source inline("translate-x-0");
 @source inline("h-dvh");
