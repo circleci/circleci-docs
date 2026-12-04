@@ -1,0 +1,115 @@
+/* Meta row under the page title: date, read time, Contribute, Markdown (DOC-377 chunk 3).
+   Desktop shows text links. Below 768px the two actions become 32px bordered icon buttons. */
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  margin: 20px 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .article-meta {
+    margin-top: 0;
+  }
+}
+
+.article-meta__info,
+.article-meta__actions {
+  display: flex;
+  align-items: center;
+}
+
+.article-meta__info {
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-font-color);
+}
+
+.article-meta__calendar {
+  flex-shrink: 0;
+}
+
+.article-meta__readtime {
+  display: none;
+}
+
+.doc .article-meta__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-link-on-light);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.article-meta__actions {
+  gap: 8px;
+}
+
+.article-meta__dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Mobile: icon buttons, no labels or chevron */
+.doc .article-meta__action {
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-vapor);
+  border-radius: 6px;
+  color: var(--body-font-color);
+}
+
+.article-meta__label,
+.article-meta__chevron {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .article-meta__readtime {
+    display: inline;
+  }
+
+  .article-meta__actions {
+    gap: 16px;
+  }
+
+  .doc .article-meta__action {
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    gap: 8px;
+    color: var(--color-link-on-light);
+  }
+
+  .article-meta__icon {
+    display: none;
+  }
+
+  .article-meta__label {
+    display: inline;
+  }
+
+  .article-meta__chevron {
+    display: block;
+  }
+}
+
+/* base.css recolors svgs inside dropdown buttons; keep them tied to the text color */
+html[data-theme="dark"] .article-meta__action svg {
+  color: currentColor;
+}

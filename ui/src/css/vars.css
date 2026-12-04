@@ -51,6 +51,28 @@
   --color-error-red: #8F001C;
   --color-partial-amber: #8B6D04; /* Darkened #f7c007 for contrast on light backgrounds */
 
+  /* Page badges and the availability panel */
+  --color-purple-50: #F5EDFF;
+  --color-purple-200: #D6BDF5;
+  --color-purple-800: #3D1F6E;
+  --color-slate-50: #F4F6F9;
+  --color-slate-200: #D7DBE3;
+  --color-slate-900: #1C273A;
+  --color-cool-gray-200: #E5E7EB;
+  --badge-plan-bg: var(--color-purple-50);
+  --badge-plan-border: var(--color-purple-200);
+  --badge-plan-text: var(--color-purple-800);
+  --badge-status-bg: var(--color-smoke-50);
+  --badge-status-border: var(--color-vapor);
+  --badge-status-text: var(--color-terminal-black);
+  --availability-bg: var(--color-white);
+  --availability-border: var(--color-vapor);
+  --availability-chip-bg: var(--color-slate-50);
+  --availability-chip-border: var(--color-slate-200);
+  --availability-chip-text: var(--color-terminal-black);
+  --availability-tooltip-bg: var(--color-slate-900);
+  --availability-tooltip-text: var(--color-slate-50);
+
   /* Visual effects */
   --shadow-default: 0 0 6px 4px #1616161F;
   --shadow-image: 0 2px 8px rgb(0 0 0 / 10%);
@@ -276,6 +298,9 @@
   --dark-border-secondary: #3D4A5E;
   --dark-link-color: #73B0FF;
   --dark-accent-green: #94E5AB;
+  --dark-purple-bg: rgb(180 140 240 / 16%);
+  --dark-purple-border: #6B4AA3;
+  --dark-purple-text: #E6D8FB;
 }
 
 /* Apply dark mode when data-theme="dark"
@@ -343,6 +368,21 @@ html[data-theme="dark"] {
 
   /* Section dividers (hr elements) */
   --section-divider-color: var(--dark-surface-tertiary);
+
+  /* Page badges and the availability panel */
+  --badge-plan-bg: var(--dark-purple-bg);
+  --badge-plan-border: var(--dark-purple-border);
+  --badge-plan-text: var(--dark-purple-text);
+  --badge-status-bg: var(--dark-surface-secondary);
+  --badge-status-border: var(--dark-border-primary);
+  --badge-status-text: var(--dark-text-primary);
+  --availability-bg: var(--dark-surface-primary);
+  --availability-border: var(--dark-border-secondary);
+  --availability-chip-bg: var(--dark-surface-tertiary);
+  --availability-chip-border: var(--dark-border-secondary);
+  --availability-chip-text: var(--dark-text-primary);
+  --availability-tooltip-bg: var(--color-cool-gray-200);
+  --availability-tooltip-text: var(--color-terminal-black);
 }
 
 /* Manual light theme - overrides system dark preference */

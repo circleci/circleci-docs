@@ -1,0 +1,45 @@
+{{#if (or page.attributes.availability-platforms page.attributes.availability-vcs)}}
+<section class="availability" aria-label="Availability">
+  {{!-- Desktop: chips. Hidden with display:none below 768px, so a screen reader reads one layout only. --}}
+  <div class="availability-panel availability-chips-layout">
+    {{#if page.attributes.availability-platforms}}
+    <div class="availability-row">
+      <span class="availability-label">Platform</span>
+      <ul class="availability-chips">
+        {{#each page.attributes.availability-platforms}}
+        <li class="availability-chip">{{{availability-icon key}}}<span>{{label}}</span></li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/if}}
+    {{#with page.attributes.availability-vcs}}
+    <div class="availability-row">
+      <span class="availability-label">VCS
+        <span class="availability-help" data-help-tooltip>
+          <button type="button" class="availability-help-button" aria-label="About VCS" aria-describedby="availability-vcs-tooltip">{{{availability-icon 'help'}}}</button>
+          <span role="tooltip" id="availability-vcs-tooltip" class="availability-tooltip">Version control system</span>
+        </span>
+      </span>
+      <ul class="availability-chips">
+        {{#if isAll}}
+        <li class="availability-chip">{{{availability-icon 'all-vcs'}}}<span>Works with all VCS</span></li>
+        {{else}}
+        {{#each items}}
+        <li class="availability-chip">{{{availability-icon key}}}<span>{{label}}</span></li>
+        {{/each}}
+        {{/if}}
+      </ul>
+    </div>
+    {{/with}}
+  </div>
+  {{!-- Mobile: plain text rows from the same data. --}}
+  <div class="availability-panel availability-text-layout">
+    {{#if page.attributes.availability-platforms}}
+    <p class="availability-row"><strong>Platform:</strong> {{#each page.attributes.availability-platforms}}{{label}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+    {{#with page.attributes.availability-vcs}}
+    <p class="availability-row"><strong>VCS:</strong> {{#if isAll}}Works with all VCS{{else}}{{#each items}}{{label}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}</p>
+    {{/with}}
+  </div>
+</section>
+{{/if}}
