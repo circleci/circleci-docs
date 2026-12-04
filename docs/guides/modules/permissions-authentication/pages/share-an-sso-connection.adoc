@@ -22,7 +22,9 @@ A single source organization can share its connection with up to five target org
 
 == Prerequisites
 
-* You have the _Organization Admin_ role in each organization you want to share from or to. For information on roles, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview] page.
+* You are an organization administrator in each organization you want to share from or to:
++
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
 * The source organization is on the Performance or Scale plan. A target organization has no plan requirement of its own, because it uses the source organization's connection.
 * The source organization has a ready SSO connection. A connection is ready once it is set up and marked as **Connected**. You can share a connection only when it is ready. To set one up, see the xref:set-up-sso.adoc[Set Up SSO] page.
 * A target organization can receive a connection from only one source, so it cannot already be a target of another shared connection. A target organization can keep its own SSO connection. The target organization enforces one connection at a time, either its own or the shared connection.
