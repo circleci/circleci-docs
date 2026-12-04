@@ -1,6 +1,6 @@
 = Adding status badges
 :page-platform: Cloud, Server
-:page-vcs: github, bitbucket
+:page-vcs: github, bitbucket, forgejo
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
@@ -46,7 +46,7 @@ If your project is integrated with CircleCI through GitHub OAuth or Bitbucket Cl
 endif::server[]
 
 ifndef::server[]
-The manual steps in this section will not work if your project is integrated with GitHub App or GitLab.
+The manual steps in this section will not work if your project is integrated with GitHub App, GitLab, or Forgejo.
 endif::server[]
 
 [#generating-a-status-badge]
