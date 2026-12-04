@@ -8,11 +8,9 @@
 
 After your identity provider (IdP) sends a SAML group attribute statement, map those groups to groups in CircleCI. CircleCI assigns users to the mapped groups automatically when they authenticate through SSO.
 
-If your organization sets up its own SSO connection, first configure your IdP. See xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping] for the Okta steps. If your organization uses an SSO connection shared from another organization, the source organization already configures the IdP, so you only need the steps on this page. See the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page for more information.
-
 == Prerequisites
 
-* SSO is configured in your CircleCI organization, and your IdP sends a SAML group attribute statement.
+* SSO is configured in your CircleCI organization, through either its own connection or one shared from another organization, and your IdP sends a SAML group attribute statement. If your organization configures its own connection, first configure your IdP. See the xref:sso-group-mapping.adoc[Configure Your Identity Provider for SSO Group Mapping] page. If your organization uses a shared connection, the source organization already configures the IdP. See the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
 * You have the organization admin role in CircleCI. For information on roles and permissions, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview].
 * Your CircleCI organization has one or more groups. For more information on groups, see xref:manage-groups.adoc[Manage Groups].
 
