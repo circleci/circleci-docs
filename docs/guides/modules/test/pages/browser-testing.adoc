@@ -28,7 +28,8 @@ Refer to the xref:execute:circleci-images.adoc[Pre-Built CircleCI Convenience Im
 
 If your provider issues a Chrome DevTools Protocol (CDP) endpoint, your job can run Playwright Test against that hosted Chromium browser from a Node.js image. Make sure the browser can reach the application under test. A server bound to `localhost` in the job is local to the job container.
 
-Store the complete browser WebSocket URL as `BROWSER_CDP_URL` in a xref:security:contexts.adoc[restricted context]. Use the full URL, including its path and query string. For an example of obtaining a provider-issued endpoint, see the link:https://cloudbrowser.tv/docs/connections[Cloudbrowser connection guide].
+Store the complete browser WebSocket URL as `BROWSER_CDP_URL` in a restricted context. See xref:security:contexts.adoc[Contexts] to set up access for the job.
+Include the path and query string. For an example of obtaining a provider-issued endpoint, see the link:https://cloudbrowser.tv/docs/connections[hosted Chromium connection guide].
 
 Define a worker-scoped browser fixture and import `test` from that fixture in your Chromium tests. Playwright still creates a separate browser context for each test.
 
@@ -56,7 +57,7 @@ export const test = base.extend({
 });
 ----
 
-This job runs the Chromium suite and xref:test:collect-test-data.adoc[uploads the JUnit results]. Replace `browser-test-secrets` with your context name.
+The job uploads the Chromium suite's JUnit results. Replace `browser-test-secrets` with your context name. For more on reporting, see xref:test:collect-test-data.adoc[Upload Test Results].
 
 [,yaml]
 ----
