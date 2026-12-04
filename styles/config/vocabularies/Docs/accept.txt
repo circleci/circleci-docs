@@ -72,6 +72,7 @@ Bitnami
 [Bb]lobless
 [Bb]lockchain
 Braintrust
+[Bb]rowserbase
 BrowserStack
 Buildah
 \bBuildKit\b
@@ -326,6 +327,7 @@ Rubies
 Ruby
 [Rr]unner
 [Rr]untimes?
+rustup
 S3
 SAML
 [Ss]andbox(ing|ed)
