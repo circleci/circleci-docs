@@ -175,6 +175,8 @@ include::ROOT:partial$create-project/choose-a-repo.adoc[]
 **First time connecting Forgejo?** Select the **Forgejo** tile, then complete these steps:
 
 .. Enter your Forgejo instance URL and owner. The instance URL is the base of the Forgejo server with no path. The owner is the user or org that your repos sit under. Select btn:[Continue].
++
+Codeberg is supported as a Forgejo instance. To connect Codeberg, use `\https://codeberg.org` as the instance URL.
 
 .. Create a CircleCI bot user in Forgejo. CircleCI connects to your instance as this user, so CircleCI can only access the repos you give the bot access to. For repos in an organization, add the bot to a team that has access to the repos CircleCI builds. For a repo owned by a user, add the bot as a collaborator.
 +
