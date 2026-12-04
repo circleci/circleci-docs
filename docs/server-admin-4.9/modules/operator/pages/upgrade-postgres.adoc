@@ -6,6 +6,8 @@
 :page-description: Learn how to upgrade the internal PostgreSQL database from version 12 to 14 in an installation of CircleCI Server 4.9.
 :experimental:
 
+IMPORTANT: This page covers the legacy upgrade from PostgreSQL 12 to 14. PostgreSQL 14 is end-of-life. PostgreSQL 18 requires CircleCI Server 4.10 or later. Upgrade Server to 4.10 first, then follow xref:server-4.10@server-admin:operator:upgrade-postgres-18.adoc[Upgrade PostgreSQL to 18] to upgrade from PostgreSQL 12 or 14.
+
 PostgreSQL is a database service used by CircleCI Server. Server 4.9 ships PostgreSQL `12`. This page describes how to upgrade the internal PostgreSQL instance from version `12` to `14`.
 
 NOTE: PostgreSQL 12 reached end of life in November 2024 and no longer receives security or bug fixes. Upgrade to PostgreSQL 14 to stay on a supported version.
