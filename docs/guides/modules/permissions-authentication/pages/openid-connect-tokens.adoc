@@ -837,6 +837,9 @@ ifndef::server[]
 
 | Cursor Origin
 | `cursor.com/codebase/my-org/my-repo`
+
+| Forgejo
+| `<your-forgejo-hostname>/my-org/my-repo`
 endif::server[]
 |===
 --
