@@ -227,8 +227,9 @@
 *** xref:permissions-authentication:sso-overview.adoc[SSO overview]
 *** xref:permissions-authentication:set-up-sso.adoc[SSO setup]
 *** xref:permissions-authentication:share-an-sso-connection.adoc[Share an SSO connection across organizations]
-*** xref:permissions-authentication:sso-group-mapping.adoc[Configure your identity provider for SSO group mapping]
-*** xref:permissions-authentication:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO group mapping]
+*** SSO group mapping
+**** xref:permissions-authentication:sso-group-mapping.adoc[Configure your identity provider]
+**** xref:permissions-authentication:configure-circleci-group-mapping.adoc[Configure CircleCI]
 *** xref:permissions-authentication:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-enabled org]
 ** Multi-factor authentication (MFA)
 *** xref:permissions-authentication:mfa.adoc[MFA overview]
