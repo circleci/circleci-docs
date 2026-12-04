@@ -138,7 +138,6 @@ Store your orb file in a location accessible via HTTPS. Common options include:
 * GitHub repository.
 * GitLab repository.
 * Bitbucket repository.
-* Forgejo repository (public repositories only).
 * AWS S3 bucket.
 * Other object storage.
 
@@ -167,7 +166,6 @@ If you choose another hosting option, the raw URL will be different. For example
 
 * **GitLab**: `\https://gitlab.com/<org>/<repo>/-/raw/<branch>/<file>.yml`
 * **Bitbucket**: `\https://bitbucket.org/<org>/<repo>/raw/<branch>/<file>.yml`
-* **Forgejo**: `\https://<your-forgejo-hostname>/<org>/<repo>/raw/branch/<branch>/<file>.yml`
 * **AWS S3**: `\https://s3.amazonaws.com/<bucket>/<path>/<file>.yml`
 * **Other object storage**: Any HTTPS-accessible location.
 

@@ -2,7 +2,7 @@
 :page-description: Manage URL orb allow-lists to restrict orb URL references to approved prefixes. Add, view and delete allow-lists in the CircleCI web app or with the API.
 :experimental:
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, gitlab, bitbucket, forgejo
+:page-vcs: github, github-enterprise, gitlab, bitbucket
 :page-audience: developer
 
 The URL orb allow-list is a security mechanism that restricts orb URL references to only approved URL prefixes. It provides security and access control for organizations using private or external orbs.
@@ -284,39 +284,6 @@ To find the correct URL for a file in Bitbucket:
 **Branch references versus commit SHAs**
 
 * Use branch references (for example, `refs/heads/main`) when you want orb updates to automatically take effect in your pipelines.
-* Use commit SHAs when you want to pin to a specific version of the orb content.
-* Remember that CircleCI caches fetched orbs for five minutes, so changes to branch-referenced orbs may not appear immediately.
---
-Forgejo::
-+
---
-For a file located at `orbs/my-orb.yml` in a Forgejo repository called `my-org/my-orbs-repo`:
-
-Using a branch reference:
-
-[source,shell]
-----
-https://<your-forgejo-hostname>/my-org/my-orbs-repo/raw/branch/main/orbs/my-orb.yml
-----
-
-Using a specific commit SHA:
-
-[source,shell]
-----
-https://<your-forgejo-hostname>/my-org/my-orbs-repo/raw/commit/abc123def456/orbs/my-orb.yml
-----
-
-Forgejo authentication is not supported. Use public Forgejo repositories with the **None** auth type.
-
-To find the correct URL for a file in Forgejo:
-
-. Navigate to the file in your Forgejo repository.
-. Select the **Raw** button.
-. Copy the URL from your browser's address bar.
-
-**Branch references versus commit SHAs**
-
-* Use branch references (for example, `raw/branch/main`) when you want orb updates to automatically take effect in your pipelines.
 * Use commit SHAs when you want to pin to a specific version of the orb content.
 * Remember that CircleCI caches fetched orbs for five minutes, so changes to branch-referenced orbs may not appear immediately.
 --
