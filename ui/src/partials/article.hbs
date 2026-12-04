@@ -1,11 +1,8 @@
 <article class="doc max-w-full overflow-x-hidden">
 {{> article-title}}
 {{#if (ne page.layout 'subsection')}}
-<div class="mt-5 mb-6 lg:mt-0 w-full md:w-fit max-w-full md:px-4 flex flex-col md:flex-row border border-vapor rounded-xl items-stretch justify-between {{#if class}}{{class}}{{/if}}">
-{{#> article-meta-row}}
+{{> article-meta-row}}
 {{> article-availability}}
-{{/article-meta-row}}
-</div>
 {{/if}}
 {{{page.contents}}}
 </article>
