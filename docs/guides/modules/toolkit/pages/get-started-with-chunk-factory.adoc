@@ -1,0 +1,222 @@
+= Get started with Chunk Factory
+:page-badge: Preview
+:page-platform: Cloud
+:page-vcs: github
+:page-audience: developer
+:page-content-type: how-to
+:page-description: Create a flow in the CircleCI web app, approve its plan, and have Claude Code sessions build it into a merged GitHub pull request.
+:experimental:
+
+Chunk Factory takes a code change from a written plan to a merged pull request. You describe the change in the CircleCI web app, review and approve a plan, and a Claude Code session builds it in your repository. Follow this page to take your first change end to end.
+
+== How Chunk Factory works
+
+A change in Chunk Factory is a _flow_. Each flow has a _plan_, a document stored in CircleCI that records the outcome you want, the design decisions behind it, the questions that need your answer, and the units of work that build it.
+
+Two things carry a flow forward:
+
+* **You,** in the web app. You start the flow, review the plan, and approve each stage.
+* **A Claude Code session,** on your machine. A `factory` daemon hands the session its next task. The session does the task and submits the result. A session never moves a flow forward on its own.
+
+A flow moves through these stages: Created, Planning, Standing by, Building, Integrating, and Done.
+
+== Prerequisites
+
+* Chunk Factory turned on for your organization. A **Factory** link then appears in the web app navigation. The link is not available on CircleCI Server.
+* Claude Code installed on your machine.
+* A local checkout of a GitHub repository where you want to make the change.
+
+== Install the factory and start the daemon
+
+The web app has the same steps on its **Getting started** page. Open the help icon in the Chunk Factory sidebar to find it.
+
+. From your checkout of the factory repository, install the `factory` command:
++
+[source,console]
+----
+$ task install
+----
+
+. Add the factory plugin to Claude Code:
++
+[source,console]
+----
+$ claude plugin marketplace add "$PWD"
+$ claude plugin install f@factory
+----
+
+. Start the daemon, which hands each Claude Code session its next task:
++
+[source,console]
+----
+$ factory daemon start
+----
+
+. Check that it is running:
++
+[source,console]
+----
+$ factory daemon status
+----
+
+The daemon keeps its state in `~/.factory`. To stop it, run `factory daemon stop`. To restart it, run `factory daemon restart`.
+
+== Create a flow
+
+Create the flow in the web app, or from Claude Code.
+
+[tabs]
+====
+Web app::
++
+--
+. In the web app navigation, select **Factory**.
+. On the **Flows** page, select **Create flow**.
+. In the **New flow** dialog, fill in the fields:
++
+* **Repositories:** The GitHub repositories the change is built in, as `OWNER/REPO`. Select **Add** after each one.
+* **Factory:** The factory to attribute the flow to.
+* **Title:** A short name for the flow.
+* **What do you want?:** The change you want, in your own words.
+
+. Select **Create flow**.
+--
+Claude Code::
++
+--
+. Open a terminal in your repository's checkout and start Claude Code.
+. Describe the change with the `/f:plan` command:
++
+[source,text]
+----
+/f:plan Add a retry to the upload step when the server returns a 5xx response
+----
+
+Claude creates the flow, claims it for this session, and shares a link to it. Open the link, then skip to <<review-the-plan>>.
+--
+====
+
+== Claim the flow
+
+Nothing happens on a flow until a live session claims it. A banner on the flow page says so when no session has claimed it.
+
+. On the flow page, select **Claim this flow**.
+. Choose how to claim it:
++
+* Select **Claim** next to one of your workers, which is a machine running the daemon.
+* Select **Claim with sidecar** to run the flow on a sidecar. The page shows **Starting sidecar** and then **Waiting for sidecar** while it starts.
+* Copy the command in the dialog and run it in a Claude Code session running the factory plugin.
+
+Only the flow's owner sees the claim button.
+
+== Start the work
+
+. On the flow page, select **Start work**. This tells the agent to start planning. It writes the outcome and design, then waits for your review.
+. While the agent works, the flow shows its state, for example **Planning: Drafting**, and who it is waiting on. The waiting-on labels are human, agent, factory, blockers, and sub-flows.
+
+[#review-the-plan]
+== Review the plan
+
+When the plan is ready, the flow waits for you. The flow page has these tabs:
+
+* **Overview:** The flow's state, stepper, and properties.
+* **Plan:** The plan text. It has an outcome, a design with each decision and the alternatives rejected, open questions, a worked example, and units.
+* **Comments:** Comments on the plan.
+* **Sub-flows:** Parts of the work split off to plan and build on their own.
+* **Blockers:** Other flows that must reach a stage before this one moves on.
+* **Checks:** Check runs that `chunk signoff` posts during the integrate stage, kept for 7 days.
+* **Diff:** The pull request's changes, once there is one.
+
+To review the plan:
+
+. Open the **Plan** tab and read the plan.
+. Select any part of the plan to comment on it. Write the comment and select **Comment**.
+. Select **Review**, then **Send Review** to tell the agent to address your comments. The agent revises the plan and the flow waits for you again.
+. If the plan has open questions, select **Answer Open Questions**, write your answers, and select **Send Answers**.
+
+Repeat until the plan is right. Answering in a Claude Code chat does not move the flow forward.
+
+== Approve the stages
+
+. When the plan is ready, select **Write units**. This tells the agent to split the plan into units it can build.
+. When the units are ready, review them in the same way. Then select **Approve for build**. This tells the agent to write the code, one unit at a time.
+
+Building does not start until you select **Approve for build**.
+
+== Watch the build
+
+After you approve, the daemon hands out one build task for each unit. A builder implements the unit and reports what it did, including any place where the code differed from the plan. When every unit is built, the agent writes the commits and opens a pull request.
+
+* The flow state shows **Building**, then **Integrating**.
+* The **Diff** tab shows the pull request's changed files. Select **View on GitHub** to open it.
+* The daemon keeps the branch rebased onto the plan's base branch. If a rebase conflicts, the daemon hands out a task to fix it.
+
+To find flows that are waiting on you, open **Inbox** in the sidebar. It groups flows into these sections:
+
+* **Ready to merge**
+* **Answer questions**
+* **Review and approve**
+* **Start work**
+
+== Merge the pull request
+
+. Review the pull request on GitHub as you would any other. If CI fails or you leave a comment, the agent picks it up and builds a fix.
+. When it is ready, select **Merge on GitHub** on the flow page, or merge the pull request on GitHub.
+
+The flow ends when the pull request merges, and its state shows **Done**.
+
+== Manage a flow
+
+Use these actions from the flow page or from the flow's row menu on the **Flows** page.
+
+* **Set a priority:** Choose Highest, High, Medium, Low, or Lowest.
+* **Release claim:** Frees a flow from its session so another one can claim it. The row menu calls it **Release session**.
+* **Repair flow:** Sends a repair task to a flow that has stopped making progress.
+* **New sub-flow:** Splits part of the work into a flow with its own units and pull request.
+* **End flow:** Ends a flow before it merges. Choose one of the reasons in the dialog, such as **Complete**, **Canceled**, or **Duplicate**. The flow ends at its next poll, with your reason as its outcome.
+* **Delete flow:** Deletes a flow. Delete its sub-flows first.
+
+To resume a flow in a new Claude Code session, open Claude Code in the flow's checkout and run `/f:resume <plan-id>`. Replace `<plan-id>` with the flow's ID. Choose **Copy plan ID** from the flow's menu to copy it.
+
+== Organize flows with factories and environments
+
+A factory is a named group that attributes flows to a team or project. An environment names a sidecar snapshot and a CircleCI context, so a sidecar that claims a factory's flows can start from it.
+
+. In the sidebar, select **Factories**, then **New factory**.
+. Enter a **Name** and create the factory. Names are unique in your organization.
+. Open the factory and select **New environment**.
+. Enter a **Name**, then select a **Snapshot** and a **Context**, and select **Create**.
+
+You cannot delete a factory that has flows or environments.
+
+== Troubleshooting
+
+=== The Factory link is missing, or the page is not found
+
+Chunk Factory is not enabled for your organization, or you are on CircleCI Server. Chunk Factory is available on cloud only.
+
+=== A flow shows "Nothing happens on this flow until a live worker claims it"
+
+No session has claimed the flow, or the worker that claimed it is not responding or has ended. Claim the flow again, as described in <<claim-the-flow>>.
+
+=== A plan tool reports that the factory daemon is not running
+
+The daemon is not running. Run `factory daemon start`, then try again.
+
+=== The session does not pick up a task
+
+Each worktree allows one session to hold a flow at a time, and each worktree uses one factory home. If you run more than one daemon, start Claude Code with the same `FACTORY_HOME` value as the daemon that holds the flow.
+
+=== Debugging the daemon
+
+The `factory` command writes JSON logs to `factory.log` in the factory home. Set `FACTORY_DEBUG=1` for debug-level logging.
+
+== Limitations
+
+* Chunk Factory works with GitHub repositories on cloud.
+* You cannot downgrade the daemon. To upgrade, stop the old daemon and start the new one.
+
+== Next steps
+
+* xref:toolkit:chunk-setup-and-overview.adoc[Chunk Setup and Overview]
+* xref:toolkit:circleci-agent-skills.adoc[CircleCI Agent Skills]
