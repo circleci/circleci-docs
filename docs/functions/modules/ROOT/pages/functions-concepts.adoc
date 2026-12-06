@@ -80,7 +80,7 @@ To see a function's commands and flags, read its README in the xref:functions-ca
 
 A function step takes the following keys:
 
-* `id`: An identifier for the step.
+* `id`: An identifier for the step. Later steps in the job use it to read the step's outputs, as described in xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 * `with`: The flags to pass to the command, as described in <<flags>>.
 * `max_auto_reruns`: The number of times to rerun the step if it fails.
 * `auto_rerun_delay`: The time to wait before each rerun.
