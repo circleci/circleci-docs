@@ -45,5 +45,6 @@
 ** xref:operator:troubleshooting-and-support.adoc[Troubleshooting and support]
 ** xref:operator:backup-and-restore.adoc[Backup and restore]
 ** xref:operator:upgrade-mongo.adoc[Upgrade MongoDB]
-** xref:operator:upgrade-postgres.adoc[Upgrade PostgreSQL]
+** xref:operator:upgrade-postgres.adoc[Upgrade PostgreSQL to 14 (legacy)]
+** xref:operator:upgrade-postgres-18.adoc[Upgrade PostgreSQL to 18]
 ** xref:operator:monitoring-stack-reference-helm-chart.adoc[Monitoring stack reference Helm chart]
