@@ -22,9 +22,7 @@ A single source organization can share its connection with up to five target org
 
 == Prerequisites
 
-* You are an organization administrator in each organization you want to share from or to:
-+
-include::ROOT:partial$prerequisites/organization-admin.adoc[]
+* You must have the _Organization Admin_ role in each organization you want to share from or to. For information on roles and permissions, see the xref:roles-and-permissions-overview.adoc[Roles and Permissions Overview].
 * The source organization is on the Performance or Scale plan. A target organization has no plan requirement of its own, because it uses the source organization's connection.
 * The source organization has a ready SSO connection. A connection is ready once it is set up and marked as **Connected**. You can share a connection only when it is ready. To set one up, see the xref:set-up-sso.adoc[Set Up SSO] page.
 * A target organization can receive a connection from only one source, so it cannot already be a target of another shared connection. A target organization can keep its own SSO connection. The target organization enforces one connection at a time, either its own or the shared connection.
@@ -65,7 +63,8 @@ When a source organization shares its connection with your organization, your or
 . In the link:https://app.circleci.com/home/[CircleCI web app], select your organization.
 . Select **Org** in the sidebar.
 . Select **Single sign-on (SSO)** from the sidebar.
-. On the shared connection, switch the enforcement toggle to **Enforced**. This toggle also appears inside the connection's settings modal, labeled **Enforce SSO for all users**, so you do not need to open the modal.
+. On the shared connection, switch the enforcement toggle to **Enforced**. This toggle also appears inside the connection's settings modal, labeled **Enforce SSO for all users**. You can use either toggle.
+. In the **Enforce SSO?** modal, select btn:[Enforce SSO]. Users are immediately unauthenticated from your organization and must authenticate through your SSO provider.
 
 You can enforce SSO only when the source connection is ready. If the source organization's connection is not ready, the enforce toggle is unavailable and the page shows the source connection's state so you can see why. Ask the source organization's admin to finish or fix their connection, then enforce SSO.
 

@@ -3,7 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
-:page-description: An introduction to SAML single sign-on (SSO) for CircleCI. How it works, its benefits, personal API tokens with SSO, and current limitations.
+:page-description: An introduction to SAML single sign-on (SSO) for CircleCI. How it works, its benefits, and current limitations.
 :experimental:
 
 NOTE: SAML single sign-on for CircleCI is available on the Performance and Scale plans. See xref:sso-overview.adoc#prerequisites-and-limitations[Prerequisites and Limitations]
@@ -40,24 +40,6 @@ Using SSO for authentication can result in improved security and user experience
 
 You can configure SSO once and share that connection with other organizations you administer, rather than setting up a separate connection for each. For how to share a connection and how to use one shared with your organization, see the xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations] page.
 
-== Personal API tokens with SSO
-
-When your organization uses SSO, Personal API tokens require SSO authentication to access your organization's resources.
-
-To use Personal API tokens with SSO-protected resources:
-
-. Go to the link:https://app.circleci.com/home/[CircleCI web app].
-. Select your profile from the upper right corner, then select menu:User Settings[].
-. Select menu:Personal API Tokens[] from the sidebar.
-. For each token you want to use with your SSO-enabled organization, select the organization from the dropdown in the SSO column.
-. Once you select an organization, the token becomes SSO-authenticated and can access your organization's resources.
-
-**Important notes:**
-
-* The SSO column is always available. It lists all the SSO-enabled organizations you belong to.
-* SSO authentication is only required for tokens you intend to use with SSO-enabled organization resources.
-* Tokens without SSO authentication still work with non-SSO protected resources.
-
 [#prerequisites-and-limitations]
 == Limitations
 
@@ -73,3 +55,4 @@ SSO for CircleCI currently has the following limitations:
 * xref:set-up-sso.adoc[Set Up SAML SSO]
 * xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations]
 * xref:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-Enabled Organization]
+* xref:use-personal-api-tokens-with-sso.adoc[Use Personal API Tokens with SSO]
