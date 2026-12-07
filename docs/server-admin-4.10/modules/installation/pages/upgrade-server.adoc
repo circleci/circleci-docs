@@ -36,6 +36,18 @@ Customers that do not perform this step may have issues restoring Vault from bac
 * Ensure you have set up xref:operator:backup-and-restore.adoc#[Backup and Restore].
 * Ensure there is a recent backup. For more information, see the xref:operator:backup-and-restore.adoc#creating-backups[Backup and Restore] guide.
 * Server 4.10 requires mongoDB 7.0 or higher. If your Mongo DB is not externalized, ensure you are running MongoDB 7.0 or higher. Follow our xref:operator:upgrade-mongo.adoc#upgrade-mongodb-to-7[Upgrade MongoDB to 7.0] Guide for steps to upgrade your MongoDB instance.
+* Review the xref:#opentelemetry-collector-telegraf-removal[OpenTelemetry Collector Telegraf Removal] section below. Remove any `opentelemetry-collector.fullnameOverride` from your Helm values before you upgrade.
+
+[#opentelemetry-collector-telegraf-removal]
+== OpenTelemetry Collector (Telegraf removal)
+
+IMPORTANT: Server 4.10 replaces Telegraf with an OpenTelemetry Collector. The Collector Service is named `otel-collector` by default.
+
+Before you upgrade:
+
+* Remove any `opentelemetry-collector.fullnameOverride` setting from your Helm values file (for example `cci-otel-collector`). Services send statsd metrics and OTLP traces to `otel-collector`. A renamed Collector Service causes pods to CrashLoopBackOff after upgrade because DNS cannot resolve `otel-collector`.
+* Remove or stop relying on any `telegraf:` Helm values. Server 4.10 no longer ships the Telegraf Helm chart, so those settings are ignored.
+* If you previously exported metrics from Telegraf to CloudWatch, Datadog, Prometheus, or another backend, configure an exporter under `opentelemetry-collector.config` after upgrade. By default the Collector only writes metrics to its own logs (`debug` exporter).
 
 [#upgrade-steps]
 == Upgrade steps

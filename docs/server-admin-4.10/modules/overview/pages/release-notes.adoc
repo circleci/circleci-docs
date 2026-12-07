@@ -20,6 +20,11 @@ Server 4.10 requires *mongoDB 7.0* or higher
 
 * If your MongoDB instance is not externalized then follow our xref:operator:upgrade-mongo.adoc#upgrade-mongodb-to-7[Upgrade MongoDB to 7.0 Guide] before upgrading to Server 4.10.0.
 
+Server 4.10 replaces Telegraf with the OpenTelemetry Collector
+
+* Remove any `opentelemetry-collector.fullnameOverride` from your Helm values before you upgrade. The Collector Service must remain named `otel-collector`. A custom name (for example `cci-otel-collector`) causes CrashLoopBackOff after upgrade.
+* Any `telegraf:` Helm values are ignored. Move custom metrics outputs to an exporter under `opentelemetry-collector.config`.
+
 ====
 
 For upgrade steps see the xref:installation:upgrade-server.adoc#[Upgrade Server 4.10 Guide].
