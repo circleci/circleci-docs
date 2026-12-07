@@ -246,7 +246,7 @@ NOTE: Personal API tokens created manually through the web app use the same Read
 +
 * Select *Authorize* next to an org to include that org's resources in the token's scope, subject to the access level chosen above.
 * Leaving an org unauthorized does not fail the flow. The token is still issued, but it cannot access that org's resources.
-* An org's resources stay inaccessible to the token until that org is explicitly authorized. This follows the same per-organization model used for xref:permissions-authentication:use-personal-api-tokens-with-sso.adoc[Use Personal API Tokens with SSO].
+* An org's resources stay inaccessible to the token until that org is explicitly authorized. This follows the same per-organization model used for xref:permissions-authentication:use-personal-api-tokens-with-sso.adoc[Use Personal API Tokens With SSO].
 * SSO org access can be granted or revoked for an existing token from the *OAuth Clients* page in user settings, without repeating the full authorization flow.
 . Select *Allow* to approve, or select *Deny* to cancel the flow.
 

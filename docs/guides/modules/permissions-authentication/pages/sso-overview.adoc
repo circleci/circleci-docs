@@ -55,4 +55,4 @@ SSO for CircleCI currently has the following limitations:
 * xref:set-up-sso.adoc[Set Up SAML SSO]
 * xref:share-an-sso-connection.adoc[Share an SSO Connection Across Organizations]
 * xref:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-Enabled Organization]
-* xref:use-personal-api-tokens-with-sso.adoc[Use Personal API Tokens with SSO]
+* xref:use-personal-api-tokens-with-sso.adoc[Use Personal API Tokens With SSO]

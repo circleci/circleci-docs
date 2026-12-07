@@ -9,6 +9,13 @@
 
 When your organization uses SSO, personal API tokens require SSO authentication to access your organization's resources. For an introduction to SSO, see the xref:sso-overview.adoc[SSO Overview] page.
 
+== Prerequisites
+
+* You belong to an SSO-enabled organization.
+* You have at least one personal API token. To create one, see the xref:toolkit:managing-api-tokens.adoc[Managing API Tokens] page.
+
+== Authorize a token for an SSO-enabled organization
+
 To use personal API tokens with SSO-protected resources:
 
 . Go to the link:https://app.circleci.com/home/[CircleCI web app].
