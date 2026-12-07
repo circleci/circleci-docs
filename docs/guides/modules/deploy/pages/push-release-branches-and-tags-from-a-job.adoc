@@ -1,0 +1,338 @@
+= Push release branches and tags from a job
+:page-platform: Cloud
+:page-vcs: all
+:page-audience: developer
+:page-description: Cut a release branch or tag from a CircleCI job, push it to your repository with write credentials, and record the run, workflow, and job IDs.
+:experimental:
+
+Some release steps need a job to write back to your repository, such as cutting a release branch or tagging a commit. The credentials CircleCI uses to check out your code cannot push. They give read access only, or they are not SSH credentials at all. A push from a job fails until you add credentials that can write.
+
+This guide shows you how to add a write-enabled SSH key and push a release branch and tag from a job. You also record the pipeline, workflow, and job IDs on the release, so you can trace it back to the run that cut it.
+
+For background on why checkout credentials cannot push, see xref:integration:add-ssh-key.adoc[Add Additional SSH Keys].
+
+== Prerequisites
+
+* A project in CircleCI with a pipeline that has run successfully.
+* Permission to add a deploy key to the repository on your VCS provider.
+* Permission to change the project settings in CircleCI.
+* `ssh-keygen` on your local machine.
+* For the CLI and API steps, a xref:toolkit:managing-api-tokens.adoc[Personal API Token] set as `CIRCLE_TOKEN`. For the CLI steps, the CircleCI CLI installed and authenticated.
+
+== 1. Create a key pair for pushing
+
+Create an SSH key pair that CircleCI uses only for pushing to this repository. CircleCI cannot use a key with a passphrase, so the passphrase is empty.
+
+[source,console]
+----
+$ ssh-keygen -t ed25519 -C "circleci-release" -f ~/.ssh/circleci-release -N ""
+----
+
+You now have a private key, `~/.ssh/circleci-release`, and a public key, `~/.ssh/circleci-release.pub`.
+
+== 2. Add the public key to your repository with write access
+
+Add the public key to your VCS provider with write access. GitHub, GitLab, and Forgejo deploy keys work for one repository only, so the key cannot push anywhere else. Bitbucket Cloud access keys give read access only, so Bitbucket needs an account key instead. Cursor Origin keys also belong to an account. Select the tab for your VCS provider.
+
+[tabs]
+====
+GitHub::
++
+--
+. In GitHub, go to your repository and select **Settings > Deploy keys > Add deploy key**.
+. Enter a title, and paste the contents of `~/.ssh/circleci-release.pub` into the **Key** field.
+. Select **Allow write access**, then select **Add key**.
+
+For GitHub Enterprise Server, follow the same steps on your instance.
+
+Note the following values for the next steps:
+
+* Hostname: `github.com`, or the hostname of your GitHub Enterprise Server instance.
+* Remote URL: `git@github.com:<owner>/<repo>.git`
+--
+Bitbucket::
++
+--
+Bitbucket Cloud repository access keys give read-only access, so they cannot push. Add the key to a Bitbucket account instead. Use a dedicated account that has write access to this repository only.
+
+. In Bitbucket Cloud, sign in as the account that pushes the release.
+. Select your avatar, then select **Personal settings > SSH keys > Add key**.
+. Enter a label, and paste the contents of `~/.ssh/circleci-release.pub` into the **Key** field.
+. Select **Add key**.
+
+Note the following values for the next steps:
+
+* Hostname: `bitbucket.org`
+* Remote URL: `git@bitbucket.org:<workspace>/<repo>.git`
+--
+GitLab::
++
+--
+. In GitLab, go to your project and select **Settings > Repository**, then expand **Deploy keys**.
+. In the **Add new deploy key** form, enter a title, and paste the contents of `~/.ssh/circleci-release.pub` into the **Key** field.
+. Select **Grant write permissions to this key**.
+. Optionally, set a date on which the key stops working. GitLab recommends this.
+. Select **Add key**.
+
+For GitLab self-managed, follow the same steps on your instance.
+
+Note the following values for the next steps:
+
+* Hostname: `gitlab.com`, or the hostname of your GitLab self-managed instance.
+* Remote URL: `git@gitlab.com:<namespace>/<repo>.git`
+--
+Forgejo::
++
+--
+. In your Forgejo instance, go to your repository and select **Settings > Deploy keys**.
+. Select **Add deploy key**, enter a title, and paste the contents of `~/.ssh/circleci-release.pub` into the **Content** field.
+. Select **Enable write access**, then select **Add deploy key**.
+
+Note the following values for the next steps:
+
+* Hostname: the hostname of your Forgejo instance, for example `codeberg.org`.
+* Remote URL: `ssh://git@<hostname>/<owner>/<repo>.git`
+--
+Cursor Origin::
++
+--
+A Cursor Origin SSH key belongs to an account, not to a repository. Add the key to a dedicated account that can write to this repository only.
+
+. With the Origin CLI signed in as that account, add the public key.
++
+[source,console]
+----
+$ origin ssh-key add ~/.ssh/circleci-release.pub -t circleci-release
+----
+
+Note the following values for the next steps:
+
+* Hostname: `origin.cursor.com`
+* Remote URL: `git@origin.cursor.com:<organization>/<repo>.git`
+--
+====
+
+== 3. Add the private key to your CircleCI project
+
+Add the private key to your CircleCI project, and copy the fingerprint that CircleCI shows. The job uses the fingerprint to load the key.
+
+include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
+
+[start=4]
+. In the sidebar, select **SSH Keys**.
+. In the **Additional SSH Keys** section, select **Add SSH Key**.
+. In the **Hostname** field, enter the hostname from step 2.
+. In the **Private Key** field, paste the contents of `~/.ssh/circleci-release`.
+. Select **Add SSH Key**.
+. Copy the fingerprint that CircleCI shows for the new key.
+
+You can add an additional SSH key in the web app only.
+
+== 4. Write the release job
+
+Add a job that loads the key, creates the release branch and tag, records the IDs in the commit and tag messages, and pushes both. A pipeline parameter starts the job on demand, so ordinary pushes do not cut a release.
+
+Replace the following values in the example:
+
+* `<fingerprint>`: the fingerprint you copied in step 3.
+* `<hostname>`: the hostname from step 2.
+* `<remote-url>`: the remote URL from step 2, with your values filled in.
+
+.Release job that pushes a branch and a tag
+[source,yaml]
+----
+version: 2.1
+
+parameters:
+  run-release:
+    type: boolean
+    default: false
+  release-version:
+    type: string
+    default: ""
+
+jobs:
+  cut-release:
+    docker:
+      - image: cimg/base:2026.10
+    steps:
+      - checkout
+      - add_ssh_keys:
+          fingerprints:
+            - "<fingerprint>" # the key you added in step 3
+      - run:
+          name: Add the host to known_hosts
+          # SSH refuses to connect to a host it does not know
+          command: ssh-keyscan <hostname> >> ~/.ssh/known_hosts
+      - run:
+          name: Cut and push the release
+          command: |
+            VERSION="<< pipeline.parameters.release-version >>"
+            git config user.name "CircleCI"
+            git config user.email "circleci@example.com"
+            # Push over SSH so the write-enabled key is used, even if checkout used HTTPS
+            git remote set-url --push origin "<remote-url>"
+            git checkout -b "release/${VERSION}"
+            # [skip ci] stops the pushed branch from triggering a pipeline run
+            git commit --allow-empty \
+              -m "Cut release ${VERSION} [skip ci]" \
+              -m "Pipeline ID: ${CIRCLE_PIPELINE_ID}" \
+              -m "Workflow ID: ${CIRCLE_WORKFLOW_ID}" \
+              -m "Job ID: ${CIRCLE_WORKFLOW_JOB_ID}"
+            git tag -a "v${VERSION}" -m "Release ${VERSION}" \
+              -m "Pipeline ID: ${CIRCLE_PIPELINE_ID}" \
+              -m "Workflow ID: ${CIRCLE_WORKFLOW_ID}" \
+              -m "Job ID: ${CIRCLE_WORKFLOW_JOB_ID}"
+            git push origin "release/${VERSION}" "v${VERSION}"
+
+workflows:
+  release:
+    when: << pipeline.parameters.run-release >> # runs only when you set the parameter
+    jobs:
+      - cut-release
+----
+
+Commit this configuration to the branch you trigger from, for example `main`.
+
+When you push the branch and the tag together, `[skip ci]` skips the pipeline for the branch but not for the tag. If a workflow in your configuration has a tag filter that matches the tag, the tag push starts that workflow. See xref:orchestrate:skip-build.adoc[Skip CI, Auto-Cancel, and Block New Pipelines].
+
+If the push fails with a read-only error, SSH offered the read-only checkout key before your key. See xref:integration:add-ssh-key.adoc#using-specific-ssh-keys-for-a-job[Using Specific SSH Keys for a Job].
+
+== 5. Trigger the release job
+
+Trigger a pipeline run that sets the `run-release` parameter. The response contains the run ID, which you can save before the job starts.
+
+Replace the following values in these commands:
+
+* `<project-slug>`: your project slug, for example `circleci/<organization-id>/<project-id>`. Copy both IDs from the project URL in the web app.
+* `<pipeline-definition-id>`: the ID of your pipeline definition.
+* `<release-version>`: the version to release, for example `1.4.0`.
+
+[tabs]
+====
+CLI::
++
+--
+. Trigger the run. The `--json` flag returns the run ID in the `id` field.
++
+[source,console]
+----
+$ circleci pipeline run \
+  --project <project-slug> \
+  --definition-id <pipeline-definition-id> \
+  --branch main \
+  --param run-release=true \
+  --param release-version=<release-version> \
+  --json
+----
+. Copy the `id` value from the response. The `id` value is the run ID. The `pipeline_id` value is the ID of the pipeline definition, not of the run.
+
+To find the pipeline definition ID, run `circleci pipeline list --project <project-slug> --json`.
+--
+API v3::
++
+--
+. Find your pipeline definition ID.
++
+include::ROOT:partial$pipelines-and-triggers/find-pipeline-definition-id-api.adoc[]
+. Trigger the run.
++
+[source,shell]
+----
+curl --request POST \
+  --url https://circleci.com/api/v3/runs \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "data": {
+      "attributes": {
+        "checkout": { "branch": "main" },
+        "config": { "branch": "main" },
+        "parameters": {
+          "run-release": true,
+          "release-version": "<release-version>"
+        }
+      },
+      "references": {
+        "pipeline": { "id": "<pipeline-definition-id>" }
+      }
+    }
+  }'
+----
+. Copy the `id` value inside the `data` object of the response. This value is the run ID.
+--
+====
+
+== 6. Check the push and read the IDs from outside CircleCI
+
+Confirm that the branch and tag reached your repository, then retrieve the workflow and job IDs from CircleCI and compare them with the IDs recorded on the release.
+
+. Fetch the release and read the IDs in the commit message. Replace `<release-version>` with your version.
++
+[source,console]
+----
+$ git fetch origin
+$ git log -1 origin/release/<release-version>
+$ git show v<release-version> --no-patch
+----
+. Retrieve the IDs from CircleCI using the run ID from step 5. Replace `<run-id>` with your run ID.
++
+[tabs]
+====
+CLI::
++
+--
+[source,console]
+----
+$ circleci run get <run-id> --json
+----
+
+The response lists each workflow, and each job in the workflow, with its `id`.
+--
+API v3::
++
+--
+. Get the run.
++
+[source,shell]
+----
+curl --url https://circleci.com/api/v3/runs/<run-id> \
+  --header "Authorization: Bearer $CIRCLE_TOKEN"
+----
+. List the workflows in the run.
++
+[source,shell]
+----
+curl -g --url "https://circleci.com/api/v3/workflows?filter[run_id]=<run-id>" \
+  --header "Authorization: Bearer $CIRCLE_TOKEN"
+----
+. List the jobs in a workflow. Replace `<workflow-id>` with the `id` of a workflow from the previous response.
++
+[source,shell]
+----
+curl -g --url "https://circleci.com/api/v3/jobs?filter[workflow_id]=<workflow-id>" \
+  --header "Authorization: Bearer $CIRCLE_TOKEN"
+----
+--
+====
+. Compare the workflow and job IDs in the response with the IDs in the commit and tag messages.
+
+== Reserve an ID before the run
+
+You cannot reserve a run, workflow, or job ID in advance. CircleCI generates each ID when it creates the run, workflow, or job.
+
+You can get the run ID before the job starts, because the trigger response returns it. See step 5. To read the workflow and job IDs, follow step 6 after the workflow and job exist.
+
+== Use numbers as well as IDs
+
+Each pipeline and job also has a number that is easier to read, but IDs are the stable identifiers to rely on. To record a number as well, add `<< pipeline.number >>` for the pipeline number, or `$CIRCLE_BUILD_NUM` for the job number, to the commit and tag messages in step 4. For all variables, see the xref:reference:ROOT:variables.adoc[Project Values and Variables] reference.
+
+== Rotate the key
+
+To replace the key, add a new deploy key and a new additional SSH key, update the fingerprint in your configuration, then remove the old key from both places. See xref:security:rotate-project-ssh-keys.adoc[Rotate Project SSH Keys].
+
+== Next steps
+
+* xref:integration:add-ssh-key.adoc[Add Additional SSH Keys]
+* xref:reference:ROOT:variables.adoc[Project Values and Variables]
+* xref:orchestrate:skip-build.adoc[Skip CI, Auto-Cancel, and Block New Pipelines]
