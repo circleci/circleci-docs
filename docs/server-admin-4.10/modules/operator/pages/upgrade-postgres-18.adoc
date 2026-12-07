@@ -11,9 +11,7 @@ PostgreSQL is a database service used by CircleCI Server. This page describes ho
 [#supported-versions]
 == Supported Server versions
 
-PostgreSQL 18 runs on CircleCI Server 4.10 and 5.0 or later. It does not run on Server 4.9. The upgrade script refuses to run against a Server version earlier than 4.10.
-
-If you are on Server 4.9, upgrade Server to 4.10 first, then follow this page.
+The PostgreSQL 18 upgrade script supports CircleCI Server 4.9 and later. The script refuses to run against a Server version earlier than 4.9.
 
 [#important-notes]
 == Important notes about upgrading PostgreSQL
@@ -126,7 +124,7 @@ The script suspends the application-layer CronJobs that are not already suspende
 | Skip the confirmation prompt.
 
 | `--skip-version-check`
-| Continue when the script cannot determine the Server version from the release labels. The script still refuses to run on a detected version earlier than 4.10.
+| Continue when the script cannot determine the Server version from the release labels. The script still refuses to run on a detected version earlier than 4.9.
 |===
 --
 

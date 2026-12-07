@@ -1,0 +1,244 @@
+= Upgrade PostgreSQL to 18
+:page-platform: Server
+:page-vcs: github, github-enterprise
+:page-server-min-version: "4.9"
+:page-audience: admin
+:page-description: Learn how to upgrade the internal PostgreSQL database from version 12 or 14 to 18 in an installation of CircleCI Server 4.9.
+:experimental:
+
+PostgreSQL is a database service used by CircleCI Server. Server 4.9 ships PostgreSQL `12`. This page describes how to upgrade your internal PostgreSQL instance from version `12` or `14` directly to version `18`.
+
+[#supported-versions]
+== Supported Server versions
+
+The PostgreSQL 18 upgrade script supports CircleCI Server 4.9 and later. The script refuses to run against a Server version earlier than 4.9.
+
+[#important-notes]
+== Important notes about upgrading PostgreSQL
+
+* The upgrade goes straight from PostgreSQL 12 or 14 to 18 in one `pg_upgrade` step. If you are on PostgreSQL 12, do not upgrade to 14 first.
+* The upgrade runs in place and uses `pg_upgrade --link` to migrate the on-disk data format. The upgrade *requires downtime*. All CircleCI services are unavailable during the upgrade, so schedule it during a maintenance window.
+* The upgrade rebuilds indexes. PostgreSQL 12 and 14 images are based on Debian 11 (glibc 2.31), and the PostgreSQL 18 image is based on Debian 12 (glibc 2.36). The text sort order differs between these glibc versions, and PostgreSQL does not warn about it after `pg_upgrade`. Indexes that depend on a C library collation can return wrong results unless they are rebuilt, so the upgrade Job rebuilds them before PostgreSQL 18 serves traffic.
+* The index rebuild dominates the downtime. As rough guidance from emulated tests, the default `text` mode takes about 30 seconds per GB of text index, and the `full` mode takes about 50 seconds per GB. Actual times depend on your storage and CPU, so plan a generous maintenance window.
+* A major-version upgrade *cannot be rolled back in place*. If anything goes wrong, you must restore from your backup snapshot.
+
+[#prerequisites]
+== Prerequisites
+
+Complete all of the following before you begin. Do not scale anything down until these checks pass.
+
+* You have `kubectl` access to the Kubernetes cluster where CircleCI Server is installed.
+* You are running CircleCI Server 4.9.
+* You are able to modify your `values.yaml` file and run `helm upgrade`.
+* The target namespace does not enforce Pod Security `restricted` admission. The upgrade Job runs as root (UID 0). If your namespace enforces `restricted`, temporarily relax the `pod-security.kubernetes.io/enforce` label to `baseline`, then restore it after the upgrade.
+* The cluster has image pull access to the PostgreSQL 18 `server-postgres` image and to the upgrade image `cciserver.azurecr.io/server-postgres-upgrade:18`. If you pull from Docker Hub, the upgrade image is `circleci/server-postgres-upgrade:18`.
+* You have a tested backup. A volume snapshot is your only rollback path. Confirm you can snapshot the PostgreSQL persistent volume claim (PVC) while it is detached, and restore that snapshot to a new PVC. For more information, see the xref:operator:backup-and-restore.adoc#[Backup and Restore] guide.
+* The application layer is scaled to zero. The script verifies this and refuses to proceed otherwise. See <<scripted-upgrade>>.
+
+Verify the following details before you upgrade. Replace `<namespace>` and `<secret-name>` with your own values.
+
+* *Check the installed extensions in every database.* Every extension installed in your current databases must have a PostgreSQL 18 build in the `server-postgres` image. Connect to each database and run `\dx`, or list the extensions for all databases with the following command.
++
+[source,console]
+----
+$ PGP=$(kubectl -n <namespace> get secret <secret-name> -o jsonpath='{.data.postgres-password}' | base64 -d)
+$ for db in $(kubectl -n <namespace> exec postgresql-0 -- \
+    env PGPASSWORD="$PGP" psql -U postgres -tAc \
+    "SELECT datname FROM pg_database WHERE datistemplate=false"); do
+  echo "=== $db ==="
+  kubectl -n <namespace> exec postgresql-0 -- \
+    env PGPASSWORD="$PGP" psql -U postgres -d "$db" \
+    -c "SELECT extname, extversion FROM pg_extension"
+done
+----
+
+* *Check the source encoding and locale.* `pg_upgrade` fails if the new cluster's locale does not match the source. The script discovers these values, so this check is optional.
++
+[source,console]
+----
+$ kubectl -n <namespace> exec postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -tAc \
+  "SELECT pg_encoding_to_char(encoding), datcollate, datctype FROM pg_database WHERE datname='template1'"
+----
+
+[#scripted-upgrade]
+== Scripted upgrade
+
+CircleCI provides a shell script that performs the PostgreSQL upgrade for you. The script discovers your PVC, password secret, source PostgreSQL version, and source encoding and locale. It then suspends the application-layer CronJobs, scales the PostgreSQL StatefulSet to zero, applies a `pg_upgrade` Kubernetes Job, and streams the Job logs. You can find the script link:https://github.com/CircleCI-Public/server-scripts/tree/main/upgrade-postgres-to-18[in the server-scripts repository]. Download `upgrade-postgres-to-18.sh` from that directory and make it executable. The `README.md` in the same directory describes every flag.
+
+Inside the Job, the upgrade runs these stages:
+
+* Verifies the source cluster is PostgreSQL 12 or 14, and refuses to continue if it finds directories left over from a previous attempt.
+* Creates the new cluster with the same encoding, locale, and data checksum setting as the source.
+* Runs `pg_upgrade --link --jobs=4`.
+* Starts a temporary PostgreSQL 18 server and rebuilds the collation-dependent indexes.
+* Runs `ALTER EXTENSION ... UPDATE` for every extension that has a newer version, including `pg_partman` and `citext`.
+* Swaps the new data directory into place and keeps the old one at `/bitnami/postgresql/data-<old version>.preupgrade`.
+
+Follow these steps.
+
+. Take a backup of your PostgreSQL data. Snapshot the PostgreSQL PVC or provision a clone. The script does not back up your data.
+
+. Scale the application layer to zero. The script verifies that all `layer=application` workloads are stopped before it proceeds. Replace `<namespace>` with the namespace where CircleCI Server is installed.
++
+[source,console]
+----
+$ kubectl -n <namespace> scale deploy -l layer=application --replicas=0
+$ kubectl -n <namespace> scale sts -l layer=application --replicas=0
+----
+
+. Run the upgrade script against your namespace.
++
+[source,console]
+----
+$ ./upgrade-postgres-to-18.sh -n <namespace>
+----
++
+The script suspends the application-layer CronJobs that are not already suspended, and prints the commands to resume them when it finishes. The following table lists the most commonly used flags. Run the script with `--help` for the full list.
++
+[.table-scroll]
+--
+[cols=2*, options="header"]
+|===
+| Flag
+| Description
+
+| `-n, --namespace NS`
+| Required. Namespace where the PostgreSQL StatefulSet runs.
+
+| `-t, --pg18-tag TAG`
+| The `server-postgres` PostgreSQL 18 image tag to upgrade to. Defaults to the tag pinned in the script.
+
+| `--reindex-mode MODE`
+| `text` (default) rebuilds only indexes that depend on a non-C collation. `full` rebuilds every index, which takes longer and is the most thorough.
+
+| `--job-timeout DURATION`
+| How long the script waits for the Job to complete. The default is `120m`.
+
+| `--dockerhub`
+| Pull images from Docker Hub instead of the CircleCI Azure Container Registry (ACR).
+
+| `--dry-run`
+| Print the rendered Job manifest and exit without applying it.
+
+| `-y, --yes`
+| Skip the confirmation prompt.
+
+| `--skip-version-check`
+| Continue when the script cannot determine the Server version from the release labels. The script still refuses to run on a detected version earlier than 4.9.
+|===
+--
+
+. When the script completes successfully, it prints a `postgresql` image block. Add it to your `values.yaml` file, and use the exact values the script prints.
++
+[source,yaml]
+----
+postgresql:
+  image:
+    registry: cciserver.azurecr.io
+    repository: server-postgres
+    tag: <tag-printed-by-the-script>
+----
+
+. Run `helm upgrade` to bring PostgreSQL back up on the new image and restore your application-layer replicas.
++
+[source,shell]
+----
+helm upgrade circleci-server oci://cciserver.azurecr.io/circleci-server -n <namespace> --version {serverversion49} -f <path-to-values.yaml> --username $USERNAME --password $PASSWORD
+----
+
+[#validate]
+== Validate the upgrade
+
+. Confirm the running version.
++
+[source,console]
+----
+$ kubectl -n <namespace> exec -it postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -c 'SELECT version();'
+----
+
+. Check the integrity of the `btree` indexes with the `amcheck` extension. Run the following in each database, for example `conductor_production` and `insights`. To list your databases, run `\l` in `psql`. The query raises an error that names the first inconsistent index it finds.
++
+[source,console]
+----
+$ kubectl -n <namespace> exec -it postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -d <database>
+----
++
+[source,sql]
+----
+CREATE EXTENSION IF NOT EXISTS amcheck;
+
+SELECT bt_index_check(c.oid, true)
+FROM pg_index i
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_am am ON am.oid = c.relam
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE am.amname = 'btree'
+  AND c.relkind = 'i'  -- skip partitioned (parent) indexes
+  AND i.indisvalid
+  AND n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast');
+----
+
+. Trigger a workflow and confirm your projects and user data are accessible.
+
+[#post-upgrade-statistics]
+== Rebuild statistics
+
+PostgreSQL 18 carries most optimizer statistics across `pg_upgrade`. Fill in any missing statistics, then refresh all of them.
+
+[source,console]
+----
+$ kubectl -n <namespace> exec -it postgresql-0 -- \
+  env PGPASSWORD="$PGP" vacuumdb -U postgres --all --analyze-in-stages --missing-stats-only
+$ kubectl -n <namespace> exec -it postgresql-0 -- \
+  env PGPASSWORD="$PGP" vacuumdb -U postgres --all --analyze-only
+----
+
+[#resume-cronjobs]
+== Resume suspended CronJobs
+
+The script suspends the application-layer CronJobs that the script finds active when it starts, for example the insights-service CronJobs and `partman-maintenance` where it exists. `helm upgrade` does not reliably clear the `suspend` setting, so resume each CronJob yourself. The script prints one command per suspended CronJob. Replace `<cronjob-name>` with each name.
+
+[source,console]
+----
+$ kubectl -n <namespace> patch cronjob <cronjob-name> -p '{"spec":{"suspend":false}}'
+----
+
+To see which CronJobs are still suspended, run the following command.
+
+[source,console]
+----
+$ kubectl -n <namespace> get cronjob -l layer=application
+----
+
+[#recovery]
+== Recovery
+
+If the upgrade Job fails, your data stays in `/bitnami/postgresql/data-<old version>` on the PVC, where `<old version>` is `12` or `14`. Review the Job logs before you take any action. The script leaves the CronJobs suspended, so resume them after PostgreSQL is healthy again.
+
+To recover, choose one of the following options.
+
+* *Restore the snapshot.* Restore your PVC snapshot to a new PVC, and point the PostgreSQL StatefulSet at it. This is the safest option, and the only option after `pg_upgrade` has started the new cluster.
+* *Reset the PVC and run the script again.* The Job refuses to run while `data-<old version>`, `data-18`, `data-<old version>.preupgrade`, or `upgrade-logs-18` exist on the PVC. Run a one-shot pod that moves `data-<old version>` back to `data`, removes `data-18` and `upgrade-logs-18`, and restores ownership to UID `1001`. See the "Re-running after a failed Job" section of the script's `README.md` for the manifest.
+
+[#cleanup]
+== Clean up
+
+After 24 hours or more of healthy operation, remove the old data directory, and delete the backup PVC if you no longer need it. If you upgraded from PostgreSQL 12 to 14 earlier, also remove the leftover `data-12.preupgrade` directory.
+
+[source,console]
+----
+$ kubectl -n <namespace> exec -it postgresql-0 -- rm -rf /bitnami/postgresql/data-<old version>.preupgrade
+$ kubectl -n <namespace> exec -it postgresql-0 -- rm -rf /bitnami/postgresql/data-12.preupgrade
+----
+
+[#troubleshooting]
+== Troubleshooting
+
+* *Locale or encoding mismatch.* `pg_upgrade` aborts during its consistency checks if the source and target settings differ. The script discovers the source values. If discovery fails, supply them with the `--initdb-encoding`, `--initdb-lc-collate`, and `--initdb-lc-ctype` flags.
+* *Missing extension or `could not load library` errors.* Every extension in your databases must exist in the PostgreSQL 18 image. Check the extensions in every database, as described in <<prerequisites>>.
+* *Data checksum mismatch.* This error is not expected. The script reads the source cluster's checksum setting and creates the new cluster to match.
+* *Leftover directories.* The Job stops with `leftover <directory> from a prior run found` if a previous attempt left `data-<old version>`, `data-18`, `data-<old version>.preupgrade`, or `upgrade-logs-18` on the PVC. Follow <<recovery>>. A warning about `data-12.preupgrade` is informational. Remove that directory during <<cleanup>>.
+* *Server version check failed.* The script reads the `helm.sh/chart` label to determine your Server version. If the label is missing and you are certain you run Server 4.9, run the script again with `--skip-version-check`.
+* *PostgreSQL does not restart during auto-discovery.* If the script cannot read the source version and locale, fix PostgreSQL first and run the script again.
+
+For the full list of flags and the recovery pod manifest, see the link:https://github.com/CircleCI-Public/server-scripts/tree/main/upgrade-postgres-to-18[script `README.md`].
