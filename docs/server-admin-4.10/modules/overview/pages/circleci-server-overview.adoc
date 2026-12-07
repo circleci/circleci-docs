@@ -161,7 +161,7 @@ CircleCI Server 4.10 consists of the following services. Find their descriptions
 
 | `otel-collector`
 | Metrics
-| OpenTelemetry Collector. Services send statsd metrics and OTLP traces to this Collector. By default metrics are only written to the Collector logs. Configure an exporter under `opentelemetry-collector.config` to send metrics to Datadog, Prometheus, CloudWatch, or another backend. Telegraf was removed in Server 4.10.0.
+| OpenTelemetry Collector. Services send statsd metrics and OTLP traces to this Collector. By default metrics are only written to the Collector logs. Configure an exporter under `opentelemetry-collector.config` to send metrics to Datadog, Prometheus, CloudWatch, or another backend.
 |
 |
 
