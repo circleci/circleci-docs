@@ -55,10 +55,10 @@ Use either the `store-test-results` option or a `store_test_results` step for th
 [#store-test-results-step]
 === Upload with the `store_test_results` step
 
-If you do not use Smarter Testing, or you want to keep an existing `store_test_results` step, add the step to your job in `.circleci/config.yml`.
+If you do not use Smarter Testing, or you want to keep an existing `store_test_results` step, add the step to your job in your CircleCI configuration file, commonly stored as `.circleci/config.yml`.
 endif::server[]
 ifdef::server[]
-Add a `store_test_results` step to your job in `.circleci/config.yml`.
+Add a `store_test_results` step to your job in your CircleCI configuration file, commonly stored as `.circleci/config.yml`.
 endif::server[]
 Place it after the step that runs your tests:
 
