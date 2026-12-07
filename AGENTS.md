@@ -25,6 +25,7 @@ Skills are task instructions in `skills/<name>/SKILL.md`. Before you start docs 
 | When you | Read first |
 |---|---|
 | Write or edit any `.adoc` page, or touch shared content such as partials, examples, or repeated steps | `skills/partials/SKILL.md` |
+| Write or restructure a how-to page | `skills/write-how-to/SKILL.md` |
 | Run Vale or fix Vale errors | `skills/vale-linter/SKILL.md` |
 
 Ignore the skills in `skills/team/`. They are for the docs team's internal workflows (reviews, reports, and the docs bot).
