@@ -25,6 +25,7 @@ Skills are task instructions in `skills/<name>/SKILL.md`. Before you start docs 
 | When you | Read first |
 |---|---|
 | Write or edit any `.adoc` page, or touch shared content such as partials, examples, or repeated steps | `skills/partials/SKILL.md` |
+| Write or restructure a how-to page | `skills/write-how-to/SKILL.md` |
 | Run Vale or fix Vale errors | `skills/vale-linter/SKILL.md` |
 
 Ignore the skills in `skills/team/`. They are for the docs team's internal workflows (reviews, reports, and the docs bot).
@@ -323,6 +324,7 @@ some code
 - **Capitalize first word** of each list item
 - **Use periods** if item is a full sentence or completes the intro stem
 - **Split literal-heavy paragraphs into lists**: a paragraph with three or more inline code spans or literal values is hard to read. Use a bulleted or description list where it fits, for example one item per format or variant
+- **Use a bulleted list for an inline series that is hard to read**: when a sentence lists three or more items that are links, long names, or items with their own detail, use a bulleted list instead. For example, a sentence that points to one xref per integration reads better as an intro line followed by one bullet per xref
 
 ### Tables
 - Wrap tables in scrollable container:
@@ -485,7 +487,7 @@ Vale (rules in `styles/`) catches most wording and punctuation problems. Watch f
 5. Underscore heading IDs (`<<_install_circleci_agent_skills>>`) instead of the site kebab-case ID (`<<install-circleci-agent-skills>>`)
 6. Semicolons, en dashes, or dashes that separate an item from its description
 7. Documenting planned or future behavior, such as "will be supported from v5.0"
-8. Paragraphs dense with inline code or literal values that should be a bulleted list
+8. Paragraphs dense with inline code, literal values, or xrefs that should be a bulleted list
 9. A date at the end of a sentence about a change, so it reads as when the action happens
 10. A numbered list for alternatives the reader chooses between
 11. `TODO` notes, or descriptions of history such as "previously" or "now supports", left in a page or schema

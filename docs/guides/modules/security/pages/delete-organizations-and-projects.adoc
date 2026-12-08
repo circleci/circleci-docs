@@ -41,6 +41,11 @@ If you only want to stop builds for a project and keep the complete build histor
 | [.circle-green]#Yes#
 | The organization will remain visible for several hours before disappearing.
 
+| Forgejo
+| [.circle-green]#Yes#
+| [.circle-green]#Yes#
+| The organization will remain visible for several hours before disappearing.
+
 |===
 --
 

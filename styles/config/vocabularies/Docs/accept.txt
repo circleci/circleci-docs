@@ -102,6 +102,7 @@ CLI
 Claude Code
 CMake
 CocoaPods
+Codeberg
 Codeception
 Codecov
 CodeDeploy

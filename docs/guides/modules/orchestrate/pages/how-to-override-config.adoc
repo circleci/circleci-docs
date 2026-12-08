@@ -1,6 +1,6 @@
 = How to override config using an orb
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, cursor-origin
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Learn how to use the override-with key in CircleCI to standardize pipelines across your organization while maintaining team flexibility.
@@ -33,7 +33,7 @@ Before following this how-to guide, ensure you have met the following prerequisi
 * A CircleCI account, xref:getting-started:first-steps.adoc#[Sign Up and Try CircleCI].
 * Familiarity with CircleCI configuration files. See the xref:getting-started:introduction-to-yaml-configurations.adoc[Introduction to YAML Configurations] guide for more information.
 * Familiarity with the concepts of URL and registry orbs, and the URL orb allow-list. See the xref:orbs:use:orb-intro.adoc[Orbs Intro] and the xref:orbs:use:managing-url-orbs-allow-lists.adoc[Managing URL Orb Allow-Lists] guide for more information.
-* A GitHub App integration or a Cursor Origin integration. These integrations are optional but recommended. Only GitHub App and Cursor Origin pipelines can store the configuration file outside the project repository. That is what makes centralized config worthwhile. Cursor Origin is in beta. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for more information.
+* A GitHub App, Cursor Origin, or Forgejo integration. These integrations are optional but recommended. Only GitHub App, Cursor Origin, and Forgejo pipelines can store the configuration file outside the project repository. That is what makes centralized config worthwhile. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for more information.
 
 == Simple config override example
 
@@ -119,6 +119,11 @@ Cursor Origin::
 +
 --
 `https://raw.cursorusercontent.com/my-org/my-repo/main/path/to/file/orb.yml`
+--
+Forgejo::
++
+--
+`https://<your-forgejo-hostname>/my-org/my-repo/raw/branch/main/path/to/file/orb.yml`
 --
 ====
 
@@ -241,7 +246,7 @@ workflows:
             - security-scan
 ----
 
-The default `config-override-url` in this example is a GitHub raw URL. For Cursor Origin, use `https://raw.cursorusercontent.com/my-org/my-repo/main/.circleci/team-config.yml` instead.
+The default `config-override-url` in this example is a GitHub raw URL. For Cursor Origin, use `https://raw.cursorusercontent.com/my-org/my-repo/main/.circleci/team-config.yml` instead. For Forgejo, use `https://<your-forgejo-hostname>/my-org/my-repo/raw/branch/main/.circleci/team-config.yml` instead.
 
 === 2. Set up team-specific override configuration
 
@@ -307,6 +312,16 @@ https://raw.cursorusercontent.com/
 
 This prefix allows importing configurations from any repository in your Origin codebase.
 --
+Forgejo::
++
+--
+[source,text]
+----
+https://<your-forgejo-hostname>/
+----
+
+This prefix allows importing configurations from any repository on your Forgejo instance.
+--
 ====
 
 === 4. Set up pipeline definitions
@@ -370,15 +385,23 @@ Cursor Origin::
 https://raw.cursorusercontent.com/<< pipeline.git.repo_owner >>/<< pipeline.git.repo_name >>/main/path/to/file/orb.yml
 ----
 --
+Forgejo::
++
+--
+[source,yaml]
+----
+https://<your-forgejo-hostname>/<< pipeline.git.repo_owner >>/<< pipeline.git.repo_name >>/raw/branch/main/path/to/file/orb.yml
+----
+--
 ====
 +
-These pipeline values compile to the team's repository that triggered the change, and fetch that team's override. This assumes all team repositories are in the same GitHub organization or Cursor Origin codebase.
+These pipeline values compile to the team's repository that triggered the change, and fetch that team's override. This assumes all team repositories are in the same GitHub organization, Cursor Origin codebase, or Forgejo instance.
 
 === Centralized config changes not applying
 If changes to your centralized configuration are not taking effect, check the following:
 
 * Check if you are using the correct branch reference in your pipeline definition.
-* Verify that your project uses a GitHub App or Cursor Origin pipeline.
+* Verify that your project uses a GitHub App, Cursor Origin, or Forgejo pipeline.
 * Check for syntax errors in your configuration using the CircleCI CLI validator.
 
 [#conclusion]

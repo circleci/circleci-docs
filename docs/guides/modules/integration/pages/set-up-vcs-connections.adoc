@@ -137,9 +137,19 @@ Forgejo::
 --
 NOTE: The Forgejo integration is in beta.
 
-*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL.
+*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL. Codeberg is supported as a Forgejo instance. To connect Codeberg, use `\https://codeberg.org` as the instance URL.
 
-*Configure*: From menu:Org[VCS Connections], select the **Forgejo** card under "Available Providers". Enter your Forgejo instance URL and owner, and create a CircleCI bot user in Forgejo. Then create the connection and checkout integrations for the bot user, and select btn:[Connect Forgejo]. Last, add the CircleCI webhook in Forgejo. You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
+*Configure*: Set up a Forgejo connection from menu:Org[VCS Connections] as follows. Keep the CircleCI tab open, and do the Forgejo steps in a new tab.
+
+. Select the **Forgejo** card under "Available Providers".
+. Enter your Forgejo instance URL and owner. The instance URL is the base of the Forgejo server with no path. The owner is the user or org that your repos sit under. Select btn:[Continue].
+. Create a CircleCI bot user in Forgejo. CircleCI connects to your instance as this user, so CircleCI can only access the repos you give the bot access to. For repos in an organization, add the bot to a team that has access to the repos CircleCI builds. For a repo owned by a user, add the bot as a collaborator.
++
+If you are connecting a small personal project, you can use your own Forgejo account as the bot user and skip this step. CircleCI then has access to everything that account can reach, so use a dedicated bot user for anything beyond a personal project.
+. Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
+. When the connection is registered, CircleCI shows instructions to add a webhook in Forgejo. Follow these now.
+
+You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
 
 *View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections]. The connection is listed under "Connected" with the host name of your Forgejo instance. Expand it to see the instance URL, connection audience, checkout audience, request headers, and webhook secret. From here you can replace the audiences and request headers, and rotate the webhook secret.
 
