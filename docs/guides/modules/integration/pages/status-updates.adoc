@@ -188,6 +188,14 @@ Your project continues to receive commit status updates after you turn on GitHub
 
 To show workflow status only, see <<disable-commit-status-updates,Disable Commit Status Updates>>.
 
+[#github-oauth-saml-sso]
+=== GitHub OAuth SAML SSO
+
+If you use SAML SSO with a `github` type organization, be aware that it can affect settings that control how CircleCI reports build status back to GitHub. Enabling SAML protection on a GitHub org can cause changes to CircleCI's settings related to GitHub Checks and GitHub status updates. Ensure these settings are configured for their desired state after enabling SAML for your organization. You can find these settings at:
+
+* GitHub Checks: in the CircleCI web app, select menu:Org[VCS Connections > Manage GitHub Checks]
+* GitHub status updates: in the CircleCI web app, select menu:Project Settings[Advanced > GitHub Status Updates]
+
 === Disable GitHub Checks for a project
 
 . In the CircleCI web app, select **Org** in the sidebar.

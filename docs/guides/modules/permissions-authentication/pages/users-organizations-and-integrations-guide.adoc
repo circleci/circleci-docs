@@ -303,17 +303,6 @@ ifdef::server[]
 include::ROOT:partial$github-oauth/oauth-permissions.adoc[]
 endif::server[]
 
-ifndef::server[]
-=== GitHub OAuth SAML SSO
-
-If you use SAML SSO with a `github` type organization, be aware that it can affect settings that control how CircleCI reports build status back to GitHub. Enabling SAML protection on a GitHub org can cause changes to CircleCI’s settings related to GitHub Checks and GitHub status updates. Ensure these settings are configured for their desired state after enabling SAML for your organization. You can find these settings at:
-
-* GitHub Checks, from the GitHub website, select menu:Org[VCS > GitHub Checks]
-* GitHub status updates, from the CircleCI web app menu:Project Settings[Advanced > GitHub Status Updates]
-
-For more information on GitHub Checks and GitHub status updates, see the xref:integration:status-updates.adoc#github-checks-and-status-updates[Status Updates Overview].
-endif::server[]
-
 
 ifndef::server[]
 == Rename an organization or project
