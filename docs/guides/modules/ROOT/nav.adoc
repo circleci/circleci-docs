@@ -55,6 +55,7 @@
 *** xref:orchestrate:gitlab-trigger-options.adoc[GitLab trigger options]
 *** xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin trigger event options]
 *** xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo trigger event options]
+*** xref:orchestrate:custom-trigger-rules.adoc[Custom trigger rules]
 *** xref:orchestrate:custom-webhooks.adoc[Custom webhooks]
 *** xref:orchestrate:set-up-cross-repo-triggers-for-library-consumers.adoc[Set up cross-repo triggers for library consumers]
 ** Schedule triggers
