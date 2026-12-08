@@ -14,10 +14,31 @@ For background on why checkout credentials cannot push, see xref:integration:add
 == Prerequisites
 
 * A project in CircleCI with a pipeline that has run successfully.
-* Permission to add a deploy key to the repository on your VCS provider.
+* Permission to add a deploy key to the repository on your VCS provider, unless you use a user key.
 * Permission to change the project settings in CircleCI.
 * `ssh-keygen` on your local machine.
 * For the CLI and API steps, a xref:toolkit:managing-api-tokens.adoc[Personal API Token] set as `CIRCLE_TOKEN`. For the CLI steps, the CircleCI CLI installed and authenticated.
+
+== Choose a key type
+
+The key type depends on your project type. Select the option that matches your project.
+
+* **GitHub OAuth and Bitbucket projects:** use a user key or an additional SSH key. A user key is quicker to set up. You add it in CircleCI only, and the job needs no key configuration. A user key has the access of the GitHub or Bitbucket account that adds it, so it reaches every repository that account can reach. Use a dedicated machine user account. An additional SSH key reaches one repository on GitHub, so it limits the damage if the key leaks.
+* **All other projects:** use an additional SSH key. These projects have no user key. They include GitHub App, GitLab, Forgejo, and Cursor Origin projects.
+
+To use a user key, follow these steps, then go to <<write-the-release-job,step 4>>.
+
+include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
+
+[start=4]
+. In the sidebar, select **SSH Keys**.
+. In the **Checkout SSH Keys** section, go to **User Key**.
+. On GitHub, select **Authorize with GitHub** if CircleCI asks for it. Select **Add User Key**, then select **Confirm User**.
+. On Bitbucket, select **Add User Key**. Bitbucket needs an extra manual step to add the key, which the **See the Bitbucket integration docs** link next to the button describes.
+
+The key appears with a **PREFERRED** label. CircleCI uses it for checkout, and your job can push with it. The read-only **Deploy Key** stays in place as a fallback.
+
+To use an additional SSH key, follow steps 1 to 3.
 
 == 1. Create a key pair for pushing
 
@@ -120,7 +141,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 [start=4]
 . In the sidebar, select **SSH Keys**.
-. Go to the **Additional SSH Keys** section. In a GitHub OAuth or Bitbucket project, this section is below **Checkout SSH Keys**, which has **Deploy Key** and **User Key** sections. Leave those two sections as they are.
+. Go to the **Additional SSH Keys** section. In a GitHub OAuth or Bitbucket project, it is below **Checkout SSH Keys**. Leave **Checkout SSH Keys** as it is.
 . In the **Additional SSH Keys** section, select **Add SSH Key**.
 . In the **Hostname** field, enter the hostname from step 2.
 . In the **Private Key** field, paste the contents of `~/.ssh/circleci-release`.
@@ -129,19 +150,75 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 You can add an additional SSH key in the web app only.
 
-In a GitHub OAuth or Bitbucket project, **User Key** is another way to get write access. It inherits the access of a GitHub or Bitbucket account and reaches every repository that account can reach. This guide uses an additional SSH key instead, because a GitHub deploy key reaches one repository only. To use a user key, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Create a User Key].
-
+[#write-the-release-job]
 == 4. Write the release job
 
-Add a job that loads the key, creates the release branch and tag, records the IDs in the commit and tag messages, and pushes both. A pipeline parameter starts the job on demand, so ordinary pushes do not cut a release.
+Add a job that creates the release branch and tag, records the IDs in the commit and tag messages, and pushes both. With an additional SSH key, the job also loads the key first. A pipeline parameter starts the job on demand, so ordinary pushes do not cut a release.
 
+Select the tab for the key type you chose.
+
+[tabs]
+====
+User key::
++
+--
+A user key needs no key configuration. The checkout remote is already SSH, and CircleCI loads the key for you.
+
+.Release job that pushes a branch and a tag with a user key
+[source,yaml]
+----
+version: 2.1
+
+parameters:
+  run-release:
+    type: boolean
+    default: false
+  release-version:
+    type: string
+    default: ""
+
+jobs:
+  cut-release:
+    docker:
+      - image: cimg/base:2026.10
+    steps:
+      - checkout
+      - run:
+          name: Cut and push the release
+          command: |
+            VERSION="<< pipeline.parameters.release-version >>"
+            git config user.name "CircleCI"
+            git config user.email "circleci@example.com"
+            git checkout -b "release/${VERSION}"
+            # [skip ci] stops the pushed branch from triggering a pipeline run
+            git commit --allow-empty \
+              -m "Cut release ${VERSION} [skip ci]" \
+              -m "Pipeline ID: ${CIRCLE_PIPELINE_ID}" \
+              -m "Workflow ID: ${CIRCLE_WORKFLOW_ID}" \
+              -m "Job ID: ${CIRCLE_WORKFLOW_JOB_ID}"
+            git tag -a "v${VERSION}" -m "Release ${VERSION}" \
+              -m "Pipeline ID: ${CIRCLE_PIPELINE_ID}" \
+              -m "Workflow ID: ${CIRCLE_WORKFLOW_ID}" \
+              -m "Job ID: ${CIRCLE_WORKFLOW_JOB_ID}"
+            git push origin "release/${VERSION}" "v${VERSION}"
+
+workflows:
+  release:
+    when: << pipeline.parameters.run-release >> # runs only when you set the parameter
+    jobs:
+      - cut-release
+----
+--
+Additional SSH key::
++
+--
 Replace the following values in the example:
 
 * `<fingerprint>`: the fingerprint you copied in step 3.
 * `<hostname>`: the hostname from step 2.
 * `<remote-url>`: the remote URL from step 2, with your values filled in.
 
-.Release job that pushes a branch and a tag
+.Release job that pushes a branch and a tag with an additional SSH key
 [source,yaml]
 ----
 version: 2.1
@@ -194,6 +271,8 @@ workflows:
     jobs:
       - cut-release
 ----
+--
+====
 
 Commit this configuration to the branch you trigger from, for example `main`.
 
