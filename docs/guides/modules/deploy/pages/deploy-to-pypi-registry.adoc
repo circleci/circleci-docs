@@ -68,7 +68,7 @@ The reference to the change that triggered the pipeline. Its value is a string s
 [#set-up-the-trusted-publisher-on-pypi]
 == 2. Set up the trusted publisher on PyPI
 
-You can configure a trusted publisher for an existing project, or create a _pending publisher_ for a project name that has not been published yet.
+You can configure a trusted publisher for an existing project, or create a _pending publisher_ for a project name that is not yet published.
 
 For an existing project:
 
