@@ -188,6 +188,7 @@
 *** xref:deploy:deploy-to-heroku.adoc[Deploy to Heroku]
 *** xref:deploy:deploy-ios-applications.adoc[Deploy iOS applications]
 *** xref:deploy:deploy-over-ssh.adoc[Deploy over SSH]
+*** xref:deploy:push-release-branches-and-tags-from-a-job.adoc[Push release branches and tags from a job]
 *** xref:deploy:publish-packages-to-packagecloud.adoc[Publish packages to Packagecloud]
 *** xref:deploy:deploy-to-npm-registry.adoc[Publish to npm using OIDC trusted publishing]
 *** xref:deploy:deploy-to-npm-registry-with-token.adoc[Publish to npm with an authentication token]
