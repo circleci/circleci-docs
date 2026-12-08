@@ -467,7 +467,7 @@ xUnit
 MSTest
 glibc
 cmd
-setup-(aws|browser-tools|docker|dotnet|github-cli|go|java|node|python|ruby)
+setup-(aws|browser-tools|cypress|docker|dotnet|github-cli|go|java|node|playwright|python|ruby|terraform)
 NuGet
 Chrome for Testing
 [Tt]emporality
