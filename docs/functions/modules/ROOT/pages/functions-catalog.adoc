@@ -23,6 +23,22 @@ CircleCI publishes the following functions. Use the full function name, followed
 | Install browsers and browser drivers.
 | link:https://github.com/circleci-functions/setup-browser-tools#readme[setup-browser-tools README]
 
+| `github.com/circleci-functions/setup-browserbase`
+| Run browser checks and Playwright tests on Browserbase.
+| link:https://github.com/circleci-functions/setup-browserbase#readme[setup-browserbase README]
+
+| `github.com/circleci-functions/setup-bun`
+| Install Bun and your project's packages.
+| link:https://github.com/circleci-functions/setup-bun#readme[setup-bun README]
+
+| `github.com/circleci-functions/setup-compose`
+| Start a Docker Compose project and wait for its services to be healthy.
+| link:https://github.com/circleci-functions/setup-compose#readme[setup-compose README]
+
+| `github.com/circleci-functions/setup-cypress`
+| Install and cache Cypress, and run a Cypress suite.
+| link:https://github.com/circleci-functions/setup-cypress#readme[setup-cypress README]
+
 | `github.com/circleci-functions/setup-docker`
 | Install the Docker CLI, Buildx, and Compose.
 | link:https://github.com/circleci-functions/setup-docker#readme[setup-docker README]
@@ -43,9 +59,21 @@ CircleCI publishes the following functions. Use the full function name, followed
 | Install a Java Development Kit.
 | link:https://github.com/circleci-functions/setup-java#readme[setup-java README]
 
+| `github.com/circleci-functions/setup-netlify`
+| Deploy to Netlify, and promote or roll back production.
+| link:https://github.com/circleci-functions/setup-netlify#readme[setup-netlify README]
+
 | `github.com/circleci-functions/setup-node`
 | Install Node.js and your project's packages.
 | link:https://github.com/circleci-functions/setup-node#readme[setup-node README]
+
+| `github.com/circleci-functions/setup-playwright`
+| Install and cache Playwright's browsers, and run a Playwright suite.
+| link:https://github.com/circleci-functions/setup-playwright#readme[setup-playwright README]
+
+| `github.com/circleci-functions/setup-postgres`
+| Start a PostgreSQL server for your job, with optional seed files.
+| link:https://github.com/circleci-functions/setup-postgres#readme[setup-postgres README]
 
 | `github.com/circleci-functions/setup-python`
 | Install Python and your project's packages.
@@ -54,6 +82,26 @@ CircleCI publishes the following functions. Use the full function name, followed
 | `github.com/circleci-functions/setup-ruby`
 | Install Ruby and your project's gems.
 | link:https://github.com/circleci-functions/setup-ruby#readme[setup-ruby README]
+
+| `github.com/circleci-functions/setup-rust`
+| Install a Rust toolchain with rustup.
+| link:https://github.com/circleci-functions/setup-rust#readme[setup-rust README]
+
+| `github.com/circleci-functions/setup-stagehand`
+| Install Chrome for Stagehand, and run Stagehand scripts or tests.
+| link:https://github.com/circleci-functions/setup-stagehand#readme[setup-stagehand README]
+
+| `github.com/circleci-functions/setup-terraform`
+| Install the Terraform CLI.
+| link:https://github.com/circleci-functions/setup-terraform#readme[setup-terraform README]
+
+| `github.com/circleci-functions/setup-trivy`
+| Install Trivy, or scan with it and fail the step on findings.
+| link:https://github.com/circleci-functions/setup-trivy#readme[setup-trivy README]
+
+| `github.com/circleci-functions/setup-vercel`
+| Deploy to Vercel, and promote or roll back production.
+| link:https://github.com/circleci-functions/setup-vercel#readme[setup-vercel README]
 |===
 --
 

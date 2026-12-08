@@ -72,6 +72,7 @@ Bitnami
 [Bb]lobless
 [Bb]lockchain
 Braintrust
+[Bb]rowserbase
 BrowserStack
 Buildah
 \bBuildKit\b
@@ -327,6 +328,7 @@ Rubies
 Ruby
 [Rr]unner
 [Rr]untimes?
+rustup
 S3
 SAML
 [Ss]andbox(ing|ed)
@@ -466,7 +468,7 @@ xUnit
 MSTest
 glibc
 cmd
-setup-(aws|browser-tools|docker|dotnet|github-cli|go|java|node|python|ruby)
+setup-(aws|browser-tools|cypress|docker|dotnet|github-cli|go|java|node|playwright|python|ruby|terraform)
 NuGet
 Chrome for Testing
 [Tt]emporality
