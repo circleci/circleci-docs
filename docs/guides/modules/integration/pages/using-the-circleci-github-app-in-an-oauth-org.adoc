@@ -133,35 +133,7 @@ GitHub App pipelines can be triggered via API and manually through the CircleCI 
 --
 
 === Summary of trigger availability by pipeline type
-The following table summarizes the trigger availability by pipeline type.
-
-[.table-scroll]
---
-[cols=6*, options="header"]
-|===
-|Pipeline type
-^|OAuth trigger
-^|Schedule trigger
-^|GitHub App trigger
-^|Custom Webhook
-^|API / Manual triggering
-
-|GitHub OAuth image:guides:ROOT:icons/github-oauth.svg[OAuth pipeline badge, role="no-border"]
-^|Zero or one
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
-
-|GitHub App image:guides:ROOT:icons/github-app.svg[GitHub App pipeline badge, role="no-border"]
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|Zero, one, many
-^|Zero, one, many
-^|[.circle-green]#*Yes*#
-|===
---
-
+For a summary of which triggers are available for each pipeline type, see the xref:orchestrate:triggers-overview.adoc#trigger-availability-by-pipeline-type[Triggers Overview] page.
 
 
 == Installing the CircleCI GitHub App alongside the GitHub OAuth app

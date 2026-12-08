@@ -334,99 +334,13 @@ ifndef::server[]
 If you have an organization of type `github` or `bitbucket` with a corresponding VCS integration, a pipeline definition is created automatically for each of your projects when the project is set up.
 
 If you have a `circleci` organization, you must create pipeline definitions manually. See the xref:orchestrate:pipelines.adoc[Pipelines] page for more information.
+
+The trigger options available to you depend on your pipeline type. See the xref:orchestrate:triggers-overview.adoc#trigger-availability-by-pipeline-type[Trigger Availability by Pipeline Type] section of the Triggers Overview page.
 endif::server[]
 ifdef::server[]
 On CircleCI Server, a pipeline is created automatically for each of your projects when the project is set up.
 endif::server[]
 
-ifndef::server[]
-== Triggers
-
-The trigger options available to you depend on your pipeline type. These options are described in the following table:
-
-[.table-scroll]
---
-[options="header",cols="10*"]
-|===
-|Pipeline type
-^|GitHub OAuth trigger
-^|Bitbucket Cloud OAuth trigger
-^|GitLab trigger
-^|Schedule trigger
-^|GitHub App trigger
-^|Cursor Origin trigger
-^|Forgejo trigger
-^|Custom Webhook
-^|API / Manual triggering
-
-|GitHub OAuth image:guides:ROOT:icons/github-oauth.svg[OAuth pipeline badge, role="no-border"]
-^|Zero or one
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
-
-|GitHub App image:guides:ROOT:icons/github-app.svg[GitHub App pipeline badge, role="no-border"]
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-green]#*Yes*#
-
-|Bitbucket Cloud
-^|[.circle-red]#*No*#
-^| One
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
-
-|GitLab
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
-
-|Cursor Origin
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-green]#*Yes*#
-
-|Forgejo
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|Zero, one, many
-^|[.circle-green]#*Yes*#
-|===
---
-endif::server[]
 
 == How CircleCI checks out your code
 
