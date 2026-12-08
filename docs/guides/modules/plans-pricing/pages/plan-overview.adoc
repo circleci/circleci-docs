@@ -42,6 +42,16 @@ The Free plan includes:
 
 For current network and storage allowances, refer to the link:https://circleci.com/pricing/[Pricing] page.
 
+[#free-plan-limits]
+=== Free plan limits
+
+The following limits are currently in place for the Free plan:
+
+* Each user can create up to three `circleci` organizations on the Free plan.
+* Each `circleci` organization under a Free plan can have up to 10 projects.
+
+If you need more organizations or projects, consider upgrading to a paid plan or link:https://support.circleci.com/hc/en-us/requests/new[contact our Support team].
+
 
 [#performance-plan]
 == Performance plan

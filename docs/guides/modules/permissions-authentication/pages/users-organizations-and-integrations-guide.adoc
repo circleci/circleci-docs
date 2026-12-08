@@ -224,15 +224,6 @@ On CircleCI Server, CircleCI checks out your code from GitHub.com or GitHub Ente
 endif::server[]
 
 ifndef::server[]
-== Limitations
-
-The following limits are currently in place for the Free Plan:
-
-- Each user can create up to three `circleci` organizations on the Free Plan.
-- Each `circleci` organization under a Free Plan can have up to 10 projects.
-
-If you need more organizations or projects, consider upgrading to a Paid Plan or link:https://support.circleci.com/hc/en-us/requests/new[contact our Support team]. See the xref:plans-pricing:plan-overview.adoc[Plan Overview] page for more information.
-
 == Quickstart
 
 The following links take you to the sections you need to get set up with CircleCI:
