@@ -1,0 +1,41 @@
+{{!-- Strip CircleCI API tokens from the URL before any other script reads it
+     (WBCT-1852). ?circle-token= is a supported way to pass a token on GET
+     requests, so visitors can land here with a live token in the URL, and
+     Segment, GTM tags, Kapa and every other script would record it. This must
+     stay the first script in <head>.
+     A query param is dropped when its key is circle-token (or circle_token),
+     or its decoded key or value holds a CircleCI token (CCIPAT_, CCIPRJ_,
+     40-hex), or its decoded value contains circle-token= (a redirect URL).
+     Everything else, including the path and the fragment, is left as it was.
+     Same script as circleci.com and circleci.com-blog
+     (morph/base/strip-url-tokens.html); keep the copies in step. --}}
+<script>
+(function () {
+  try {
+    var loc = window.location;
+    if (!loc.search || !window.history || !window.history.replaceState) return;
+    var TOKEN = /CCIP(AT|RJ)_|(^|[^0-9a-f])[0-9a-f]{40}([^0-9a-f]|$)/i;
+    var decode = function (s) {
+      for (var i = 0; i < 4; i++) {
+        var d;
+        try { d = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; }
+        if (d === s) return s;
+        s = d;
+      }
+      return s;
+    };
+    var params = loc.search.slice(1).split('&');
+    var kept = [];
+    for (var i = 0; i < params.length; i++) {
+      var eq = params[i].indexOf('=');
+      var key = decode(eq === -1 ? params[i] : params[i].slice(0, eq));
+      var val = eq === -1 ? '' : decode(params[i].slice(eq + 1));
+      if (/^circle[-_]token$/i.test(key) || TOKEN.test(key) || TOKEN.test(val) || /circle[-_]token=/i.test(val)) continue;
+      kept.push(params[i]);
+    }
+    if (kept.length === params.length) return;
+    window.history.replaceState(window.history.state, '',
+      loc.pathname + (kept.length ? '?' + kept.join('&') : '') + loc.hash);
+  } catch (e) {}
+})();
+</script>
