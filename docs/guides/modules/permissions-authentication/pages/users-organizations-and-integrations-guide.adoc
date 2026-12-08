@@ -153,8 +153,8 @@ For `bitbucket` organizations, projects are created automatically from your VCS 
 
 When you set up a project to build with CircleCI, the following settings are added to the repository using the permissions you gave CircleCI when you signed up:
 
-- A deploy key that is used to check out your project from GitHub.
-- A service hook (or "push hook") that is used to notify CircleCI when you push to GitHub.
+- A deploy key that is used to check out your project from Bitbucket Cloud.
+- A service hook (or "push hook") that is used to notify CircleCI when you push to Bitbucket Cloud.
 
 CircleCI builds push hooks by default. Builds are triggered for all push hooks for the repository and push is the most common case of triggering a build.
 --
@@ -217,7 +217,7 @@ Integrations are set up as follows:
 * GitHub App, GitLab self-managed, Cursor Origin, and Forgejo are managed from menu:Org[VCS Connections]. However, when creating a project (if using a `circleci` organization) or creating a new pipeline from menu:Project Settings[Project setup] you will also be walked through the installation process.
 * GitLab SaaS installation is set up when creating a new project (menu:Projects[Create project]) or a new pipeline (menu:Project Settings[Pipelines]).
 
-If you are using a self-hosted GitLab instance, some additional configuration is required as follows. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page for more information.
+If you are using a self-hosted GitLab instance, some additional configuration is required. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page for more information.
 endif::server[]
 ifdef::server[]
 On CircleCI Server, CircleCI checks out your code from GitHub.com or GitHub Enterprise through the GitHub OAuth app integration. Your Server administrator sets up the GitHub OAuth app when installing CircleCI Server, so no additional action is required.
