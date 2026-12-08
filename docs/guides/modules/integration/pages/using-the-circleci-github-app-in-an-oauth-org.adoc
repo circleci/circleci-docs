@@ -28,6 +28,8 @@ Compared to the GitHub OAuth app, the GitHub App offers increased control over t
 
 TIP: The majority of new CircleCI work triggering functionality will be made available through the GitHub App integration. We recommend installing the CircleCI GitHub App to ensure access to all new features.
 
+If you want to remove the GitHub OAuth app integration entirely, see xref:migrate-from-github-oauth-to-github-app.adoc[Migrate From the GitHub OAuth App to the GitHub App].
+
 [.table-scroll]
 --
 [cols=4*, options="header"]
