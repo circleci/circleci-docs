@@ -315,6 +315,7 @@ CircleCI Server 4.10 consists of the following services. Find their descriptions
 | Provides UI output in the job view
 |
 |
+
 | `web-ui-*`
 | Frontend
 | Micro Front End (MFE) services used to render the frontend web application GUI.
