@@ -580,90 +580,6 @@ include::ROOT:partial$github-oauth/known-hosts.adoc[]
 If you use GitHub Enterprise, use your GitHub Enterprise hostname in place of `github.com` in these commands.
 endif::server[]
 
-== Best practices for SSH keys
-
-ifndef::server[]
-NOTE: This section is relevant to projects in a `github` or `bitbucket` type organization.
-endif::server[]
-
-This section describes best practices for using SSH keys in your CircleCI pipelines.
-
-* Use Deploy Keys whenever possible.
-* When Deploy Keys cannot be used, <<#controlling-access-via-a-machine-user,Machine user keys>> must be used, and have their access restricted to the most limited set of repository and permissions necessary.
-* Never use non-machine user keys. It is best practice for keys to be associated with the build, not with a specific person.
-* You must rotate the Deploy or User key as part of revoking user access to that repository. See the xref:security:rotate-project-ssh-keys.adoc[Rotate Project SSH Keys] page for steps to rotate your keys.
-* Ensure no developer has access to a build in a repository with a User Key that requires more access than they have.
-
-[#create-a-user-key]
-== Create a user key
-
-ifndef::server[]
-NOTE: If your organization is a `github` or `bitbucket` type organization, you can create a user key for your project.
-endif::server[]
-
-Create a user key in CircleCI when:
-
-* You need write access to your GitHub or Bitbucket repositories during your CI/CD pipeline.
-* When you need to access multiple repositories that your user account has access to.
-
-Some example tasks where you might need a user key:
-
-* Pushing commits back to your repository. If your pipeline needs to commit and push changes back to GitHub, you need the write permissions that a user key provides. Common examples include updating a changelog, bumping version numbers, generating documentation, or creating automated pull requests.
-* Accessing multiple private repositories. When your build depends on multiple private repos (beyond just the one being built), a user key gives your pipeline access to all repos your GitHub user can access. A user key is useful for:
-** Pulling private dependencies from other repos your organization owns.
-** Checking out submodules from private repositories.
-** Running scripts that interact with multiple repos.
-
-As described above, CircleCI automatically provides a deploy key for the repository being built, but deploy keys have some limitations:
-
-* Read-only by default.
-* Limited to a single repository.
-* Can not be reused across multiple repositories.
-
-A user key bypasses these limitations.
-
-The trade-off with choosing a user key is that user keys grant broad access based on your GitHub account's permissions. User keys are a bigger security risk if compromised.
-
-We recommend creating a dedicated "machine user" GitHub/Bitbucket account with minimal necessary permissions. Then add that machine user's key to CircleCI, rather than using your personal GitHub/Bitbucket account's key.
-
-To create a user key, follow these steps:
-
-NOTE: To use the recommended machine-user approach, create a new GitHub/Bitbucket account with minimal necessary permissions. Then follow these steps while logged in as that machine user account.
-
-include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
-
-. In the sidebar menu, select *SSH Keys*.
-. Under the **User Key** section, select btn:[Add User Key].
-. You will see a warning to use a machine user. Select btn:[Confirm User].
-. You will now see your user key displayed on the page.
-
-[#user-key-security]
-=== User key security
-
-CircleCI will never make your SSH keys public.
-
-The private keys of the checkout key-pairs CircleCI generates never leave the CircleCI systems (only the public key is transmitted to GitHub) and are safely encrypted in storage. However, since the keys are installed into your build containers, any code that you run in CircleCI can read them. Likewise, developers that can SSH in will have direct access to this key.
-
-Remember that SSH keys must be shared only with trusted users. GitHub collaborators on projects employing user keys can access your repositories, therefore, only entrust a user key to someone with whom you would entrust your source code.
-
-[#user-key-access-related-error-messages]
-=== User key access-related error messages
-
-Here are common errors that indicate you need to add a user key.
-
-**Python**: During the `pip install` step:
-
-```
-ERROR: Repository not found.
-```
-
-**Ruby**: During the `bundle install` step:
-
-```
-Permission denied (publickey).
-```
-
-
 [#create-additional-ssh-keys]
 == Create additional SSH keys - All pipeline types
 
@@ -756,34 +672,8 @@ endif::server[]
 
 For a guide to additional SSH keys for CircleCI pipelines, see the xref:integration:add-ssh-key.adoc[Add SSH Keys] page.
 
-== Controlling access via a machine user
-
-For fine-grained access to multiple repositories, it is best practice to create a non-human user for your CircleCI projects. For example, a link:https://developer.github.com/v3/guides/managing-deploy-keys/#machine-users[machine user] is a GitHub user that you create for running automated tasks. By using the SSH key of a machine user, you allow anyone with repository access to build, test, and deploy the project. Creating a machine user also reduces the risk of losing credentials linked to a single user.
-
-To use the SSH key of a machine user, follow the steps below.
-
-NOTE: To perform these steps, the machine user must have admin access. When you have finished adding projects, you can revert the machine user to read-only access.
-
-. Create a machine user by following the link:https://developer.github.com/v3/guides/managing-deploy-keys/#machine-users[instructions on GitHub].
-
-. Log in to GitHub as the machine user.
-
 ifndef::server[]
-. Log in to the link:https://circleci.com/login[CircleCI web app]. When GitHub prompts you to authorize CircleCI, select **Authorize application**.
-endif::server[]
-ifdef::server[]
-. Log in to the CircleCI web app for your Server installation. When GitHub prompts you to authorize CircleCI, select **Authorize application**.
-endif::server[]
 
-. From the **Projects** page, follow all projects you want the machine user to have access to.
-
-. On the **Project Settings > SSH keys** page, under the **User Key** section, select **Authorize With GitHub**. This gives CircleCI permission to create and upload SSH keys to GitHub on behalf of the machine user.
-
-. After authorizing, navigate to the **SSH keys** page again, go to the **User Key** section, and select **Add User Key**, then **Confirm User**.
-
-Now, CircleCI will use the machine user's SSH key for any Git commands that run during your builds.
-
-ifndef::server[]
 [#Moving-from-github-oauth-app-to-github-app]
 == Moving from the GitHub OAuth app integration to the GitHub App integration
 

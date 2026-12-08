@@ -280,6 +280,7 @@
 
 * Integration
 ** xref:integration:add-ssh-key.adoc[Add SSH Keys]
+** xref:integration:add-a-user-key.adoc[Add a user key]
 ** VCS integration
 *** xref:integration:set-up-vcs-connections.adoc[Set up VCS connections]
 *** xref:integration:version-control-system-integration-overview.adoc[VCS, pipeline types, and feature support]
