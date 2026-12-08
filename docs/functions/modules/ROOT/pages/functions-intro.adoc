@@ -187,10 +187,10 @@ The xref:guides:toolkit:circleci-cli.adoc[CircleCI CLI] includes a `function` co
 |===
 --
 
-[#beta-limitations]
-== Beta limitations
+[#limitations]
+== Limitations
 
-The following apply during the beta:
+Functions have the following limitations:
 
 * Writing and publishing your own functions is not supported.
 * Running functions on self-hosted runners is not supported.
