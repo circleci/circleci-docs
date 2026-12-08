@@ -1,6 +1,6 @@
 = Custom trigger rules
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, cursor-origin
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-audience: developer
 :page-content-type: how-to, reference
 :page-description: Write custom trigger rules to control which repository events trigger a run, and create them with the API v3 Triggers endpoints.
@@ -12,11 +12,12 @@ This guide shows you how to get the repository details and choose the events to 
 
 * xref:orchestrate:github-trigger-event-options.adoc[GitHub Trigger Event Options]: The presets for GitHub.
 * xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options]: The presets for Cursor Origin.
+* xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options]: The presets for Forgejo.
 * link:https://circleci.com/docs/api/v3#tag/triggers[API v3 Triggers Reference]: The endpoints and their schemas.
 
 == Prerequisites
 
-* A GitHub App, GitHub Enterprise Server, or Cursor Origin pipeline set up.
+* A GitHub App, GitHub Enterprise Server, Cursor Origin, or Forgejo pipeline set up.
 * A pipeline definition ID. See the xref:toolkit:how-to-find-ids.adoc#find-a-pipeline-definition-id[How to Find IDs] guide.
 * A CircleCI personal API token in the `CIRCLE_TOKEN` environment variable. See xref:toolkit:managing-api-tokens.adoc[Managing API Tokens].
 * Familiarity with CircleCI expressions. See the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] for full details.
@@ -26,7 +27,7 @@ This guide shows you how to get the repository details and choose the events to 
 
 The trigger request needs the repository ID and full name from your provider. Use one of these methods to get both.
 
-The ID is the repository ID your provider assigns. On GitHub it is a number, for example `119536878`. On Cursor Origin it is a string that starts with `r_`. The full name has the format `<owner>/<repository>`.
+The ID is the repository ID your provider assigns. On GitHub it is a number, for example `119536878`. On Cursor Origin it is a string that starts with `r_`. On Forgejo it is a number, for example `2768114`. The full name has the format `<owner>/<repository>`.
 
 * CircleCI API: Send a `GET` request to `/api/v3/provider/repositories`. See the link:https://circleci.com/docs/api/v3#get-provider-repositories[API v3 Provider Repositories Reference]. Set `filter[org_id]` to your organization ID and `filter[provider]` to your provider, for example `github_app`. This method works for every provider. Each repository in the response has `repo_id` and `repo_full_name` attributes. See the xref:toolkit:how-to-find-ids.adoc[How to Find IDs] guide for your organization ID.
 +
@@ -80,11 +81,11 @@ Each VCS trigger holds one rule for each event type. Each rule has three propert
 
 | `push`
 | `push_ref`
-| GitHub, Cursor Origin
+| GitHub, Cursor Origin, Forgejo
 
 | `pull_request`
 | `pr_head_ref`, `pr_base_ref`
-| GitHub, Cursor Origin
+| GitHub, Cursor Origin, Forgejo
 
 | `issue_comment`
 | `pr_head_ref`, `pr_base_ref`
@@ -122,7 +123,7 @@ CircleCI never triggers a run for branch or tag deletions.
 
 Each example names the `event_type` it belongs to. Copy only the expression into the `rule` property, not the comment line.
 
-.Example rules for push events (GitHub and Cursor Origin)
+.Example rules for push events (GitHub, Cursor Origin, and Forgejo)
 [source,text]
 ----
 # Push: default branch only (event_type: push)
@@ -132,7 +133,7 @@ event.branch == event.repository.default_branch
 event.branch matches /release\/.*/
 ----
 
-The `event.action` values differ between providers, so pull request rules for GitHub and Cursor Origin are not interchangeable. For example, GitHub reports `opened` where Cursor Origin reports `created`.
+The `event.action` values differ between providers, so pull request rules are not interchangeable. For example, GitHub reports `opened` where Cursor Origin reports `created`, and GitHub reports `synchronize` where Forgejo reports `synchronized`.
 
 .Example rules for GitHub
 [source,text]
@@ -148,6 +149,19 @@ event.action == "opened" and event.pull_request.user.type != "Bot"
 
 # Comment: starts with a phrase (event_type: issue_comment)
 event.action == "created" and event.comment.body starts-with "/run-ci"
+----
+
+.Example rules for Forgejo
+[source,text]
+----
+# Pull request: opened and not a draft (event_type: pull_request)
+event.action == "opened" and event.pull_request.draft == false
+
+# Pull request: merged (event_type: pull_request, event_ref: pr_base_ref)
+event.action == "closed" and event.pull_request.merged == true
+
+# Pull request: new commits pushed (event_type: pull_request)
+event.action == "synchronized"
 ----
 
 .Example rules for Cursor Origin
@@ -172,7 +186,8 @@ Send a `POST` request to `/api/v3/triggers` with the rules in `event.filter.rule
 ** `github_app`
 ** `github_server`
 ** `origin`
-* Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for each of these providers.
+** `forgejo`
+* Set both `vcs.repo_id` and `vcs.repo_full_name`. The request requires both for `github_app`, `github_server`, and `origin`. For `forgejo`, set either one. CircleCI fills in the other.
 * In the JSON body, escape each `+"+` in a rule as `+\"+` and each `+\+` as `+\\+`. For example, write the rule `+event.branch matches /release\/.*/+` as `+"event.branch matches /release\\/.*/"+`. Without the second backslash, JSON removes the first one and CircleCI rejects the rule with a `400` error.
 * Replace the values in `< >` with your own.
 
@@ -287,7 +302,7 @@ a|
 * `event.repository.default_branch`
 * `event.sender.login`
 * `event.head_commit.message`
-| GitHub, Cursor Origin
+| GitHub, Cursor Origin, Forgejo
 
 | `pull_request`
 a|
@@ -298,20 +313,29 @@ a|
 * `event.pull_request.head.ref`
 * `event.pull_request.base.ref`
 * `event.pull_request.user.login`
-| GitHub, Cursor Origin
+| GitHub, Cursor Origin, Forgejo
 
 | `pull_request`
 a|
 * `event.pull_request.merged` (boolean)
+* `event.requested_reviewer.login`
+* `event.sender.login`
+| GitHub, Forgejo
+
+| `pull_request`
+a|
 * `event.pull_request.user.type`
 * `event.pull_request.stack.position` (number)
 * `event.pull_request.stack.size` (number)
 * `event.pull_request.stack.base.ref`
 * `event.label.name`
-* `event.requested_reviewer.login`
 * `event.requested_team.name`
-* `event.sender.login`
 | GitHub
+
+| `pull_request`
+a|
+* `event.changes.title.from`
+| Forgejo
 
 | `issue_comment`, `pull_request_review_comment`
 a|
@@ -338,6 +362,12 @@ The `event.action` values are:
 
 * GitHub: The `action` from the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[pull request webhook event]. Common values are `opened`, `synchronize`, `labeled`, `ready_for_review`, and `closed`.
 * Cursor Origin: `created`, `published`, `head_ref.pushed`, `base_ref.updated`, `merged`, `closed`, or `reopened`.
+* Forgejo: The values the Forgejo presets use.
+** `opened`
+** `reopened`
+** `synchronized`
+** `edited`
+** `closed`
 
 == Next steps
 
