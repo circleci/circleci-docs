@@ -50,9 +50,14 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 +
 .The Add Webhook form
 image::guides:ROOT:webhooks/add-webhook.png[Screenshot showing the Add Webhook form in project settings]
-. If your receiving API or third party service is set up, select *Test Ping Event* to send a test event.
+. Select *Add Webhook* in the form to create the webhook.
+ifndef::server[]
++
+CircleCI sends a ping event to your URL when you create the webhook. If the endpoint does not respond, CircleCI does not create the webhook, so set up your receiving API or third party service first.
+. To send another test event, select the name of the webhook to open its details page, then select *Send test ping* at the top of the page. The result appears in the *Deliveries* tab, where the event type is *Ping*. See <<view-deliveries>>.
 +
 NOTE: The test ping event has an abbreviated payload for ease of testing. See full examples for xref:reference:ROOT:outbound-webhooks-reference.adoc#sample-webhook-payloads[Sample Webhook Payloads] section of the webhooks reference.
+endif::server[]
 
 [.table-scroll]
 --
@@ -64,11 +69,11 @@ NOTE: The test ping event has an abbreviated payload for ease of testing. See fu
 | Y
 | The name of your webhook
 
-| URL
+| Receiver URL
 | Y
 | The URL the webhook will make POST requests to
 
-| Certificate Validation
+| Verify TLS certificate
 | Y
 | Ensure the receiving host has a valid SSL certificate before sending an event. Only leave this unchecked for testing purposes.
 
@@ -76,7 +81,7 @@ NOTE: The test ping event has an abbreviated payload for ease of testing. See fu
 | N
 | Used by your API/platform to validate incoming data is from CircleCI
 
-| Select an event
+| Events
 | Y
 | You must select at least one event that will trigger a webhook
 |===
@@ -236,9 +241,8 @@ To view the deliveries of a webhook:
 
 include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . In the sidebar select **Webhooks**.
-. In the row of the webhook, select **View deliveries**.
-
-You can also select the name of the webhook to open its **Settings** tab, then select the **Deliveries** tab.
+. Select the name of the webhook to open its details page.
+. Select the **Deliveries** tab.
 
 .The Deliveries tab of a webhook
 image::guides:ROOT:webhooks/webhook-deliveries.png[Screenshot showing the Deliveries tab of a webhook in project settings, with a list of recent deliveries]
