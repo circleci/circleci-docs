@@ -67,12 +67,12 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
-^|Zero, one, many
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
 
 |Cursor Origin
 ^|[.circle-red]#*No*#
