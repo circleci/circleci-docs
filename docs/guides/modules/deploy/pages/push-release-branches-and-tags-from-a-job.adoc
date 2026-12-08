@@ -120,6 +120,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 [start=4]
 . In the sidebar, select **SSH Keys**.
+. Go to the **Additional SSH Keys** section. In a GitHub OAuth or Bitbucket project, this section is below **Checkout SSH Keys**, which has **Deploy Key** and **User Key** sections. Leave those two sections as they are.
 . In the **Additional SSH Keys** section, select **Add SSH Key**.
 . In the **Hostname** field, enter the hostname from step 2.
 . In the **Private Key** field, paste the contents of `~/.ssh/circleci-release`.
@@ -127,6 +128,8 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . Copy the fingerprint that CircleCI shows for the new key.
 
 You can add an additional SSH key in the web app only.
+
+In a GitHub OAuth or Bitbucket project, **User Key** is another way to get write access. It inherits the access of a GitHub or Bitbucket account and reaches every repository that account can reach. This guide uses an additional SSH key instead, because a GitHub deploy key reaches one repository only. To use a user key, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Create a User Key].
 
 == 4. Write the release job
 
