@@ -15,6 +15,11 @@ Functions are versioned, tested programs that set up the tools your jobs need. U
 
 CircleCI writes, tests, and publishes the functions in the xref:functions-catalog.adoc[Functions Catalog]. For how commands, flags, and versions work, refer to xref:functions-concepts.adoc[Functions Concepts].
 
+[#requirements]
+== Requirements
+
+Agent discovery and configuration need CircleCI CLI 1.8.0 or later. To update the CLI, use the package manager you installed it with, then run `circleci --version` to check the version.
+
 [#use-a-function]
 == Use a function
 
@@ -181,6 +186,14 @@ The xref:guides:toolkit:circleci-cli.adoc[CircleCI CLI] includes a `function` co
 | Move a declared function to its latest version, or to the version you pass with `--version`.
 |===
 --
+
+[#beta-limitations]
+== Beta limitations
+
+The following apply during the beta:
+
+* Writing and publishing your own functions is not supported.
+* Running functions on self-hosted runners is not supported.
 
 [#see-also]
 == See also
