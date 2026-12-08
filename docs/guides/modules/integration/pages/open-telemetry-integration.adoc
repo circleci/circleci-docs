@@ -132,16 +132,62 @@ compatibility with the OpenTelemetry semantic conventions.
 |pass:[https://app.circleci.com/pipeline/f74a9582-9dd4-4b89-8801-4357de39ca5f]
 |A URL that redirects to the pipeline page in the web UI.
 
+|`com.circleci.actor.provider.login` |jane-doe |The VCS login of the user who
+triggered the pipeline. Only present when known.
+
+|`com.circleci.git.commit.author.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git author. Only present when known.
+
+|`com.circleci.git.commit.author.email` |jane@example.com |The email address of
+the commit author. Only present when known.
+
+|`com.circleci.git.commit.author.login` |jane-doe |The VCS login of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.author.name` |Jane Doe |The name of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.committer.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git committer. Only present when known.
+
+|`com.circleci.git.commit.committer.email` |jane@example.com |The email address of
+the commit committer. Only present when known.
+
+|`com.circleci.git.commit.committer.login` |jane-doe |The VCS login of the commit
+committer. Only present when known.
+
+|`com.circleci.git.commit.committer.name` |Jane Doe |The name of the commit
+committer. Only present when known.
+
 |`com.circleci.org.id` |cb53b18d-7379-42ff-915f-29b6f3b86187 |The ID of
 the CircleCI organization in which this ran.
 
 |`com.circleci.pipeline.id` |f74a9582-9dd4-4b89-8801-4357de39ca5f |The
 CircleCI pipeline ID. The value is the same as `cicd.pipeline.run.id`.
 
+|`com.circleci.pipeline.config.setup.hash`
+|5d41402abc4b2a76b9719d911017c592 |A hash of the setup configuration. Only
+present when known.
+
+|`com.circleci.pipeline.config.source.hash`
+|7d793037a0760186574b0282f2f435e7 |A hash of the source configuration. Only
+present when known.
+
+|`com.circleci.pipeline.errors` |config: Unable to parse YAML |The errors that
+stopped the pipeline, one per line, each in the form `type: message`. Only
+present when the pipeline errored.
+
 |`com.circleci.pipeline.number` |42 |The CircleCI pipeline number.
 
 |`com.circleci.project.id` |96781ce1-9288-4d06-89e6-62fc620117db |The ID
 of the CircleCI project in which this ran.
+
+|`com.circleci.user.id` |3b0a6e2f-1c4d-4e8a-9f2b-7d5c6a1e8f90 |The ID of the
+CircleCI user who triggered the pipeline. Only present when known.
+
+|`error.type` |config |The type of the first pipeline error, or `errored` if
+the pipeline errored without recording an error. Only present when the
+pipeline errored.
 
 |`service.name` |CircleCI Pipelines |Always `CircleCI Pipelines`.
 
@@ -216,6 +262,30 @@ compatibility with the OpenTelemetry semantic conventions.
 |`cicd.pipeline.run.url.full`
 |pass:[https://app.circleci.com/workflow/ff87d6e9-6f8c-40d8-aa37-4be96218709f]
 |A URL that redirects to the workflow page in the web UI.
+
+|`com.circleci.git.commit.author.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git author. Only present when known.
+
+|`com.circleci.git.commit.author.email` |jane@example.com |The email address of
+the commit author. Only present when known.
+
+|`com.circleci.git.commit.author.login` |jane-doe |The VCS login of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.author.name` |Jane Doe |The name of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.committer.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git committer. Only present when known.
+
+|`com.circleci.git.commit.committer.email` |jane@example.com |The email address of
+the commit committer. Only present when known.
+
+|`com.circleci.git.commit.committer.login` |jane-doe |The VCS login of the commit
+committer. Only present when known.
+
+|`com.circleci.git.commit.committer.name` |Jane Doe |The name of the commit
+committer. Only present when known.
 
 |`com.circleci.org.id` |cb53b18d-7379-42ff-915f-29b6f3b86187 |The ID of
 the CircleCI organization in which this ran.
@@ -329,7 +399,7 @@ CircleCI job ID.
 
 |`cicd.pipeline.task.run.result` |success |The result of the job according
 to OpenTelemetry semantic conventions. Possible values are `success`,
-`failure`, and `cancellation`. The CircleCI job status is available in
+`failure`, `cancellation`, and `skip`. The CircleCI job status is available in
 `com.circleci.job.status`.
 
 |`cicd.pipeline.task.run.url.full`
@@ -338,6 +408,30 @@ to OpenTelemetry semantic conventions. Possible values are `success`,
 
 |`cicd.pipeline.task.type` |build |The CircleCI job type, for example `build`,
 `approval`, etc.
+
+|`com.circleci.git.commit.author.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git author. Only present when known.
+
+|`com.circleci.git.commit.author.email` |jane@example.com |The email address of
+the commit author. Only present when known.
+
+|`com.circleci.git.commit.author.login` |jane-doe |The VCS login of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.author.name` |Jane Doe |The name of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.committer.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git committer. Only present when known.
+
+|`com.circleci.git.commit.committer.email` |jane@example.com |The email address of
+the commit committer. Only present when known.
+
+|`com.circleci.git.commit.committer.login` |jane-doe |The VCS login of the commit
+committer. Only present when known.
+
+|`com.circleci.git.commit.committer.name` |Jane Doe |The name of the commit
+committer. Only present when known.
 
 |`com.circleci.job.id` |cbf6a4ea-a078-4d72-8641-cb5ec149fc35 |The CircleCI
 job ID.
@@ -359,6 +453,24 @@ CircleCI pipeline ID.
 
 |`com.circleci.project.id` |96781ce1-9288-4d06-89e6-62fc620117db |The ID
 of the CircleCI project in which this ran.
+
+|`com.circleci.resource.class` |medium |The resource class used.
+
+|`com.circleci.resource.cpu` |2 |The number of vCPUs allocated. Not present
+for self-hosted runner jobs with usage data, as their parallel tasks can have
+different limits. Refer to the task spans instead.
+
+|`com.circleci.resource.executor` |`docker` |The executor type.
+
+|`com.circleci.resource.image` |`cimg/base:2024.01` |The Docker image used,
+if applicable.
+
+|`com.circleci.resource.name` |Medium |The human-readable name of the
+resource class.
+
+|`com.circleci.resource.ram` |4096 |The amount of RAM allocated in MB. Not
+present for self-hosted runner jobs with usage data, as their parallel tasks
+can have different limits. Refer to the task spans instead.
 
 |`com.circleci.workflow.id` |ff87d6e9-6f8c-40d8-aa37-4be96218709f |The
 CircleCI workflow ID.
@@ -475,6 +587,30 @@ always `build` as no other job types create tasks.
 |`cicd.worker.name` |`linux-runner-1` |The name of the self-hosted runner that
 claimed the task. Only present for self-hosted runner tasks.
 
+|`com.circleci.git.commit.author.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git author. Only present when known.
+
+|`com.circleci.git.commit.author.email` |jane@example.com |The email address of
+the commit author. Only present when known.
+
+|`com.circleci.git.commit.author.login` |jane-doe |The VCS login of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.author.name` |Jane Doe |The name of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.committer.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git committer. Only present when known.
+
+|`com.circleci.git.commit.committer.email` |jane@example.com |The email address of
+the commit committer. Only present when known.
+
+|`com.circleci.git.commit.committer.login` |jane-doe |The VCS login of the commit
+committer. Only present when known.
+
+|`com.circleci.git.commit.committer.name` |Jane Doe |The name of the commit
+committer. Only present when known.
+
 |`com.circleci.job.id` |cbf6a4ea-a078-4d72-8641-cb5ec149fc35 |The CircleCI
 job ID.
 
@@ -499,6 +635,8 @@ of the CircleCI project in which this ran.
 |`com.circleci.resource.class` |medium |The resource class used.
 
 |`com.circleci.resource.cpu` |2 |The number of vCPUs allocated.
+For self-hosted runner tasks with usage data, this is the task's CPU limit
+rounded up to a whole number.
 
 |`com.circleci.resource.executor` |`docker` |The executor type.
 
@@ -509,6 +647,8 @@ if applicable.
 resource class.
 
 |`com.circleci.resource.ram` |4096 |The amount of RAM allocated in MB.
+For self-hosted runner tasks with usage data, this is the task's memory limit
+in MB.
 
 |`com.circleci.resource.usage.cpu.mean` |0.42 |Mean CPU usage for the task. The
 values are in the range `0.0` to `1.0` with the latter meaning 100% usage
@@ -552,6 +692,10 @@ usage data is available and the value is greater than zero.
 |`com.circleci.resource.usage.network.bytes_sent` |5242880 |Total bytes sent
 over the network during the task. Only present for `build` jobs when usage
 data is available and the value is greater than zero.
+
+|`com.circleci.runner.cpu` |0.5 |The exact CPU limit of the self-hosted runner
+task, which can be fractional. CPU usage values for runner tasks are relative
+to this limit. Only present for self-hosted runner tasks with usage data.
 
 |`com.circleci.runner.type` |`machine` |The kind of self-hosted runner that
 claimed the task. Possible values are `machine`, `container`, `orchestrator`,
@@ -690,6 +834,30 @@ according to OpenTelemetry semantic conventions. Possible values are
 |`cicd.pipeline.task.type` |checkout |The step type, for example
 `infrastructure`, `checkout`, `run`, etc.
 
+|`com.circleci.git.commit.author.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git author. Only present when known.
+
+|`com.circleci.git.commit.author.email` |jane@example.com |The email address of
+the commit author. Only present when known.
+
+|`com.circleci.git.commit.author.login` |jane-doe |The VCS login of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.author.name` |Jane Doe |The name of the commit
+author. Only present when known.
+
+|`com.circleci.git.commit.committer.date` |2026-11-20T10:25:00Z |The date of the
+commit, as recorded by the Git committer. Only present when known.
+
+|`com.circleci.git.commit.committer.email` |jane@example.com |The email address of
+the commit committer. Only present when known.
+
+|`com.circleci.git.commit.committer.login` |jane-doe |The VCS login of the commit
+committer. Only present when known.
+
+|`com.circleci.git.commit.committer.name` |Jane Doe |The name of the commit
+committer. Only present when known.
+
 |`com.circleci.job.id` |cbf6a4ea-a078-4d72-8641-cb5ec149fc35 |The CircleCI
 job ID.
 
@@ -715,6 +883,8 @@ of the CircleCI project in which this ran.
 |`com.circleci.resource.class` |medium |The resource class used.
 
 |`com.circleci.resource.cpu` |2 |The number of vCPUs allocated.
+For self-hosted runner tasks with usage data, this is the task's CPU limit
+rounded up to a whole number.
 
 |`com.circleci.resource.executor` |`docker` |The executor type.
 
@@ -725,6 +895,8 @@ if applicable.
 resource class.
 
 |`com.circleci.resource.ram` |4096 |The amount of RAM allocated in MB.
+For self-hosted runner tasks with usage data, this is the task's memory limit
+in MB.
 
 |`com.circleci.step.auto_rerun_delay_seconds` |0 |The number of seconds to
 wait before auto-rerunning this step. Zero if auto-rerun is not configured.
@@ -754,7 +926,7 @@ with other steps in the job.
 belongs to.
 
 |`com.circleci.task.result` |SUCCEEDED |The raw result string of the
-containing task.
+containing task. Only present when the task has completed.
 
 |`com.circleci.task.state` |COMPLETED |The raw state string of the
 containing task.
@@ -768,7 +940,7 @@ that contains this step.
 |`com.circleci.workflow.status` |success |The status of the workflow in
 CircleCI.
 
-|`error.type` |FAILED |The task result when it represents an error
+|`error.type` |failed |The step result when it represents an error
 condition. Only present for steps that have a result of `failed`,
 `timedout`, or `infrastructure_fail`.
 

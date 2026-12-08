@@ -35,7 +35,7 @@
     },
     "page-vcs": {
       "type": "string",
-      "pattern": "^(all|github|github-enterprise|gitlab|gitlab-self-hosted|bitbucket|cursor-origin)(,\\s*(all|github|github-enterprise|gitlab|gitlab-self-hosted|bitbucket|cursor-origin))*$",
+      "pattern": "^(all|github|github-enterprise|gitlab|gitlab-self-hosted|bitbucket|cursor-origin|forgejo)(,\\s*(all|github|github-enterprise|gitlab|gitlab-self-hosted|bitbucket|cursor-origin|forgejo))*$",
       "description": "VCS provider(s) a feature is available for, comma-separated. 'all' must not be combined with specific providers (enforced by review, not this schema)."
     },
     "page-badge": {

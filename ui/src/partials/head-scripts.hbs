@@ -64,9 +64,22 @@
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
   });
+
+  // GPC states (WBCT-1564). Visitors here arrive with implied consent (no banner).
+  // With GPC set, turn off Marketing only, before Cookiebot releases any tag.
+  // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
+  var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
+                     'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  window.addEventListener('CookiebotOnLoad', function () {
+    var cb = window.Cookiebot, c = cb && cb.consent;
+    if (!c || !c.marketing || c.method !== 'implied') return;
+    if (navigator.globalPrivacyControl !== true) return;
+    if (GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) === -1) return;
+    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+  });
 </script>
 {{#with site.keys.cookiebot}}
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{this}}" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{this}}" type="text/javascript"></script>
 {{/with}}
 {{#with site.keys.googleAnalytics}}
     <script type="text/plain" data-cookieconsent="marketing">
@@ -107,7 +120,9 @@
     </script>
     <script type="text/plain" data-cookieconsent="marketing">analytics.load("{{this}}");</script>
 {{/with}}
-<script defer src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="06cd008c-32ae-46d3-946b-211d1afd443c" data-project-name="CircleCI" data-project-color="#161616" data-project-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI7jLeuu2k66svJDmHxYKlP7Ysf7FvNbkuvzAhHEPCsvLbhcpVRnoJCm538OSv6o5uzlQ&usqp=CAU"
+{{!-- Kapa loads Google reCAPTCHA (_GRECAPTCHA) on page load, so it waits for
+     Statistics consent (WBCT-1564). --}}
+<script type="text/plain" data-cookieconsent="statistics" defer src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="06cd008c-32ae-46d3-946b-211d1afd443c" data-project-name="CircleCI" data-project-color="#161616" data-project-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI7jLeuu2k66svJDmHxYKlP7Ysf7FvNbkuvzAhHEPCsvLbhcpVRnoJCm538OSv6o5uzlQ&usqp=CAU"
     data-mcp-enabled="true"
     data-webmcp-enabled="true"
     data-mcp-server-url="https://circleci.mcp.kapa.ai"

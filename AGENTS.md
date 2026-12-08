@@ -25,6 +25,7 @@ Skills are task instructions in `skills/<name>/SKILL.md`. Before you start docs 
 | When you | Read first |
 |---|---|
 | Write or edit any `.adoc` page, or touch shared content such as partials, examples, or repeated steps | `skills/partials/SKILL.md` |
+| Write or restructure a how-to page | `skills/write-how-to/SKILL.md` |
 | Run Vale or fix Vale errors | `skills/vale-linter/SKILL.md` |
 
 Ignore the skills in `skills/team/`. They are for the docs team's internal workflows (reviews, reports, and the docs bot).
@@ -202,6 +203,9 @@ Readers and agents often reach a page, a section, or a single code block without
 - **Make each tab complete.** Use tabs for alternatives, such as one tab per VCS. Each tab holds the full steps for its option. Required information never appears in only one tab.
 - **Make code blocks self-contained.** Put the key explanation in comments inside the block, not only in the text around it. Show the full job or workflow, not fragments.
 - **Put a Prerequisites section before the first step** on a how-to page.
+- **Order how-to steps as the reader does them.** A step uses only what the prerequisites and earlier steps gave the reader. Give information before the decision that needs it, for example list the options before you ask the reader to choose one.
+- **Start each how-to step heading with a verb and state the outcome.** Open the step with what the reader does and what they have at the end of it.
+- **Keep the procedure and the reference apart.** A how-to has one goal. Put long tables of fields or options in a reference section and link to them from the step. Put update and delete tasks after the steps. End the steps with a check that the result worked. The full rules are in `docs/contributors/modules/templates/pages/template-how-to.adoc`.
 - **Do not repeat an explanation** without a purpose. Link to it, or use a partial if it must appear in more than one place. See [Reusable Partials](#reusable-partials).
 - **Match tone to the audience in `:page-audience:`.** Pages for `admin` readers, such as Server administration, use a professional, technical tone. All other pages use a friendly, authoritative tone for a junior engineer.
 
@@ -320,6 +324,7 @@ some code
 - **Capitalize first word** of each list item
 - **Use periods** if item is a full sentence or completes the intro stem
 - **Split literal-heavy paragraphs into lists**: a paragraph with three or more inline code spans or literal values is hard to read. Use a bulleted or description list where it fits, for example one item per format or variant
+- **Use a bulleted list for an inline series that is hard to read**: when a sentence lists three or more items that are links, long names, or items with their own detail, use a bulleted list instead. For example, a sentence that points to one xref per integration reads better as an intro line followed by one bullet per xref
 
 ### Tables
 - Wrap tables in scrollable container:
@@ -482,7 +487,7 @@ Vale (rules in `styles/`) catches most wording and punctuation problems. Watch f
 5. Underscore heading IDs (`<<_install_circleci_agent_skills>>`) instead of the site kebab-case ID (`<<install-circleci-agent-skills>>`)
 6. Semicolons, en dashes, or dashes that separate an item from its description
 7. Documenting planned or future behavior, such as "will be supported from v5.0"
-8. Paragraphs dense with inline code or literal values that should be a bulleted list
+8. Paragraphs dense with inline code, literal values, or xrefs that should be a bulleted list
 9. A date at the end of a sentence about a change, so it reads as when the action happens
 10. A numbered list for alternatives the reader chooses between
 11. `TODO` notes, or descriptions of history such as "previously" or "now supports", left in a page or schema
@@ -667,7 +672,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
 
 - `:page-content-type:` - Optional. One or more Diátaxis types, comma-separated: `tutorial`, `how-to`, `reference`, `explanation`. A page can legitimately carry more than one.
 
-- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`. Use `all` on its own — never combine it with specific providers.
+- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`, `forgejo`. Use `all` on its own — never combine it with specific providers.
 
 - `:page-badge:` - Optional. One of `Beta`, `Preview`, `Deprecated`. Never `New` — it's date-relative and goes stale as soon as someone forgets to remove it.
 

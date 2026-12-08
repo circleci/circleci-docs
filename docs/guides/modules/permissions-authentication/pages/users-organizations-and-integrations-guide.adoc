@@ -16,7 +16,7 @@ When you log in to CircleCI you are logging in to your _user account_.
 ifndef::server[]
 You can log in to CircleCI using one of the following methods:
 
-* Email and password. Required for GitLab and Cursor Origin projects. After signing up, connect GitLab from menu:Org[VCS Connections].
+* Email and password. Required for GitLab, Cursor Origin, and Forgejo projects. After signing up, connect GitLab from menu:Org[VCS Connections].
 * Social login (GitHub, Bitbucket). GitLab does not offer social login.
 
 Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider creates your `github` or `bitbucket` organizations. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
@@ -67,6 +67,10 @@ The following table describes user authorization for the different VCS providers
 |Cursor Origin
 |Not applicable. Cursor Origin requires no user-level authorization.
 |Installing the CircleCI app into your Origin codebase is the only action required. See the <<manage-vcs-integrations>> section.
+
+|Forgejo
+|Not applicable. Forgejo requires no user-level authorization.
+|Connect Forgejo from menu:Org[VCS Connections]. See the <<manage-vcs-integrations>> section.
 |===
 --
 endif::server[]
@@ -77,7 +81,7 @@ endif::server[]
 == Organizations
 
 ifndef::server[]
-An organization in CircleCI is a top-level account that serves as a container for your team's projects, settings, permissions, and billing. Organizations are typically linked to your version control system (VCS) account(s) (GitHub, GitLab, Bitbucket, or Cursor Origin).
+An organization in CircleCI is a top-level account that serves as a container for your team's projects, settings, permissions, and billing. Organizations are typically linked to your version control system (VCS) account(s) (GitHub, GitLab, Bitbucket, Cursor Origin, or Forgejo).
 endif::server[]
 ifdef::server[]
 An organization in CircleCI is a top-level account that serves as a container for your team's projects, settings, and permissions. On CircleCI Server, every organization is a `github` type organization, linked to an organization on GitHub.com or GitHub Enterprise through the GitHub OAuth app.
@@ -99,6 +103,7 @@ a| * GitHub App (add-on, available for GitHub.com, GitHub Enterprise Cloud, and 
 * GitLab (add-on).
 * GitLab self-managed (add-on).
 * Cursor Origin (add-on, beta).
+* Forgejo (add-on, beta).
 | Created manually via web app or API
 | This organization type is created separately to any VCS connection between CircleCI and your code repositories.
 
@@ -116,7 +121,7 @@ a| * Bitbucket OAuth (built-in)
 |===
 --
 
-NOTE: The GitHub App integration for GitHub Enterprise Server is currently in Preview. For more information, see the xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server Integration] page. The Cursor Origin integration is in beta and is available for `circleci` type organizations only.
+NOTE: The GitHub App integration for GitHub Enterprise Server is currently in Preview. For more information, see the xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server Integration] page. The Cursor Origin and Forgejo integrations are in beta and are available for `circleci` type organizations only.
 endif::server[]
 
 The xref:guides:integration:version-control-system-integration-overview.adoc[VCS Integration Overview] page provides a full list of CircleCI features available for each organization and integration type.
@@ -175,9 +180,9 @@ The VCS integration options available to you depend on your organization type. B
 
 [.table-scroll]
 --
-[cols=6*, options="header"]
+[cols=7*, options="header"]
 |===
-| Organization type |GitHub App | GitHub OAuth | Bitbucket Cloud | GitLab | Cursor Origin (beta)
+| Organization type |GitHub App | GitHub OAuth | Bitbucket Cloud | GitLab | Cursor Origin (beta) | Forgejo (beta)
 
 | `circleci`
 | [.circle-green]#Yes#
@@ -185,10 +190,12 @@ The VCS integration options available to you depend on your organization type. B
 | [.circle-red]#No#
 | [.circle-green]#Yes#
 | [.circle-green]#Yes#
+| [.circle-green]#Yes#
 
 |`github`
 | [.circle-green]#Yes#
 | [.circle-green]#Yes#
+| [.circle-red]#No#
 | [.circle-red]#No#
 | [.circle-red]#No#
 | [.circle-red]#No#
@@ -199,6 +206,7 @@ The VCS integration options available to you depend on your organization type. B
 | [.circle-green]#Yes#
 | [.circle-red]#No#
 | [.circle-red]#No#
+| [.circle-red]#No#
 
 |===
 --
@@ -206,7 +214,7 @@ The VCS integration options available to you depend on your organization type. B
 Integrations are set up as follows:
 
 * GitHub OAuth and Bitbucket Cloud are set up when logging in to CircleCI with your GitHub or Bitbucket social login. No additional action is required, but the installation can be viewed at menu:Org[VCS Connections].
-* GitHub App, GitLab self-managed, and Cursor Origin are managed from menu:Org[VCS Connections]. However, when creating a project (if using a `circleci` organization) or creating a new pipeline from menu:Project Settings[Project setup] you will also be walked through the installation process.
+* GitHub App, GitLab self-managed, Cursor Origin, and Forgejo are managed from menu:Org[VCS Connections]. However, when creating a project (if using a `circleci` organization) or creating a new pipeline from menu:Project Settings[Project setup] you will also be walked through the installation process.
 * GitLab SaaS installation is set up when creating a new project (menu:Projects[Create project]) or a new pipeline (menu:Project Settings[Pipelines]).
 
 If you are using a self-hosted GitLab instance, some additional configuration is required as follows. See the <<manage-vcs-integrations>> section for more information.
@@ -349,7 +357,7 @@ The trigger options available to you depend on your pipeline type. These options
 
 [.table-scroll]
 --
-[options="header",cols="9*"]
+[options="header",cols="10*"]
 |===
 |Pipeline type
 ^|GitHub OAuth trigger
@@ -358,6 +366,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|Schedule trigger
 ^|GitHub App trigger
 ^|Cursor Origin trigger
+^|Forgejo trigger
 ^|Custom Webhook
 ^|API / Manual triggering
 
@@ -366,6 +375,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
@@ -378,6 +388,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|Zero, one, many
 ^|Zero, one, many
 ^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
 ^|Zero, one, many
 ^|[.circle-green]#*Yes*#
 
@@ -386,6 +397,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^| One
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
@@ -399,6 +411,7 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
 ^|[.circle-green]#*Yes*#
 
 |Cursor Origin
@@ -406,6 +419,18 @@ The trigger options available to you depend on your pipeline type. These options
 ^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-green]#*Yes*#
+
+|Forgejo
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
 ^|[.circle-red]#*No*#
 ^|Zero, one, many
 ^|Zero, one, many
@@ -473,6 +498,17 @@ Cursor Origin::
 +
 --
 When using the Cursor Origin integration, CircleCI uses HTTPS-based authentication to check out your code. No SSH keys or deploy keys are required.
+--
+Forgejo::
++
+--
+NOTE: The Forgejo integration is in beta.
+
+When using the Forgejo integration, CircleCI uses HTTPS-based authentication to check out your code. No SSH keys or deploy keys are required.
+
+CircleCI checks out code with read-only tokens from the checkout integration. You create this integration for your CircleCI bot user when you connect Forgejo. These tokens can read every repository that the checkout integration has access to. The integration can only access repositories that the bot user can access.
+
+To limit which repositories CircleCI can read, give the bot user access to only those repositories. For repositories in a Forgejo organization, add the bot user to a team that has access to the repositories you want to build.
 --
 ====
 endif::server[]

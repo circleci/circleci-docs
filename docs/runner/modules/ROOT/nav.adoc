@@ -14,7 +14,8 @@
 * Machine runner 3
 ** xref:install-machine-runner-3-on-linux.adoc[Install machine runner 3 on Linux]
 ** xref:install-machine-runner-3-on-macos.adoc[Install machine runner 3 on macOS]
-** xref:install-machine-runner-3-on-windows.adoc[Install machine runner 3 on Windows]
+** xref:install-machine-runner-3-on-windows-unified.adoc[Install machine runner 3 on Windows Desktop and Server]
+** xref:install-machine-runner-3-on-windows.adoc[Install machine runner 3 on Windows Server (legacy)]
 ** xref:install-machine-runner-3-on-docker.adoc[Install machine runner 3 on Docker]
 ** xref:machine-runner-3-manual-installation.adoc[Manual install on Linux and macOS]
 ** xref:machine-runner-3-manual-installation-on-windows.adoc[Manual install on Windows]
@@ -22,6 +23,7 @@
 ** xref:migrate-from-launch-agent-to-machine-runner-3-on-macos.adoc[Migrate from launch agent to machine runner 3 on macOS]
 ** xref:migrate-from-launch-agent-to-machine-runner-3-on-windows.adoc[Migrate from launch agent to machine runner 3 on Windows]
 ** xref:machine-runner-3-configuration-reference.adoc[Machine runner 3 configuration reference]
+** xref:send-machine-runner-3-metrics.adoc[Send machine runner 3 metrics to OpenTelemetry]
 
 * Self-hosted runner reference
 ** xref:reference:ROOT:runner-api.adoc[Self-hosted runner API]

@@ -54,6 +54,7 @@
 *** xref:orchestrate:github-trigger-event-options.adoc[GitHub trigger event options]
 *** xref:orchestrate:gitlab-trigger-options.adoc[GitLab trigger options]
 *** xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin trigger event options]
+*** xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo trigger event options]
 *** xref:orchestrate:custom-trigger-rules.adoc[Custom trigger rules]
 *** xref:orchestrate:custom-webhooks.adoc[Custom webhooks]
 *** xref:orchestrate:set-up-cross-repo-triggers-for-library-consumers.adoc[Set up cross-repo triggers for library consumers]
@@ -228,8 +229,11 @@
 ** SSO authentication
 *** xref:permissions-authentication:sso-overview.adoc[SSO overview]
 *** xref:permissions-authentication:set-up-sso.adoc[SSO setup]
-*** xref:permissions-authentication:sso-group-mapping.adoc[Set up SSO group mapping with Okta]
+*** xref:permissions-authentication:share-an-sso-connection.adoc[Share an SSO connection across organizations]
+*** xref:permissions-authentication:sso-group-mapping.adoc[Configure your identity provider for SSO group mapping]
+*** xref:permissions-authentication:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO group mapping]
 *** xref:permissions-authentication:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-enabled org]
+*** xref:permissions-authentication:use-personal-api-tokens-with-sso.adoc[Use personal API tokens with SSO]
 ** Multi-factor authentication (MFA)
 *** xref:permissions-authentication:mfa.adoc[MFA overview]
 ** OIDC tokens

@@ -101,6 +101,7 @@ CLI
 Claude Code
 CMake
 CocoaPods
+Codeberg
 Codeception
 Codecov
 CodeDeploy
@@ -158,6 +159,7 @@ Fastlane
 [Ff]ilename
 [Ff]ilepath
 Finout
+Forgejo
 framebuffer
 frameit
 [Ff]ree
@@ -467,3 +469,5 @@ cmd
 setup-(aws|browser-tools|docker|dotnet|github-cli|go|java|node|python|ruby)
 NuGet
 Chrome for Testing
+[Tt]emporality
+[Aa]utologon

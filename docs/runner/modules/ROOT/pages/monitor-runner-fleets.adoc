@@ -171,3 +171,4 @@ List and filter responses from `GET /api/v3/runner/fleets` include `running_task
 
 * Use fleet data to build a scaling solution. Refer to xref:runner-scaling.adoc[Scaling Self-hosted Runners].
 * Learn how resource classes and agents relate. Refer to xref:runner-concepts.adoc[Self-hosted Runner Concepts].
+* Send machine runner 3 metrics to your own monitoring tool. Refer to xref:send-machine-runner-3-metrics.adoc[Send Machine Runner 3 Metrics to OpenTelemetry].

@@ -18,6 +18,7 @@ const VCS_DISPLAY_NAMES = {
   'gitlab-self-hosted': 'GitLab self-managed',
   bitbucket: 'Bitbucket Cloud',
   'cursor-origin': 'Cursor Origin',
+  forgejo: 'Forgejo',
 }
 
 const LABELS = {

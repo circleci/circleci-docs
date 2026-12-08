@@ -2137,7 +2137,7 @@ workflows:
 [#checkout]
 === *`checkout`*
 
-A special step used to check out source code to the configured `path` (defaults to the `working_directory`). The reason this is a special step is because it is more of a helper function designed to simplify the process of checking out code. For GitHub OAuth, GitLab, and Bitbucket pipelines, `checkout` configures git to check out over SSH. If you require git over HTTPS, do not use this step as it configures git to check out over SSH. For GitHub App pipelines (GitHub Cloud and GitHub Enterprise Server), `checkout` uses HTTPS.
+A special step used to check out source code to the configured `path` (defaults to the `working_directory`). The reason this is a special step is because it is more of a helper function designed to simplify the process of checking out code. For GitHub OAuth, GitLab, and Bitbucket pipelines, `checkout` configures git to check out over SSH. If you require git over HTTPS, do not use this step as it configures git to check out over SSH. For GitHub App pipelines (GitHub Cloud and GitHub Enterprise Server), Cursor Origin pipelines, and Forgejo pipelines, `checkout` uses HTTPS.
 
 [.table-scroll]
 --
@@ -3067,7 +3067,9 @@ workflows:
 [#schedule]
 ==== *`schedule`*
 
-NOTE: Scheduled workflows are not available for projects integrated through the GitHub App or GitLab.
+ifndef::server[]
+NOTE: Scheduled workflows are not available for projects integrated through the GitHub App, GitHub Enterprise Server, GitLab, Cursor Origin, or Forgejo.
+endif::server[]
 
 NOTE: Using *schedule triggers* rather than scheduled workflows offers several benefits. Visit the schedule triggers xref:guides:orchestrate:migrate-scheduled-workflows-to-schedule-triggers.adoc[Migration Guide] to find out how to migrate existing scheduled workflows to schedule triggers. If you would like to set up schedule triggers from scratch, visit the xref:guides:orchestrate:schedule-triggers.adoc[Schedule Triggers] page.
 
