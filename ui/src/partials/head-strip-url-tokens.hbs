@@ -1,41 +1,59 @@
 {{!-- Strip CircleCI API tokens from the URL before any other script reads it
      (WBCT-1852). ?circle-token= is a supported way to pass a token on GET
      requests, so visitors can land here with a live token in the URL, and
-     Segment, GTM tags, Kapa and every other script would record it. This must
-     stay the first script in <head>.
-     A query param is dropped when its key is circle-token (or circle_token),
-     or its decoded key or value holds a CircleCI token (CCIPAT_, CCIPRJ_,
-     40-hex), or its decoded value contains circle-token= (a redirect URL).
-     Everything else, including the path and the fragment, is left as it was.
-     Same script as circleci.com and circleci.com-blog
-     (morph/base/strip-url-tokens.html); keep the copies in step. --}}
+     Segment, GTM tags, Kapa and every other script would record it.
+     This must stay the first script in <head>.
+     A piece of the query or the fragment (split on &) is dropped when its key
+     ends in circle-token or circle_token, its decoded key or value holds a
+     CircleCI token (CCIPAT_, CCIPRJ_, 40-hex), or its decoded value contains
+     circle-token= (a redirect URL). Other pieces and the path stay as they were.
+     A bare 40-hex value is dropped under any key, so a commit SHA in a campaign
+     param goes too: accepted, since a legacy token has the same shape.
+     Copies: circleci.com (src/ and chunkdotai/src/,
+     _includes/morph/base/strip-url-tokens.html), circleci.com-blog
+     (src/_includes/morph/base/strip-url-tokens.html) and circleci-docs
+     (ui/src/partials/head-strip-url-tokens.hbs); keep them in step. --}}
 <script>
 (function () {
   try {
     var loc = window.location;
-    if (!loc.search || !window.history || !window.history.replaceState) return;
+    if ((!loc.search && !loc.hash) || !window.history || !window.history.replaceState) return;
     var TOKEN = /CCIP(AT|RJ)_|(^|[^0-9a-f])[0-9a-f]{40}([^0-9a-f]|$)/i;
+    var NAME = /(^|[^a-z0-9_-])circle[-_]token$/i;
+    // A malformed or non-UTF-8 escape (a stray %, or %E9) makes
+    // decodeURIComponent throw; then decode just the ASCII escapes, so
+    // circle-token%3D and the hex after it are still seen.
+    var ascii = function (m, h) { return String.fromCharCode(parseInt(h, 16)); };
     var decode = function (s) {
       for (var i = 0; i < 4; i++) {
-        var d;
-        try { d = decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; }
+        var d = s.replace(/\+/g, ' ');
+        try { d = decodeURIComponent(d); } catch (e) { d = d.replace(/%([0-7][0-9a-f])/gi, ascii); }
         if (d === s) return s;
         s = d;
       }
       return s;
     };
-    var params = loc.search.slice(1).split('&');
-    var kept = [];
-    for (var i = 0; i < params.length; i++) {
-      var eq = params[i].indexOf('=');
-      var key = decode(eq === -1 ? params[i] : params[i].slice(0, eq));
-      var val = eq === -1 ? '' : decode(params[i].slice(eq + 1));
-      if (/^circle[-_]token$/i.test(key) || TOKEN.test(key) || TOKEN.test(val) || /circle[-_]token=/i.test(val)) continue;
-      kept.push(params[i]);
-    }
-    if (kept.length === params.length) return;
+    // Keep the &-separated pieces of a query or fragment that hold no token.
+    var clean = function (part) {
+      var pieces = part.split('&');
+      var kept = [];
+      for (var i = 0; i < pieces.length; i++) {
+        var eq = pieces[i].indexOf('=');
+        var key = decode(eq === -1 ? pieces[i] : pieces[i].slice(0, eq));
+        var val = eq === -1 ? '' : decode(pieces[i].slice(eq + 1));
+        if (NAME.test(key) || TOKEN.test(key) || TOKEN.test(val) || /circle[-_]token=/i.test(val)) continue;
+        kept.push(pieces[i]);
+      }
+      return kept.join('&');
+    };
+    var search = clean(loc.search.slice(1));
+    var hash = clean(loc.hash.slice(1));
+    if (search === loc.search.slice(1) && hash === loc.hash.slice(1)) return;
+    // An absolute same-origin URL: a bare pathname such as //foo would be
+    // read as another origin and make replaceState throw.
     window.history.replaceState(window.history.state, '',
-      loc.pathname + (kept.length ? '?' + kept.join('&') : '') + loc.hash);
+      loc.protocol + '//' + loc.host + loc.pathname +
+      (search ? '?' + search : '') + (hash ? '#' + hash : ''));
   } catch (e) {}
 })();
 </script>
