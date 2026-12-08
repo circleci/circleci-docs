@@ -111,7 +111,6 @@ The following resource classes are available for Arm with Docker:
 
 include::ROOT:partial$execution-resources/docker-arm-resource-table.adoc[]
 
-[badge="Beta"]
 ==== Gen2
 
 include::ROOT:partial$execution-resources/docker-arm-gen2-resource-table.adoc[]
@@ -131,7 +130,7 @@ Resource classes running on gen2 infrastructure offer significant performance an
 [#docker-gen2-performance-improvements]
 === Performance improvements
 
-Using more modern compute, gen2 instances deliver significant performance improvements compared to gen1 equivalents, based on benchmarks measured during the beta period:
+Using more modern compute, gen2 instances deliver significant performance improvements compared to gen1 equivalents:
 
 * x86 gen2: up to 71% faster.
 * Arm gen2: up to 94% faster.
