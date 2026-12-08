@@ -218,7 +218,7 @@
 ** xref:reference:ROOT:insights-glossary.adoc[Insights glossary]
 
 * Manage roles, permissions, and authentication
-** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations guide]
+** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations]
 ** xref:permissions-authentication:manage-email-addresses.adoc[Manage email addresses]
 ** Roles and permissions
 *** xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and permissions overview]

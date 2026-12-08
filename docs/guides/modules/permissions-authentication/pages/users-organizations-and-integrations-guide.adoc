@@ -1,4 +1,4 @@
-= Users, organizations, and integrations guide
+= Users, organizations, and integrations
 :page-platform: Cloud, Server
 :page-vcs: all
 :page-plan: Free, Performance, Scale
@@ -66,11 +66,11 @@ The following table describes user authorization for the different VCS providers
 
 |Cursor Origin
 |Not applicable. Cursor Origin requires no user-level authorization.
-|Installing the CircleCI app into your Origin codebase is the only action required. See the <<manage-vcs-integrations>> section.
+|Installing the CircleCI app into your Origin codebase is the only action required. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
 
 |Forgejo
 |Not applicable. Forgejo requires no user-level authorization.
-|Connect Forgejo from menu:Org[VCS Connections]. See the <<manage-vcs-integrations>> section.
+|Connect Forgejo from menu:Org[VCS Connections]. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
 |===
 --
 endif::server[]
@@ -217,31 +217,10 @@ Integrations are set up as follows:
 * GitHub App, GitLab self-managed, Cursor Origin, and Forgejo are managed from menu:Org[VCS Connections]. However, when creating a project (if using a `circleci` organization) or creating a new pipeline from menu:Project Settings[Project setup] you will also be walked through the installation process.
 * GitLab SaaS installation is set up when creating a new project (menu:Projects[Create project]) or a new pipeline (menu:Project Settings[Pipelines]).
 
-If you are using a self-hosted GitLab instance, some additional configuration is required as follows. See the <<manage-vcs-integrations>> section for more information.
+If you are using a self-hosted GitLab instance, some additional configuration is required as follows. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page for more information.
 endif::server[]
 ifdef::server[]
 On CircleCI Server, CircleCI checks out your code from GitHub.com or GitHub Enterprise through the GitHub OAuth app integration. Your Server administrator sets up the GitHub OAuth app when installing CircleCI Server, so no additional action is required.
-endif::server[]
-
-ifndef::server[]
-== Quickstart
-
-The following links take you to the sections you need to get set up with CircleCI:
-
-* xref:getting-started:first-steps.adoc[Sign Up and Try].
-* xref:getting-started:invite-your-team.adoc[Invite Your Team].
-* xref:getting-started:create-project.adoc[Create a Project].
-* xref:orchestrate:pipelines.adoc[Set Up a Pipeline].
-* xref:orchestrate:set-up-triggers.adoc[Set Up a Trigger].
-
-[#manage-vcs-integrations]
-== Manage VCS integrations
-
-To install a VCS connection, or to view, configure, or remove an existing one, see the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page. That page covers each provider, including what extra configuration self-managed providers need.
-
-== Invite your team to your organization
-
-For a guide to inviting your team, see the xref:getting-started:invite-your-team.adoc[Invite Your Team] page. To understand the differences between registered users, unregistered users, and active users, and how they affect billing, see xref:plans-pricing:user-types-and-registration.adoc[User types and registration].
 endif::server[]
 
 == Organization user permissions
@@ -294,16 +273,6 @@ ifdef::server[]
 include::ROOT:partial$github-oauth/oauth-permissions.adoc[]
 endif::server[]
 
-
-ifndef::server[]
-== Rename an organization or project
-
-For a guide to renaming organizations and projects, see the xref:security:rename-organizations-and-repositories.adoc[Rename Organizations and Repositories] page.
-
-== Delete an organization or project
-
-For a guide to deleting organizations and projects, see the xref:security:delete-organizations-and-projects.adoc[Delete Organizations and Projects] page.
-endif::server[]
 
 == Pipelines
 
@@ -386,7 +355,7 @@ When CircleCI builds your project, the private key is installed into the `.ssh` 
 - Checking out any GitLab-hosted private dependencies.
 - Automatic git merging/tagging/etc.
 
-For GitLab self-managed instances, you will need to provide SSH host keys during the integration setup. You can retrieve these keys by running `ssh-keyscan <instance_url>`. See the <<manage-vcs-integrations>> section for more information on configuring GitLab self-managed integrations.
+For GitLab self-managed instances, you will need to provide SSH host keys during the integration setup. You can retrieve these keys by running `ssh-keyscan <instance_url>`. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page for more information on configuring GitLab self-managed integrations.
 --
 Cursor Origin::
 +
@@ -410,21 +379,27 @@ ifdef::server[]
 include::ROOT:partial$github-oauth/checkout.adoc[]
 endif::server[]
 
-== Built-in environment variables and pipeline values
-
-The built-in environment variables and pipeline values available to you depend on your project integration type. For a full list see the xref:reference:ROOT:variables.adoc[Project Values and Variables] page.
-
-== Feature support
-
-Some organization and project combinations affect the features that are available to you. For a full list, see the xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview] page.
+[#next-steps]
+== Next steps
 
 ifndef::server[]
-
-== Delete your user account
-
-For guidance on deleting your user account link:https://support.circleci.com/hc/en-us/articles/360037058873-How-Do-I-Delete-My-User-Account#h_01JMMX9C1BAM445WCFZF56QMEE[see this support article].
-
-== Delete an organization
-
-See the xref:security:delete-organizations-and-projects.adoc[Delete Organizations and Projects] page for full instructions.
+* xref:getting-started:first-steps.adoc[Sign Up and Try].
+* xref:getting-started:create-an-organization.adoc[Create an Organization].
+* [[manage-vcs-integrations]]xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections]: install a VCS connection, or view, configure, or remove an existing one, including the extra configuration self-managed providers need.
+* xref:getting-started:invite-your-team.adoc[Invite Your Team]. To understand the differences between registered users, unregistered users, and active users, and how they affect billing, see xref:plans-pricing:user-types-and-registration.adoc[User types and registration].
+* xref:getting-started:create-project.adoc[Create a Project].
+* xref:orchestrate:pipelines.adoc[Set Up a Pipeline].
+* xref:orchestrate:set-up-triggers.adoc[Set Up a Trigger].
 endif::server[]
+* [[create-a-user-key]]xref:integration:add-a-user-key.adoc[Add a User Key] to give jobs the access of a VCS account, for example to push commits.
+* [[create-additional-ssh-keys]][[enable-project-to-check-out-additional-private-repositories]]xref:integration:add-ssh-key.adoc[Add Additional SSH Keys] to deploy to servers or check out additional private repositories.
+* [[establish-the-authenticity-of-an-ssh-host]]xref:integration:add-ssh-key.adoc#establish-the-authenticity-of-an-ssh-host[Establish the Authenticity of an SSH Host] when you use a custom checkout command.
+* xref:integration:manage-account-integrations.adoc[Manage Account Integrations] to disconnect or move a VCS account, or to re-enable CircleCI after GitHub third-party application restrictions.
+ifndef::server[]
+* [[Moving-from-github-oauth-app-to-github-app]]xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate From the GitHub OAuth App to the GitHub App].
+* xref:security:rename-organizations-and-repositories.adoc[Rename Organizations and Repositories].
+* xref:security:delete-organizations-and-projects.adoc[Delete Organizations and Projects].
+* link:https://support.circleci.com/hc/en-us/articles/360037058873-How-Do-I-Delete-My-User-Account#h_01JMMX9C1BAM445WCFZF56QMEE[Delete your user account] (support article).
+endif::server[]
+* xref:reference:ROOT:variables.adoc[Project Values and Variables]: the built-in environment variables and pipeline values available to you depend on your project integration type.
+* xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview]: some organization and project combinations affect the features that are available to you.
