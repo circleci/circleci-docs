@@ -45,7 +45,7 @@ IMPORTANT: Server 4.10 replaces Telegraf with an OpenTelemetry Collector. The Co
 
 Before you upgrade:
 
-* Remove any `opentelemetry-collector.fullnameOverride` setting from your Helm values file (for example `cci-otel-collector`). Services send statsd metrics and OTLP traces to `otel-collector`. A renamed Collector Service causes pods to CrashLoopBackOff after upgrade because DNS cannot resolve `otel-collector`.
+* Remove any `opentelemetry-collector.fullnameOverride` setting from your Helm values file (for example `cci-otel-collector`), unless you also set `global.otel.collector_host` to the same name. Services send statsd metrics to the host in `global.otel.collector_host`, which defaults to `otel-collector`. A renamed Collector Service without a matching host causes pods to CrashLoopBackOff after upgrade.
 * Remove or stop relying on any `telegraf:` Helm values. Server 4.10 ignores them.
 * If you export metrics from Telegraf to CloudWatch, Datadog, Prometheus, or another backend, configure an exporter under `opentelemetry-collector.config` before you upgrade. By default the Collector only writes metrics to its own logs (`debug` exporter).
 
