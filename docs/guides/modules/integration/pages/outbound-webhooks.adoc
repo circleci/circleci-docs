@@ -50,9 +50,11 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 +
 .The Add Webhook form
 image::guides:ROOT:webhooks/add-webhook.png[Screenshot showing the Add Webhook form in project settings]
+ifndef::server[]
 . If your receiving API or third party service is set up, select *Test Ping Event* to send a test event.
 +
 NOTE: The test ping event has an abbreviated payload for ease of testing. See full examples for xref:reference:ROOT:outbound-webhooks-reference.adoc#sample-webhook-payloads[Sample Webhook Payloads] section of the webhooks reference.
+endif::server[]
 
 [.table-scroll]
 --
