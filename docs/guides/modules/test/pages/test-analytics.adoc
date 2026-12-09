@@ -14,7 +14,10 @@ Projects that run tests another way keep xref:insights:insights-tests.adoc[Test 
 
 == Open Test Analytics
 
-Open your project's *Insights* page and follow the link to *Test Analytics*, or go to `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>`. In organizations whose project slug starts with `circleci/`, such as GitHub App and GitLab organizations, go to `https://app.circleci.com/test-analytics/<project-slug>`.
+Open your project's *Insights* page and follow the link to *Test Analytics*. Alternatively, go to one of the following depending on your organization type:
+
+* `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>` for `github` or `bitbucket` organizations. 
+* `https://app.circleci.com/test-analytics/<project-slug>` for `circleci` type organizations.
 
 == What Test Analytics shows
 
