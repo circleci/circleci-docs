@@ -142,7 +142,7 @@ The Server build omits the macOS tab.
 == Check your work
 
 * *Cloud must not change.* When you add conditionals to an existing page, the Cloud output must stay the same. Build `main` and your branch with `npm run build:docs`, then compare the HTML in `build/`. Ignore the `edit/<branch>/` URLs and timestamps in the sitemap and `llms.txt`. Treat any other difference as a real change.
-* *Keep Cloud edits separate.* If you also want to reword Cloud text, put those edits in their own pull request so reviewers can approve them independently.
+* *Keep Cloud edits separate.* If you also want to reword Cloud text, put those edits in their own pull request so reviewers can approve them independently. Alternatively, use two commits in one pull request. The first commit adds only the directive lines and the Server variant, and does not edit Cloud text. The second commit changes the Cloud wording. Never put both changes in one commit. The factory-bot review fails a pull request that does. Decide the split before your first commit, because a pushed history cannot be split without a force-push.
 * *Preview the Server build.* Set `enabled: true` on the `guides-versions-extension.js` entry in `antora-playbook.yml`, then run `npm run start:dev`. Do not commit that change.
 * *Run Vale.* The Vale check lints the whole file, so fix existing errors in any file you touch. See the Linting section in `AGENTS.md`.
 pass:[<!-- vale on -->]
