@@ -38,7 +38,7 @@ If your jobs already use the `circleci tests glob`, `circleci tests split`, or `
 
 == 1. Setup
 
-`circleci testsuite` detects your test runner from your project files and uses a built-in test suite for it, so you do not need a configuration file. For how detection works, see xref:reference:ROOT:testsuite-configuration-reference.adoc#zero-config[Run Without a Configuration File].
+`circleci testsuite` detects your test runner from your project files and uses a built-in test suite for it, so you do not need a configuration file. For how detection works, see xref:reference:ROOT:testsuite-configuration-reference.adoc#zero-config[Run With a Built-In Test Suite].
 
 Use the `doctor` command to check your setup. The CLI runs through a series of checks, detecting your test runner, executing tests, and validating the output. If any results look incorrect, action items are provided to resolve them.
 
@@ -152,7 +152,7 @@ If you are moving from the `circleci tests` commands, the following table shows 
 | Before: `circleci tests` | After: `circleci testsuite`
 
 | `circleci tests glob` lists your test files.
-| The test suite's `discover` command lists your test atoms. The built-in test suite finds the tests for your test runner. To list other files, set `discover` in `.circleci/test-suites.yml`.
+| The test suite's `discover` command lists your test atoms. A built-in test suite finds the tests for your test runner. To list other files, set `discover` in `.circleci/test-suites.yml`.
 
 | `circleci tests run --command="..."` or `circleci tests split` passes the test files to your test runner.
 | The test suite's `run` command runs your test runner. In `.circleci/test-suites.yml`, the `<< test.atoms >>` placeholder takes the place of the file list.

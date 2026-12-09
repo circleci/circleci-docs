@@ -34,7 +34,7 @@ ifndef::server[]
 
 Smarter Testing uploads your test results as part of `circleci testsuite run`, so you do not need to add a step to your job.
 
-* If you use a built-in test suite, `circleci testsuite run` uploads your test results automatically.
+* If you use a built-in test suite, `circleci testsuite run` uploads your test results automatically. See xref:reference:ROOT:testsuite-configuration-reference.adoc#zero-config[Run With a Built-In Test Suite].
 * If you define your test suite in `.circleci/test-suites.yml`, set the xref:reference:ROOT:testsuite-configuration-reference.adoc#store-test-results[`store-test-results`] option to `true`:
 +
 [,yaml]
@@ -44,8 +44,6 @@ Smarter Testing uploads your test results as part of `circleci testsuite run`, s
 name: ci tests
 discover: npx vitest list --filesOnly
 run: npx vitest run --reporter=junit --outputFile="<< outputs.junit >>" --bail 0 << test.atoms >>
-outputs:
-  junit: test-results/junit.xml
 options:
   store-test-results: true
 ----

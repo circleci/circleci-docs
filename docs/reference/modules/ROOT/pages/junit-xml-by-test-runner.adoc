@@ -7,13 +7,18 @@
 :page-description: Configure common test runners to output JUnit XML so that you can upload the results to CircleCI. Includes formatter setup and examples by language.
 :experimental:
 
-CircleCI reads JUnit XML files to show your test results and power its testing features. This page describes how to configure common test runners to output JUnit XML, so that you can upload the results as described in xref:guides:test:collect-test-data.adoc[Upload Test Results].
-
-The examples on this page upload the results with the `store_test_results` step.
+CircleCI reads JUnit XML files to show your test results and power its testing features.
 
 ifndef::server[]
-If you use Smarter Testing, a built-in test suite outputs and uploads your test results for you, so you do not need these examples. If you define a test suite in `.circleci/test-suites.yml`, use the test runner flags from the example for your runner in the `run` command. Write the results to `<< outputs.junit >>`, and set the xref:testsuite-configuration-reference.adoc#store-test-results[`store-test-results`] option instead of adding the step.
+On CircleCI Cloud, the recommended way to run your tests is with xref:guides:test:getting-started-with-smarter-testing.adoc[Smarter Testing]. A built-in test suite outputs and uploads your test results for you, so you do not need the examples on this page. If you define a test suite in `.circleci/test-suites.yml`, use the test runner flags from the example for your runner in the `run` command. Write the results to `<< outputs.junit >>`, and set the `store-test-results` option instead of adding a `store_test_results` step. See the xref:testsuite-configuration-reference.adoc#store-test-results[Testsuite Configuration Reference].
+
+If you do not use Smarter Testing, this page shows how to configure common test runners to output JUnit XML. You can then upload the results as described in xref:guides:test:collect-test-data.adoc[Upload Test Results].
 endif::server[]
+ifdef::server[]
+This page describes how to configure common test runners to output JUnit XML, so that you can upload the results as described in xref:guides:test:collect-test-data.adoc[Upload Test Results].
+endif::server[]
+
+The examples on this page upload the results with the `store_test_results` step.
 
 [#enabling-formatters]
 == Enabling formatters
@@ -58,7 +63,7 @@ This section provides the following test runner examples:
 
 | JavaScript
 | Vitest
-| built-in
+| native
 | <<vitest,example>>
 
 | JavaScript
@@ -83,7 +88,7 @@ This section provides the following test runner examples:
 
 | JavaScript
 | Playwright
-| built-in
+| native
 | <<playwright,example>>
 
 | JavaScript
@@ -108,12 +113,12 @@ This section provides the following test runner examples:
 
 | --
 | Cucumber
-| built-in
+| native
 | <<cucumber,example>>
 
 | Python
 | pytest
-| built-in
+| native
 | <<pytest,example>>
 
 | Python
@@ -128,12 +133,12 @@ This section provides the following test runner examples:
 
 | Java
 | Gradle
-| built-in
+| native
 | <<gradle-junit-test-results,example>>
 
 | PHP
 | PHPUnit
-| built-in
+| native
 | <<phpunit,example>>
 
 | .NET
@@ -163,7 +168,7 @@ This section provides the following test runner examples:
 
 | C{pp}
 | GoogleTest
-| built-in
+| native
 | <<googletest,example>>
 
 | Go
@@ -173,7 +178,7 @@ This section provides the following test runner examples:
 
 | Bash
 | Bats
-| built-in
+| native
 | <<bats-for-bash,example>>
 ifndef::server[]
 
@@ -217,7 +222,7 @@ For more details on `--runInBand`, refer to the link:https://jestjs.io/docs/cli#
 [#vitest]
 === Vitest
 
-Vitest has a built-in JUnit reporter. Set the reporter and output file on the command line:
+Vitest has a native JUnit reporter. Set the reporter and output file on the command line:
 
 [,yml]
 ----
@@ -241,14 +246,12 @@ A working `.circleci/config.yml` section for testing might look like this:
     steps:
       - checkout
       - run: npm install
-      - run: mkdir ~/junit
       - run:
-          command: mocha test --reporter mocha-junit-reporter
+          command: npx mocha test --reporter mocha-junit-reporter
           environment:
-            MOCHA_FILE: ~/junit/test-results.xml
-          when: always
+            MOCHA_FILE: test-results/junit.xml
       - store_test_results:
-          path: ~/junit
+          path: test-results
 ----
 
 [#mocha-with-nyc]
