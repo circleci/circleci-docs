@@ -10,7 +10,7 @@ Test Analytics shows the health of a project's tests on one page: how often they
 
 Test Analytics is free on every plan. It is available for projects that run tests with `circleci testsuite run`, and it stays empty until a project does.
 
-Projects that run tests another way keep xref:insights:insights-tests.adoc[Test Insights], on the *Tests* tab of the *Insights* page. Test Insights is only available for organizations connected through GitHub OAuth or Bitbucket. To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
+Projects that run tests another way keep xref:insights:insights-tests.adoc[Test Insights] (select *Insights* in the sidebar, drill down to a workflow, and select the *Tests* tab.) Test Insights is only available for organizations connected through GitHub OAuth or Bitbucket. To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
 
 == Open Test Analytics
 
