@@ -15,6 +15,10 @@ CircleCI publishes the following functions. Use the full function name, followed
 | Description
 | README
 
+| `github.com/circleci-functions/agents`
+| Run an AI coding agent (Claude Code or Codex) headless in a CircleCI job, with your own API key.
+| link:https://github.com/circleci-functions/agents#readme[agents README]
+
 | `github.com/circleci-functions/setup-aws`
 | Install the AWS CLI and configure AWS credentials.
 | link:https://github.com/circleci-functions/setup-aws#readme[setup-aws README]
