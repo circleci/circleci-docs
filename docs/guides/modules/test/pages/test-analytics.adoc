@@ -8,7 +8,7 @@
 
 Test Analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
 
-Test Analytics is free on every plan. It is available for projects that run tests with `circleci testsuite run`, and it stays empty until a project does.
+Test analytics is free on every plan and is available for projects that upload test results. The test analytics page displays an empty state until a project is set up to upload test results. See the xref:collect-test-data.adoc[Upload Test Results] guide for more information.
 
 Projects that run tests another way keep xref:insights:insights-tests.adoc[Test Insights] (select *Insights* in the sidebar, drill down to a workflow, and select the *Tests* tab.) Test Insights is only available for organizations connected through GitHub OAuth or Bitbucket. To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
 
