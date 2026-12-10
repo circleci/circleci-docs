@@ -1,25 +1,31 @@
-= Test Analytics
-:page-description: See the health of a project's tests in one place: success rate, flaky tests, run times and time saved. Free for projects that run tests with circleci testsuite run.
+= Test analytics
+:page-description: Test analytics shows the health of a project's tests in one place: success rate, flaky tests, run times and time saved, for projects that upload test results to CircleCI.
 :page-platform: Cloud
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
 
-Test Analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
+Test analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
 
-Test analytics is free on every plan and is available for projects that upload test results. The test analytics page displays an empty state until a project is set up to upload test results. See the xref:collect-test-data.adoc[Upload Test Results] guide for more information.
+Test analytics is available on every plan for projects that upload test results. The test analytics page displays an empty state until a project is set up to upload test results. See the xref:collect-test-data.adoc[Upload Test Results] guide for more information.
 
-Projects that run tests another way keep xref:insights:insights-tests.adoc[Test Insights] (select *Insights* in the sidebar, drill down to a workflow, and select the *Tests* tab.) Test Insights is only available for organizations connected through GitHub OAuth or Bitbucket. To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
+GitHub OAuth and Bitbucket organizations also keep xref:insights:insights-tests.adoc[Test Insights] (select *Insights* in the sidebar, drill down to a workflow, and select the *Tests* tab). To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
 
-== Open Test Analytics
+== Open test analytics
 
-Open your project's *Insights* page and follow the link to *Test Analytics*. Alternatively, go to one of the following depending on your organization type:
+You can access test analytics from a few places in the CircleCI web app:
+
+* Select *Insights* in the sidebar and then follow the link to *Test Analytics*.
+* Select *Projects* in the sidebar, find your project, select the ellipsis menu icon icon:more[Ellipsis menu icon] and select *Test Analytics*.
+* On a Project overview page, select the btn:[Test Analytics] at the top.
+
+Alternatively, go to one of the following URLs depending on your organization type:
 
 * `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>` for `github` or `bitbucket` organizations. 
 * `https://app.circleci.com/test-analytics/<project-slug>` for `circleci` type organizations.
 
-== What Test Analytics shows
+== What test analytics shows
 
 The summary cards and charts cover the last 7 days. Use the job filter to focus the page on one job, and the date range filter to choose which test runs the *Tests* and *Jobs* tabs cover.
 
@@ -33,7 +39,7 @@ The summary cards and charts cover the last 7 days. Use the job filter to focus 
 
 == How far back the data goes
 
-Test Analytics shows up to the last 30 days of test results.
+Test analytics shows up to the last 30 days of test results.
 
 == Next steps
 

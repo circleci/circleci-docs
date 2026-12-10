@@ -138,7 +138,7 @@ When test results are stored, test analytics also become available on the *Tests
 
 More information is available on the xref:insights:insights-tests.adoc[Test Insights] page.
 
-Projects that run tests with `circleci testsuite run` also get xref:test-analytics.adoc[Test Analytics], a project-level view of test health, flaky tests and time saved.
+Projects that upload test results to CircleCI also get xref:test-analytics.adoc[Test Analytics], a project-level view of test health, flaky tests and time saved.
 endif::server[]
 
 [#store-test-results-as-artifacts]
