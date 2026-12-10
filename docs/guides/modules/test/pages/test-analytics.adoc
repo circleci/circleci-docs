@@ -48,6 +48,6 @@ Test analytics shows up to the last 30 days of test results.
 
 == Next steps
 
-* xref:getting-started-with-smarter-testing.adoc[Get Started with Smarter Testing]
+* xref:getting-started-with-smarter-testing.adoc[Get Started With Smarter Testing]
 * xref:set-up-test-impact-analysis.adoc[Set Up Test Impact Analysis]
 * xref:auto-rerun-failed-tests.adoc[Auto Rerun Failed Tests]
