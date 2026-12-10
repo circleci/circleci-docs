@@ -14,22 +14,6 @@ This guide explains the concepts of user, organization, and integration in Circl
 When you log in to CircleCI you are logging in to your _user account_.
 
 ifndef::server[]
-You can log in to CircleCI using one of the following methods:
-
-* Email and password. Required for GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo projects. After signing up, connect your provider from menu:Org[VCS Connections].
-* Social login (GitHub, Bitbucket). GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo do not offer social login.
-
-Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider creates your `github` or `bitbucket` organizations. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
-
-A social login for a provider that is not connected to any CircleCI user account creates a new, separate user account. You can connect a GitHub account through the GitHub OAuth app to only one CircleCI user account. To move a GitHub or Bitbucket Cloud connection to another user account, first disconnect it from menu:User Settings[Account Integrations]. Then log in to the other user account and connect it there.
-
-Only one GitHub account can authorize a CircleCI user account through the GitHub App, so you cannot use a different GitHub account for each of your CircleCI organizations. Connecting one GitHub account through the GitHub OAuth app and a different GitHub account through the GitHub App is possible, but not recommended. It causes confusing authorization errors.
-
-To avoid these problems:
-
-* Use the same GitHub account for the GitHub OAuth app and the GitHub App.
-* If you use more than one GitHub account, such as a work account and a personal account, use a separate CircleCI user account for each.
-
 As a CircleCI _user_ you can create and access _organizations_. You can access zero, one, or many organizations. You can create new organizations and/or join an existing organization.
 endif::server[]
 ifdef::server[]
@@ -39,6 +23,19 @@ endif::server[]
 A CircleCI user account can be integrated with VCS user accounts via _authorization_.
 
 ifndef::server[]
+=== Log in methods
+
+You can log in to CircleCI using one of the following methods:
+
+* Email and password. Required for GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo projects. After signing up, connect your provider from menu:Org[VCS Connections].
+* Social login (GitHub, Bitbucket). GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo do not offer social login.
+
+=== Connect VCS accounts to your user account
+
+Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider creates your `github` or `bitbucket` organizations. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
+
+=== User authorization by provider
+
 The following table describes user authorization for the different VCS providers:
 
 [.table-scroll]
@@ -73,6 +70,17 @@ The following table describes user authorization for the different VCS providers
 |Connect Forgejo from menu:Org[VCS Connections]. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
 |===
 --
+
+=== Limits on connecting accounts
+
+A social login for a provider that is not connected to any CircleCI user account creates a new, separate user account. You can connect a GitHub account through the GitHub OAuth app to only one CircleCI user account. To move a GitHub or Bitbucket Cloud connection to another user account, first disconnect it from menu:User Settings[Account Integrations]. Then log in to the other user account and connect it there.
+
+Only one GitHub account can authorize a CircleCI user account through the GitHub App, so you cannot use a different GitHub account for each of your CircleCI organizations. Connecting one GitHub account through the GitHub OAuth app and a different GitHub account through the GitHub App is possible, but not recommended. It causes confusing authorization errors.
+
+To avoid these problems:
+
+* Use the same GitHub account for the GitHub OAuth app and the GitHub App.
+* If you use more than one GitHub account, such as a work account and a personal account, use a separate CircleCI user account for each.
 endif::server[]
 ifdef::server[]
 Your GitHub OAuth app authorization is displayed in menu:User Settings[Account Integrations], and managed in GitHub from your GitHub settings, under *Applications*.
