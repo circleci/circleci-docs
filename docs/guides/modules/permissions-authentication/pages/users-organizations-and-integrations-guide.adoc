@@ -392,24 +392,65 @@ endif::server[]
 [#next-steps]
 == Next steps
 
+[cols="3,2", options="header"]
+|===
+|If you want to |Go to
+
 ifndef::server[]
-* xref:getting-started:first-steps.adoc[Sign Up and Try].
-* xref:getting-started:create-an-organization.adoc[Create an Organization].
-* [[manage-vcs-integrations]]xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections]: install a VCS connection, or view, configure, or remove an existing one, including the extra configuration self-managed providers need.
-* xref:getting-started:invite-your-team.adoc[Invite Your Team]. To understand the differences between registered users, unregistered users, and active users, and how they affect billing, see xref:plans-pricing:user-types-and-registration.adoc[User types and registration].
-* xref:getting-started:create-project.adoc[Create a Project].
-* xref:orchestrate:pipelines.adoc[Set Up a Pipeline].
-* xref:orchestrate:set-up-triggers.adoc[Set Up a Trigger].
+|Sign up for CircleCI
+|xref:getting-started:first-steps.adoc[Sign Up and Try]
+
+|Create an organization
+|xref:getting-started:create-an-organization.adoc[Create an Organization]
+
+|Install a VCS connection, or view, configure, or remove an existing one, including the extra configuration self-managed providers need
+|[[manage-vcs-integrations]]xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections]
+
+|Invite your team
+|xref:getting-started:invite-your-team.adoc[Invite Your Team]
+
+|Understand the differences between registered users, unregistered users, and active users, and how they affect billing
+|xref:plans-pricing:user-types-and-registration.adoc[User Types and Registration]
+
+|Create a project
+|xref:getting-started:create-project.adoc[Create a Project]
+
+|Set up a pipeline
+|xref:orchestrate:pipelines.adoc[Set Up a Pipeline]
+
+|Set up a trigger
+|xref:orchestrate:set-up-triggers.adoc[Set Up a Trigger]
+
 endif::server[]
-* [[create-a-user-key]]xref:integration:add-a-user-key.adoc[Add a User Key] to give jobs the access of a VCS account, for example to push commits.
-* [[create-additional-ssh-keys]][[enable-project-to-check-out-additional-private-repositories]]xref:integration:add-ssh-key.adoc[Add Additional SSH Keys] to deploy to servers or check out additional private repositories.
-* [[establish-the-authenticity-of-an-ssh-host]]xref:integration:add-ssh-key.adoc#establish-the-authenticity-of-an-ssh-host[Establish the Authenticity of an SSH Host] when you use a custom checkout command.
-* xref:integration:manage-account-integrations.adoc[Manage Account Integrations] to disconnect or move a VCS account, or to re-enable CircleCI after GitHub third-party application restrictions.
+|Give jobs the access of a VCS account, for example to push commits
+|[[create-a-user-key]]xref:integration:add-a-user-key.adoc[Add a User Key]
+
+|Deploy to servers or check out additional private repositories
+|[[create-additional-ssh-keys]][[enable-project-to-check-out-additional-private-repositories]]xref:integration:add-ssh-key.adoc[Add Additional SSH Keys]
+
+|Establish the authenticity of an SSH host when you use a custom checkout command
+|[[establish-the-authenticity-of-an-ssh-host]]xref:integration:add-ssh-key.adoc#establish-the-authenticity-of-an-ssh-host[Establish the Authenticity of an SSH Host]
+
+|Disconnect or move a VCS account, or re-enable CircleCI after GitHub third-party application restrictions
+|xref:integration:manage-account-integrations.adoc[Manage Account Integrations]
+
 ifndef::server[]
-* [[Moving-from-github-oauth-app-to-github-app]]xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate From the GitHub OAuth App to the GitHub App].
-* xref:security:rename-organizations-and-repositories.adoc[Rename Organizations and Repositories].
-* xref:security:delete-organizations-and-projects.adoc[Delete Organizations and Projects].
-* link:https://support.circleci.com/hc/en-us/articles/360037058873-How-Do-I-Delete-My-User-Account#h_01JMMX9C1BAM445WCFZF56QMEE[Delete your user account] (support article).
+|Migrate from the GitHub OAuth app to the GitHub App
+|[[Moving-from-github-oauth-app-to-github-app]]xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate From the GitHub OAuth App to the GitHub App]
+
+|Rename organizations and repositories
+|xref:security:rename-organizations-and-repositories.adoc[Rename Organizations and Repositories]
+
+|Delete organizations and projects
+|xref:security:delete-organizations-and-projects.adoc[Delete Organizations and Projects]
+
+|Delete your user account
+|link:https://support.circleci.com/hc/en-us/articles/360037058873-How-Do-I-Delete-My-User-Account#h_01JMMX9C1BAM445WCFZF56QMEE[Delete your user account] (support article)
+
 endif::server[]
-* xref:reference:ROOT:variables.adoc[Project Values and Variables]: the built-in environment variables and pipeline values available to you depend on your project integration type.
-* xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview]: some organization and project combinations affect the features that are available to you.
+|Find the built-in environment variables and pipeline values available to you, which depend on your project integration type
+|xref:reference:ROOT:variables.adoc[Project Values and Variables]
+
+|Find out how some organization and project combinations affect the features available to you
+|xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview]
+|===
