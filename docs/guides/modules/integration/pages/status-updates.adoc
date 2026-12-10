@@ -188,6 +188,8 @@ Your project continues to receive commit status updates after you turn on GitHub
 
 To show workflow status only, see <<disable-commit-status-updates,Disable Commit Status Updates>>.
 
+GitHub Checks and GitHub App commit status updates use separate GitHub rate limits. See <<github-rate-limits,GitHub Rate Limits>>.
+
 [#github-oauth-saml-sso]
 === GitHub OAuth SAML SSO
 
@@ -230,6 +232,49 @@ To fix this, deselect the `ci/circleci:build` status key in your branch protecti
 . In GitHub, go to menu:Settings[Branches].
 . Select **Edit** on the protected branch.
 . Deselect the `ci/circleci:build` status key.
+
+If a workflow completes in CircleCI but its check run in GitHub does not show success or failure, a GitHub rate limit can be the cause. See <<github-rate-limits,GitHub Rate Limits>>.
+endif::server[]
+
+ifndef::server[]
+[#github-rate-limits]
+== GitHub rate limits
+
+GitHub limits the number of API requests an app installation can make each hour. CircleCI uses these requests to report status to GitHub. When an installation gets close to its limit, CircleCI sends fewer of the less important updates, so that the final results of your jobs and workflows can still reach GitHub.
+
+This section applies to GitHub App commit status updates and GitHub Checks (check runs). It does not apply to GitHub OAuth integrations.
+
+[#github-app-commit-status-rate-limits]
+=== GitHub App commit status updates
+
+GitHub App commit status updates use the rate limit of the CircleCI GitHub App installation for your organization. Other CircleCI activity for your organization also counts toward this limit.
+
+When usage is high and on pace to exceed the limit before it resets, CircleCI stops sending job started (pending) statuses until the limit resets. CircleCI still sends a status when each job completes.
+
+[#github-checks-rate-limits]
+=== GitHub Checks (check runs)
+
+GitHub Checks uses the rate limit of the CircleCI Checks app installation. Only check runs count toward this limit, so commit status updates and other CircleCI activity do not affect it.
+
+When usage is on pace to exceed the limit, CircleCI reduces check run updates in two levels:
+
+* First level: CircleCI stops updating check runs as each job progresses. CircleCI updates a check run only when the workflow is created and when the workflow completes. This level lasts until the limit resets.
+* Second level: At higher usage, CircleCI also delays creating the check run when the workflow is created. The check run can first appear in GitHub when the workflow completes. This level ends when usage slows down.
+
+[#github-rate-limit-reached]
+=== Updates after a rate limit is reached
+
+When usage reaches the GitHub App or GitHub Checks rate limit, CircleCI stops sending updates to GitHub until the limit resets. After the limit resets, CircleCI makes a best effort to send the updates it held back. CircleCI might not send some of these updates if they risk affecting the following rate limit window.
+
+[#github-rate-limit-missing-status]
+=== Fix a missing final status in GitHub
+
+A GitHub rate limit can stop a final status from reaching GitHub after a job or workflow completes in CircleCI:
+
+* Commit status updates: A job completes in CircleCI, but its commit status in GitHub does not show success or failure.
+* GitHub Checks: A workflow completes in CircleCI, but its check run in GitHub does not show success or failure.
+
+To fix a missing final status, rerun the workflow to send new updates to GitHub. If the status still does not update, link:https://support.circleci.com/hc/en-us/requests/new[Contact CircleCI Support].
 endif::server[]
 
 ifndef::server[]
