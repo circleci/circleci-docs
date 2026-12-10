@@ -16,8 +16,8 @@ When you log in to CircleCI you are logging in to your _user account_.
 ifndef::server[]
 You can log in to CircleCI using one of the following methods:
 
-* Email and password. Required for GitLab, Cursor Origin, and Forgejo projects. After signing up, connect GitLab from menu:Org[VCS Connections].
-* Social login (GitHub, Bitbucket). GitLab does not offer social login.
+* Email and password. Required for GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo projects. After signing up, connect your provider from menu:Org[VCS Connections].
+* Social login (GitHub, Bitbucket). GitLab, GitHub Enterprise Server, Cursor Origin, and Forgejo do not offer social login.
 
 Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider creates your `github` or `bitbucket` organizations. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
 

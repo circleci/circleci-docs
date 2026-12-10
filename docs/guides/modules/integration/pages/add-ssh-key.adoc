@@ -100,7 +100,7 @@ If you have a GitLab integration, you will find that an additional SSH key alrea
 endif::server[]
 . Select *Add SSH Key*.
 ifndef::server[]
-. In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts. For a repository, enter `github.com`, `bitbucket.org`, or `gitlab.com`.
+. In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts. For a repository, enter `github.com`, `bitbucket.org`, or `gitlab.com`. For a self-managed instance, such as GitHub Enterprise Server or GitLab self-managed, enter the hostname of your instance.
 endif::server[]
 ifdef::server[]
 . In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts. For a repository, enter `github.com`. If you use GitHub Enterprise, enter your GitHub Enterprise hostname in place of `github.com`.
@@ -179,7 +179,7 @@ endif::server[]
 [#add-the-host-to-known-hosts]
 == Add the host to known_hosts
 
-SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. Using `known_hosts` allows the executor to verify that the host it is connecting to is authentic. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
+SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. To disable it, pass `-o StrictHostKeyChecking=no` to `ssh`, or add `StrictHostKeyChecking no` to `~/.ssh/config`. Disabling the check means the executor cannot verify the host. Using `known_hosts` allows the executor to verify that the host it is connecting to is authentic. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
 
 * You use a custom checkout command instead of the xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step].
 ifndef::server[]

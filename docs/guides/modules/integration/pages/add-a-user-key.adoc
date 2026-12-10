@@ -91,7 +91,6 @@ To create a user key, follow these steps:
 
 include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
-[start=4]
 . In the sidebar menu, select *SSH Keys*.
 . Under the **User Key** section, select btn:[Add User Key].
 . You will see a warning to use a machine user. Select btn:[Confirm User].
@@ -117,7 +116,7 @@ endif::server[]
 
 . From the **Projects** page, follow all projects you want the machine user to have access to.
 
-. On the **Project Settings > SSH keys** page, under the **User Key** section, select **Authorize With GitHub**. This gives CircleCI permission to create and upload SSH keys to GitHub on behalf of the machine user.
+. On the menu:Project Settings[SSH keys] page, under the **User Key** section, select **Authorize With GitHub**. This gives CircleCI permission to create and upload SSH keys to GitHub on behalf of the machine user.
 
 . After authorizing, navigate to the **SSH keys** page again, go to the **User Key** section, and select **Add User Key**, then **Confirm User**.
 

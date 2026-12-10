@@ -9,7 +9,7 @@
 
 An account integration is the link between your CircleCI user account and your account with a version control system (VCS) provider. Manage these links when you connected the wrong VCS account, joined the wrong organization, or need to use a VCS account with a different CircleCI user account. This page also covers restoring CircleCI's access when a GitHub organization restricts third-party applications.
 
-Account integrations belong to your user account and are listed at menu:User Settings[Account Integrations].
+Account integrations belong to your user account and are listed at menu:User Settings[Account Integrations]. This page applies only to GitHub OAuth app and Bitbucket Cloud connections.
 ifndef::server[]
 To connect a VCS provider to a CircleCI organization instead, see the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
 endif::server[]
@@ -17,7 +17,7 @@ endif::server[]
 [#disconnect-a-github-oauth-or-bitbucket-cloud-account-from-your-user-account]
 == Disconnect a GitHub OAuth or Bitbucket Cloud account from your user account
 
-When you disconnect a VCS connection using the method described here, any existing personal API keys are invalidated. Any SSH keys or deploy keys may also be invalidated. Disconnect a VCS connection when issues arise, for example:
+When you disconnect a GitHub OAuth app or Bitbucket Cloud connection, CircleCI removes the matching `github` or `bitbucket` organization, and any existing personal API keys are invalidated. Any SSH keys or deploy keys may also be invalidated. Disconnect a VCS connection when issues arise, for example:
 
 * You joined the wrong organization.
 * You connected with the wrong GitHub or Bitbucket user account.
@@ -25,7 +25,7 @@ When you disconnect a VCS connection using the method described here, any existi
 
 Follow these steps to disconnect your CircleCI account from GitHub or Bitbucket Cloud.
 
-. From the cloudlink:webapp[CircleCI web app], navigate to your **User Settings** by selecting your user icon in the top bar.
+include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
 . Select **Account Integrations**.
 . A list of connections appears, along with the GitHub or Bitbucket organizations they are associated with. Select btn:[Disconnect] next to the connection you want to disconnect.
 
@@ -38,8 +38,8 @@ ifndef::server[]
 You can connect a GitHub account through the GitHub OAuth app to only one CircleCI user account. To use a GitHub or Bitbucket Cloud account with a different CircleCI user account, move the connection.
 
 . Disconnect the connection from the user account that currently holds it. Follow the steps in <<disconnect-a-github-oauth-or-bitbucket-cloud-account-from-your-user-account>>.
-. Log in to the other user account.
-. Connect the GitHub or Bitbucket Cloud account to that user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
+. Log in to the other user account, for example an account that you log in to with an email address and password.
+. Connect the GitHub or Bitbucket Cloud account to that user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page. Use the section for the organization type you are connecting.
 endif::server[]
 
 [#github-third-party-application-restrictions-for-oauth-integrations]
