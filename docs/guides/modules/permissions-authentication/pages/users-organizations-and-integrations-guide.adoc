@@ -75,11 +75,13 @@ The following table describes user authorization for the different VCS providers
 
 A social login for a provider that is not connected to any CircleCI user account creates a new, separate user account. You can connect a GitHub account through the GitHub OAuth app to only one CircleCI user account. To move a GitHub or Bitbucket Cloud connection to another user account, first disconnect it from menu:User Settings[Account Integrations]. Then log in to the other user account and connect it there.
 
-Only one GitHub account can authorize a CircleCI user account through the GitHub App, so you cannot use a different GitHub account for each of your CircleCI organizations. Connecting one GitHub account through the GitHub OAuth app and a different GitHub account through the GitHub App is possible, but not recommended. It causes confusing authorization errors.
+A CircleCI user account has two separate GitHub links. One is the GitHub OAuth app connection in menu:User Settings[Account Integrations]. The other is the GitHub App authorization from the btn:[Authorize] button in the top bar. Users in a `github` organization have both once an admin installs the GitHub App. For why, see the xref:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth Organization] page.
+
+Only one GitHub account can authorize a CircleCI user account through the GitHub App, so you cannot use a different GitHub account for each of your CircleCI organizations. The two links can use different GitHub accounts, but this causes confusing authorization errors.
 
 To avoid these problems:
 
-* Use the same GitHub account for the GitHub OAuth app and the GitHub App.
+* Authorize the GitHub App with the same GitHub account that you use for the OAuth connection.
 * If you use more than one GitHub account, such as a work account and a personal account, use a separate CircleCI user account for each.
 endif::server[]
 ifdef::server[]
