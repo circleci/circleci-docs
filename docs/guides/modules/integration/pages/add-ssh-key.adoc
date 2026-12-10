@@ -179,7 +179,7 @@ endif::server[]
 [#add-the-host-to-known-hosts]
 == Add the host to known_hosts
 
-SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. To disable it, pass `-o StrictHostKeyChecking=no` to `ssh`, or add `StrictHostKeyChecking no` to `~/.ssh/config`. Disabling the check means the executor cannot verify the host. Using `known_hosts` allows the executor to verify that the host it is connecting to is authentic. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
+SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. To disable it, pass `-o StrictHostKeyChecking=no` to `ssh`, or add `StrictHostKeyChecking no` to `~/.ssh/config`. Using `known_hosts` allows the executor to verify that the host it is connecting to is authentic. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
 
 * You use a custom checkout command instead of the xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step].
 ifndef::server[]
@@ -192,37 +192,19 @@ To add a host key, run `ssh-keyscan <host> >> ~/.ssh/known_hosts` in your job be
 [#establish-the-authenticity-of-an-ssh-host]
 === Establish the authenticity of an SSH host
 
-Fetch the SSH keys for a server by running `ssh-keyscan <host>`. Add the key prefixed with `ssh-rsa` to the `known_hosts` file of your job.
+Add the key prefixed with `ssh-rsa` to the `known_hosts` file of your job.
 
 ==== GitHub
 
-When using a custom checkout command run the following commands:
+When using a custom checkout command, add the GitHub host key to `known_hosts` by running the following commands:
 
 [source,shell]
 ----
 mkdir -p ~/.ssh
-
-echo 'github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
-' >> ~/.ssh/known_hosts
-----
-
-Running `ssh-keyscan github.com` returns the same key:
-
-[source,shell]
-----
-$ ssh-keyscan github.com
-# github.com:22 SSH-2.0-babeld-439edbdb
-github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
-# github.com:22 SSH-2.0-babeld-439edbdb
-# github.com:22 SSH-2.0-babeld-439edbdb
-----
-
-You can add the key to `known_hosts` by running the following command:
-
-[source,shell]
-----
 ssh-keyscan github.com >> ~/.ssh/known_hosts
 ----
+
+To confirm that you have the correct key, compare its fingerprint with the fingerprints that GitHub publishes. See the link:https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints[GitHub SSH key fingerprints] page.
 
 ifdef::server[]
 If you use GitHub Enterprise, use your GitHub Enterprise hostname in place of `github.com` in these commands.
@@ -242,9 +224,7 @@ To confirm that you have the correct key, compare its fingerprint with the finge
 
 ==== GitLab self-managed
 
-For GitLab self-managed instances, you need to add the SSH host keys to a "known hosts" file (`~/.ssh/known_hosts`). This enables CircleCI to verify that the host it is connecting to is authentic. The *known_hosts* input stores your instance's public host keys so CircleCI jobs can verify the remote host's identity when checking out code.
-
-SSH keys for remote servers can be fetched by running `ssh-keyscan <host>`, for example, `ssh-keyscan test-gitlab.circleci.com`.
+For GitLab self-managed instances, you need to add the SSH host keys to a "known hosts" file (`~/.ssh/known_hosts`). The *known_hosts* input stores your instance's public host keys so CircleCI jobs can verify the remote host's identity when checking out code.
 
 When retrieving the host keys, you can confirm that you have the correct key by checking its fingerprints. You can check the fingerprints found in the *Instance Configuration* section of your self-managed instance's Help pages (link:https://gitlab.com/help/instance_configuration#ssh-host-keys-fingerprints[this Instance Configuration page] shows an example).
 endif::server[]

@@ -17,16 +17,6 @@ endif::server[]
 [#when-to-create-a-user-key]
 == When to create a user key
 
-Create a user key in CircleCI when:
-
-ifndef::server[]
-* You need write access to your GitHub or Bitbucket repositories during your CI/CD pipeline.
-endif::server[]
-ifdef::server[]
-* You need write access to your GitHub repositories during your CI/CD pipeline.
-endif::server[]
-* You need to access multiple repositories that your user account has access to.
-
 Some example tasks where you might need a user key:
 
 * Pushing commits back to your repository. If your pipeline needs to commit and push changes back to GitHub, you need the write permissions that a user key provides. Common examples include updating a changelog, bumping version numbers, generating documentation, or creating automated pull requests.
@@ -39,7 +29,6 @@ CircleCI automatically provides a deploy key for the repository being built. See
 
 * Read-only by default.
 * Limited to a single repository.
-* Can not be reused across multiple repositories.
 
 A user key bypasses these limitations.
 
@@ -61,8 +50,6 @@ ifndef::server[]
 This section is relevant to projects in a `github` or `bitbucket` type organization.
 
 endif::server[]
-These are best practices for using SSH keys in your CircleCI pipelines.
-
 * Use Deploy Keys whenever possible.
 * When Deploy Keys cannot be used, <<controlling-access-via-a-machine-user,Machine user keys>> must be used, and have their access restricted to the most limited set of repository and permissions necessary.
 * Never use non-machine user keys. It is best practice for keys to be associated with the build, not with a specific person.
@@ -76,16 +63,16 @@ Before you create a user key, make sure you have the following:
 
 * A project set up in CircleCI.
 ifndef::server[]
-* A GitHub or Bitbucket account to use for the key. For the recommended approach, create a dedicated machine user account with minimal necessary permissions.
+* A GitHub or Bitbucket account to use for the key.
 endif::server[]
 ifdef::server[]
-* A GitHub account to use for the key. For the recommended approach, create a dedicated machine user account with minimal necessary permissions.
+* A GitHub account to use for the key.
 endif::server[]
 
 [#create-a-user-key]
 == Create a user key
 
-To use the recommended machine-user approach, create a new account with minimal necessary permissions. Then follow these steps while logged in as that machine user account. The <<controlling-access-via-a-machine-user>> section describes the full procedure.
+Follow these steps while logged in as the account whose key you want to add. For the recommended machine user approach, the <<controlling-access-via-a-machine-user>> section describes the full procedure.
 
 To create a user key, follow these steps:
 
