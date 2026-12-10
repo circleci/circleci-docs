@@ -2644,6 +2644,10 @@ Artifact storage retention can be customized on the link:https://app.circleci.co
 [#storetestresults]
 === *`store_test_results`*
 
+ifndef::server[]
+NOTE: On CircleCI Cloud, the preferred way to upload test results is the `store-test-results` option in your Smarter Testing configuration, which needs no step in your job. See the xref:guides:test:collect-test-data.adoc#smarter-testing-uploads[Upload Test Results] page for how to set it, and the xref:reference:ROOT:testsuite-configuration-reference.adoc#store-test-results[Testsuite Configuration Reference] for the option.
+
+endif::server[]
 Special step used to upload and store test results for a build. Test results are visible on the CircleCI web application under each build's *Test Summary* section. Storing test results is useful for timing analysis of your test suites. For more information on storing test results, see the xref:guides:test:collect-test-data.adoc#[Upload Test Results] page.
 
 You can also store test results as build artifacts. For steps, refer to <<storeartifacts,the `store_artifacts` step>> section.
