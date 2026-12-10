@@ -11,12 +11,12 @@
 | Other Notes
 
 | `27.3`
-| Xcode 27.3 (27C5035i)
+| Xcode 27.3 (27C47)
 | 26.6.2
 a| `m4pro.medium` +
    `m4pro.large`
-| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v20016/manifest.txt[Installed software]
-| link:https://circleci.com/changelog/xcode-27-3-beta-2-available/[Release Notes]
+| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v20294/manifest.txt[Installed software]
+| link:https://circleci.com/changelog/xcode-27-3-rc-available/[Release Notes]
 | -
 
 | `27.2`
