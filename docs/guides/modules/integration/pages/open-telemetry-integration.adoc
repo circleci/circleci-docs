@@ -539,6 +539,11 @@ ID respectively.
 The `cicd.pipeline.task.run.id` is a synthetic UUID derived from the job ID
 and task index, not a first-class CircleCI identifier.
 
+For a self-hosted runner task, the resource usage and limits are those of the
+environment the runner measures, such as its host, a container, or a Kubernetes
+pod. The `com.circleci.runner.usage.scope` attribute says which. See
+xref:runner:ROOT:runner-overview.adoc[Self-hosted Runner] for details.
+
 The span attributes are as follows:
 
 [.table-scroll]
@@ -652,22 +657,27 @@ in MB.
 
 |`com.circleci.resource.usage.cpu.mean` |0.42 |Mean CPU usage for the task. The
 values are in the range `0.0` to `1.0` with the latter meaning 100% usage
-across all cores. Only present for `build` jobs when usage data is available.
+across all cores. For a self-hosted runner task, the values are relative to
+its exact CPU limit, `com.circleci.runner.cpu`. Only present for `build` jobs
+when usage data is available.
 
 |`com.circleci.resource.usage.cpu.min` |0.01 |The lowest CPU usage observed
 during the task. The values are in the range `0.0` to `1.0` with the latter
-meaning 100% usage across all cores. Only present for `build` jobs when usage
-data is available.
+meaning 100% usage across all cores. For a self-hosted runner task, the values
+are relative to its exact CPU limit, `com.circleci.runner.cpu`. Only present
+for `build` jobs when usage data is available.
 
 |`com.circleci.resource.usage.cpu.max` |0.98 |The highest CPU usage observed
 during the task. The values are in the range `0.0` to `1.0` with the latter
-meaning 100% usage across all cores. Only present for `build` jobs when usage
-data is available.
+meaning 100% usage across all cores. For a self-hosted runner task, the values
+are relative to its exact CPU limit, `com.circleci.runner.cpu`. Only present
+for `build` jobs when usage data is available.
 
 |`com.circleci.resource.usage.cpu.p90` |0.98 |The 90th percentile of the CPU
 usage observed during the task. The values are in the range `0.0` to `1.0` with
-the latter meaning 100% usage across all cores. Only present for `build` jobs
-when usage data is available.
+the latter meaning 100% usage across all cores. For a self-hosted runner task,
+the values are relative to its exact CPU limit, `com.circleci.runner.cpu`.
+Only present for `build` jobs when usage data is available.
 
 |`com.circleci.resource.usage.memory.mean` |1073741824 |Mean memory usage
 in bytes across the task. Only present for `build` jobs when usage data is
@@ -700,6 +710,11 @@ to this limit. Only present for self-hosted runner tasks with usage data.
 |`com.circleci.runner.type` |`machine` |The kind of self-hosted runner that
 claimed the task. Possible values are `machine`, `container`, `orchestrator`,
 and `other`. Only present for self-hosted runner tasks.
+
+|`com.circleci.runner.usage.scope` |`container` |What the resource usage and
+limits of the self-hosted runner task cover. Possible values are `host`,
+`container`, and `pod`. Only present for self-hosted runner tasks with usage
+data.
 
 |`com.circleci.runner.version` |3.5.0 |The version of the self-hosted runner
 that claimed the task. Only present for self-hosted runner tasks.
