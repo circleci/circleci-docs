@@ -137,7 +137,7 @@ endif::server[]
 The xref:guides:integration:version-control-system-integration-overview.adoc[VCS Integration Overview] page provides a full list of CircleCI features available for each organization and integration type.
 
 ifndef::server[]
-include::ROOT:partial$tips/check-org-type.adoc[Check your organization type]
+include::ROOT:partial$tips/check-org-type-text.adoc[]
 
 For full details on creating organizations, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
 endif::server[]
