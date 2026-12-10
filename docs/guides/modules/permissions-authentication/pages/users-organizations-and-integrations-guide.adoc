@@ -392,6 +392,8 @@ endif::server[]
 [#next-steps]
 == Next steps
 
+[.table-scroll]
+--
 [cols="3,2", options="header"]
 |===
 |If you want to |Go to
@@ -454,3 +456,4 @@ endif::server[]
 |Find out how some organization and project combinations affect the features available to you
 |xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview]
 |===
+--

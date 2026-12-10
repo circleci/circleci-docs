@@ -47,12 +47,7 @@ endif::server[]
 
 GitHub provides the ability to approve third party application access on a link:https://help.github.com/articles/about-third-party-application-restrictions/[per-organization level].
 
-Before GitHub added this option the following was true:
-
-* Any member of an organization could authorize an application, generating an OAuth token associated with their GitHub user account.
-* The application could use that OAuth token to act on behalf of the user using the API, with whatever permissions granted during the OAuth flow.
-
-OAuth tokens now, by default, do not have access to organization data when third party access restrictions are enabled. You must request access on a per organization basis, either during the OAuth process or later, and an organization admin must approve the request.
+By default, OAuth tokens do not have access to organization data when third party access restrictions are enabled. You must request access on a per organization basis, either during the OAuth process or later, and an organization admin must approve the request.
 
 If you are a GitHub organization owner or admin, you can enable third party access restrictions. For steps see the link:https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/enabling-oauth-app-access-restrictions-for-your-organization[GitHub docs].
 

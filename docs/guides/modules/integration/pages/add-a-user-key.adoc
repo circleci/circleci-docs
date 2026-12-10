@@ -97,7 +97,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . You will now see your user key displayed on the page.
 
 [#controlling-access-via-a-machine-user]
-== Controlling access via a machine user
+== Control access using a machine user
 
 For fine-grained access to multiple repositories, it is best practice to create a non-human user for your CircleCI projects. For example, a link:https://developer.github.com/v3/guides/managing-deploy-keys/#machine-users[machine user] is a GitHub user that you create for running automated tasks. By using the SSH key of a machine user, you allow anyone with repository access to build, test, and deploy the project. Creating a machine user also reduces the risk of losing credentials linked to a single user.
 
@@ -138,12 +138,14 @@ Here are common errors that indicate you need to add a user key.
 
 **Python**: During the `pip install` step:
 
-```
+[source,text]
+----
 ERROR: Repository not found.
-```
+----
 
 **Ruby**: During the `bundle install` step:
 
-```
+[source,text]
+----
 Permission denied (publickey).
-```
+----
