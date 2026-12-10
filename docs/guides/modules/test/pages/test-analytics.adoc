@@ -6,7 +6,12 @@
 :page-audience: developer
 :experimental:
 
-Test analytics shows the health of a project's tests on one page: how often they pass, which ones are flaky, how long jobs and tests take and, with test impact analysis on, how much time Smarter Testing saved.
+Test analytics shows the health of a project's tests on one page: 
+
+* How often tests pass.
+* Which tests are flaky
+* How long jobs and tests take.
+* How much time Smarter Testing saved (with test impact analysis on).
 
 Test analytics is available on every plan for projects that upload test results. The test analytics page displays an empty state until a project is set up to upload test results. See the xref:collect-test-data.adoc[Upload Test Results] guide for more information.
 
@@ -31,7 +36,7 @@ The summary cards and charts cover the last 7 days. Use the job filter to focus 
 
 * *Success rate*: the share of test runs that passed.
 * *Flaky test runs*: the share of test runs flagged as flaky.
-* *Estimated time saved*: with test impact analysis on, how much shorter the runs that selected tests were than full runs of the same test suite. It shows 0 when there was no full run to compare with.
+* *Estimated time saved*: with test impact analysis on, time saved through shorter runs that selected tests compared to full runs of the same test suite. It shows 0 when there was no full run to compare with.
 * *Test runs over time*: test runs per day, by status (passed, failed, skipped and flaky).
 * *Average test job runtime trend*.
 * *Tests* tab: each test's file, job, duration, flakiness and success rate, with search.
@@ -43,6 +48,6 @@ Test analytics shows up to the last 30 days of test results.
 
 == Next steps
 
-* xref:getting-started-with-smarter-testing.adoc[Get started with Smarter Testing]
-* xref:set-up-test-impact-analysis.adoc[Set up test impact analysis]
-* xref:auto-rerun-failed-tests.adoc[Auto rerun failed tests]
+* xref:getting-started-with-smarter-testing.adoc[Get Started with Smarter Testing]
+* xref:set-up-test-impact-analysis.adoc[Set Up Test Impact Analysis]
+* xref:auto-rerun-failed-tests.adoc[Auto Rerun Failed Tests]
