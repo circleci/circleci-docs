@@ -32,7 +32,7 @@ You can log in to CircleCI using one of the following methods:
 
 === Connect VCS accounts to your user account
 
-Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider creates your `github` or `bitbucket` organizations. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
+Whichever method you use, you can connect GitHub and Bitbucket Cloud to your user account from menu:User Settings[Account Integrations]. Connecting a provider from the Account Integrations page creates a `github` or `bitbucket` organization. After you connect a provider, logging in with that provider's social login takes you to the same user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page.
 
 === User authorization by provider
 
