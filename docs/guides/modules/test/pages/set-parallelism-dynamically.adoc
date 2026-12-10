@@ -15,7 +15,7 @@ You can set parallelism dynamically in two ways:
 
 include::ROOT:partial$notes/smarter-testing-credit-charge.adoc[]
 
-NOTE: Dynamic parallelism is generally available and stable to use in production. Only the way you turn it on is temporary: the `experimental.dynamic-parallelism` configuration will be replaced in a future release, and CircleCI will announce the change and provide migration steps before you need to update your configuration.
+NOTE: Dynamic parallelism is generally available and stable to use in production. Only the way you turn it on is temporary. The `experimental.dynamic-parallelism` configuration will be replaced in a future release. Before you need to update your configuration, CircleCI will announce the change and provide migration steps.
 
 [#prerequisites]
 == Prerequisites
