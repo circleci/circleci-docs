@@ -478,6 +478,8 @@ tls:
   certificate: '<full-chain>'
   privateKey: '<private-key>'
 ----
+
+NOTE: From CircleCI Server 4.10.5, nginx serves the certificate you supply and terminates TLS. It accepts TLS 1.2 and TLS 1.3, and offers post-quantum key exchange (`X25519MLKEM768`) to clients that support it. Your certificate should use an RSA key of at least 2048 bits, or an ECDSA key, with a SHA-256 or stronger signature. If the RSA key is smaller than 2048 bits, Kong keeps terminating TLS without post-quantum key exchange, and `helm upgrade` prints a warning. If the certificate is signed with SHA-1, `helm upgrade` also prints a warning, because most clients reject SHA-1 certificates.
 --
 +
 // Don't show in GCP page
