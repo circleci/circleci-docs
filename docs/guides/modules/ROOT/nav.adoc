@@ -219,7 +219,7 @@
 ** xref:reference:ROOT:insights-glossary.adoc[Insights glossary]
 
 * Manage roles, permissions, and authentication
-** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations guide]
+** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations]
 ** xref:permissions-authentication:manage-email-addresses.adoc[Manage email addresses]
 ** Roles and permissions
 *** xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and permissions overview]
@@ -281,11 +281,14 @@
 
 * Integration
 ** xref:integration:add-ssh-key.adoc[Add SSH Keys]
+** xref:integration:add-a-user-key.adoc[Add a user key]
 ** VCS integration
 *** xref:integration:set-up-vcs-connections.adoc[Set up VCS connections]
+*** xref:integration:manage-account-integrations.adoc[Manage account integrations]
 *** xref:integration:version-control-system-integration-overview.adoc[VCS, pipeline types, and feature support]
 *** xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server integration]
 *** xref:guides:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth org]
+*** xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate from the GitHub OAuth app to the GitHub App]
 *** xref:integration:status-updates.adoc[Status updates overview]
 *** xref:integration:pull-request-build-settings.adoc[Pull request build settings]
 *** xref:integration:oss.adoc[Build open source projects]

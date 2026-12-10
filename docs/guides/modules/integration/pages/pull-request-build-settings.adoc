@@ -118,7 +118,7 @@ Running an unrestricted build in a parent repository can be dangerous. Projects 
 By default, CircleCI does not pass secrets to builds from forked PRs for open source projects and hides four types of configuration data:
 
 * xref:security:set-environment-variable.adoc#set-an-environment-variable-in-a-project[Environment Variables] set through the application.
-* xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Deployment Keys and User Keys].
+* xref:integration:add-a-user-key.adoc[Deployment Keys and User Keys].
 * Passphraseless private SSH keys you have xref:add-ssh-key.adoc[Added to CircleCI] to access arbitrary hosts during a build.
 * xref:deploy:deploy-to-aws.adoc[AWS Permissions] and configuration files.
 

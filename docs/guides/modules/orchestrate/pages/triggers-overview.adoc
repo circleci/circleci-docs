@@ -9,6 +9,96 @@
 
 Pipelines are triggered in response to actions or scheduled to run at specific times and frequencies. Each method of triggering a pipeline is described below.
 
+ifndef::server[]
+[#trigger-availability-by-pipeline-type]
+== Trigger availability by pipeline type
+
+The trigger options available to you depend on your pipeline type. These options are described in the following table:
+
+[.table-scroll]
+--
+[options="header",cols="10*"]
+|===
+|Pipeline type
+^|GitHub OAuth trigger
+^|Bitbucket Cloud OAuth trigger
+^|GitLab trigger
+^|Schedule trigger
+^|GitHub App trigger
+^|Cursor Origin trigger
+^|Forgejo trigger
+^|Custom Webhook
+^|API / Manual triggering
+
+|GitHub OAuth image:guides:ROOT:icons/github-oauth.svg[OAuth pipeline badge, role="no-border"]
+^|Zero or one
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-green]#*Yes*#
+
+|GitHub App image:guides:ROOT:icons/github-app.svg[GitHub App pipeline badge, role="no-border"]
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-green]#*Yes*#
+
+|Bitbucket Cloud
+^|[.circle-red]#*No*#
+^| One
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-green]#*Yes*#
+
+|GitLab
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+
+|Cursor Origin
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-green]#*Yes*#
+
+|Forgejo
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|[.circle-red]#*No*#
+^|[.circle-red]#*No*#
+^|Zero, one, many
+^|Zero, one, many
+^|[.circle-green]#*Yes*#
+|===
+--
+endif::server[]
+
 [#run-a-pipeline-on-commit-to-your-code-repository]
 == Trigger a pipeline on a repo event
 
