@@ -118,3 +118,32 @@ include::ROOT:partial$using-expressions/env-vars-in-conditional-caveat.adoc[]
 
 include::ROOT:partial$tips/trigger-pipeline-with-parameters.adoc[]
 
+ifndef::server[]
+== Run expensive work only on the top pull request of a stack
+
+=== Goal
+
+In a stack of GitHub stacked pull requests, each pull request is based on the one below it, so the top pull request contains the changes of the whole stack. You may want to run expensive work, such as integration tests, only on the top pull request, and still run it on pull requests that are not in a stack.
+
+=== Steps
+
+* Add a `when` condition to the workflow that runs the expensive work.
++
+.The integration-tests workflow runs on the top pull request of a stack, and on pull requests that are not in a stack
+[,yaml]
+----
+include::ROOT:example$expression-examples/workflow-when/stacked-pr-top-or-unstacked.yml[]
+----
++
+The xref:reference:ROOT:variables.adoc#pipeline-values[Pipeline Values] reference describes the `pipeline.event.context.stack.*` values. For expression syntax, see the xref:reference:ROOT:expressions-reference.adoc[Expressions Reference].
+
+=== Notes
+
+* Some pipelines for a pull request in a stack have no stack values. The `when` condition then treats the pull request as not in a stack, so the workflow runs:
+** On GitHub OAuth projects, only pull request pipelines carry stack values, and those run only when the xref:guides:integration:pull-request-build-settings.adoc#only-build-pull-requests[Only Build Pull Requests] setting is enabled.
+** The pipeline for opening a pull request has no stack values if the pull request opened before it joined a stack. A pull request opened on top of an existing stack carries the stack values from its first pipeline.
+* On GitHub App push pipelines, the stack values describe the stack before that push, so the `when` condition evaluates against the previous stack. For example, the push that creates a new branch on top of a stack triggers a run with no stack values, so the workflow runs.
+* If a job in this workflow is a required status check, no pull request in the stack can merge. GitHub applies the branch protection of the stack base to every pull request in a stack. A pull request merges only when every pull request below it passes the check. Only the top pull request runs it. See GitHub's link:https://docs.github.com/en/pull-requests/reference/stacked-pull-requests[stacked pull requests reference].
+
+include::ROOT:partial$tips/check-github-type.adoc[Check your GitHub integration type]
+endif::server[]
