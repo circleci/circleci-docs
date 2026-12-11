@@ -218,7 +218,7 @@ The machines that execute all jobs on CircleCI's platform, not just jobs opted i
 
 An exhaustive list of IP addresses that CircleCI's traffic may come from can be found by looking up each cloud provider's IP address ranges. AWS and GCP offer endpoints to find this information:
 
-* link:https://ip-ranges.amazonaws.com/ip-ranges.json[AWS]: CircleCI uses the _us-east-1_ and _us-east-2_ regions.
+* link:https://ip-ranges.amazonaws.com/ip-ranges.json[AWS]: CircleCI uses the _us-east-1_, _us-east-2_, _us-west-1_, and _us-west-2_ regions.
 * link:https://www.gstatic.com/ipranges/cloud.json[GCP]: CircleCI uses the _us-east1_ and _us-central1_ regions.
 
 CAUTION: CircleCI _does not recommend_ configuring an IP-based firewall using the AWS or GCP IP addresses. The vast majority are not CircleCI's machines. CircleCI can _not guarantee_ that the addresses in the AWS or GCP endpoints persist from day-to-day, as these addresses are reassigned continuously.
