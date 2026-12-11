@@ -38,11 +38,9 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	addr := fmt.Sprintf(":%d", *port)
-	ln, err := net.Listen("tcp", addr)
+	lns, err := listen(*port)
 	if err != nil {
-		return fmt.Errorf("cannot listen on port %d: %w\n"+
-			"Another process is using the port. Stop it, or pass -port to choose a different one", *port, err)
+		return err
 	}
 
 	reloads := newHub()
@@ -54,8 +52,10 @@ func run() error {
 		BaseContext: func(net.Listener) context.Context { return ctx },
 	}
 
-	serveErr := make(chan error, 1)
-	go func() { serveErr <- srv.Serve(ln) }()
+	serveErr := make(chan error, len(lns))
+	for _, ln := range lns {
+		go func() { serveErr <- srv.Serve(ln) }()
+	}
 	url := fmt.Sprintf("http://localhost:%d", *port)
 	log.Printf("serving %s at %s after the first build", *dir, url)
 

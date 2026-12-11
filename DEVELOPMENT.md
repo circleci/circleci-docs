@@ -62,7 +62,7 @@ This command:
 2. Builds the site and serves it at `http://localhost:3000`
 3. Watches `docs/` and `antora-playbook.yml`, rebuilds the site after each change, and reloads open browser tabs
 
-The preview server is a Go command in `cmd/preview`. If port 3000 is in use, the command stops with an error. To use a different port, run `npm run start:dev -- -port 3001`.
+The preview server is a Go command in `cmd/preview`. It only accepts connections from your own computer. If port 3000 is in use, the command stops with an error. To use a different port, run `npm run start:dev -- -port 3001`.
 
 ### Development Commands
 

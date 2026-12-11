@@ -35,8 +35,8 @@ The CircleCI docs site is built using [Antora](https://antora.org/), a multi-rep
    - Outputs `ui-bundle.zip` for use by Antora
 
 3. **Build System (`gulp.d/`)**
-   - Gulp tasks for building and serving the documentation
-   - Handles watching for changes and live reload
+   - Gulp tasks for building the documentation and the UI bundle
+   - The local preview server in `cmd/preview` watches for changes, runs these tasks, and reloads the browser
 
 4. **Extensions (`extensions/`)**
    - Custom Antora extensions for specialized functionality

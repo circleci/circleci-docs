@@ -618,7 +618,7 @@ xref:reference:configuration-reference.adoc[Config Reference]
 npm run start:dev
 ```
 
-Opens http://localhost:5000 with live reload
+Serves the site at http://localhost:3000 and reloads open tabs after each rebuild
 
 ### Build Commands
 
