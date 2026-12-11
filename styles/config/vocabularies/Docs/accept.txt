@@ -471,5 +471,6 @@ cmd
 setup-(aws|browser-tools|cypress|docker|dotnet|github-cli|go|java|node|playwright|python|ruby|terraform)
 NuGet
 Chrome for Testing
+Bazelisk
 [Tt]emporality
 [Aa]utologon
