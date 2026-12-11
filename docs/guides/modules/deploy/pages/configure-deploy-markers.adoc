@@ -37,10 +37,10 @@ TIP: *Consider using Smart Deployments instead of this guide.* The Smart Deploym
 
 You can set up deploy markers in two ways:
 
-* <<set-up-deploy-markers-for-multiple-projects,Set up deploy markers from the web app>>: Use the CircleCI web app to set up deploy marker configuration for a single project or multiple projects at once. This route requires a GitHub repository and the CircleCI GitHub App.
+* <<set-up-deploy-markers-for-multiple-projects,Set up deploy markers from the web app>>: Use the CircleCI web app to set up deploy marker configuration for a single project or multiple projects at once. This route requires a repository from a supported provider. For GitHub projects, it also requires the CircleCI GitHub App.
 ** With AI features enabled, CircleCI generates the configuration for you.
 ** Without AI features you receive a configuration template to apply manually.
-* <<set-up-deploy-markers-manually,Set up deploy markers manually>>: Edit your CircleCI configuration file directly to add deploy markers. This route also works with GitLab, GitLab self-managed, Bitbucket Cloud, and Cursor Origin. You can choose to configure deploy markers <<deploy-markers-with-status-updates,with status updates>> or <<deploy-marker-logs-without-status-updates,without status updates>>.
+* <<set-up-deploy-markers-manually,Set up deploy markers manually>>: Edit your CircleCI configuration file directly to add deploy markers. This route also works with GitLab, GitLab self-managed, Bitbucket Cloud, Cursor Origin, and Forgejo. You can choose to configure deploy markers <<deploy-markers-with-status-updates,with status updates>> or <<deploy-marker-logs-without-status-updates,without status updates>>.
 
 You can also set up deploy markers using AI as part of the rollback or deploy pipeline guided setup process. See the xref:set-up-rollbacks.adoc[Set Up Rollbacks] or xref:set-up-deploys.adoc[Set Up Deploys] guides for more details.
 
@@ -53,12 +53,13 @@ You can set up deploy markers for a single project or for multiple projects at o
 
 === Prerequisites
 
-* Your code must be stored in a *GitHub* repository.
 * A CircleCI account connected to your code. You can link:https://circleci.com/signup/[sign up for free].
 * A CircleCI project with a workflow configured to deploy your code.
-* Organization admin permissions in CircleCI (required for multi-project setup).
-* The GitHub App installed in your organization. If not installed, the setup process prompts you to install it.
+* If your project uses GitHub, the CircleCI GitHub App installed in your organization. If it is not installed, the setup process prompts you to install it.
 * AI features enabled for your organization (required for AI-based generation). See the xref:toolkit:enable-ai-powered-features.adoc[Enable AI-Powered Features] page for steps. If AI features are not enabled, you are presented with a configuration template instead of AI-generated configuration. You can copy the template and use it to update your configuration files manually.
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
++
+You need organization administrator permissions only for multi-project setup. That option is in organization settings, not project settings.
 
 === 1. Start the setup
 
@@ -145,7 +146,7 @@ NOTE: The `circleci run release` commands are part of the CircleCI environment C
 
 * A CircleCI account connected to your code. You can link:https://circleci.com/signup/[sign up for free].
 * A CircleCI project with a workflow configured to deploy your code.
-* Any supported version control provider: GitHub GitLab, GitLab self-managed, Bitbucket Cloud, and Cursor Origin.
+* Any supported version control provider: GitHub, GitLab, GitLab self-managed, Bitbucket Cloud, Cursor Origin, and Forgejo.
 
 [#deploy-markers-with-status-updates]
 === Deploy markers with status updates

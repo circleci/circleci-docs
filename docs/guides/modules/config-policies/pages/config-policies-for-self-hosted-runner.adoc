@@ -37,6 +37,13 @@ endif::server[]
 [#prerequisites]
 == Prerequisites
 
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
+endif::server[]
+ifdef::server[]
+* Organization admin permissions.
+endif::server[]
+
 * Install/update the CircleCI CLI, and ensure you have authenticated with a token before attempting to use the CLI with config policies. See the xref:toolkit:local-cli.adoc[Installing the Local CLI] page for more information.
 
 * Set up a self-hosted runner. See the xref:runner:ROOT:runner-overview.adoc#getting-started[Getting Started] section of the Self-hosted runners overview.
@@ -57,7 +64,14 @@ Example output:
 }
 ----
 +
-include::ROOT:partial$notes/find-organization-id.adoc[]
+The `--owner-id` flag takes your organization ID.
++
+ifndef::server[]
+include::ROOT:partial$find-ids/org-id-cli.adoc[]
+endif::server[]
+ifdef::server[]
+include::ROOT:partial$find-ids/org-id-cli-v0.adoc[]
+endif::server[]
 
 [#create-your-policy]
 == 1. Create your policy

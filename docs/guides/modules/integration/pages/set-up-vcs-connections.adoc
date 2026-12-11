@@ -44,7 +44,7 @@ How you start depends on the provider. GitLab self-managed uses a btn:[Set up in
 GitHub App::
 +
 --
-*Availability*: A GitHub App integration is available for `circleci` and `github` type organizations. The CircleCI GitHub App is installed into an organization. The GitHub App integration supports GitHub.com, GitHub Enterprise Cloud, and GitHub Enterprise Server. GitHub Enterprise Server support is currently in Preview. See the xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server Integration] page for more information.
+*Availability*: A GitHub App integration is available for `circleci` and `github` type organizations. The CircleCI GitHub App is installed into an organization. The GitHub App integration supports GitHub.com, GitHub Enterprise Cloud, and GitHub Enterprise Server. GitHub Enterprise Server support is currently in Beta. See the xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server Integration] page for more information.
 
 *View*: To view a GitHub App integration, navigate to menu:Org[VCS Connections]. If you are in a `circleci` or `github` organization you will either see your active GitHub App integration or an option to install the GitHub App.
 
@@ -132,14 +132,40 @@ NOTE: The Cursor Origin integration is in beta.
 
 *Disconnect*: You can remove a Cursor Origin connection from menu:Org[VCS Connections], or uninstall the CircleCI app from the Origin side. Removing the connection does not delete your CircleCI organization or your projects.
 --
+Forgejo::
++
+--
+NOTE: The Forgejo integration is in beta.
+
+*Availability*: A Forgejo integration is installed into a `circleci` type organization. Forgejo is a self-hostable git forge. CircleCI connects to your Forgejo instance, so you provide the instance URL. Codeberg is supported as a Forgejo instance. To connect Codeberg, use `\https://codeberg.org` as the instance URL.
+
+*Configure*: Set up a Forgejo connection from menu:Org[VCS Connections] as follows. Keep the CircleCI tab open, and do the Forgejo steps in a new tab.
+
+. Select the **Forgejo** card under "Available Providers".
+. Enter your Forgejo instance URL and owner. The instance URL is the base of the Forgejo server with no path. The owner is the user or org that your repos sit under. Select btn:[Continue].
+. Create a CircleCI bot user in Forgejo. CircleCI connects to your instance as this user, so CircleCI can only access the repos you give the bot access to. For repos in an organization, add the bot to a team that has access to the repos CircleCI builds. For a repo owned by a user, add the bot as a collaborator.
++
+If you are connecting a small personal project, you can use your own Forgejo account as the bot user and skip this step. CircleCI then has access to everything that account can reach, so use a dedicated bot user for anything beyond a personal project.
+. Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
+. When the connection is registered, CircleCI shows instructions to add a webhook in Forgejo. Follow these now.
+
+You are also walked through this setup when you create your first Forgejo project. See the xref:getting-started:create-project.adoc#create-a-project[Create a Project] page for those steps.
+
+*View*: To view a Forgejo integration, navigate to menu:Org[VCS Connections]. The connection is listed under "Connected" with the host name of your Forgejo instance. Expand it to see the instance URL, connection audience, checkout audience, request headers, and webhook secret. From here you can replace the audiences and request headers, and rotate the webhook secret.
+
+*Triggers*: For the trigger events available to Forgejo pipelines, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
+
+*Disconnect*: To remove a Forgejo connection, navigate to menu:Org[VCS Connections] and select the delete icon on the connection. Removing the connection does not delete your CircleCI organization or your projects.
+--
 ====
 
-== Can multiple CircleCI organizations connect to the same GitHub organization?
+== One GitHub organization per CircleCI organization
+
+A CircleCI organization connects to only one GitHub organization or personal account.
 
 A GitHub organization can only be connected via CircleCI GitHub App to a single CircleCI organization.
 
-If you attempt to connect your CircleCI organization to a GitHub organization that already has the CircleCI GitHub App installed, you will be redirected to the GitHub App installation page. You will not be redirected back to CircleCI. This can be confusing because GitHub will show a successful installation. That installation, however, refers to the existing connection to a different CircleCI organization, not the one you just tried to create. You can confirm this by checking the "installed at" date at the top of the page. Unfortunately, GitHub doesn't indicate which CircleCI organization is already connected, so if you need help identifying the existing connection, you can submit a request link:https://forms.gle/dvcXN8ArByXqNNbJ7[by filling out this form].
+If you try to connect your CircleCI organization to a GitHub organization that already has the CircleCI GitHub App installed, GitHub opens the GitHub App installation page. It does not return you to CircleCI. GitHub shows a successful installation, but that installation is the existing connection to a different CircleCI organization, not the one you are setting up. To confirm this, check the "installed at" date at the top of the page. GitHub does not show which CircleCI organization holds the existing connection. If you need help identifying it, submit a request link:https://forms.gle/dvcXN8ArByXqNNbJ7[by filling out this form].
 
 .GitHub settings showing the CircleCI App integration settings page.
 image::guides:ROOT:github-app-configuration-page.png[Create a project]
-

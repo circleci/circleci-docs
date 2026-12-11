@@ -1,6 +1,6 @@
 = Schedule triggers
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, bitbucket, cursor-origin
+:page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Use schedule triggers to trigger pipeline runs in your CircleCI projects periodically, and configure them in the web app or with the API.
@@ -55,7 +55,7 @@ If your project has no scheduled workflows, and you would like to try out schedu
 
 [tabs]
 ====
-GitHub App, GitHub App Server, and Cursor Origin::
+GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo::
 +
 --
 include::ROOT:partial$pipelines-and-triggers/find-pipeline-definition-id-api.adoc[]
@@ -161,7 +161,7 @@ curl --request POST "https://circleci.com/api/v2/project/<project-slug>/schedule
 }'
 ----
 
-include::ROOT:partial$tips/find-project-slug.adoc[]
+To find your project slug, see xref:toolkit:how-to-find-ids.adoc#find-a-project-slug[Find a Project Slug].
 
 For additional information, refer to the **Schedule** section under the link:https://circleci.com/docs/api/v2/[API v2 Reference].
 --
@@ -174,10 +174,10 @@ Also see the xref:toolkit:api-developers-guide.adoc#getting-started-with-the-api
 
 To view your schedule triggers in the web app:
 
-* For GitHub App, GitHub App Server, and Cursor Origin pipelines, go to menu:Project Settings[Project Setup].
+* For GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines, go to menu:Project Settings[Project Setup].
 * For GitHub OAuth and Bitbucket Cloud pipelines, go to menu:Project Settings[Triggers].
 
-You can also list your schedule triggers using the API. For GitHub App, GitHub App Server, and Cursor Origin pipelines, use API v3. Replace `<PROJECT_ID>` with your project ID:
+You can also list your schedule triggers using the API. For GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines, use API v3. Replace `<PROJECT_ID>` with your project ID:
 
 [source,console]
 ----
@@ -214,8 +214,9 @@ Schedule triggers support the following pipeline types:
 
 * GitHub OAuth
 * GitHub App
-* GitHub App Server
+* GitHub Enterprise Server
 * Cursor Origin
+* Forgejo
 * Bitbucket Cloud
 
 GitLab pipelines do not support schedule triggers.

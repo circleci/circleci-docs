@@ -11,7 +11,8 @@
 *** xref:getting-started:create-an-organization.adoc[Create an organization]
 *** xref:getting-started:invite-your-team.adoc[Invite your team]
 *** xref:getting-started:create-project.adoc[Create a project]
-*** xref:getting-started:getting-started.adoc[Quickstart guide]
+*** xref:getting-started:quickstart.adoc[Quickstart guide]
+*** xref:getting-started:find-the-right-starting-point.adoc[Find the right starting point]
 ** How-to guides
 *** xref:getting-started:hello-world.adoc[Hello World]
 *** xref:getting-started:introduction-to-yaml-configurations.adoc[Intro to YAML configuration]
@@ -43,12 +44,18 @@
 *** xref:orchestrate:pipeline-variables.adoc[Pipeline values and parameters]
 *** xref:orchestrate:config-templating.adoc[Config templating]
 *** xref:orchestrate:use-a-github-actions-workflow-file-as-your-pipeline-configuration.adoc[Use a GitHub Actions workflow file as your pipeline configuration]
+*** xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set up multiple configuration files for a project]
+*** xref:orchestrate:how-to-override-config.adoc[Override configuration]
+*** xref:orchestrate:using-shell-scripts.adoc[Using shell scripts]
+*** xref:orchestrate:migrate-from-deploy-to-run.adoc[Migrate from deploy to run]
 ** Trigger pipelines
 *** xref:orchestrate:triggers-overview.adoc[Trigger options]
 *** xref:orchestrate:set-up-triggers.adoc[Set up triggers]
 *** xref:orchestrate:github-trigger-event-options.adoc[GitHub trigger event options]
 *** xref:orchestrate:gitlab-trigger-options.adoc[GitLab trigger options]
 *** xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin trigger event options]
+*** xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo trigger event options]
+*** xref:orchestrate:custom-trigger-rules.adoc[Custom trigger rules]
 *** xref:orchestrate:custom-webhooks.adoc[Custom webhooks]
 *** xref:orchestrate:set-up-cross-repo-triggers-for-library-consumers.adoc[Set up cross-repo triggers for library consumers]
 ** Schedule triggers
@@ -65,15 +72,14 @@
 *** xref:orchestrate:notify-a-slack-channel-of-a-paused-workflow.adoc[Notify a Slack channel of a paused workflow]
 ** Share data
 *** xref:orchestrate:workspaces.adoc[Use workspaces to share data between jobs]
-** Advanced configuration
-*** xref:orchestrate:orchestration-cookbook.adoc[Orchestration cookbook]
+** Orchestration cookbook
+*** xref:orchestrate:trigger-recipes.adoc[Trigger and event recipes]
+*** xref:orchestrate:conditional-recipes.adoc[Conditional recipes]
+*** xref:orchestrate:no-op-job-recipes.adoc[No-op job recipes]
+*** xref:orchestrate:serial-group-recipes.adoc[Serial group recipes]
+** Dynamic configuration
 *** xref:orchestrate:dynamic-config.adoc[Dynamic configuration overview]
 *** xref:orchestrate:using-dynamic-configuration.adoc[Using dynamic configuration]
-*** xref:orchestrate:how-to-override-config.adoc[Override configuration]
-*** xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set up multiple configuration files for a project]
-*** xref:orchestrate:databases.adoc[Configure databases]
-*** xref:orchestrate:migrate-from-deploy-to-run.adoc[Migrate from deploy to run]
-*** xref:orchestrate:using-shell-scripts.adoc[Using shell scripts]
 
 * Execution environments
 ** Overview
@@ -87,6 +93,7 @@
 *** xref:execute:custom-images.adoc[Using custom-built Docker images]
 *** xref:execute:private-images.adoc[Docker authenticated pulls]
 *** xref:execute:building-docker-images.adoc[Running Docker commands]
+*** xref:orchestrate:databases.adoc[Configure databases]
 ** Linux VM
 *** xref:execute:using-linuxvm.adoc[Using the Linux VM execution environment]
 *** xref:execute:android-machine-image.adoc[Using Android images with the machine executor]
@@ -124,6 +131,7 @@
 * Testing on CircleCI
 ** xref:test:test.adoc[Automated testing]
 ** xref:test:collect-test-data.adoc[Upload test results]
+** xref:test:test-analytics.adoc[Test analytics]
 ** Smarter Testing
 *** xref:test:smarter-testing-overview.adoc[Smarter Testing overview]
 *** xref:test:getting-started-with-smarter-testing.adoc[Get started with Smarter Testing]
@@ -212,7 +220,7 @@
 ** xref:reference:ROOT:insights-glossary.adoc[Insights glossary]
 
 * Manage roles, permissions, and authentication
-** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations guide]
+** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations]
 ** xref:permissions-authentication:manage-email-addresses.adoc[Manage email addresses]
 ** Roles and permissions
 *** xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and permissions overview]
@@ -222,8 +230,11 @@
 ** SSO authentication
 *** xref:permissions-authentication:sso-overview.adoc[SSO overview]
 *** xref:permissions-authentication:set-up-sso.adoc[SSO setup]
-*** xref:permissions-authentication:sso-group-mapping.adoc[Set up SSO group mapping with Okta]
+*** xref:permissions-authentication:share-an-sso-connection.adoc[Share an SSO connection across organizations]
+*** xref:permissions-authentication:sso-group-mapping.adoc[Configure your identity provider for SSO group mapping]
+*** xref:permissions-authentication:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO group mapping]
 *** xref:permissions-authentication:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-enabled org]
+*** xref:permissions-authentication:use-personal-api-tokens-with-sso.adoc[Use personal API tokens with SSO]
 ** Multi-factor authentication (MFA)
 *** xref:permissions-authentication:mfa.adoc[MFA overview]
 ** OIDC tokens
@@ -271,11 +282,14 @@
 
 * Integration
 ** xref:integration:add-ssh-key.adoc[Add SSH Keys]
+** xref:integration:add-a-user-key.adoc[Add a user key]
 ** VCS integration
 *** xref:integration:set-up-vcs-connections.adoc[Set up VCS connections]
+*** xref:integration:manage-account-integrations.adoc[Manage account integrations]
 *** xref:integration:version-control-system-integration-overview.adoc[VCS, pipeline types, and feature support]
 *** xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server integration]
 *** xref:guides:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth org]
+*** xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate from the GitHub OAuth app to the GitHub App]
 *** xref:integration:status-updates.adoc[Status updates overview]
 *** xref:integration:pull-request-build-settings.adoc[Pull request build settings]
 *** xref:integration:oss.adoc[Build open source projects]
@@ -332,6 +346,7 @@
 *** xref:toolkit:api-intro.adoc[APIs overview]
 *** xref:toolkit:api-v3-developers-guide.adoc[API v3 developers guide]
 *** xref:toolkit:api-developers-guide.adoc[API v2 developers guide]
+*** xref:toolkit:api-v1-migration-guide.adoc[Migrate from API v1/v1.1 to API v3 or v2]
 *** xref:toolkit:managing-api-tokens.adoc[Managing API tokens]
 *** xref:toolkit:filter-expressions.adoc[Filter expressions]
 *** xref:toolkit:oauth-dynamic-client-registration.adoc[OAuth 2.0 API access with Dynamic Client Registration]

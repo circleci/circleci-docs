@@ -28,6 +28,8 @@ Compared to the GitHub OAuth app, the GitHub App offers increased control over t
 
 TIP: The majority of new CircleCI work triggering functionality will be made available through the GitHub App integration. We recommend installing the CircleCI GitHub App to ensure access to all new features.
 
+If you want to remove the GitHub OAuth app integration entirely, see xref:migrate-from-github-oauth-to-github-app.adoc[Migrate From the GitHub OAuth App to the GitHub App].
+
 [.table-scroll]
 --
 [cols=4*, options="header"]
@@ -131,35 +133,7 @@ GitHub App pipelines can be triggered via API and manually through the CircleCI 
 --
 
 === Summary of trigger availability by pipeline type
-The following table summarizes the trigger availability by pipeline type.
-
-[.table-scroll]
---
-[cols=6*, options="header"]
-|===
-|Pipeline type
-^|OAuth trigger
-^|Schedule trigger
-^|GitHub App trigger
-^|Custom Webhook
-^|API / Manual triggering
-
-|GitHub OAuth image:guides:ROOT:icons/github-oauth.svg[OAuth pipeline badge, role="no-border"]
-^|Zero or one
-^|Zero, one, many
-^|[.circle-red]#*No*#
-^|[.circle-red]#*No*#
-^|[.circle-green]#*Yes*#
-
-|GitHub App image:guides:ROOT:icons/github-app.svg[GitHub App pipeline badge, role="no-border"]
-^|[.circle-red]#*No*#
-^|Zero, one, many
-^|Zero, one, many
-^|Zero, one, many
-^|[.circle-green]#*Yes*#
-|===
---
-
+For a summary of which triggers are available for each pipeline type, see the xref:orchestrate:triggers-overview.adoc#trigger-availability-by-pipeline-type[Triggers Overview] page.
 
 
 == Installing the CircleCI GitHub App alongside the GitHub OAuth app
@@ -212,17 +186,17 @@ Dual integration provides the following benefits:
 
 == Troubleshooting
 
-=== Can I convert an OAuth pipeline to a GitHub App pipeline?
+=== Convert an OAuth pipeline to a GitHub App pipeline
 
 Pipelines cannot be directly converted.
 
 Instead, if you want to stop building through the OAuth integration, duplicate the OAuth pipeline as a GitHub App pipeline, then remove the OAuth GitHub trigger.
 
-=== Why can I not see the GitHub App options?
+=== GitHub App options are not visible
 
 Ensure the GitHub App is installed via menu:Org[VCS Connections]. Then select btn:[Add pipeline] on the menu:Project Settings[Project setup] page to create a new GitHub App pipeline.
 
-=== How do I prevent duplicate builds?
+=== Prevent duplicate builds
 
 Configure trigger events carefully or delete OAuth triggers when using GitHub App pipelines for the same repository.
 

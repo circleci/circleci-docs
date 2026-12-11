@@ -617,9 +617,6 @@ jobs:
     resource_class: large
     steps:
       - run: circleci testsuite run "ci tests"
-      - store_test_results:
-          # Must match outputs.junit in test-suites.yml
-          path: test-reports
 ----
 --
 Server::
@@ -660,7 +657,7 @@ See the xref:guides:orchestrate:pipelines.adoc[Pipelines Overview] page for more
 
 For GitHub OAuth app and Bitbucket Cloud accounts, a _project_ in CircleCI is tied to, and shares the name of the associated code repository in your VCS.
 
-For GitHub App, GitLab SaaS and self-managed, and Cursor Origin users, a _project_ in CircleCI is standalone. You create a project and then connect your code (stored in your GitHub, GitLab, or Cursor Origin repository) to that project.
+For GitHub App, GitLab SaaS and self-managed, Cursor Origin, and Forgejo users, a _project_ in CircleCI is standalone. You create a project and then connect your code (stored in your GitHub, GitLab, Cursor Origin, or Forgejo repository) to that project.
 
 ****
 **Project names** must meet the following requirements:
@@ -790,7 +787,7 @@ CircleCI has various user roles with permissions inherited from VCS accounts.
 
 * The _Organization Administrator_ is a permission level inherited from your VCS:
  ** GitHub: *Owner* and following at least one project building on CircleCI.
- ** Bitbucket: *Admin* and following at least one project building on CircleCI.
+ ** Bitbucket: *Workspace admin* and following at least one project building on CircleCI.
 * The _Project Administrator_ is the user who adds a GitHub or Bitbucket repository to CircleCI as a Project.
 * A _User_ is an individual user within an organization, inherited from your VCS.
 * A CircleCI user is anyone who can log in to the CircleCI platform with a username and password. You must add users to an org in the VCS to view or follow associated CircleCI projects. Users may not view project data stored in environment variables.
@@ -911,4 +908,4 @@ See the xref:guides:orchestrate:workflows.adoc[Using Workflows] page for more in
 [#see-also]
 == See also
 
-* Follow our xref:guides:getting-started:getting-started.adoc[Quickstart] guide to walk through setting up a working pipeline.
+* Follow our xref:guides:getting-started:quickstart.adoc[Quickstart] guide to walk through setting up a working pipeline.

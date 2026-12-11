@@ -4,7 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-description: See how CircleCI reports pipeline status to your VCS with commit statuses, GitHub Checks, and Cursor Origin checks, and how to set up each.
+:page-description: See how CircleCI reports pipeline status to your VCS with commit statuses, GitHub Checks, Cursor Origin checks, and Forgejo statuses, and how to set up each.
 :experimental:
 
 ifndef::server[]
@@ -38,6 +38,11 @@ CircleCI reports status updates to your VCS at the job level or the workflow lev
 | <<cursor-origin-checks,Cursor Origin Checks>>
 | Workflow
 | Cursor Origin
+| On by default.
+
+| <<forgejo-commit-statuses,Forgejo Commit Statuses>>
+| Job
+| Forgejo
 | On by default.
 
 | <<gitlab-status-updates,GitLab Status Updates>>
@@ -117,6 +122,7 @@ The workflow name prefix for approval and no-op jobs provides additional context
 
 NOTE: **Need to find the workflow for a regular job?** Click through to the CircleCI dashboard. The full workflow context is visible there.
 
+[#disable-commit-status-updates]
 === Disable commit status updates
 
 ifndef::server[]
@@ -132,7 +138,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 You can re-enable commit status updates by setting **VCS Status Updates** to `on`.
 
 ifndef::server[]
-NOTE: The **VCS Status Updates** setting affects GitHub and Bitbucket Cloud commit status updates. It does not affect GitLab status updates, which you cannot disable, or Cursor Origin checks.
+NOTE: The **VCS Status Updates** setting affects GitHub, Bitbucket Cloud, and Forgejo commit status updates. It does not affect GitLab status updates, which you cannot disable, or Cursor Origin checks.
 endif::server[]
 ifdef::server[]
 NOTE: The **VCS Status Updates** setting affects GitHub commit status updates.
@@ -181,6 +187,14 @@ Your project continues to receive commit status updates after you turn on GitHub
 * Job status in the **Checks** section of the pull request conversation view.
 
 To show workflow status only, see <<disable-commit-status-updates,Disable Commit Status Updates>>.
+
+[#github-oauth-saml-sso]
+=== GitHub OAuth SAML SSO
+
+If you use SAML SSO with a `github` type organization, be aware that it can affect settings that control how CircleCI reports build status back to GitHub. Enabling SAML protection on a GitHub org can cause changes to CircleCI's settings related to GitHub Checks and GitHub status updates. Ensure these settings are configured for their desired state after enabling SAML for your organization. You can find these settings at:
+
+* GitHub Checks: in the CircleCI web app, select menu:Org[VCS Connections > Manage GitHub Checks]
+* GitHub status updates: in the CircleCI web app, select menu:Project Settings[Advanced > GitHub Status Updates]
 
 === Disable GitHub Checks for a project
 
@@ -231,6 +245,22 @@ Each check is named `CircleCI / <workflow_name>`, for example `CircleCI / my-wor
 * On a pull request, in the merge box on the **Activity** tab and in the **Checks** tab.
 
 Select **Details** on a commit, or select the check in the **Checks** tab of a pull request, to see the workflow's jobs and their results. Each job links to the job in the CircleCI web app, and **View on CircleCI** opens the workflow.
+endif::server[]
+
+ifndef::server[]
+[#forgejo-commit-statuses]
+== Forgejo commit statuses
+
+NOTE: The Forgejo integration is in beta.
+
+For Forgejo projects, CircleCI reports a commit status for each job. Forgejo has no checks, so CircleCI uses commit statuses only. Commit statuses are on by default. To turn them off, see <<disable-commit-status-updates>>.
+
+Each status is named `ci/circleci: <job_name>`, for example `ci/circleci: build`. Statuses appear in the following locations in Forgejo:
+
+* On a pull request, next to each commit.
+* On a pull request, in the merge box above the merge button.
+
+Select **Details** on a status to open the job in the CircleCI web app.
 endif::server[]
 
 ifndef::server[]

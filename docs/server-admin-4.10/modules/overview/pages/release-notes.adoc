@@ -20,9 +20,17 @@ Server 4.10 requires *mongoDB 7.0* or higher
 
 * If your MongoDB instance is not externalized then follow our xref:operator:upgrade-mongo.adoc#upgrade-mongodb-to-7[Upgrade MongoDB to 7.0 Guide] before upgrading to Server 4.10.0.
 
+Server 4.10 replaces Telegraf with the OpenTelemetry Collector
+
+* Before you upgrade, see xref:installation:upgrade-server.adoc#opentelemetry-collector-telegraf-removal[Telegraf Removal] in the upgrade guide.
+
 ====
 
 For upgrade steps see the xref:installation:upgrade-server.adoc#[Upgrade Server 4.10 Guide].
+
+== Release 4.10.4
+
+For full details of this release see the link:https://circleci.com/changelog/server-release-4-10-4/[changelog].
 
 == Release 4.10.3
 

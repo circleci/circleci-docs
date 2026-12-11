@@ -196,7 +196,13 @@ Set organization-level contact email addresses for the following purposes:
 * *Security contacts*. Used during security events if no other key contact exists. A maximum of 5 email addresses can be stored.
 * *Technical contacts*. Used for deprecation notices and platform-level changes directed at the organization. A maximum of 5 email addresses can be stored.
 
-To set up organization-level contacts you must be an organization administrator. Follow these steps:
+To set up organization-level contacts you must be an organization administrator.
+
+ifndef::server[]
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
+endif::server[]
+
+Follow these steps:
 
 include::ROOT:partial$app-navigation/steps-to-org-settings.adoc[]
 . Scroll to the manage security and technical contacts sections.

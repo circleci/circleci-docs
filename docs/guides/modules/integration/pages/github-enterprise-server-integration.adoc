@@ -3,12 +3,12 @@
 :page-vcs: github-enterprise
 :page-plan: Free, Performance, Scale
 :page-audience: developer
-:page-badge: Preview
+:page-badge: Beta
 :page-description: Connect your self-hosted GitHub Enterprise Server instance to CircleCI Cloud.
 :experimental:
 :icons: font
 
-NOTE: The GitHub Enterprise Server integration is currently in **Preview**. Access is provided on request and involves hands-on support from the CircleCI team. Some features are not yet available during Preview. To learn more or request access, contact your account team.
+NOTE: The GitHub Enterprise Server integration is currently in **Beta**. Some features are not yet available during Beta.
 
 [#overview]
 == Overview
@@ -17,12 +17,14 @@ CircleCI Cloud supports GitHub Enterprise Server as an add-on VCS integration. I
 
 Using the add-on VCS integration, you get the same CI/CD experience available to GitHub Cloud users, without needing to run and maintain your own instance of CircleCI Server.
 
+CircleCI supports every GitHub Enterprise Server release that GitHub still supports, from version 3.19 on.
+
 The GitHub Enterprise Server integration provides the same functionality as CircleCI's existing xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[GitHub App Integration] that is available for GitHub Cloud (GitHub.com and GitHub Enterprise Cloud). This includes pipeline triggering, project setup, commit status reporting, and all supported trigger event types.
 
 [#supported-functionality]
 == Supported functionality
 
-The following functionality is available during Preview:
+The following functionality is available during Beta:
 
 * **Pipeline triggering from GitHub events** including push, pull request, and all other xref:orchestrate:github-trigger-event-options.adoc[Supported Trigger Event Options].
 * **Custom webhook triggers**.
@@ -34,16 +36,13 @@ The following functionality is available during Preview:
 * **Custom configuration file paths** and cross-repo pipeline/trigger setups.
 
 [#not-yet-available]
-== Not yet available in Preview
+== Not yet available in Beta
 
 The following features are not yet available for the GitHub Enterprise Server integration. These are planned for future releases:
 
-* Self-serve onboarding
 * GitHub Checks
 * Chunk
 * Rollback functionality
-
-Currently, onboarding to use the GitHub Enterprise Server integration is assisted by the CircleCI team.
 
 [#organization-type]
 == Organization type
@@ -62,9 +61,9 @@ If your instance is behind a firewall or not accessible over the public internet
 [#pipeline-values]
 == Pipeline values
 
-GitHub App Server pipelines use `github_server` as the value for `pipeline.integration_source`. All other pipeline values available to GitHub App pipelines are also available to GitHub App Server pipelines. For a full reference, see xref:reference:ROOT:variables.adoc[Project Values and Variables].
+GitHub Enterprise Server pipelines use `github_server` as the value for `pipeline.integration_source`. All other pipeline values available to GitHub App pipelines are also available to GitHub Enterprise Server pipelines. For a full reference, see xref:reference:ROOT:variables.adoc[Project Values and Variables].
 
 [#getting-started]
 == Getting started
 
-During Preview, access to the GitHub Enterprise Server integration is provided on request. Contact your account team to learn more or get set up.
+You can connect your GitHub Enterprise Server instance yourself. Select the **GitHub Enterprise Server** option when you create a project. See the xref:getting-started:create-project.adoc[Create a Project] page for the steps.

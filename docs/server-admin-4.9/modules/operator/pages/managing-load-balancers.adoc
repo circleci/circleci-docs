@@ -31,3 +31,28 @@ nginx:
 ----
 
 NOTE: If you are changing this setting after the initial deployment of CircleCI Server, you may need to delete the old public load balancer. This makes Kubernetes request a new load balancer with the new configuration.
+
+[#set-a-post-quantum-tls-policy]
+== Set a post-quantum TLS policy for ACM
+
+When you terminate TLS on an AWS load balancer with an AWS Certificate Manager (ACM) certificate, the TLS negotiation policy decides which key exchange algorithms clients can use. The Server Helm chart does not set a policy. The load balancer uses the AWS default policy for the listener. Through Kubernetes, that default is `ELBSecurityPolicy-2016-08`, which does not offer hybrid post-quantum key exchange.
+
+Set a policy with `PQ` in its name to allow clients to negotiate hybrid post-quantum key exchange (`ML-KEM`). This applies to installations on EKS that use a Network Load Balancer (`nlb`) and have ACM enabled. See xref:installation:phase-2-aws-core-services.adoc[Phase 2: AWS Core Services Installation] for how to enable ACM.
+
+. Add the `service.beta.kubernetes.io/aws-load-balancer-ssl-negotiation-policy` annotation to `nginx.annotations` in your `values.yaml` override file, next to your ACM certificate annotation:
++
+[source,yaml]
+----
+nginx:
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: <acm-arn>
+    service.beta.kubernetes.io/aws-load-balancer-ssl-negotiation-policy: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+  aws_acm:
+    enabled: true
+----
+
+. Apply the change with `helm upgrade`.
+
+AWS recommends `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09` as a starting point. It supports TLS 1.3 and TLS 1.2. Clients that do not support `ML-KEM` key exchange fall back to a classical key exchange and keep working. For environments that require FIPS-validated cryptography, use `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+
+For the full list of policies, supported algorithms, and TLS versions for each policy, see the AWS documentation link:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html[Security policies for your Network Load Balancer].

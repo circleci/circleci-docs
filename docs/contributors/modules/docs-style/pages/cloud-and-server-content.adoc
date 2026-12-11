@@ -17,6 +17,7 @@ The guides component serves two audiences from one set of source files: CircleCI
 Most content is the same on Cloud and Server. Conditional content costs reviewers time and drifts out of date, so use as little as you can.
 
 * If the text is correct for both platforms, leave it alone. Server readers can read Cloud-leaning examples and comparison tables. You do not need to hide that Cloud exists.
+* Facts about scope are the same on both platforms. When a change affects both, such as a deprecation, state it the same way in the opening, even when some of it does not apply to Server. Do not use conditionals to make a change look smaller or larger on one platform. Use conditionals only where the steps differ.
 * If a feature, setting, or page does not exist on Server, hide it from the Server build with `ifndef::server[]`.
 * If Server works differently, write a Server variant with `ifdef::server[]` next to the Cloud text.
 * If only a version number differs, state the version in the text, for example "from Server 4.9". Do not branch on version.
@@ -108,7 +109,7 @@ If a page has `:page-platform: Cloud`, the Server build drops it. Wrap any xref 
 [#unsupported-features]
 === Features Server does not have
 
-The pipeline type table in the xref:guides:integration:version-control-system-integration-overview.adoc[version control systems overview] is the source of truth for what Server supports, using the *GitHub OAuth on Server* column. Hide anything that table marks as unsupported. Do not rely on memory.
+The pipeline type table in the xref:guides:integration:version-control-system-integration-overview.adoc[version control systems overview] is the source of truth for what Server supports, using the *GitHub OAuth (CircleCI Server)* column. Hide anything that table marks as unsupported. Do not rely on memory.
 
 [#hide-a-tab]
 === Hide a tab on Server
@@ -141,7 +142,7 @@ The Server build omits the macOS tab.
 == Check your work
 
 * *Cloud must not change.* When you add conditionals to an existing page, the Cloud output must stay the same. Build `main` and your branch with `npm run build:docs`, then compare the HTML in `build/`. Ignore the `edit/<branch>/` URLs and timestamps in the sitemap and `llms.txt`. Treat any other difference as a real change.
-* *Keep Cloud edits separate.* If you also want to reword Cloud text, put those edits in their own pull request so reviewers can approve them independently.
+* *Keep Cloud edits separate.* If you also want to reword Cloud text, put those edits in their own pull request so reviewers can approve them independently. Alternatively, use two commits in one pull request. The first commit adds only the directive lines and the Server variant, and does not edit Cloud text. The second commit changes the Cloud wording. Never put both changes in one commit. The factory-bot review fails a pull request that does. Decide the split before your first commit, because a pushed history cannot be split without a force-push.
 * *Preview the Server build.* Set `enabled: true` on the `guides-versions-extension.js` entry in `antora-playbook.yml`, then run `npm run start:dev`. Do not commit that change.
 * *Run Vale.* The Vale check lints the whole file, so fix existing errors in any file you touch. See the Linting section in `AGENTS.md`.
 pass:[<!-- vale on -->]

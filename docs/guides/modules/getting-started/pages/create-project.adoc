@@ -55,17 +55,20 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-Select the **GitHub Cloud** tile to get set up. CircleCI redirects you to GitHub, where you install and authorise the CircleCI GitHub App. You can connect CircleCI to all your repositories, or select a subset. An organization administrator, or someone with admin access to a repository in your org, can complete this one-time authorization.
+**First time connecting GitHub Cloud?** Select the **GitHub Cloud** tile to get set up. CircleCI redirects you to GitHub, where you install and authorise the CircleCI GitHub App. You can connect CircleCI to all your repositories, or select a subset. An organization administrator, or someone with admin access to a repository in your org, can complete this one-time authorization. When you return to CircleCI, select your repo.
 
-. Set up triggers for your pipeline. A single GitHub App trigger is set up by default to build your project on every commit to your repo. You can xref:orchestrate:set-up-triggers.adoc[Add More Triggers] at this point too.
-
-. If your repo does not already contain a CircleCI config file, CircleCI provides an AI prompt for you to use with your preferred agent. The agent generates a config and commits it to your repo on a new branch. If you do already have a CircleCI config file in your repo, it will be displayed. Once you have your config, select btn:[Review].
+include::ROOT:partial$create-project/set-up-pipeline-and-finish.adoc[]
+--
+GitHub Enterprise Server::
 +
-NOTE: To run an existing GitHub Actions workflow file instead of a CircleCI config file, select **Use existing GitHub Actions workflow file** on the *Select your config source* step. See the xref:orchestrate:use-a-github-actions-workflow-file-as-your-pipeline-configuration.adoc[Use a GitHub Actions Workflow File as Your Pipeline Configuration] page.
+--
+include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from selecting Create project up to setting up a pipeline]
 
-. Next, review everything you have just set up. Then, if you have not already, commit your config to your repo to start your pipeline run.
+include::ROOT:partial$create-project/choose-a-repo.adoc[]
++
+**First time connecting GitHub Enterprise Server?** Select the **GitHub Enterprise Server** tile and enter your Server URL and GitHub organization name. CircleCI redirects you to your GitHub Enterprise Server instance, where you install and authorise the CircleCI GitHub App. When you return to CircleCI, select your repo.
 
-Once your project is created you will land on your pipelines page.
+include::ROOT:partial$create-project/set-up-pipeline-and-finish.adoc[]
 --
 GitLab Cloud::
 +
@@ -77,7 +80,7 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-NOTE: **First GitLab project?** Selecting the **GitLab Cloud** tile redirects you to GitLab to authorise the integration. An organization administrator, or someone with admin access to a repository in your org, can complete this one-time authorization.
+**First GitLab project?** Selecting the **GitLab Cloud** tile redirects you to GitLab to authorise the integration. An organization administrator, or someone with admin access to a repository in your org, can complete this one-time authorization. When you return to CircleCI, select your repo, then select btn:[Next].
 
 . In the Create New Project window, ensure you have the right repo selected in the dropdown. If you have a CircleCI config file already available in your repo, CircleCI will detect it. If not you can select an option for adding one:
 ** **Fastest:** Use a config file that already exists in your repository.
@@ -103,7 +106,7 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-Select the **GitLab self-managed** tile to authorise access to your instance.
+**First time connecting GitLab self-managed?** Select the **GitLab self-managed** tile to authorise access to your instance. When you return to CircleCI, select your repo.
 
 . In the Create New Project window, you have some options:
 +
@@ -114,11 +117,10 @@ image::guides:ROOT:create-project/create-new-gitlab-self-managed-project.png[Cre
 If you set up your GitLab self-managed instance you will see your instance URL and known_hosts. If not see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#vcs-integration[Integration Instructions].
 ****
 * Generate and add a personal access token with the `api` scope.
-
-** Use the Repository dropdown menu to tell CircleCI where your code is stored.
-** Use the Branch dropdown to tell CircleCI which branch to use for your pipeline.
-** Select **Save**. You will then be redirected to the Pipelines page.
-** The express CircleCI configuration setup is not currently available for GitLab self-managed projects. You will need to add a `.circleci/config.yml` file in your repository. If the repository you selected already contains a `.circleci/config.yml`, push a commit to see your pipeline on the dashboard.
+* Use the Repository dropdown menu to tell CircleCI where your code is stored.
+* Use the Branch dropdown to tell CircleCI which branch to use for your pipeline.
+* Select **Save**. You will then be redirected to the Pipelines page.
+* The express CircleCI configuration setup is not currently available for GitLab self-managed projects. You will need to add a `.circleci/config.yml` file in your repository. If the repository you selected already contains a `.circleci/config.yml`, push a commit to see your pipeline on the dashboard.
 +
 ****
 For guidance on creating a `config.yml` file, see the following pages:
@@ -141,11 +143,13 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-Select the **Cursor Origin** tile to get set up. CircleCI redirects you to Cursor, where you select btn:[Install] to install the CircleCI app into your Origin codebase. An organization administrator, or someone with admin access to a repository in your codebase, can complete this one-time installation.
+**First time connecting Cursor Origin?** Select the **Cursor Origin** tile to get set up. CircleCI redirects you to Cursor, where you select btn:[Install] to install the CircleCI app into your Origin codebase. An organization administrator, or someone with admin access to a repository in your codebase, can complete this one-time installation. When you return to CircleCI, select your repo.
 
 . Set up the trigger for your pipeline. CircleCI creates one Cursor Origin trigger to get you started. Under "When would you like to run your pipeline?", use the dropdown to select the event that runs your pipeline. The default is **All pushes**. For the full list of options, see the xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin Trigger Event Options] page.
 +
 You set up one trigger during project creation. You can configure additional triggers once your project is created. See the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page for more information.
++
+Select btn:[Next].
 
 . On the **Review and finish setup** step, set the path to the config file in your repository. The default path is `.circleci/config.yml`.
 
@@ -159,11 +163,46 @@ For guidance on creating a `config.yml` file, see the following pages:
 * xref:reference:ROOT:configuration-reference.adoc[Configuration Reference]
 ****
 --
+Forgejo::
++
+--
+NOTE: The Forgejo integration is in beta.
+
+include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from selecting Create project up to setting up a pipeline]
+
+include::ROOT:partial$create-project/choose-a-repo.adoc[]
++
+**First time connecting Forgejo?** Select the **Forgejo** tile, then complete these steps:
+
+.. Enter your Forgejo instance URL and owner. The instance URL is the base of the Forgejo server with no path. The owner is the user or org that your repos sit under. Select btn:[Continue].
++
+Codeberg is supported as a Forgejo instance. To connect Codeberg, use `\https://codeberg.org` as the instance URL.
+
+.. Create a CircleCI bot user in Forgejo. CircleCI connects to your instance as this user, so CircleCI can only access the repos you give the bot access to. For repos in an organization, add the bot to a team that has access to the repos CircleCI builds. For a repo owned by a user, add the bot as a collaborator.
++
+If you are connecting a small personal project, you can use your own Forgejo account as the bot user and skip this step. CircleCI then has access to everything that account can reach, so use a dedicated bot user for anything beyond a personal project.
+
+.. Follow steps in the web app for "3: Create the connection integration" and "4: Create the checkout integration" for the bot user. Follow "5: Request headers" if your instance needs extra headers on every request. When you are done, select btn:[Connect Forgejo].
+
+.. When the connection is registered, CircleCI shows instructions to add a webhook in Forgejo. Follow these now.
+
+.. Once you are set up, select the Forgejo label at the top of the repo picker, select your repository.
+
+. Set up the trigger for your pipeline. CircleCI creates one Forgejo trigger to get you started. The default is **All pushes**. For the full list of options, see the xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo Trigger Event Options] page.
++
+You set up one trigger during project creation. You can configure additional triggers once your project is created. See the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page for more information.
++
+Select btn:[Next].
+
+include::ROOT:partial$create-project/set-up-config.adoc[]
+
+Once your project is created, you land on your pipelines page.
+--
 ====
 
 CircleCI uses the specified config file to run your pipeline. You can see the output on the pipelines page. To make changes to your pipeline, edit the config file in your repository.
 
-Through creating a project and connecting your code you have set up your pipeline and a trigger. The default trigger runs your pipeline when a change is committed to your code. You can create more triggers in your project settings. Use menu:Project settings[Project Setup] for GitHub and Cursor Origin projects, or menu:Project settings[Triggers] for GitLab and Bitbucket projects. For more information, see the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page.
+You can create more triggers in your project settings. Use menu:Project settings[Project Setup] for GitHub, Cursor Origin, and Forgejo projects, or menu:Project settings[Triggers] for GitLab and Bitbucket projects. For more information, see the xref:orchestrate:set-up-triggers.adoc[Set Up Triggers] page.
 
 endif::server[]
 [#set-up-a-project]

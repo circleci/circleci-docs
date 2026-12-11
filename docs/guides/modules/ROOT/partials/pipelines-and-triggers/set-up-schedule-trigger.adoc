@@ -1,6 +1,6 @@
 [tabs]
 ====
-GitHub App, GitHub App Server, and Cursor Origin::
+GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo::
 +
 --
 include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]

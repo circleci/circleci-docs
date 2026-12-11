@@ -16,11 +16,12 @@ These values provide core identifiers for the pipeline itself and the project it
 
 | `pipeline.id`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | A link:https://en.wikipedia.org/wiki/Universally_unique_identifier[globally unique identifier] for the pipeline.
 | [.circle-green]#**Yes**#
@@ -28,11 +29,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.number`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | Integer
 | A project-scoped integer identifier for the pipeline.
 | [.circle-green]#**Yes**#
@@ -40,11 +42,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.definition.id`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo# +
 _(except schedule workflows)_
 | String
 | The unique ID of the pipeline definition.
@@ -53,11 +56,12 @@ _(except schedule workflows)_
 
 | `pipeline.project.git_url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The URL where the current project is hosted. For example, `https://github.com/circleci/circleci-docs`.
 | [.circle-green]#**Yes**#
@@ -65,7 +69,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.project.type`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
@@ -77,11 +81,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.project.slug`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The slug of the project the pipeline definition belongs to.
 | [.circle-green]#**Yes**#
@@ -89,10 +94,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo# +
 _(except schedule workflows)_
 | String
 | The name of the pipeline definition.
@@ -101,13 +107,14 @@ _(except schedule workflows)_
 
 | `pipeline.integration_source`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
-| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`.
+| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`, `forgejo`.
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
@@ -117,7 +124,7 @@ d| [.nowrap]#GitHub App# +
 [#checkout-information]
 === Checkout information
 
-Values prefixed with `+pipeline.git.*+` describe the git state of the code CircleCI checks out for the pipeline. These values reflect the code CircleCI checks out and builds. For GitHub App and GitHub App Server pipelines, this may differ from the following:
+Values prefixed with `+pipeline.git.*+` describe the git state of the code CircleCI checks out for the pipeline. These values reflect the code CircleCI checks out and builds. For GitHub App and GitHub Enterprise Server pipelines, this may differ from the following:
 
 * The commit or branch that triggered the event.
 * The commit or branch used to fetch the configuration file.
@@ -135,7 +142,7 @@ Values prefixed with `+pipeline.git.*+` describe the git state of the code Circl
 
 | `pipeline.git.tag`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
@@ -147,11 +154,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.branch`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The name of the git branch that CircleCI checks out. Empty if the pipeline checks out from a tag.
 | [.circle-green]#**Yes**#
@@ -159,11 +167,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.branch.is_default`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | Boolean
 | Whether CircleCI checks out the default branch.
 | [.circle-green]#**Yes**#
@@ -171,11 +180,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.revision`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The long (40-character) git SHA of the commit that CircleCI checks out.
 | [.circle-green]#**Yes**#
@@ -183,10 +193,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.repo_url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The URL of the repository.
 | [.circle-green]#**Yes**#
@@ -194,10 +205,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.repo_owner`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The VCS username of the repository owner.
 | [.circle-green]#**Yes**#
@@ -205,10 +217,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.repo_name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The name of the repository, without the owner prefix.
 | [.circle-green]#**Yes**#
@@ -216,10 +229,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.repo_id`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The unique identifier of the repository.
 | [.circle-green]#**Yes**#
@@ -227,11 +241,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.commit.url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo# +
 _(except schedule workflows)_
 | String
 | The URL of the checkout commit.
@@ -240,11 +255,12 @@ _(except schedule workflows)_
 
 | `pipeline.git.commit.subject`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The subject line of the checkout commit message.
 | [.circle-green]#**Yes**#
@@ -252,11 +268,12 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.commit.body`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The body of the checkout commit message.
 | [.circle-green]#**Yes**#
@@ -264,10 +281,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.git.commit.author_login`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The VCS username of the author of the checkout commit. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
 | [.circle-green]#**Yes**#
@@ -287,7 +305,7 @@ d| [.nowrap]#GitHub OAuth# +
 [#configuration-source]
 === Configuration source information
 
-Values prefixed with `+pipeline.config.*+` describe where CircleCI fetched the configuration file from. These values currently only apply to GitHub App and GitHub App Server pipelines where the configuration file can reside in a separate repository from the one CircleCI builds. For all other pipeline types, the configuration file always lives in the same repository as the code CircleCI checks out, so you can use the corresponding `+pipeline.git.*+` values instead.
+Values prefixed with `+pipeline.config.*+` describe where CircleCI fetched the configuration file from. These values currently only apply to GitHub App and GitHub Enterprise Server pipelines where the configuration file can reside in a separate repository from the one CircleCI builds. For all other pipeline types, the configuration file always lives in the same repository as the code CircleCI checks out, so you can use the corresponding `+pipeline.git.*+` values instead.
 
 [.table-scroll]
 --
@@ -302,8 +320,9 @@ Values prefixed with `+pipeline.config.*+` describe where CircleCI fetched the c
 
 | `pipeline.config.repository.name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The name of the repository containing the CircleCI configuration file, in the format `owner/repo-name`.
 | [.circle-green]#**Yes**#
@@ -311,8 +330,9 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.config.repository.url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The URL of the repository containing the CircleCI configuration file.
 | [.circle-green]#**Yes**#
@@ -320,8 +340,9 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.config.file_path`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The file path to the CircleCI configuration file used by the pipeline.
 | [.circle-green]#**Yes**#
@@ -329,8 +350,9 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.config.ref`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The full Git ref used to fetch the CircleCI configuration file, for example `refs/heads/main` or `refs/tags/v1.0`.
 | [.circle-green]#**Yes**#
@@ -338,8 +360,9 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.config.sha`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The long (40-character) git SHA of the commit used to fetch the CircleCI configuration file.
 | [.circle-green]#**Yes**#
@@ -371,7 +394,7 @@ All `+pipeline.trigger_parameters.circleci.*+` and `+pipeline.trigger_parameters
 
 | `pipeline.trigger.received_at`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
@@ -383,7 +406,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.trigger.id`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#Cursor Origin#
 | String
 | The unique ID of the trigger that initiated the pipeline.
@@ -392,19 +415,20 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.trigger.type`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
-| The type of trigger that initiated the pipeline. Possible values: `github_app`, `github_server`, `github_oauth`, `bitbucket_cloud`, `bitbucket_dc`, `schedule`, `webhook`, `api`.
+| The type of trigger that initiated the pipeline. Possible values: `github_app`, `github_server`, `github_oauth`, `bitbucket_cloud`, `bitbucket_dc`, `forgejo`, `schedule`, `webhook`, `api`.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_source` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
@@ -434,10 +458,11 @@ d| [.nowrap]#GitHub OAuth# +
 
 | `pipeline.event.name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The name of the event that triggered the pipeline. Possible values: `custom_webhook`, `api`, `push`, `pull_request`, `schedule`.
 | [.circle-green]#**Yes**#
@@ -445,10 +470,11 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.action`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
 | String
 | The action associated with the event. This value is the same as `pipeline.event.name` except for events that have an `action` subtype: link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub `pull_request`] events and link:https://support.atlassian.com/bitbucket-cloud/docs/event-payloads/#Pull-request-events[Bitbucket Cloud `pullrequest:*`] events. Possible values: `custom_webhook`, `api`, `push`, `schedule`, `opened`, `synchronize`, `reopened`, `closed`, `ready_for_review`, `labeled`, `created`, `updated`, `fulfilled`, `rejected`. Read more about xref:guides:orchestrate:github-trigger-event-options.adoc#supported-trigger-options[GitHub Trigger Event Options].
 | [.circle-green]#**Yes**#
@@ -456,7 +482,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.after`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The SHA of the most recent commit on the branch after the push. Corresponds to the `after` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
@@ -465,7 +491,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.head_commit.url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The URL of the most recent commit on the branch. Corresponds to the `head_commit.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
@@ -474,7 +500,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.ref`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The full Git ref that was pushed. Corresponds to the `ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
@@ -483,7 +509,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.context.github.pr_url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The URL of the associated GitHub pull request, if one exists. If there are multiple associated pull requests, one URL is randomly chosen. This value matches environment variable `CIRCLE_PULL_REQUEST`.
 | [.circle-green]#**Yes**#
@@ -491,7 +517,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.base.ref`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The name of the base (or target) branch of the pull request. Corresponds to the `pull_request.base.ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -499,7 +525,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.base.sha`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The SHA of the base branch of the pull request. Corresponds to the `pull_request.base.sha` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -507,7 +533,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.head.ref`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The name of the head branch of the pull request. Corresponds to the `pull_request.head.ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -515,7 +541,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.head.sha`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The SHA of the head branch of the pull request. Corresponds to the `pull_request.head.sha` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -523,7 +549,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.draft`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | Boolean
 | A boolean value indicating whether the pull request is a draft. Corresponds to the `pull_request.draft` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -531,7 +557,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.title`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The title of the pull request. Corresponds to the `pull_request.title` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -539,7 +565,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.number`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | Integer
 | The numeric identifier of the pull request. Corresponds to the `pull_request.number` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -547,7 +573,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.merged`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | Boolean
 | A boolean value indicating whether the pull request has been merged. Corresponds to the `pull_request.merged` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -555,7 +581,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.pull_request.url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The URL of the pull request. Corresponds to the `pull_request.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
 | [.circle-green]#**Yes**#
@@ -563,7 +589,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.label.name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The name of the label applied to the pull request. Corresponds to the `label.name` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events with the `labeled` action.
 | [.circle-green]#**Yes**#
@@ -571,7 +597,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.comment.body`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The body of the comment that triggered the pipeline, with leading and trailing whitespace removed. Corresponds to the `comment.body` field on `issue_comment` and `pull_request_review_comment` GitHub event payloads. Only populated for pipelines triggered by a PR comment.
 | [.circle-green]#**Yes**#
@@ -579,7 +605,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.sender.type`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The type of GitHub user that triggered the event. Corresponds to the `sender.type` field on GitHub event payloads. Possible values are `User`, `Organization`, and `Bot`.
@@ -588,7 +614,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.sender.avatar_url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The avatar URL of the GitHub user who triggered the event. Corresponds to the `sender.avatar_url` field on GitHub event payloads.
@@ -597,7 +623,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.sender.login`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The VCS username of the GitHub user who triggered the event. Corresponds to the `sender.login` field on GitHub event payloads.
@@ -606,7 +632,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.repository.name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The name of the repository that triggered the event, without the owner prefix. Corresponds to the `repository.name` field on repository-related GitHub event payloads.
@@ -615,7 +641,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.repository.owner.login`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The VCS username of the repository owner. Corresponds to the `repository.owner.login` field on repository-related GitHub event payloads.
@@ -624,7 +650,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.event.github.repository.url`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth#
 | String
 | The URL of the repository that triggered the event. Corresponds to the `repository.url` field on repository-related GitHub event payloads.
@@ -643,7 +669,7 @@ endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
 | Use `pipeline.trigger.type` instead.
@@ -653,7 +679,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.circleci.event_time` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
 | Use `pipeline.trigger.received_at` instead.
@@ -663,7 +689,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.circleci.event_type` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server# +
+[.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
 | Use `pipeline.event.name` instead.
@@ -673,7 +699,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.ref` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | [.circle-green]#**Yes**#
@@ -682,7 +708,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.git.revision` instead.
 | [.circle-green]#**Yes**#
@@ -691,7 +717,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.user_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |No direct replacement is available. If this value is critical to your workflows, contact CircleCI Support.
 | [.circle-green]#**Yes**#
@@ -700,7 +726,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.user_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.sender.login` instead.
 | [.circle-green]#**Yes**#
@@ -709,7 +735,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.user_username` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.sender.login` instead.
 | [.circle-green]#**Yes**#
@@ -718,7 +744,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.user_avatar` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.sender.avatar_url` instead.
 | [.circle-green]#**Yes**#
@@ -727,7 +753,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.repo_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.repository.name` instead.
 | [.circle-green]#**Yes**#
@@ -736,7 +762,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.repo_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.repository.url` instead.
 | [.circle-green]#**Yes**#
@@ -745,7 +771,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.web_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.repository.url` instead.
 | [.circle-green]#**Yes**#
@@ -754,7 +780,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.commit_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.event.github.after` instead.
 | [.circle-green]#**Yes**#
@@ -763,7 +789,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.commit_title` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.git.commit.subject` instead.
 | [.circle-green]#**Yes**#
@@ -772,7 +798,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.commit_message` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.git.commit.body` instead.
 | [.circle-green]#**Yes**#
@@ -781,7 +807,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |Use `pipeline.trigger.received_at` instead.
 | [.circle-green]#**Yes**#
@@ -790,7 +816,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |For the user who triggered the push event, use `pipeline.event.github.sender.*`. For the checkout commit author, use `pipeline.git.commit.author_login`.
 | [.circle-green]#**Yes**#
@@ -799,7 +825,7 @@ d| [.nowrap]#GitHub App# +
 | `pipeline.trigger_parameters.github_app.branch` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 |
 |For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | [.circle-green]#**Yes**#
@@ -967,7 +993,7 @@ Values prefixed with `+pipeline.deploy.*+` are only available for deployment pip
 
 | `pipeline.deploy.component_name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The name of the component that will be rolled back or deployed.
 | [.circle-green]#**Yes**#
@@ -975,7 +1001,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.deploy.environment_name`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The name of the environment in which the rollback or deploy will be performed.
 | [.circle-green]#**Yes**#
@@ -983,7 +1009,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.deploy.target_version`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The version of the component that needs to be rolled back to or deployed.
 | [.circle-green]#**Yes**#
@@ -991,7 +1017,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.deploy.current_version`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The current version of the component that CircleCI will roll back or deploy. Use this to verify that the component status matches expectations.
 | [.circle-green]#**Yes**#
@@ -999,7 +1025,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.deploy.namespace`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The namespace of the environment that was deployed to.
 | [.circle-green]#**Yes**#
@@ -1007,7 +1033,7 @@ d| [.nowrap]#GitHub App# +
 
 | `pipeline.deploy.reason`
 d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub App Server#
+[.nowrap]#GitHub Enterprise Server#
 | String
 | The reason for the deployment or rollback.
 | [.circle-green]#**Yes**#

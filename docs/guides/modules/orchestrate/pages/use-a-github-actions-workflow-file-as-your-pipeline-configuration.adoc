@@ -1,6 +1,6 @@
 = Use a GitHub Actions workflow file as your pipeline configuration
 :page-platform: Cloud
-:page-vcs: github
+:page-vcs: github, github-enterprise
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-badge: Preview
@@ -41,7 +41,7 @@ include::ROOT:partial$create-project/steps-up-to-pipeline.adoc[Insert steps from
 
 include::ROOT:partial$create-project/choose-a-repo.adoc[]
 +
-Select the **GitHub Cloud** tile if you do not already have a connection. CircleCI redirects you to GitHub, where you install and authorize the CircleCI GitHub App. Installing the app is a one-time step.
+**First time connecting GitHub Cloud?** Select the **GitHub Cloud** tile. CircleCI redirects you to GitHub, where you install and authorize the CircleCI GitHub App. Installing the app is a one-time step. When you return to CircleCI, select your repo.
 
 . On the *Select your config source* step, select **Use existing GitHub Actions workflow file**, enter the path to the GitHub Actions workflow file, then select btn:[Continue].
 
@@ -206,7 +206,7 @@ circleci pipeline run --definition-id <definition-id> --branch main --json
 circleci run watch <run-id> --failfast
 ----
 
-CAUTION: **The CLI cannot tear these down.** The CLI has no command to delete a project or a pipeline definition, and no command to delete or disable a trigger. Check your flags before you create anything, and remove unwanted pipelines and triggers in the web app.
+CAUTION: **The CLI cannot delete projects or pipeline definitions.** Check your flags before you create anything, and remove unwanted projects and pipelines in the web app. To pause a trigger, run `circleci project trigger update <trigger-id> --disable`. To remove one, run `circleci project trigger delete <trigger-id>`.
 --
 ====
 
@@ -798,7 +798,7 @@ Four differences can change how a workflow behaves:
 * **`github.event_name` can be empty.** CircleCI does not guess an event name it cannot translate, so a condition such as `if: github.event_name == 'push'` is false rather than wrongly true on those pipelines. Handle the empty value if your workflow branches on the trigger.
 * **`github.run_id` is a UUID, not a number.** CircleCI's pipeline ID is a UUID and has no numeric equivalent, so a workflow that does arithmetic on `github.run_id` does not work here.
 * **On a pull request, the refs describe the head branch.** GitHub sets `github.ref` to `refs/pull/<number>/merge` and `github.sha` to an ephemeral merge commit. CircleCI checks out the head branch instead, so `github.ref` is `refs/heads/<head-branch>` and `github.sha` is the head SHA. Use `github.event_name == 'pull_request'` with `github.base_ref` and `github.head_ref` rather than testing for `refs/pull/`.
-* **The GitHub URLs are always `github.com`.** GitHub Enterprise Server is not supported.
+* **The GitHub URLs are always `github.com`.**
 
 [#the-github-event-context]
 ==== Event payload values

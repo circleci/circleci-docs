@@ -137,7 +137,7 @@ If you are missing specific projects from the pipelines dashboard, you can selec
 
 Your pipelines appear on the **Pipelines** dashboard of the CircleCI web app as they are triggered. You can view workflows or single jobs by expanding a pipeline and clicking on any workflow or job descriptor.
 
-When viewing a single job in a pipeline, you can use the breadcrumbs at the top of the page to navigate back to a job's: \\
+When viewing a single job in a pipeline, you can use the breadcrumbs at the top of the page to navigate back to a job's:
 
 * Workflow
 * Pipeline
@@ -331,10 +331,10 @@ The following organization settings are available by selecting *Org* from the si
 | Find information on setting up deploys and/or the release agent.
 
 | Integrations
-| `circleci` organizations only. Integration set up for GitLab self-managed and Cursor Origin. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
+| `circleci` organizations only. Integration set up for GitLab self-managed, Cursor Origin, and Forgejo. See the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
 
-| Singe sign-on
-| `circleci` organizations on Scale Plan only. Set up SSO for your organization.
+| Single sign-on
+| Available on the Performance and Scale plans. Set up SSO for your organization.
 
 |===
 --
@@ -359,7 +359,7 @@ In terms of network and storage, usage can be tricky to understand, so it is sug
 .Network Usage
 image::guides:ROOT:web_ui_plan_network.png[Network Usage]
 
-You can learn more about billing in the billing section of the xref:reference:ROOT:faq.adoc#billing[FAQ] page.
+You can learn more about billing in the xref:plans-pricing:credits.adoc#billing[Billing] section of the Using Credits page.
 
 === Usage controls
 

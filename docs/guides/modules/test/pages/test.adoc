@@ -44,7 +44,7 @@ jobs:
 ifndef::server[]
 This example runs your test command directly. On CircleCI Cloud, the recommended way to run tests is to replace that command with `circleci testsuite run`, which adds Smarter Testing capabilities such as test splitting and rerunning only failed tests. See <<choose-your-test-tooling,Choose your test tooling>>.
 
-For example, for a project that uses Vitest, the job runs `circleci testsuite run` in place of the test command:
+For example, the job runs `circleci testsuite run` in place of the test command:
 
 .`.circleci/config.yml` using Smarter Testing
 [,yaml]
@@ -60,22 +60,9 @@ jobs:
       - run:
           name: Run tests
           command: circleci testsuite run "ci tests"
-      - store_test_results:
-          # Must match outputs.junit in test-suites.yml
-          path: test-reports
 ----
 
-A `.circleci/test-suites.yml` file tells `circleci testsuite` how to discover and run your tests:
-
-.`.circleci/test-suites.yml`
-[,yaml]
-----
-name: ci tests
-discover: npx vitest list --filesOnly
-run: npx vitest run --reporter=junit --outputFile="<< outputs.junit >>" --silent --bail 0 << test.atoms >>
-outputs:
-  junit: test-reports/junit.xml
-----
+include::ROOT:partial$shared-sections/testsuite-zero-config.adoc[]
 
 endif::server[]
 ifdef::server[]
@@ -139,7 +126,7 @@ steps:
 
 This step uploads and stores test results, and also enables direct access to output from failed tests on the *Tests* tab of a job in the web app.
 
-More details on `store_test_results` can be found on the xref:reference:ROOT:configuration-reference.adoc#storetestresults[Configuration Reference] page. For more detailed examples of storing test data with different testing frameworks, refer to the xref:collect-test-data.adoc[Upload Test Results] page.
+More details on `store_test_results` can be found on the xref:reference:ROOT:configuration-reference.adoc#storetestresults[Configuration Reference] page. For more detailed examples of storing test data with different testing frameworks, refer to the xref:reference:ROOT:junit-xml-by-test-runner.adoc[Output JUnit XML From Your Test Runner] page.
 
 ifndef::server[]
 [#test-insights]
@@ -150,6 +137,8 @@ include::ROOT:partial$notes/standalone-unsupported.adoc[This feature is not supp
 When test results are stored, test analytics also become available on the *Tests* tab of the *Insights* page in the web app. Metrics for flaky tests, tests with the lowest success rates, and slow tests help you identify opportunities to optimize pipelines as well as further improve your testing strategy.
 
 More information is available on the xref:insights:insights-tests.adoc[Test Insights] page.
+
+Projects that upload test results to CircleCI also get xref:test-analytics.adoc[Test Analytics], a project-level view of test health, flaky tests and time saved.
 endif::server[]
 
 [#store-test-results-as-artifacts]

@@ -20,8 +20,8 @@
   "license": "",
   "type": "commonjs",
   "devDependencies": {
-    "@antora/cli": "3.2.1",
-    "@antora/site-generator": "3.2.1",
+    "@antora/cli": "3.2.3",
+    "@antora/site-generator": "3.2.3",
     "@dotenvx/dotenvx": "^2.0.0",
     "@redocly/cli": "^2.0.0",
     "@sntke/antora-mermaid-extension": "^0.0.13",
@@ -33,7 +33,7 @@
     "@asciidoctor/tabs": "^1.0.0-beta.6",
     "algoliasearch": "^5.25.0",
     "antora-shiki-extension": "^1.0.0",
-    "node-html-parser": "^7.0.1",
+    "node-html-parser": "^9.0.0",
     "reading-time": "^1.5.0",
     "turndown": "^7.2.0",
     "turndown-plugin-gfm": "^1.0.2"
@@ -41,11 +41,20 @@
   "overrides": {
     "@tootallnate/once": "^3.0.0",
     "form-data": "^4.0.4",
-    "minimatch": "^10.2.3",
+    "minimatch": "^11.0.0",
     "qs": "^6.16.0",
     "handlebars": "^4.7.10",
     "shell-quote": "^1.11.0",
     "brace-expansion": "^5.0.12",
-    "pbkdf2": "^3.1.7"
+    "pbkdf2": "^3.1.7",
+    "browserify": {
+      "glob": "~15.0.0"
+    },
+    "asciidoctor-opal-runtime": {
+      "glob": {
+        ".": "^15.0.0",
+        "minimatch": "^11.0.8"
+      }
+    }
   }
 }

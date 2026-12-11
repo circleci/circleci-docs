@@ -72,6 +72,7 @@ Bitnami
 [Bb]lobless
 [Bb]lockchain
 Braintrust
+[Bb]rowserbase
 BrowserStack
 Buildah
 \bBuildKit\b
@@ -101,6 +102,7 @@ CLI
 Claude Code
 CMake
 CocoaPods
+Codeberg
 Codeception
 Codecov
 CodeDeploy
@@ -158,6 +160,7 @@ Fastlane
 [Ff]ilename
 [Ff]ilepath
 Finout
+Forgejo
 framebuffer
 frameit
 [Ff]ree
@@ -325,6 +328,7 @@ Rubies
 Ruby
 [Rr]unner
 [Rr]untimes?
+rustup
 S3
 SAML
 [Ss]andbox(ing|ed)
@@ -367,6 +371,7 @@ stdin
 superset
 Sysbox
 systemd
+tap-xunit
 TCPRoute
 TeamCity
 [Tt]eardown
@@ -377,6 +382,7 @@ Telegraf
 [Tt]emplatizable
 Terraform
 TestFairy
+TestMu
 \btime windows\b
 [Tt]imebox
 [Tt]imeboxing
@@ -462,6 +468,8 @@ xUnit
 MSTest
 glibc
 cmd
-setup-(aws|browser-tools|docker|dotnet|github-cli|go|java|node|python|ruby)
+setup-(aws|browser-tools|cypress|docker|dotnet|github-cli|go|java|node|playwright|python|ruby|terraform)
 NuGet
 Chrome for Testing
+[Tt]emporality
+[Aa]utologon

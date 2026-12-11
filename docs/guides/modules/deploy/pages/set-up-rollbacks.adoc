@@ -1,6 +1,6 @@
 = Set up a rollback pipeline
 :page-platform: Cloud
-:page-vcs: github, github-enterprise
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Configure a CircleCI rollback pipeline to revert a deployment to a previous stable version.
@@ -27,7 +27,6 @@ image::guides:ROOT:deploy/rollback-guided-setup.png[Rollback guided setup]
 == Prerequisites
 
 - A CircleCI account connected to your code. You can link:https://circleci.com/signup/[sign up for free].
-- Your code must be stored in a *GitHub* repository to use the rollback pipeline feature. You will need to install the CircleCI GitHub App into your organization if you have not already done so.
 - A CircleCI project with a workflow configured to deploy your code.
 - Deploy markers *must* be configured in your project to use CircleCI rollbacks. You will be guided to configure deploy markers through the steps on this page or you can get set up manually by following the xref:configure-deploy-markers.adoc[Configure Deploy Markers] guide.
 - Familiarity with CircleCI deploys concepts. Find full details in the xref:deployment-overview.adoc[CircleCI Deployment Overview].
