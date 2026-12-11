@@ -10,6 +10,7 @@ require (
 	github.com/hashicorp/go-cleanhttp v0.5.2
 	github.com/hashicorp/go-retryablehttp v0.7.8
 	golang.org/x/sync v0.25.0
+	gotest.tools/v3 v3.5.2
 )
 
 require (

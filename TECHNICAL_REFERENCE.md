@@ -116,8 +116,6 @@ The project uses Gulp for task automation. Here's a reference of the main tasks:
 |------|---------|-------------|
 | Build UI | `gulp build:ui` | Builds the UI bundle |
 | Build Site | `gulp build:docs` | Builds the complete site |
-| Preview Docs | `gulp preview:docs` | Starts a server for docs preview |
-| Preview UI | `gulp preview:ui` | Starts a server for UI preview |
 
 ### Task Implementations
 
@@ -136,13 +134,15 @@ This task:
 2. Runs Antora with the configured playbook
 3. Processes the output for any additional tasks
 
-#### Preview Tasks
+### Local Preview
 
-These tasks:
-1. Start a local server
-2. Watch for changes to relevant files
-3. Trigger rebuilds when changes are detected
-4. Reload the browser to show changes
+`npm run start:dev` and `npm run preview:ui` run the Go command in `cmd/preview`. The command:
+1. Serves `build/`, with `build/404.html` for missing pages
+2. Checks `docs/` and `antora-playbook.yml` for changes. With `-watch-ui`, which `npm run preview:ui` sets, it also checks `ui/src/`
+3. Runs `npx gulp build:docs` after a docs change, and `npm run build:ui` first after a UI change. Changes made during a build cause one more build when it finishes
+4. Reloads open browser tabs after each successful build
+
+Run `go run ./cmd/preview -h` to list the flags. Run `task test` to run its tests.
 
 ## UI Components
 
