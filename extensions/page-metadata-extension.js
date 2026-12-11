@@ -35,7 +35,10 @@ module.exports.register = function () {
 
           const key = `${component}:${version}:${page.path}`
 
-          if (metadata[key]) {
+          // An empty lastUpdate means the file had no commit when it was cached
+          // (for example, a new page built before it was committed). Treat it as
+          // a miss so the page picks up its date once it has one.
+          if (metadata[key] && metadata[key].lastUpdate) {
             // reuse existing data
             const { commitUrl, lastUpdate: rawLastUpdate, readingTime: rt } = metadata[key]
             page.asciidoc.attributes['meta'] = {
@@ -58,11 +61,15 @@ module.exports.register = function () {
               lastUpdate: lastUpdate,
               readingTime: readingTimeEstimate.text
             }
-            metadata[key] = {
-              branch,
-              commitUrl,
-              lastUpdate,
-              readingTime: readingTimeEstimate.text
+            if (lastUpdate) {
+              metadata[key] = {
+                branch,
+                commitUrl,
+                lastUpdate,
+                readingTime: readingTimeEstimate.text
+              }
+            } else {
+              delete metadata[key]
             }
           }
         })
