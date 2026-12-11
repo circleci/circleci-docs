@@ -238,6 +238,8 @@ endif::server[]
 ifndef::server[]
 For `github` and `bitbucket` type organizations user permissions are inherited from the VCS provider.
 
+NOTE: CircleCI caches the permissions it receives from your VCS provider. When you add, remove, or change a person's access in your VCS provider, it can take several minutes for CircleCI to reflect the change. This delay is typically about 5 minutes for GitHub and about 10 minutes for Bitbucket Cloud, and can be longer in some cases. For GitHub, changes to team-based access to contexts can take up to a few hours (see xref:security:contexts.adoc#add-and-remove-users-from-teams-and-groups[Add and Remove Users From Teams and Groups]). To pick up changes to your own access sooner, select btn:[Refresh Permissions] on the cloudlink:user-settings[Account Integrations] page.
+
 For `circleci` type organizations user permissions are managed through CircleCI. You can find information on managing organization and project roles and permissions starting with the xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and Permissions] page. You can manage roles and permissions at an organization and project level. You can manage roles and permissions individually for each user or add users to groups and manage group roles and permissions.
 endif::server[]
 ifdef::server[]
