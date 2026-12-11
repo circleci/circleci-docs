@@ -1,0 +1,625 @@
+= Filter and group API v3 data with expressions
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:page-content-type: how-to
+:page-description: Select and group CircleCI data in API v3 with filter and group_by expressions. Find runs, investigate tests, report cost, and chart trends.
+:experimental:
+
+Some API v3 operations accept an expression in their `filter` field, and the metric operations also accept `group_by`. An expression selects the records an operation reads, or splits the results into groups. Use expressions to build reports, dashboards, and scripts on your CI data, such as the failed scheduled runs on your default branch or the p95 test duration for each job.
+
+This page shows which operations accept an expression, how to write a `filter` and a `group_by`, and how to read the response. It ends with worked examples for finding runs, investigating tests, reporting cost, and charting trends. For the expression syntax, refer to xref:reference:ROOT:expressions-reference.adoc[Expressions Reference]. For the names you can use in an expression, refer to xref:reference:ROOT:api-v3-vocabularies.adoc[API v3 Vocabularies Reference].
+
+[#prerequisites]
+== Prerequisites
+
+* A personal API token in the `CIRCLE_TOKEN` environment variable. Refer to xref:managing-api-tokens.adoc[Managing API Tokens].
+* The IDs of the projects you want to read. Refer to xref:how-to-find-ids.adoc[How to Find IDs].
+* Familiarity with the conventions that every API v3 endpoint shares. Refer to xref:api-v3-developers-guide.adoc[API V3 Developer's Guide].
+
+[#operations-that-take-an-expression]
+== Operations that take an expression
+
+An expression can use only the names in the vocabulary of the operation that you call. Each vocabulary is a list of identifiers, and each identifier has a type. The following table lists the operations that accept an expression, the request fields that carry it, and the vocabulary that applies.
+
+[.table-scroll]
+--
+[cols="2,1,2,3", options="header"]
+|===
+| Operation | Field | Vocabulary | Constraints
+
+| `POST /api/v3/runs/search`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-search[Pipeline Search]
+| 1 to 250 projects. The default time window is 14 days.
+
+| `POST /api/v3/runs/facet-values/search`
+| `filter`, and `facet`, which is a bare identifier
+| xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-search[Pipeline Search]
+| Up to 200 values per page.
+
+| `POST /api/v3/test-results/search`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result]
+| Scoped to one job with `scope.job_id`.
+
+| `POST /api/v3/test-flakes/search`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result]
+| Scoped to one project with `scope.project_id`.
+
+| `POST /api/v3/analysis/tests`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result]
+| 1 to 250 projects.
+
+| `POST /api/v3/analysis/test-jobs`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-job-run[Test Job Run]
+| 1 to 250 projects.
+
+| `POST /api/v3/analysis/charges`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#project-charges[Project Charges]
+| 1 to 250 projects.
+
+| `POST /api/v3/analysis/usage`
+| `filter`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#job-resource-usage[Job Resource Usage]
+| 1 to 250 projects.
+
+| `POST /api/v3/metric/counts` and `POST /api/v3/metric/distributions`
+| `filter` and `group_by`
+| Set by the `metric` field. Refer to <<choose-a-metric>>.
+| Up to 10 projects. The time window is at most 90 days, and 14 days by default. A `group_by` has at most 5 entries.
+|===
+--
+
+All of these operations use `POST` and take a JSON body. Refer to the link:https://circleci.com/docs/api/v3/[API v3 Reference] for the full request and response of each operation.
+
+[#choose-a-metric]
+=== Choose a metric
+
+The `metric` field of a metric operation decides which vocabulary applies to `filter` and `group_by`.
+
+[.table-scroll]
+--
+[cols="2,2,2", options="header"]
+|===
+| Operation | Metric | Vocabulary
+
+| `metric/counts`
+| `test_result.count`, `test_flake.count`, `test_flake.pipeline`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result]
+
+| `metric/counts`
+| `test_job.result_count`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-job-result[Test Job Result]
+
+| `metric/counts`
+| `pipeline.count`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-search[Pipeline Search]
+
+| `metric/distributions`
+| `test_result.duration_ms`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result]
+
+| `metric/distributions`
+| `test_job.*`, such as `test_job.duration_ms`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-job-run[Test Job Run]
+
+| `metric/distributions`
+| `test_suite.*`, such as `test_suite.tests_run`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#test-suite-run[Test Suite Run]
+
+| `metric/distributions`
+| `project_charge.credits`, `project_charge.amount`
+| xref:reference:ROOT:api-v3-vocabularies.adoc#project-charges[Project Charges]
+|===
+--
+
+[#how-api-expressions-differ]
+== How API expressions differ
+
+API v3 expressions use the same syntax as the expressions in your configuration and in context restrictions. They differ in the following ways:
+
+* The names you can use come from the operation's vocabulary, not from your configuration. xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-values[Pipeline Values] lists the xref:orchestrate:pipeline-variables.adoc#pipeline-values[Pipeline Values] that every vocabulary includes.
+* xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-parameters[Pipeline Parameters] are available as `pipeline.parameters.<name>`. Context restrictions do not allow them.
+* A literal must match the type of the identifier it is compared with. A comparison with a literal of another type returns a `400` response. In the expression language, the same comparison evaluates to `false`, or `true` for `!=`. Pipeline parameters follow the language rule. Refer to <<use-pipeline-parameters>>.
+* Errors return a `400` response when you send the request. Refer to <<limits-and-errors>>.
+
+[#write-a-filter]
+== Write a filter
+
+A `filter` is a boolean expression. An operation returns only the records for which the expression is true. An empty or missing `filter` selects every record in scope.
+
+The following filter selects the failed runs on the default branch:
+
+[source,text]
+----
+pipeline.git.branch.is_default == true and pipeline.current_outcome == "failed"
+----
+
+Follow these rules when you write a `filter`:
+
+* Compare an identifier with a literal of its type. The vocabulary reference lists the type of each identifier. Strings are in double quotes, and numbers and booleans are not.
+* Put a UUID in quotes, such as `job.id == "<job-id>"`. A value that is not a valid UUID returns a `400` response.
+* Wrap a negated comparison in parentheses, such as `not (pipeline.trigger.type == "api")`. The `not` operator applies only to the term that follows it.
+* Escape the double quotes of a string literal in a JSON body. A filter of `pipeline.git.branch == "main"` is written `"pipeline.git.branch == \"main\""` in the JSON.
+
+For the operators and how they combine, refer to xref:reference:ROOT:expressions-reference.adoc#operators[Operators] and xref:reference:ROOT:expressions-reference.adoc#precedence[Precedence].
+
+[#group-results]
+== Group results and read the response keys
+
+The metric operations accept `group_by`, an array of up to five expressions. CircleCI splits each time bucket into one group for each distinct combination of values.
+
+Each entry in `group_by` is one of the following:
+
+* A bare identifier, such as `job.name`. The group key holds the value of that identifier.
+* A boolean comparison, such as `test.result == "skipped"`. The group key is `true` or `false`.
+
+An entry cannot use these operators:
+
+* `and` and `or`
+* `starts-with`, `contains`, and `matches`
+
+In the response, `data.attributes.group_by` repeats your entries. Each group's `key` is an array in the same order as your `group_by`, so `key[0]` is the value of `group_by[0]`. When you send no `group_by`, `key` is `null`.
+
+For example, a request with `"group_by": ["job.name", "test.result == \"skipped\""]` returns groups with keys such as these:
+
+[source,json]
+----
+{ "key": ["unit-tests", false], "metrics": { "count": 5120 } }
+{ "key": ["unit-tests", true], "metrics": { "count": 14 } }
+----
+
+Keep the following in mind when you read grouped results:
+
+* A bucket has at most 20 groups. When more groups exist, `is_truncated` is `true` for that bucket.
+* A bucket with no matching records is omitted. Treat a missing bucket as zero. Set `include_empty_buckets` to `true` to receive one bucket for each time range, with `"groups": []` for the ranges that matched nothing.
+* Set `interval` to `none` for a single bucket over the whole window, or `auto` to split the window into fixed-width buckets.
+
+[#use-pipeline-parameters]
+== Use pipeline parameters
+
+Every vocabulary includes `pipeline.parameters.<name>`, which reads a pipeline parameter that a run set when it was triggered. A parameter can hold a string, a number, or a boolean, and its type is the one the run set.
+
+Follow these rules for pipeline parameters:
+
+* Compare a parameter only with a literal. Comparing it with another identifier returns a `400` response.
+* The literal and the parameter value must have the same type. `5` and `"5"` are different values.
+* A comparison with a literal of another type follows the expression language. It evaluates to `false`, or `true` for `!=`, and does not return an error.
+* A run that did not set the parameter has an undefined value for it. Every comparison with it is false, including `!=`. The `not` of such a comparison is true. These are the rules for xref:reference:ROOT:expressions-reference.adoc#undefined-values[Undefined Values] in the expression language.
+* As a bare `group_by` entry, a parameter keeps its JSON type in the group key. Runs that did not set it share a `null` key.
+
+For example, `pipeline.parameters.deploy == true` selects runs that set `deploy` to the boolean `true`. It does not select runs that set it to the string `"true"`.
+
+[#limits-and-errors]
+== Limits and errors
+
+Every expression has these limits:
+
+* An expression is at most 2048 characters.
+* An invalid expression returns a `400` response. The `source.pointer` of the error is `/filter`, or `/group_by/<index>` for an entry of `group_by`.
+
+The metric operations also limit how complex an expression can be. These limits apply to the whole expression, and a distinct identifier counts once.
+
+[.table-scroll]
+--
+[cols="2,1,1", options="header"]
+|===
+| Limit | `filter` | Each `group_by` entry
+
+| Nesting depth
+| 26
+| 12
+
+| Nodes
+| 100
+| 64
+
+| `and` and `or` operators
+| 32
+| 0
+
+| `starts-with`, `contains`, and `matches` operators
+| 5
+| 0
+
+| Distinct identifiers
+| 10
+| 5
+|===
+--
+
+The following errors are common:
+
+[.table-scroll]
+--
+[cols="2,3", options="header"]
+|===
+| Cause | Error detail
+
+| A name outside the operation's vocabulary
+| `Unknown identifier: <name>`
+
+| A literal of the wrong type
+| `Value "x" is not a valid UUID for job.id.`
+
+| A pipeline parameter compared with something other than a literal
+| `pipeline.parameters.<name> can only be compared with a literal.`
+
+| `not` applied to a term that is not a boolean
+| A message that tells you to wrap the comparison in parentheses.
+|===
+--
+
+[#worked-examples]
+== Worked examples
+
+The examples call `https://circleci.com/api/v3`. Replace each value in angle brackets with your own. The response bodies are trimmed and illustrative. Their values show the shape of a response and are not real data.
+
+[#find-failed-scheduled-runs]
+=== Find failed scheduled runs on the default branch
+
+`runs/search` uses the xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-search[Pipeline Search] vocabulary. This request returns the 20 most recent runs that a schedule triggered on a default branch and that failed.
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/runs/search \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "pipeline.trigger.type == \"schedule\" and pipeline.git.branch.is_default == true and pipeline.current_outcome == \"failed\"",
+    "order_by": "created desc",
+    "page": { "limit": 20 }
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": [
+    {
+      "id": "<run-id>",
+      "attributes": {
+        "number": 412,
+        "phase": "ended",
+        "current_outcome": "failed",
+        "created_at": "2026-11-30T02:00:03Z"
+      },
+      "references": {
+        "project": { "id": "<project-id>" },
+        "pipeline": { "id": "<pipeline-id>" }
+      }
+    }
+  ],
+  "page": { "next": "<cursor>", "prev": null }
+}
+----
+
+To read the next page, send `page.next` back as `page.cursor`. Stop when `page.next` is `null`.
+
+[#list-branch-values-for-a-picker]
+=== List distinct values for a picker
+
+`runs/facet-values/search` returns the distinct values of one identifier, newest first. It uses the same vocabulary as `runs/search`. Put the identifier in `facet`, and use `filter` to limit which runs contribute values. The optional `matches` field keeps only the values that contain a string, ignoring case. This request lists the branches whose names contain `release`, for a branch picker:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/runs/facet-values/search \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "scope": { "project_ids": ["<project-id>"] },
+    "facet": "pipeline.git.branch",
+    "filter": "pipeline.current_outcome == \"failed\"",
+    "matches": "release",
+    "page": { "limit": 50 }
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": [
+    { "attributes": { "value": "release/2026.12", "count": 3 } },
+    { "attributes": { "value": "release/2026.11", "count": 1 } }
+  ],
+  "page": { "next": null, "prev": null }
+}
+----
+
+A value keeps its type. A pipeline parameter used as `facet` can return strings, numbers, and booleans, and a run that did not set the parameter contributes no value.
+
+[#find-failing-tests-in-a-job]
+=== Find failing tests in one job
+
+`test-results/search` returns the test results of one job. It uses the xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result] vocabulary. This request returns the failed tests in the job whose file path starts with `src/payments/`:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/test-results/search \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "scope": { "job_id": "<job-id>" },
+    "filter": "test.result == \"failure\" and test.file starts-with \"src/payments/\"",
+    "page": { "limit": 20 }
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": [
+    {
+      "attributes": {
+        "name": "test_refund_total",
+        "classname": "payments.RefundTests",
+        "file": "src/payments/test_refunds.py",
+        "outcome": "failure",
+        "duration_ms": 412,
+        "message": "AssertionError: expected 1000, got 900",
+        "job_name": "unit-tests",
+        "workflow_name": "build-and-test"
+      },
+      "references": {
+        "job": { "id": "<job-id>" },
+        "project": { "id": "<project-id>" }
+      }
+    }
+  ],
+  "page": { "next": null, "prev": null }
+}
+----
+
+The vocabulary does not list the values of `test.result`. To see which values your projects have, call `metric/counts` with the `test_result.count` metric and `"group_by": ["test.result"]`.
+
+[#rank-flaky-tests-on-main]
+=== Rank flaky tests on the main branch
+
+`analysis/tests` aggregates test results over a time window. It uses the same vocabulary as `test-results/search`. This request ranks the tests on `main` by the number of flakes they recorded:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/analysis/tests \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "pipeline.git.branch == \"main\"",
+    "order_by": "flaky_count desc",
+    "page": { "limit": 10 }
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": [
+    {
+      "attributes": {
+        "name": "test_refund_total",
+        "classname": "payments.RefundTests",
+        "file": "src/payments/test_refunds.py",
+        "job_name": "unit-tests",
+        "workflow_name": "build-and-test",
+        "duration": { "avg_ms": 412 },
+        "success_rate": 0.93,
+        "flaky_count": 7,
+        "total_count": 100
+      },
+      "references": { "project": { "id": "<project-id>" } }
+    }
+  ],
+  "page": { "next": "<cursor>", "prev": null }
+}
+----
+
+The other test operations take the same kind of `filter`:
+
+* `test-flakes/search` uses the Test result vocabulary. It takes `scope.project_id`, and `pipeline.git.branch == "main"` selects the flake occurrences on `main`.
+* `analysis/test-jobs` uses the xref:reference:ROOT:api-v3-vocabularies.adoc#test-job-run[Test Job Run] vocabulary. The filter `job.name == "unit-tests" and job.duration_ms > 600000` selects the runs of one job that took more than 10 minutes.
+
+[#report-credits-by-job-for-a-resource-class]
+=== Report credits by job for one resource class
+
+`analysis/charges` ranks entities by the credits charged to them. It uses the xref:reference:ROOT:api-v3-vocabularies.adoc#project-charges[Project Charges] vocabulary. The required `analysis` field decides what the results are grouped by, and is `charge.job`, `charge.workflow`, or `charge.pipeline`. Dimensions such as the resource class are filters, not groupings. This request ranks jobs by credits for the `large` resource class:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/analysis/charges \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "analysis": "charge.job",
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "resource.class == \"large\"",
+    "order_by": "credits desc",
+    "page": { "limit": 10 }
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": [
+    {
+      "attributes": {
+        "name": "integration-tests",
+        "credits": 48200,
+        "runs": 310,
+        "credits_per_run": 155.5
+      },
+      "references": { "project": { "id": "<project-id>" } }
+    }
+  ],
+  "page": { "next": "<cursor>", "prev": null }
+}
+----
+
+`analysis/usage` has the same shape. It takes `usage.job`, `usage.workflow`, or `usage.pipeline` in `analysis`, and uses the xref:reference:ROOT:api-v3-vocabularies.adoc#job-resource-usage[Job Resource Usage] vocabulary. The filter `resource.class == "large"` works there too.
+
+[#chart-p95-test-duration-by-job]
+=== Chart p95 test duration by job name
+
+`metric/distributions` returns percentiles for each time bucket. With the `test_result.duration_ms` metric, `filter` and `group_by` use the xref:reference:ROOT:api-v3-vocabularies.adoc#test-result[Test Result] vocabulary. This request returns the duration of the tests that ran on `main`, grouped by job name:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/metric/distributions \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "metric": "test_result.duration_ms",
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "pipeline.git.branch == \"main\" and test.result != \"skipped\"",
+    "group_by": ["job.name"],
+    "interval": "auto",
+    "include_empty_buckets": false
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": {
+    "attributes": {
+      "interval_ms": 86400000,
+      "group_by": ["job.name"],
+      "buckets": [
+        {
+          "start_at": "2026-11-01T00:00:00Z",
+          "is_truncated": false,
+          "groups": [
+            {
+              "key": ["unit-tests"],
+              "metrics": {
+                "count": 5120,
+                "avg": 180,
+                "sum": 921600,
+                "p5": 12,
+                "p50": 95,
+                "p90": 410,
+                "p95": 620,
+                "p99": 1400
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+----
+
+To chart one line for each job, plot `metrics.p95` against `start_at` for each distinct `key`. The metric values are in milliseconds.
+
+[#count-runs-by-branch]
+=== Count runs by branch and parameter
+
+`metric/counts` returns counts for each time bucket. With the `pipeline.count` metric, `filter` and `group_by` use the xref:reference:ROOT:api-v3-vocabularies.adoc#pipeline-search[Pipeline Search] vocabulary. This request counts runs by branch and by the value of a `deploy` pipeline parameter. Replace `deploy` with the name of one of your own parameters.
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/metric/counts \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "metric": "pipeline.count",
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "pipeline.git.branch.is_default == true",
+    "group_by": ["pipeline.git.branch", "pipeline.parameters.deploy"],
+    "interval": "none",
+    "include_empty_buckets": false
+  }'
+----
+
+.Trimmed response (illustrative)
+[source,json]
+----
+{
+  "data": {
+    "attributes": {
+      "interval_ms": 0,
+      "group_by": ["pipeline.git.branch", "pipeline.parameters.deploy"],
+      "buckets": [
+        {
+          "start_at": "2026-11-01T00:00:00Z",
+          "is_truncated": false,
+          "groups": [
+            { "key": ["main", true], "metrics": { "count": 42 } },
+            { "key": ["main", null], "metrics": { "count": 310 } }
+          ]
+        }
+      ]
+    }
+  }
+}
+----
+
+The first entry of each `key` is the branch. The second entry is the parameter value, with its original type. The group with `null` is the runs that did not set `deploy`.
+
+[#compare-tests-discovered-with-tests-run]
+=== Compare tests discovered with tests run
+
+The `test_suite.*` metrics report on Smarter Testing. They use the xref:reference:ROOT:api-v3-vocabularies.adoc#test-suite-run[Test Suite Run] vocabulary. Each sample is one test suite run within one job. This request sums the tests that the `testsuite` command discovered, for each suite:
+
+[source,shell]
+----
+curl --request POST https://circleci.com/api/v3/metric/distributions \
+  --header "Authorization: Bearer $CIRCLE_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "metric": "test_suite.tests_discovered",
+    "scope": {
+      "project_ids": ["<project-id>"],
+      "from": "2026-11-01T00:00:00Z",
+      "to": "2026-12-01T00:00:00Z"
+    },
+    "filter": "pipeline.git.branch == \"main\"",
+    "group_by": ["test_suite.name"],
+    "interval": "none",
+    "include_empty_buckets": false
+  }'
+----
+
+Send the same request with `"metric": "test_suite.tests_run"` to get the tests that ran. Compare `metrics.sum` for the same `key` in the two responses. The ratio of the two sums is the share of discovered tests that ran. The `test_suite.selection` identifier is a string, so you can also group by it to compare runs for each selection.
+
+[#reference]
+== Reference
+
+* Refer to xref:reference:ROOT:expressions-reference.adoc[Expressions Reference] for the expression syntax.
+* Refer to xref:reference:ROOT:api-v3-vocabularies.adoc[API v3 Vocabularies Reference] for the identifiers and types each vocabulary contains.
+* Refer to xref:api-v3-developers-guide.adoc[API V3 Developer's Guide] for the conventions that every endpoint shares.
+* Refer to link:https://circleci.com/docs/api/v3/[API v3 Reference] for the request and response of each operation.

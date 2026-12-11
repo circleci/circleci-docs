@@ -1,0 +1,58 @@
+// The identifier list comes from docs/vocabularies/test_suite_run.md in circleci/query. Regenerate this table from there.
+
+pass:[<!-- vale off -->]
+
+[cols="2,1,4",options="header"]
+|===
+| Identifier | Type | Description
+
+| `job.id`
+| UUID
+| ID of the job.
+
+| `job.name`
+| String
+| Name of the job.
+
+| `job.number`
+| Number
+| Number of the job within its project.
+
+| `job.outcome`
+| String
+| Outcome of the job. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `test_suite.duration_ms`
+| Number
+| Wall-clock duration of the test suite run in milliseconds.
+
+| `test_suite.name`
+| String
+| Name of the test suite.
+
+| `test_suite.selection`
+| String
+| How the run selected tests. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `test_suite.tests_analyzed`
+| Number
+| Number of tests the run analyzed.
+
+| `test_suite.tests_discovered`
+| Number
+| Number of tests the run discovered.
+
+| `test_suite.tests_run`
+| Number
+| Number of tests the run ran.
+
+| `workflow.id`
+| UUID
+| ID of the workflow that contains the job.
+
+| `workflow.name`
+| String
+| Name of the workflow that contains the job.
+|===
+
+pass:[<!-- vale on -->]

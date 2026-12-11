@@ -44,6 +44,10 @@ Expressions can be used with various CircleCI features. The following table list
 | Release validation `fail_when`
 | The fields that `data_points` extracts from the webhook payload, usually `criteria`. CircleCI converts values to lowercase before it evaluates the expression. The `in` operator and list literals are not supported. Use `criteria == "firing" or criteria == "pending"` instead of `criteria in ['firing', 'pending']`.
 | xref:guides:deploy:release-validation-reference.adoc[Release Validation Reference]
+
+| API v3 `filter` and `group_by`
+| The identifiers in the vocabulary of each operation, including pipeline values and pipeline parameters. Each operation accepts a different set of identifiers.
+| xref:guides:toolkit:filter-expressions.adoc[Filter and Group API v3 Data With Expressions]
 |===
 --
 
