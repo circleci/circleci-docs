@@ -392,16 +392,26 @@ endif::server[]
 
 . If you have not already done so, add an SSH key to your cloudlink:job-ssh-keys[User Settings]. This key will be used to connect to the container or VM that is running your job.
 . To start a job with SSH enabled, select the *Rerun job with SSH* option from the "Rerun Workflow" dropdown menu.
+ifndef::server[]
+. To see the connection command, expand the "Enable SSH" section in the job output. The command connects through `ssh.circleci.com` and has the form `ssh <job-id>-<index>@ssh.circleci.com`.
+. Run the command. The connection opens a PowerShell session.
+
+Do not add a shell name, such as `-- powershell.exe` or `-- cmd.exe`, to the command. On CircleCI-hosted Windows jobs, the session fails to start with a `/bin/sh` not found error when you do. To run a different shell, start it from the PowerShell session, for example by running `cmd.exe`.
+
+You can also start a rerun with SSH from the CircleCI CLI with `circleci workflow rerun <workflow-id> --job <job-name> --ssh`, which prints the connection command.
+endif::server[]
+ifdef::server[]
 . To see the connection details, expand the "Enable SSH" section in the job output where you will see the SSH command needed to connect.
 
 Ensure that you are passing the name of the shell you want to run when you SSH
-in. To run  `cmd.exe` in the build above you would run: `+ssh -p <remote_ip> -- cmd.exe+`
+in. To run `cmd.exe` in the build above you would run: `+ssh -p <port> <address> -- cmd.exe+`
 
 The available options are:
 
 * `powershell.exe`
 * `bash.exe`
 * `cmd.exe`
+endif::server[]
 
 You can read more about using SSH in your builds xref:ssh-access-jobs.adoc[Here].
 
