@@ -72,6 +72,7 @@
 *** xref:orchestrate:notify-a-slack-channel-of-a-paused-workflow.adoc[Notify a Slack channel of a paused workflow]
 ** Share data
 *** xref:orchestrate:workspaces.adoc[Use workspaces to share data between jobs]
+*** xref:orchestrate:step-outputs.adoc[Use step outputs to share data between steps]
 ** Orchestration cookbook
 *** xref:orchestrate:trigger-recipes.adoc[Trigger and event recipes]
 *** xref:orchestrate:conditional-recipes.adoc[Conditional recipes]
