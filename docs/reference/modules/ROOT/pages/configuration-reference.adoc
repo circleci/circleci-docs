@@ -153,7 +153,7 @@ Use the `functions` key to declare the xref:functions:ROOT:functions-intro.adoc[
 | `functions`
 | N
 | Map
-| A map of aliases to function references. Each reference is the function's full name, followed by `@` and an exact version in `vMAJOR.MINOR.PATCH` format. For example: `github.com/circleci-functions/setup-node@v0.4.0`. Partial versions such as `v0` and labels such as `latest` are not accepted.
+| A map of aliases to function references. Each reference is the function's full name, followed by `@` and an exact version in `vMAJOR.MINOR.PATCH` format. For example: `github.com/circleci-functions/setup-node@v0.6.0`. Partial versions such as `v0` and labels such as `latest` are not accepted.
 |===
 --
 
@@ -168,7 +168,7 @@ To rerun a function step if it fails, add `max_auto_reruns` and `auto_rerun_dela
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 
 jobs:
   test:

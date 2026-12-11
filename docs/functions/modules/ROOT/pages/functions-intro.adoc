@@ -23,7 +23,7 @@ Agent discovery and configuration need CircleCI CLI 1.8.0 or later. To update th
 [#use-a-function]
 == Use a function
 
-A function is identified by its _name_ and a _version_. The name is the full path of the function, for example `github.com/circleci-functions/setup-node`. The name is followed by an `@` symbol and the exact version to use, for example `github.com/circleci-functions/setup-node@v0.4.0`.
+A function is identified by its _name_ and a _version_. The name is the full path of the function, for example `github.com/circleci-functions/setup-node`. The name is followed by an `@` symbol and the exact version to use, for example `github.com/circleci-functions/setup-node@v0.6.0`.
 
 Declare a function under the `functions` key in your configuration file:
 
@@ -37,7 +37,7 @@ Node::
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 ----
 --
 Generic::
@@ -63,7 +63,7 @@ The following job installs Node.js, then runs the `setup-node` function's `insta
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 
 jobs:
   test:
@@ -107,7 +107,7 @@ With the function::
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 
 jobs:
   test:

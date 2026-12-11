@@ -93,7 +93,7 @@ A step that calls a xref:functions:ROOT:functions-intro.adoc[Function] accepts t
 version: 2.1
 
 functions:
-  setup-go: github.com/circleci-functions/setup-go@v0.7.0
+  setup-go: github.com/circleci-functions/setup-go@v0.8.0
 
 jobs:
   build:

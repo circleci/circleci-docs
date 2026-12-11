@@ -53,7 +53,7 @@ Flags change what a command does. Pass flags under `with:` in the step, without 
 version: 2.1
 
 functions:
-  go: github.com/circleci-functions/setup-go@v0.7.0
+  go: github.com/circleci-functions/setup-go@v0.8.0
 
 jobs:
   test:
@@ -95,8 +95,8 @@ The key you give a function under `functions` is its _alias_. Steps call the fun
 [,yaml]
 ----
 functions:
-  go: github.com/circleci-functions/setup-go@v0.7.0
-  aws: github.com/circleci-functions/setup-aws@v0.4.0
+  go: github.com/circleci-functions/setup-go@v0.8.0
+  aws: github.com/circleci-functions/setup-aws@v0.5.0
 ----
 
 You choose the alias. When you add a function with `circleci function add`, the alias defaults to the function's name, and `--as` sets a different one. If the default alias clashes with an orb or command in your configuration, the CLI appends `-fn` to the alias.
@@ -104,7 +104,7 @@ You choose the alias. When you add a function with `circleci function add`, the 
 [#versioning]
 == Versioning
 
-Functions use semantic versioning. Each release has a version led by `v`, in `vMAJOR.MINOR.PATCH` format, for example `v0.7.0`.
+Functions use semantic versioning. Each release has a version led by `v`, in `vMAJOR.MINOR.PATCH` format, for example `v0.8.0`.
 
 You pin each function to an exact version. Partial versions such as `v0` and labels such as `latest` are not accepted, so your jobs use the same function version until you change the pin.
 
@@ -125,7 +125,7 @@ To move a declared function to its latest release, run `circleci function update
 [source,console]
 ----
 $ circleci function update go
-$ circleci function update go --version v0.7.0
+$ circleci function update go --version v0.8.0
 ----
 
 To list the functions your configuration declares and the versions they are pinned to, run `circleci function list --pinned`.
