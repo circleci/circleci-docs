@@ -20,7 +20,7 @@ This displays a badge next to the page title.
 
 == Plan badge
 
-Pages that set `:page-plan:` show a plan badge next to the page title, on the Cloud build. The badge reads `Performance & Scale` or `Scale`. A page that lists `Free` has no plan badge.
+Pages that set `:page-plan:` show a plan badge next to the page title, on the Cloud build. The badge reads `Performance & Scale` or `Scale`. A page that lists `Free` has no plan badge. The badge links to the xref:guides:plans-pricing:plan-overview.adoc[CircleCI Plans Overview] page.
 
 == Badges in navigation
 

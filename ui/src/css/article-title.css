@@ -77,6 +77,19 @@
   color: var(--badge-plan-text);
 }
 
+/* The plan badge links to the plans overview. .doc a would recolour and
+   underline it, so restate the badge look. Hover darkens the border. */
+.doc a.page-badge-plan {
+  color: var(--badge-plan-text);
+  text-decoration: none;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.doc a.page-badge-plan:hover {
+  border-color: var(--badge-plan-text);
+  color: var(--badge-plan-text);
+}
+
 .page-badge-icon {
   flex-shrink: 0;
 }

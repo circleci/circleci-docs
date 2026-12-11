@@ -15,6 +15,8 @@ const { BASELINE_ATTRIBUTE, isGuidesServerBuild } = require('./lib/guides-server
  *   page.attributes.availability-vcs        { isAll, items: [{ key, label }] }
  *                                           (Cloud build, guides and reference only)
  *   page.attributes.availability-plan       plan badge text (Cloud build only)
+ *   page.attributes.availability-plan-url   site-relative URL of the plans
+ *                                           overview page, set with the plan
  *
  * A key is omitted when it has no value. The guides Server build gets
  * platforms only. Labels and rules live in lib/page-availability.js.
@@ -34,6 +36,17 @@ module.exports.register = function register() {
       }
     }
 
+    // The plan badge links to the plans overview page (Cloud guides).
+    const planOverview = contentCatalog.getById({
+      component: 'guides',
+      version: '',
+      module: 'plans-pricing',
+      family: 'page',
+      relative: 'plan-overview.adoc',
+    })
+    const planUrl = planOverview && planOverview.pub && planOverview.pub.url
+    if (!planUrl) console.warn('Plans overview page not found, so plan badges will not link to it')
+
     pages.forEach((page) => {
       if (!page.asciidoc) return
       const attrs = page.asciidoc.attributes || (page.asciidoc.attributes = {})
@@ -51,7 +64,10 @@ module.exports.register = function register() {
         if (vcs) attrs['page-availability-vcs'] = vcs
       }
       const plan = getPlanBadge(attrs['page-plan'])
-      if (plan) attrs['page-availability-plan'] = plan
+      if (plan) {
+        attrs['page-availability-plan'] = plan
+        if (planUrl) attrs['page-availability-plan-url'] = planUrl
+      }
     })
   })
 }
