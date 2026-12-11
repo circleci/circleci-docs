@@ -20,12 +20,12 @@ a| `m4pro.medium` +
 | -
 
 | `27.2`
-| Xcode 27.2 (27B48)
+| Xcode 27.2 (27B52)
 | 26.6.2
 a| `m4pro.medium` +
    `m4pro.large`
-| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v19763/manifest.txt[Installed software]
-| link:https://circleci.com/changelog/xcode-27-2-rc-1-available/[Release Notes]
+| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v19802/manifest.txt[Installed software]
+| link:https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes[Release Notes]
 | -
 
 | `27.1`
