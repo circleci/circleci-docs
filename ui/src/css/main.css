@@ -62,7 +62,7 @@ body.-toc aside.toc.sidebar {
     width: auto;
   }
 
-  /* A collapsed TOC shrinks to a 50px rail and the article widens (doc.css), so
+  /* A collapsed TOC shrinks to a 50px rail and the article widens, so
      the trail widens with it. Keep these in sync with body.toc-collapsed .doc. */
   body.toc-collapsed .article-toolbar {
     width: calc(100% - 50px - 5rem);

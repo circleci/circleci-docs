@@ -688,7 +688,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
   - No `all` shorthand — a page available on every plan lists all three: `Free, Performance, Scale`.
   - Not used on Server-only pages (`:page-platform: server` with no `cloud`); Server is a separate plan covered by `page-platform`, not by `page-plan`.
   - A page gets a plan if the feature is available on it at all, even at a lower limit (for example capped flaky test detection). If only a section of the page is gated, the page still lists all three plans and the gated section carries its own inline note.
-  - On the Cloud build, `page-plan` drives a plan badge next to the page title (`Performance & Scale` or `Scale`; a page that lists Free has no badge). On `guides` and `reference` pages, `page-vcs` drives the VCS row of the availability panel under the title. Don't write a plan or VCS sidebar by hand as a `****` sidebar or NOTE. The attributes are built at build time by `extensions/page-availability-data-extension.js`.
+  - On the Cloud build, `page-plan` drives a plan badge next to the page title (see xref:contributors:docs-style:title-badges.adoc#plan-badge[Plan badge]). On `guides` and `reference` pages, `page-vcs` drives the VCS row of the availability panel under the title. Don't write a plan or VCS sidebar by hand as a `****` sidebar or NOTE. The attributes are built at build time by `extensions/page-availability-data-extension.js`.
 
 - `:page-description:` - Used for SEO meta descriptions and page previews
   - **Must be between 70-160 characters** (enforced by `check-metadata`)

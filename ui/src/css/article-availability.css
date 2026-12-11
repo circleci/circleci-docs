@@ -116,8 +116,8 @@
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.4;
-  /* Below the help icon, as in the design. --availability-shift is set by
-     19-help-tooltip.js to keep the box inside the article, which clips overflow. */
+  /* Below the help icon. --availability-shift, set by script, keeps the box
+     inside the article, which clips overflow. */
   transform: translateX(calc(-50% + var(--availability-shift, 0px)));
   visibility: hidden;
   opacity: 0;

@@ -18,8 +18,6 @@ This displays a badge next to the page title.
 
 * `:page-badge:` is the text to display in the badge. Allowed values are `Preview`, `Beta`, and `Deprecated`.
 
-The badge has a fixed style. You cannot change its colors or classes.
-
 == Plan badge
 
 Pages that set `:page-plan:` show a plan badge next to the page title, on the Cloud build. The badge reads `Performance & Scale` or `Scale`. A page that lists `Free` has no plan badge.

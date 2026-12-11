@@ -14,8 +14,7 @@ const { BASELINE_ATTRIBUTE, isGuidesServerBuild } = require('./lib/guides-server
  *                                            { key: 'server', label: 'Server 4.9' }]
  *   page.attributes.availability-vcs        { isAll, items: [{ key, label }] }
  *                                           (Cloud build, guides and reference only)
- *   page.attributes.availability-plan       "Performance & Scale" or "Scale"
- *                                           (Cloud build only)
+ *   page.attributes.availability-plan       plan badge text (Cloud build only)
  *
  * A key is omitted when it has no value. The guides Server build gets
  * platforms only. Labels and rules live in lib/page-availability.js.
