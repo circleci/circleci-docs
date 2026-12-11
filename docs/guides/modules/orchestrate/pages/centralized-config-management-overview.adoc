@@ -8,7 +8,7 @@
 
 Centralized config management lets platform teams define and maintain a single source of truth for CI/CD pipeline configuration across multiple projects and repositories. Individual development teams inherit these standards automatically, and can customize specific parts of the pipeline where needed.
 
-== Introduction
+== Problems centralized config management solves
 
 As organizations grow, managing CI/CD configuration across dozens or hundreds of projects becomes a significant challenge. Without a centralized approach, teams face the following common problems:
 
@@ -19,13 +19,15 @@ As organizations grow, managing CI/CD configuration across dozens or hundreds of
 
 Centralized config management addresses these challenges by separating the _what_ (the organization's standard pipeline) from the _where_ (the project repositories that run it). Platform teams maintain the standard pipeline in one place, and every project that uses it benefits from improvements and fixes automatically. New projects get a working, standards-compliant pipeline by pointing at the central config.
 
-At the same time, development teams retain the ability to customize specific jobs to meet the needs of their project. Standards by default with flexibility where teams need it: that balance is the goal of a centralized config management approach.
+At the same time, development teams retain the ability to customize specific jobs to meet the needs of their project. The goal is standards by default, with flexibility where teams need it.
 
 [#how-centralized-config-management-works]
 == How centralized config management works
 
 In a centralized config management setup, your organization uses three distinct layers:
 
+[.table-scroll]
+--
 [cols="1,2,1"]
 |===
 | Layer | Role | Example
@@ -39,27 +41,24 @@ In a centralized config management setup, your organization uses three distinct 
 | `.circleci/team-config.yml` in each project repo
 
 | Governance layer
-| Config policies enforce organization-wide rules at job execution time, blocking pipelines that violate security or compliance standards.
-| OPA-based config policies on the Scale plan
+| Config policies enforce organization-wide rules when a pipeline run is triggered, and can stop runs that violate security or compliance standards.
+| OPA-based config policies
 |===
+--
 
-When a pipeline triggers, the following sequence occurs:
+When a pipeline run is triggered, the following sequence occurs:
 
 . CircleCI reads the pipeline definition for the project. The definition points to the central config file rather than a config stored in the project repository.
 . The central config file imports the project team's override file as a URL orb.
 . For each job in the workflow, CircleCI checks whether the override orb provides a replacement job. If it does, the override runs. If it does not, the standard job from the central config runs as a fallback.
-. Config policies check the resolved configuration. CircleCI blocks pipelines that violate policy rules before any jobs run.
-
-The result is a pipeline that enforces organizational standards by default, allows targeted team customizations, and provides a transparent, traceable governance layer.
+. Config policies check the resolved configuration. CircleCI does not start a pipeline run that violates a `hard_fail` rule, so no jobs run.
 
 [#tools-and-features]
 == Tools and features
 
-CircleCI provides a suite of tools that work together to make centralized config management practical at scale.
-
 === Centralized config files and pipeline definitions
 
-CircleCI projects can use a config file stored outside the project repository, including a file in a dedicated platform team repository. This capability is available for GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines. One config file drives pipelines across all projects that reference it.
+CircleCI projects can use a config file stored outside the project repository, including a file in a dedicated platform team repository. This capability is available for the pipeline types listed in the prerequisites. One config file drives pipelines across all projects that reference it.
 
 See xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set Up Multiple Configuration Files for a Project] for how to configure a pipeline definition that references an external config file.
 
@@ -75,7 +74,7 @@ See xref:orchestrate:how-to-override-config.adoc[Override Configuration] for a s
 
 === Config policies
 
-Config policies let you define organization-level rules that govern what pipeline configurations can do. Write rules in Rego (the Open Policy Agent policy language) and run them against every pipeline configuration before jobs execute. Pipelines that violate a policy are blocked from running or generate a warning.
+Config policies let you define organization-level rules that govern what pipeline configurations can do. Write rules in Rego (the Open Policy Agent policy language) and run them against every pipeline configuration before jobs execute. A violation of a `hard_fail` rule stops the pipeline run. A violation of a `soft_fail` rule lets the run continue and logs the violation.
 
 Common policy use cases in a centralized config context include the following:
 
@@ -94,9 +93,9 @@ The CircleCI Terraform provider lets you manage CircleCI project settings, pipel
 
 With Terraform, you can:
 
-* Create pipeline definitions pointing to the central config file across all projects.
-* Apply roles, pipeline definitions, and VCS rules consistently to new projects, with reviewed pull requests for each new project setup.
-* Manage contexts and environment variables consistently.
+* Create pipeline definitions that point to the central config file in every project.
+* Set up each new project through a reviewed pull request, so it gets the same roles, pipeline definitions, and VCS rules.
+* Manage contexts and environment variables.
 * Version-control all CircleCI project settings alongside your infrastructure code.
 
 See the link:https://github.com/CircleCI-Public/terraform-provider-circleci[CircleCI Terraform provider on GitHub] for setup and usage.
@@ -127,7 +126,7 @@ The following steps describe the recommended path to adopting centralized config
 . *Author the central config template:* Define the standard jobs and workflows your organization uses. For jobs that teams need to customize, add the `override-with` key.
 . *Set up pipeline definitions:* For each project, create a pipeline definition that points to the central config file. Complete this step through the web app or automate it with the Terraform provider.
 . *Enable team overrides:* Add a URL orb allow-list entry for the location where teams store their override files. Document the expected file path and job naming conventions for teams.
-. *Apply config policies (Scale plan):* Once the standard pipeline is working, write config policies to enforce organizational standards and block non-compliant configurations.
+. *Apply config policies:* Once the standard pipeline is working, write config policies to enforce organizational standards and block non-compliant configurations.
 
 For a detailed walkthrough of steps two through five, see xref:orchestrate:how-to-override-config.adoc[Override Configuration].
 
@@ -142,7 +141,6 @@ The main consideration to plan for is the increased coordination required when t
 * Centralized config files are available for GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines. GitHub OAuth, GitLab, and Bitbucket Cloud pipelines cannot use them.
 * The `override-with` key supports job-level overrides only. Workflow configuration elements such as `requires`, `context`, `filters`, and `type` cannot be overridden by individual teams.
 * URL orbs require an allow-list entry for the URL prefix. Orbs from URLs not on the allow-list are rejected.
-* Config policies are available on the Scale plan only.
 
 [#next-steps]
 == Next steps
