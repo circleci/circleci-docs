@@ -12,7 +12,7 @@ The Windows execution environment provides the tools to build Windows projects, 
 
 * Is VM-based to guarantee full job isolation.
 * Can use either the Server Core version of Windows Server 2019 Datacenter Edition, or Windows Server 2022 Datacenter edition.
-* PowerShell is the default shell (Bash and CMD are available to be manually selected).
+* PowerShell is the default shell (Bash and cmd are available to be manually selected).
 * Docker Engine - Enterprise is available for running Windows containers.
 
 ifndef::server[]
@@ -218,7 +218,7 @@ You can use one of three shells to run job steps on Windows:
 * Bash.
 * Command.
 
-You can configure the shell at the job level or at the step level. It is possible to use multiple shells in the same job. Consider the example below, where we use Bash, PowerShell, and CMD by adding a `shell:` argument to our `job` and `step` declarations:
+You can configure the shell at the job level or at the step level. It is possible to use multiple shells in the same job. Consider the example below, where we use Bash, PowerShell, and cmd by adding a `shell:` argument to our `job` and `step` declarations:
 
 [tabs%sync,sync-group-id=platform]
 ====
