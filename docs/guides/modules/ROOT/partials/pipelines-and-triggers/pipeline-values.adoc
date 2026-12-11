@@ -480,6 +480,42 @@ d| [.nowrap]#GitHub App# +
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
+ifndef::server[]
+| `pipeline.event.pull_request.base.ref`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth#
+| String
+| The name of the branch the pull request targets. In a stack, this is the branch of the pull request below it, or the base branch of the stack for the bottom pull request. Set on pull request and PR comment pipelines, and unset on push pipelines. On GitHub OAuth projects, use this value instead of `pipeline.event.github.pull_request.base.ref`, which GitHub OAuth does not set.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.event.context.stack.position`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub OAuth#
+| Integer
+| The position of the pull request in its stack, counting from 1 at the bottom. Only populated when the pull request is in a stack. On GitHub App projects, populated for pull request, PR comment, and push events. On GitHub OAuth projects, populated for pull request events only.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.event.context.stack.size`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub OAuth#
+| Integer
+| The number of pull requests in the stack. Only populated when the pull request is in a stack. On GitHub App projects, populated for pull request, PR comment, and push events. On GitHub OAuth projects, populated for pull request events only.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.event.context.stack.base.ref`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub OAuth#
+| String
+| The name of the branch the pull request's stack targets. Only populated when the pull request is in a stack. On GitHub App projects, populated for pull request, PR comment, and push events. On GitHub OAuth projects, populated for pull request events only.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+endif::server[]
+
 | `pipeline.event.github.after`
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
