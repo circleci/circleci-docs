@@ -257,6 +257,8 @@ jobs:
 
 When you set `prefer_same_region` to `true`, CircleCI attempts to pull the image from the same region as the VM on a best-effort basis. If the same-region pull fails, it falls back to pulling from the image's original region.
 
+Jobs can run in different regions depending on capacity, so data transfer costs could increase when images are pulled across regions. Setting `prefer_same_region` to `true` helps reduce cross-region transfer costs.
+
 [,yaml]
 ----
       - setup_remote_docker:
