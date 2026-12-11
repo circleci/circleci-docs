@@ -62,6 +62,13 @@ body.-toc aside.toc.sidebar {
     width: auto;
   }
 
+  /* A collapsed TOC shrinks to a 50px rail and the article widens, so
+     the trail widens with it. Keep these in sync with body.toc-collapsed .doc. */
+  body.toc-collapsed .article-toolbar {
+    width: calc(100% - 50px - 5rem);
+    max-width: calc(var(--doc-max-width--desktop) + var(--toc-width) - 50px);
+  }
+
   /* Keep the trail on a single line and truncate it with an ellipsis at the
      reserved boundary. Wrapping would grow the toolbar and push the whole
      article/TOC row — and therefore the TOC — down a line. min-width: 0 lets the
@@ -96,5 +103,10 @@ body.-toc aside.toc.sidebar {
   /* Match the wider sidebar TOC column at widescreen widths. */
   .article-toolbar {
     width: calc(100% - var(--toc-width--widescreen) - 5rem);
+  }
+
+  body.toc-collapsed .article-toolbar {
+    width: calc(100% - 50px - 5rem);
+    max-width: calc(var(--doc-max-width--desktop) + var(--toc-width--widescreen) - 50px);
   }
 }

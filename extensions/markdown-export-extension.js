@@ -341,15 +341,6 @@ module.exports.register = function () {
       parsed.querySelectorAll('span.image').forEach(el => el.remove())
 
       /**
-       * REMOVE THE GENERATED AVAILABILITY SIDEBAR
-       *
-       * Its restricted-only HTML rendering doesn't apply here; the markdown
-       * mirror gets its own unconditional lines instead (see "ADD THE
-       * AVAILABILITY BLOCK" below).
-       */
-      parsed.querySelectorAll('.page-availability').forEach(el => el.remove())
-
-      /**
        * CONVERT DATA TABLES
        *
        * Each Asciidoctor data table (table.tableblock) is either converted to a

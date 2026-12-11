@@ -1,0 +1,15 @@
+{{#with page.title}}
+<div class="page-title">
+<h1 class="page">{{{this}}}</h1>
+{{#if (or @root.page.attributes.availability-plan @root.page.attributes.badge)}}
+<span class="page-badges">
+{{#if @root.page.attributes.availability-plan}}
+{{#if @root.page.attributes.availability-plan-url}}<a class="page-badge page-badge-plan" href="{{{relativize @root.page.attributes.availability-plan-url}}}" aria-label="{{@root.page.attributes.availability-plan}} plan. View the CircleCI plans overview">{{else}}<span class="page-badge page-badge-plan">{{/if}}<svg class="page-badge-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>{{@root.page.attributes.availability-plan}}{{#if @root.page.attributes.availability-plan-url}}</a>{{else}}</span>{{/if}}
+{{/if}}
+{{#if @root.page.attributes.badge}}
+<span class="page-badge page-badge-status">{{@root.page.attributes.badge}}</span>
+{{/if}}
+</span>
+{{/if}}
+</div>
+{{/with}}
