@@ -1,6 +1,6 @@
 = Centralized config management overview
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, cursor-origin
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Learn how CircleCI centralized config management helps platform teams standardize CI/CD pipelines across your organization while preserving team flexibility.
@@ -17,7 +17,7 @@ As organizations grow, managing CI/CD configuration across dozens or hundreds of
 * Compliance gaps: security and quality standards are difficult to enforce when every team manages its own config.
 * Maintenance overhead: a dependency update or policy change requires updating every repository individually.
 
-Centralized config management addresses these challenges by separating the _what_ (the organization's standard pipeline) from the _where_ (the project repositories that run it). Platform teams maintain the standard pipeline in one place, and every project that uses it benefits from improvements and fixes automatically.
+Centralized config management addresses these challenges by separating the _what_ (the organization's standard pipeline) from the _where_ (the project repositories that run it). Platform teams maintain the standard pipeline in one place, and every project that uses it benefits from improvements and fixes automatically. New projects get a working, standards-compliant pipeline by pointing at the central config.
 
 At the same time, development teams retain the ability to customize specific jobs to meet the needs of their project. Standards by default with flexibility where teams need it: that balance is the goal of a centralized config management approach.
 
@@ -59,7 +59,7 @@ CircleCI provides a suite of tools that work together to make centralized config
 
 === Centralized config files and pipeline definitions
 
-CircleCI projects can use a config file stored outside the project repository, including a file in a dedicated platform team repository. The GitHub App integration enables this capability. One config file drives pipelines across all projects that reference it.
+CircleCI projects can use a config file stored outside the project repository, including a file in a dedicated platform team repository. This capability is available for GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines. One config file drives pipelines across all projects that reference it.
 
 See xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set Up Multiple Configuration Files for a Project] for how to configure a pipeline definition that references an external config file.
 
@@ -95,6 +95,7 @@ The CircleCI Terraform provider lets you manage CircleCI project settings, pipel
 With Terraform, you can:
 
 * Create pipeline definitions pointing to the central config file across all projects.
+* Apply roles, pipeline definitions, and VCS rules consistently to new projects, with reviewed pull requests for each new project setup.
 * Manage contexts and environment variables consistently.
 * Version-control all CircleCI project settings alongside your infrastructure code.
 
@@ -111,7 +112,7 @@ See the xref:toolkit:api-developers-guide.adoc[API V2 Developers Guide] and xref
 
 To adopt centralized config management in your organization, you need the following:
 
-* *GitHub App integration:* The GitHub App integration lets you configure a pipeline to use a config file stored outside the project repository. Without it, you cannot point a pipeline at a central config that lives in a different repository. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for details.
+* *A supported pipeline type:* GitHub App, GitHub Enterprise Server, Cursor Origin, or Forgejo. Only these pipeline types can use a config file stored outside the project repository. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide] for details.
 * *URL orb allow-list:* To use URL orbs for team overrides, configure an allow-list that includes the URL prefix for your team repositories. See xref:orbs:use:managing-url-orbs-allow-lists.adoc[Managing URL Orbs Allow-Lists].
 * *A dedicated config repository:* Create a repository, typically managed by the platform team, to hold the central pipeline config template. The repository must be accessible to CircleCI.
 * *Scale plan (for config policies):* Config policy enforcement is available on the Scale plan only. URL orbs, pipeline definitions, and `override-with` are available on all plans.
@@ -121,7 +122,7 @@ To adopt centralized config management in your organization, you need the follow
 
 The following steps describe the recommended path to adopting centralized config management.
 
-. *Connect the GitHub App:* If your organization has not already done so, install the CircleCI GitHub App. Connecting the GitHub App unlocks the ability to use config files stored in repositories other than the project repository.
+. *Connect a supported integration:* If your organization has not already done so, connect one of the supported pipeline types listed in the prerequisites. These pipeline types can use config files stored in repositories other than the project repository.
 . *Create a central config repository:* Set up a repository to hold your organization's pipeline template. The platform team authors and maintains the standard config in this repository.
 . *Author the central config template:* Define the standard jobs and workflows your organization uses. For jobs that teams need to customize, add the `override-with` key.
 . *Set up pipeline definitions:* For each project, create a pipeline definition that points to the central config file. Complete this step through the web app or automate it with the Terraform provider.
@@ -130,39 +131,18 @@ The following steps describe the recommended path to adopting centralized config
 
 For a detailed walkthrough of steps two through five, see xref:orchestrate:how-to-override-config.adoc[Override Configuration].
 
-[#benefits-and-tradeoffs]
-== Benefits and tradeoffs
-
-[cols="1,2"]
-|===
-| Benefit | Detail
-
-| Reduced duplication
-| Standard jobs are defined once in the central config and inherited by all projects. Updates to a job propagate automatically to every pipeline that uses the central config.
-
-| Consistent security and compliance
-| Security scans, approved executors, and required steps are built into the standard template. Config policies add a governance layer that enforces these standards before any job runs.
-
-| Team autonomy
-| Development teams can customize specific jobs using URL orbs without modifying the central config or waiting for platform team approvals. The override mechanism is opt-in and scoped to individual jobs.
-
-| Simplified onboarding
-| New projects get a working, standards-compliant pipeline by pointing at the central config. Teams start with quality pipelines out of the box.
-
-| Lower maintenance overhead
-| A single change to the central config applies across all projects. No pull requests need to be opened in dozens of repositories to update a shared dependency or policy.
-|===
+[#tradeoffs]
+== Tradeoffs
 
 The main consideration to plan for is the increased coordination required when the central config changes. Changes that affect all projects must be tested, communicated to teams in advance, and rolled out with appropriate lead time.
 
 [#limitations]
 == Limitations
 
-* The GitHub App integration is required. Centralized config files stored outside the project repository are not supported for GitLab, Bitbucket, or GitHub OAuth projects.
+* Centralized config files are available for GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines. GitHub OAuth, GitLab, and Bitbucket Cloud pipelines cannot use them.
 * The `override-with` key supports job-level overrides only. Workflow configuration elements such as `requires`, `context`, `filters`, and `type` cannot be overridden by individual teams.
 * URL orbs require an allow-list entry for the URL prefix. Orbs from URLs not on the allow-list are rejected.
 * Config policies are available on the Scale plan only.
-* Schedule triggers are not supported for GitLab projects in centralized config scenarios.
 
 [#next-steps]
 == Next steps
@@ -172,4 +152,4 @@ The main consideration to plan for is the increased coordination required when t
 * xref:orbs:use:managing-url-orbs-allow-lists.adoc[Managing URL Orbs Allow-Lists]: Configure which URL prefixes are trusted in your organization.
 * xref:config-policies:config-policy-management-overview.adoc[Config Policy Management Overview]: Enforce organization-wide pipeline rules with config policies.
 * xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set Up Multiple Configuration Files for a Project]: Configure pipeline definitions that reference external config files.
-* xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide]: Set up the GitHub App integration.
+* xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide]: Set up your integration.
