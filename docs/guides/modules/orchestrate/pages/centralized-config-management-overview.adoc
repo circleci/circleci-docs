@@ -19,7 +19,7 @@ As organizations grow, managing CI/CD configuration across dozens or hundreds of
 
 Centralized config management addresses these challenges by separating the _what_ (the organization's standard pipeline) from the _where_ (the project repositories that run it). Platform teams maintain the standard pipeline in one place, and every project that uses it benefits from improvements and fixes automatically. New projects get a working, standards-compliant pipeline by pointing at the central config.
 
-At the same time, development teams retain the ability to customize specific jobs to meet the needs of their project. The goal is standards by default, with flexibility where teams need it.
+At the same time, development teams retain the ability to customize specific jobs to meet the needs of their project.
 
 [#how-centralized-config-management-works]
 == How centralized config management works
@@ -56,6 +56,8 @@ When a pipeline run is triggered, the following sequence occurs:
 [#tools-and-features]
 == Tools and features
 
+Centralized config files and URL orbs define and customize the standard pipeline. Config policies govern it. The Terraform provider and the project administration APIs automate rolling it out to projects.
+
 === Centralized config files and pipeline definitions
 
 CircleCI projects can use a config file stored outside the project repository, including a file in a dedicated platform team repository. This capability is available for the pipeline types listed in the prerequisites. One config file drives pipelines across all projects that reference it.
@@ -82,8 +84,6 @@ Common policy use cases in a centralized config context include the following:
 * Preventing jobs from running with elevated privileges.
 * Enforcing the use of specific contexts for secrets.
 * Ensuring that a security scan job is always present in every workflow.
-
-Config policies are available on the Scale plan.
 
 See xref:config-policies:config-policy-management-overview.adoc[Config Policy Management Overview] for a full introduction.
 
@@ -138,7 +138,7 @@ The main consideration to plan for is the increased coordination required when t
 [#limitations]
 == Limitations
 
-* Centralized config files are available for GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo pipelines. GitHub OAuth, GitLab, and Bitbucket Cloud pipelines cannot use them.
+* GitHub OAuth, GitLab, and Bitbucket Cloud pipelines cannot use centralized config files.
 * The `override-with` key supports job-level overrides only. Workflow configuration elements such as `requires`, `context`, `filters`, and `type` cannot be overridden by individual teams.
 * URL orbs require an allow-list entry for the URL prefix. Orbs from URLs not on the allow-list are rejected.
 
