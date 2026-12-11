@@ -1,6 +1,7 @@
 * Configuration
 ** xref:configuration-reference.adoc[Configuration reference]
 ** xref:expressions-reference.adoc[Expressions reference]
+** xref:api-v3-vocabularies.adoc[API v3 vocabularies reference]
 ** xref:reusing-config.adoc[Reusable configuration reference]
 ** xref:variables.adoc[Project values and variables]
 ** xref:testsuite-configuration-reference.adoc[Testsuite configuration reference]
@@ -16,7 +17,7 @@
 ** link:https://circleci.com/docs/api/v1[API v1 reference]
 ** xref:guides:toolkit:api-v3-developers-guide.adoc[API v3 developers guide]
 ** xref:guides:toolkit:api-developers-guide.adoc[API v2 developers guide]
-** xref:guides:toolkit:filter-expressions.adoc[Filter expressions]
+** xref:guides:toolkit:filter-expressions.adoc[Filter and group API v3 data with expressions]
 ** xref:runner-api.adoc[Runner API reference]
 
 * General

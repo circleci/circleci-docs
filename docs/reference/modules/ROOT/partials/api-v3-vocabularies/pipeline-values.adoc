@@ -1,64 +1,181 @@
+// The identifier list comes from schema/pipelinevalues.go in circleci/query. The docs/vocabularies/pipeline_search.md file lists the same keys. Regenerate this table from there.
+
 pass:[<!-- vale off -->]
 
-[cols="1",options="header"]
+[cols="2,1",options="header"]
 |===
-| Identifier
+| Identifier | Type
 
 | `pipeline.config.file_path`
+| String
+
 | `pipeline.config.ref`
+| String
+
 | `pipeline.config.repository.name`
+| String
+
 | `pipeline.config.repository.url`
+| String
+
 | `pipeline.config.sha`
+| String
+
 | `pipeline.config_source`
+| String
+
 | `pipeline.definition.id`
+| String
+
 | `pipeline.deploy.component_name`
+| String
+
 | `pipeline.deploy.current_version`
+| String
+
 | `pipeline.deploy.environment_name`
+| String
+
 | `pipeline.deploy.namespace`
+| String
+
 | `pipeline.deploy.reason`
+| String
+
 | `pipeline.deploy.target_version`
+| String
+
 | `pipeline.event.action`
+| String
+
 | `pipeline.event.circleci_actor_id`
+| String
+
 | `pipeline.event.name`
+| String
+
 | `pipeline.event.provider_actor_id`
+| String
+
 | `pipeline.event.provider_login`
+| String
+
 | `pipeline.git.base_revision`
+| String
+
 | `pipeline.git.branch`
+| String
+
 | `pipeline.git.branch.is_default`
+| Boolean
+
 | `pipeline.git.commit.author_avatar_url`
+| String
+
 | `pipeline.git.commit.author_email`
+| String
+
 | `pipeline.git.commit.author_login`
+| String
+
 | `pipeline.git.commit.author_name`
+| String
+
 | `pipeline.git.commit.body`
+| String
+
 | `pipeline.git.commit.subject`
+| String
+
 | `pipeline.git.commit.url`
+| String
+
 | `pipeline.git.repo_id`
+| String
+
 | `pipeline.git.repo_name`
+| String
+
 | `pipeline.git.repo_owner`
+| String
+
 | `pipeline.git.repo_url`
+| String
+
 | `pipeline.git.revision`
+| String
+
 | `pipeline.git.tag`
+| String
+
 | `pipeline.id`
+| String
+
 | `pipeline.integration_source`
+| String
+
 | `pipeline.name`
+| String
+
 | `pipeline.number`
+| Number
+
 | `pipeline.project.git_url`
+| String
+
 | `pipeline.project.slug`
+| String
+
 | `pipeline.project.type`
+| String
+
 | `pipeline.project.url`
+| String
+
 | `pipeline.schedule.id`
+| String
+
 | `pipeline.schedule.name`
+| String
+
 | `pipeline.trigger.id`
+| String
+
 | `pipeline.trigger.name`
+| String
+
 | `pipeline.trigger.received_at`
+| String
+
 | `pipeline.trigger.type`
+| String
+
 | `pipeline.trigger_source`
+| String
+
 | `pipeline.vcs.event_type`
+| String
+
 | `pipeline.vcs.origin_repository_id`
+| String
+
 | `pipeline.vcs.origin_repository_url`
+| String
+
 | `pipeline.vcs.repository_url`
+| String
+
 | `pipeline.vcs.revision`
+| String
+
 | `pipeline.vcs.target_repository_id`
+| String
+
 | `pipeline.vcs.target_repository_url`
+| String
+
 | `pipeline.vcs.type`
+| String
 |===
+
+pass:[<!-- vale on -->]

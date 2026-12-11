@@ -1,0 +1,26 @@
+// The identifier list comes from docs/vocabularies/pipeline_search.md in circleci/query. Regenerate this table from there.
+
+pass:[<!-- vale off -->]
+
+[cols="2,1,4",options="header"]
+|===
+| Identifier | Type | Description
+
+| `actor.id`
+| UUID
+| ID of the actor that triggered the run.
+
+| `pipeline.current_outcome`
+| String
+| Current outcome of the run, derived from its status. One of `succeeded`, `failed`, `canceled`, `errored`, `not_run`, or `unauthorized`.
+
+| `pipeline.phase`
+| String
+| Current phase of the run, derived from its status. One of `queued`, `held`, `started`, or `ended`.
+
+| `pipeline.status`
+| String
+| Status of the run.
+|===
+
+pass:[<!-- vale on -->]
