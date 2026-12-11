@@ -36,6 +36,8 @@ This technical documentation consists of several specialized files:
 
 ### For Contributors
 
+Local preview needs [Node.js](https://nodejs.org/) 22 or later and [Go](https://go.dev/doc/install) 1.26.10 or later. See [DEVELOPMENT.md](DEVELOPMENT.md) for details.
+
 1. **Set up your environment**:
    ```bash
    git clone https://github.com/circleci/circleci-docs.git

@@ -11,7 +11,7 @@ Every page on the docs site has a **Make a contribution** link at the bottom. It
 1. Fork the repository at https://github.com/circleci/circleci-docs. CircleCI employees can clone it instead.
 2. Create a branch for your change.
 3. Edit the `.adoc` files under `docs/`. Read the [style guide](https://circleci.com/docs/contributors/docs-style/) first, and start new pages from a template in `docs/contributors/modules/templates/pages/`.
-4. Preview your change locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup.
+4. Preview your change locally. Local preview needs Node.js and [Go](https://go.dev/doc/install). See [DEVELOPMENT.md](DEVELOPMENT.md) for setup. If you do not want to install Go, open your pull request and use the [build preview](#preview-your-pull-request) instead.
 5. Open a pull request and complete the template.
 
 ## Preview your pull request

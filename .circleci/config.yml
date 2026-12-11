@@ -215,6 +215,7 @@ jobs:
             - run: task mod-download
             - run: task ci:diff
             - run: task ci:lint
+            - run: task ci:test
             - run: task validate-html
       - notify_error:
           message: "Validation job failed for branch ${CIRCLE_BRANCH}"
