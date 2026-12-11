@@ -392,6 +392,7 @@ endif::server[]
 
 . If you have not already done so, add an SSH key to your cloudlink:job-ssh-keys[User Settings]. This key will be used to connect to the container or VM that is running your job.
 . To start a job with SSH enabled, select the *Rerun job with SSH* option from the "Rerun Workflow" dropdown menu.
+ifndef::server[]
 . To see the connection details, expand the "Enable SSH" section in the job output where you will see the SSH command needed to connect.
 
 Ensure that you are passing the name of the shell you want to run when you SSH
@@ -402,6 +403,19 @@ The available options are:
 * `powershell.exe`
 * `bash.exe`
 * `cmd.exe`
+endif::server[]
+ifdef::server[]
+. To see the connection details, expand the "Enable SSH" section in the job output where you will see the SSH command needed to connect.
+
+Ensure that you are passing the name of the shell you want to run when you SSH
+in. To run `cmd.exe` in the build above you would run: `+ssh -p <port> <address> -- cmd.exe+`
+
+The available options are:
+
+* `powershell.exe`
+* `bash.exe`
+* `cmd.exe`
+endif::server[]
 
 You can read more about using SSH in your builds xref:ssh-access-jobs.adoc[Here].
 
