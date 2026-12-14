@@ -2814,9 +2814,9 @@ The secret must be named 'nomad-mtls', be in the same namespace, and have the ke
 | partman_maintenance
 | object
 | `{"drainBudgetSeconds":2700,"enabled":true,"nodeAffinity":{},"nodeSelector":{},"schedule":"17 * * * *","tolerations":[]}`
-| Hourly CronJob that keeps pg_partman partitions healthy on the PostgreSQL that Server uses (internal or external). +
-It creates upcoming partitions, applies retention and empties any `*_default` partition that built up while nothing was maintaining partitions. +
-It is safe to leave enabled if you already run your own scheduler (for example pg_cron); disable it only if you do not want Server to run partition maintenance.
+| CronJob that keeps pg_partman partitions healthy on the PostgreSQL that Server uses (internal or external). It runs on `partman_maintenance.schedule`. +
+It creates upcoming partitions, applies retention, and empties any `*_default` partition that built up while nothing was maintaining partitions. +
+It is safe to leave enabled if you already run your own scheduler, for example pg_cron.
 
 | partman_maintenance.drainBudgetSeconds
 | int
