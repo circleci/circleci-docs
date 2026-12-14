@@ -87,7 +87,6 @@ A function step takes the following keys:
 
 For the rules and an example, see xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns].
 
-[#outputs]
 == Outputs
 
 A function step can set _outputs_, which are named values that later steps in the same job read. For example, a build step can set an image digest, and a later step can pass that digest to a deploy function.

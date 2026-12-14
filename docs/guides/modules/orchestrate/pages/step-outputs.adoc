@@ -15,8 +15,7 @@ Use step outputs to:
 
 NOTE: Only xref:functions:ROOT:functions-intro.adoc[Function] steps set outputs. A `run` step, or any other built-in step, cannot set outputs. Any later step can read them, in the places described in the <<where-you-can-read-outputs>> section.
 
-[#introduction]
-== Introduction
+== Compare step outputs with files and BASH_ENV
 
 Steps in a job share a filesystem and an environment, so a step can already leave a value for later steps in a file or in `$BASH_ENV`. Each step then has to know which file or variable holds the value.
 
@@ -27,7 +26,6 @@ Step outputs make the hand-off part of your configuration:
 * A function can mark an output as secret, and CircleCI masks the value in the job output.
 * CircleCI passes each value to the reading step without pasting it into a script. Characters such as `;`, `$`, or quotes in a value are never run as part of a command.
 
-[#quickstart]
 == Quickstart
 
 To read an output of a step:
@@ -72,7 +70,6 @@ workflows:
       - build
 ----
 
-[#write-a-reference]
 == Write a reference
 
 A reference takes the following form:
@@ -89,7 +86,6 @@ ${{ steps.<id>.outputs.<name> }}
 
 Only this form is a reference. Any other text in `${{ }}`, such as `${{ step.image.output.digest }}`, stays as you wrote it.
 
-[#output-types]
 == Output types
 
 Each output has one of the following types. The function's declaration sets the type.
@@ -115,7 +111,6 @@ Each output has one of the following types. The function's declaration sets the 
 |===
 --
 
-[#where-you-can-read-outputs]
 == Where you can read outputs
 
 You can read outputs in the following places:
@@ -127,7 +122,6 @@ You can read outputs in the following places:
 
 A reference anywhere else fails compilation. This includes a step's `name` and `environment`. It also includes `when` conditions, executor images, and job keys.
 
-[#read-outputs-in-a-run-step]
 === Read outputs in a run step
 
 CircleCI does not paste an output's value into your command. It replaces each reference with a shell variable that holds the value, and sets that variable for the step only. In a `bash` step, `${{ steps.image.outputs.digest }}` becomes a variable such as `+${__CIRCLE_OUTPUT_1}+`.
@@ -176,7 +170,6 @@ workflows:
 
 A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps.
 
-[#pass-outputs-to-a-function-step]
 === Pass outputs to a function step
 
 A reference in a function step's `with` value passes the output to the function as a flag. A reference can be the whole value or part of it.
@@ -227,7 +220,6 @@ When a `with` value is one reference to a whole list and nothing else, the funct
 
 When your configuration compiles, CircleCI checks that the output's type suits the flag. For example, a list output cannot be passed whole to a flag that takes one value.
 
-[#read-outputs-in-cache-keys]
 === Read outputs in cache keys
 
 A reference in a cache key lets you save and restore a cache under a value that a step sets. CircleCI fills in the references first, and then renders the key's template, such as `{{ checksum "go.sum" }}`. If an output's value contains `{{`, CircleCI keeps the value as literal text.
@@ -276,14 +268,12 @@ workflows:
       - build
 ----
 
-[#secret-outputs]
 == Secret outputs
 
 A function can declare an output as secret. CircleCI masks a secret value in the job output from the moment the step sets it, including in the rest of that step's own output.
 
 Secret outputs follow the same rules as xref:guides:security:env-vars.adoc#secrets-masking[Secrets Masking] for environment variables. A value shorter than four characters, or a value of `true` or `false`, is not masked.
 
-[#find-the-outputs-a-function-sets]
 == Find the outputs a function sets
 
 Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functions Catalog] describes the outputs the function sets. To list a function's outputs with their types, run:
@@ -295,7 +285,6 @@ $ circleci function get <name>
 
 Editors that use the CircleCI YAML language server complete step ids and output names inside `${{ steps.`. Hover over a reference to see the output's type and description.
 
-[#limitations]
 == Limitations
 
 * Only function steps set outputs. Steps can only read the outputs of function steps that have an `id`.
@@ -307,10 +296,8 @@ Editors that use the CircleCI YAML language server complete step ids and output 
 * When a function step runs again because of xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns], each attempt starts with no outputs. Later steps read the outputs of the final attempt.
 * References are only filled in for jobs that have a function step. In any other job, text that looks like a reference is left as written.
 
-[#troubleshoot-step-outputs]
 == Troubleshoot step outputs
 
-[#errors-when-your-configuration-compiles]
 === Errors when your configuration compiles
 
 When your configuration compiles, CircleCI checks every reference in jobs that have a function step. An invalid reference fails the pipeline with an error such as:
@@ -352,7 +339,6 @@ The error names the job and the reference, followed by the problem:
 |===
 --
 
-[#errors-when-a-step-runs]
 === Errors when a step runs
 
 A reference that cannot be filled in fails the step that reads it:
@@ -378,7 +364,6 @@ A reference that cannot be filled in fails the step that reads it:
 |===
 --
 
-[#see-also]
 == See also
 
 * xref:functions:ROOT:functions-concepts.adoc[Functions Concepts]
