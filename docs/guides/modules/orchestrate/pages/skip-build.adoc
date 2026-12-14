@@ -157,6 +157,5 @@ While the block is on:
 
 * Requests to trigger a pipeline run using the API or the CircleCI CLI return HTTP `403` with the body `{"message":"Permission denied."}`. Triggering a pipeline run from the web app shows the same message.
 * Pushes and pull requests do not start a pipeline run. CircleCI ignores the webhook and does not create an error pipeline, so nothing appears in the web app.
-* No page outside **Org** and **Project Settings** shows that the block is on.
 
 If no pipeline runs start and requests return `Permission denied.`, check the **Advanced** section of both **Org** and **Project Settings**. To let new work start again, turn off the switch at both levels. CircleCI does not replay pushes that arrived while the block was on.
