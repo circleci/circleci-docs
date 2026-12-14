@@ -88,6 +88,20 @@ If your job has parallel steps, CircleCI launches more than one VM to perform th
 NOTE: If you rerun a workflow containing a job that was previously rerun with SSH, the new job run will have SSH enabled. The job will have SSH enabled even if the SSH capability is link:https://support.circleci.com/hc/en-us/articles/13936711308827-Disable-re-run-job-with-SSH-[disabled at the project level].
 
 ifndef::server[]
+[#choose-the-ssh-key-for-ssh-circleci-com]
+== Choose the SSH key for ssh.circleci.com
+
+If you have more than one SSH key, tell SSH which key to use for `ssh.circleci.com`. Add the following to your `~/.ssh/config` file, and replace `<your-key>` with the file name of the private key for the public key you added to CircleCI:
+
+[source,ssh-config]
+----
+Host ssh.circleci.com
+  IdentityFile ~/.ssh/<your-key>
+  IdentitiesOnly yes
+----
+
+`IdentitiesOnly yes` makes SSH offer only this key, and not every key in your SSH agent. The setting applies to `ssh`, `scp`, and `sftp` connections to your jobs on CircleCI-hosted compute.
+
 [#list-your-ssh-jobs]
 == List your SSH jobs
 
@@ -183,7 +197,12 @@ endif::server[]
 
 You must authenticate as the user who triggered the rerun and who has access to the project. Verify your username appears in the "Enable SSH" step.
 
+ifndef::server[]
+If you are authenticating as the wrong user, set the SSH key for `ssh.circleci.com` in your SSH config. See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH key for ssh.circleci.com>>. On a self-hosted runner, specify a different SSH key using `ssh -i`. See the next section for guidance on confirming which key is being offered.
+endif::server[]
+ifdef::server[]
 If you are authenticating as the wrong user, specify a different SSH key using `ssh -i`. See the next section for guidance on confirming which key is being offered.
+endif::server[]
 
 [#ensure-the-correct-key-is-offered-to-circleci]
 === Verify the correct key is offered to CircleCI
@@ -226,17 +245,21 @@ debug1: Offering public key: ...
 
 . Make sure that the key which your VCS accepted (in our example, `/Users/me/.SSH/id_ed25519_github`) was also offered to CircleCI.
 
-. If it was not offered, you can specify it using the `-i` command-line argument to SSH. For example:
-+
 ifndef::server[]
-[source,console]
+. If it was not offered, set it as the key for `ssh.circleci.com` in your `~/.ssh/config` file. For example:
++
+[source,ssh-config]
 ----
-$ ssh -i /Users/me/.SSH/id_ed25519_github <job-id>-<index>@ssh.circleci.com
+Host ssh.circleci.com
+  IdentityFile /Users/me/.SSH/id_ed25519_github
+  IdentitiesOnly yes
 ----
 +
-On a self-hosted runner, add `-i` to the address and port command from the job output instead.
+See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH key for ssh.circleci.com>>. On a self-hosted runner, add the `-i` command-line argument to the address and port command from the job output instead. For example, `ssh -i /Users/me/.SSH/id_ed25519_github -p <port> <address>`.
 endif::server[]
 ifdef::server[]
+. If it was not offered, you can specify it using the `-i` command-line argument to SSH. For example:
++
 [source,console]
 ----
 $ ssh -i /Users/me/.SSH/id_ed25519_github -p 64784 54.224.97.243
