@@ -15,7 +15,7 @@
 | 26.6.2
 a| `m4pro.medium` +
    `m4pro.large`
-| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v20294/manifest.txt[Installed software]
+| link:https://circle-macos-docs.s3.amazonaws.com/image-manifest/v20305/manifest.txt[Installed software]
 | link:https://circleci.com/changelog/xcode-27-3-rc-available/[Release Notes]
 | -
 
