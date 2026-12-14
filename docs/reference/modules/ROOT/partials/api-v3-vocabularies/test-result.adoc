@@ -1,0 +1,70 @@
+// The identifier list comes from docs/vocabularies/test_result.md in circleci/query. Regenerate this table from there.
+
+pass:[<!-- vale off -->]
+
+[cols="2,1,4",options="header"]
+|===
+| Identifier | Type | Description
+
+| `execution`
+| Number
+| Index of the parallel execution of the job that ran the test.
+
+| `job.id`
+| UUID
+| ID of the job.
+
+| `job.name`
+| String
+| Name of the job.
+
+| `job.number`
+| Number
+| Number of the job within its project.
+
+| `job.outcome`
+| String
+| Outcome of the job. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `test.atom`
+| String
+| Identifier for the individual test, recorded by CircleCI when it stores the result.
+
+| `test.classname`
+| String
+| Class name of the test.
+
+| `test.duration_ms`
+| Number
+| Duration of the test in milliseconds, rounded to a whole number.
+
+| `test.file`
+| String
+| File that contains the test.
+
+| `test.message`
+| String
+| Message the test reported, for example a failure message.
+
+| `test.name`
+| String
+| Name of the test.
+
+| `test.rerun_attempt`
+| Number
+| Number of the rerun attempt that produced the result.
+
+| `test.result`
+| String
+| Result of the test. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `workflow.id`
+| UUID
+| ID of the workflow that contains the job.
+
+| `workflow.name`
+| String
+| Name of the workflow that contains the job.
+|===
+
+pass:[<!-- vale on -->]
