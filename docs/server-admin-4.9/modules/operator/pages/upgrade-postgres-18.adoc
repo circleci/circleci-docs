@@ -217,7 +217,7 @@ If the upgrade Job fails, your data stays in `/bitnami/postgresql/data-<old vers
 
 To recover, choose one of the following options.
 
-* *Restore the snapshot.* Restore your PVC snapshot to a new PVC, and point the PostgreSQL StatefulSet at it. This is the safest option, and the only option after `pg_upgrade` has started the new cluster.
+* *Restore the snapshot.* Restore your PVC snapshot to a new PVC, and point the PostgreSQL StatefulSet at it. Restoring the snapshot is the safest option, and the only option after `pg_upgrade` has started the new cluster.
 * *Reset the PVC and run the script again.* The Job refuses to run while `data-<old version>`, `data-18`, `data-<old version>.preupgrade`, or `upgrade-logs-18` exist on the PVC. Run a one-shot pod that moves `data-<old version>` back to `data`, removes `data-18` and `upgrade-logs-18`, and restores ownership to UID `1001`. See the "Re-running after a failed Job" section of the script's `README.md` for the manifest.
 
 [#cleanup]
