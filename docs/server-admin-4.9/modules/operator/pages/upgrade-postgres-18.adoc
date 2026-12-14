@@ -39,10 +39,10 @@ Verify the following details before you upgrade. Replace `<namespace>` and `<sec
 
 * *Check the installed extensions in every database.* Every extension installed in your current databases must have a PostgreSQL 18 build in the `server-postgres` image. Connect to each database and run `\dx`, or list the extensions for all databases with the following command.
 +
-[source,console]
+[source,shell]
 ----
-$ PGP=$(kubectl -n <namespace> get secret <secret-name> -o jsonpath='{.data.postgres-password}' | base64 -d)
-$ for db in $(kubectl -n <namespace> exec postgresql-0 -- \
+PGP=$(kubectl -n <namespace> get secret <secret-name> -o jsonpath='{.data.postgres-password}' | base64 -d)
+for db in $(kubectl -n <namespace> exec postgresql-0 -- \
     env PGPASSWORD="$PGP" psql -U postgres -tAc \
     "SELECT datname FROM pg_database WHERE datistemplate=false"); do
   echo "=== $db ==="
@@ -54,9 +54,9 @@ done
 
 * *Check the source encoding and locale.* `pg_upgrade` fails if the new cluster's locale does not match the source. The script discovers these values, so this check is optional.
 +
-[source,console]
+[source,shell]
 ----
-$ kubectl -n <namespace> exec postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -tAc \
+kubectl -n <namespace> exec postgresql-0 -- env PGPASSWORD="$PGP" psql -U postgres -tAc \
   "SELECT pg_encoding_to_char(encoding), datcollate, datctype FROM pg_database WHERE datname='template1'"
 ----
 
@@ -69,9 +69,9 @@ Inside the Job, the upgrade runs these stages:
 
 * Verifies the source cluster is PostgreSQL 12 or 14, and refuses to continue if it finds directories left over from a previous attempt.
 * Creates the new cluster with the same encoding, locale, and data checksum setting as the source.
-* Runs `pg_upgrade --link --jobs=4`.
+* Runs `pg_upgrade --link`.
 * Starts a temporary PostgreSQL 18 server and rebuilds the collation-dependent indexes.
-* Runs `ALTER EXTENSION ... UPDATE` for every extension that has a newer version, including `pg_partman` and `citext`.
+* Runs `ALTER EXTENSION ... UPDATE` for every extension that has a newer version.
 * Swaps the new data directory into place and keeps the old one at `/bitnami/postgresql/data-<old version>.preupgrade`.
 
 Follow these steps.
@@ -112,7 +112,7 @@ The script suspends the application-layer CronJobs that are not already suspende
 | `text` (default) rebuilds only indexes that depend on a non-C collation. `full` rebuilds every index, which takes longer and is the most thorough.
 
 | `--job-timeout DURATION`
-| How long the script waits for the Job to complete. The default is `120m`.
+| How long the script waits for the Job to complete before it gives up.
 
 | `--dockerhub`
 | Pull images from Docker Hub instead of the CircleCI Azure Container Registry (ACR).
@@ -185,11 +185,11 @@ WHERE am.amname = 'btree'
 
 PostgreSQL 18 carries most optimizer statistics across `pg_upgrade`. Fill in any missing statistics, then refresh all of them.
 
-[source,console]
+[source,shell]
 ----
-$ kubectl -n <namespace> exec -it postgresql-0 -- \
+kubectl -n <namespace> exec -it postgresql-0 -- \
   env PGPASSWORD="$PGP" vacuumdb -U postgres --all --analyze-in-stages --missing-stats-only
-$ kubectl -n <namespace> exec -it postgresql-0 -- \
+kubectl -n <namespace> exec -it postgresql-0 -- \
   env PGPASSWORD="$PGP" vacuumdb -U postgres --all --analyze-only
 ----
 
