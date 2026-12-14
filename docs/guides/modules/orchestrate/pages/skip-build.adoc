@@ -153,8 +153,6 @@ endif::server[]
 [#what-happens-while-the-block-is-on]
 === What happens while the block is on
 
-While the block is on:
-
 * Requests to trigger a pipeline run using the API or the CircleCI CLI return HTTP `403` with the body `{"message":"Permission denied."}`. Triggering a pipeline run from the web app shows the same message.
 * Pushes and pull requests do not start a pipeline run. CircleCI ignores the webhook and does not create an error pipeline, so nothing appears in the web app.
 
