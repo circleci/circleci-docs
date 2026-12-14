@@ -61,7 +61,6 @@ endif::server[]
 include::ROOT:partial$execution-resources/arm-resource-table.adoc[]
 
 ifndef::server[]
-[badge="Beta"]
 === Gen2
 
 include::ROOT:partial$execution-resources/arm-gen2-resource-table.adoc[]
@@ -79,7 +78,6 @@ ifndef::server[]
 == Arm VM generations
 
 [#arm-vm-gen2-benefits]
-[badge="Beta"]
 === Gen2
 
 Resource classes running on gen2 infrastructure offer significant performance and cost improvements over their gen1 equivalents.
@@ -87,7 +85,7 @@ Resource classes running on gen2 infrastructure offer significant performance an
 [#arm-vm-performance-improvements]
 ==== Performance improvements
 
-Using more modern compute, gen2 instances deliver up to 73% faster performance compared to gen1 equivalents, based on benchmarks measured during the beta period. Actual performance gains depend on your specific workloads, and this figure may change when Arm gen2 becomes generally available.
+Using more modern compute, gen2 instances deliver up to 73% faster performance compared to gen1 equivalents. Actual performance gains depend on your specific workloads.
 
 [#using-arm-vm-gen2]
 ==== Using gen2
@@ -144,7 +142,6 @@ Arm resources are accessible by using the machine executor when using one of the
 * `ubuntu-2204:2022.10.2`
 * `ubuntu-2204:2022.07.2`
 
-[badge="Beta"]
 === Gen2
 
 Arm gen2 resource classes are only supported on the following images and tags:

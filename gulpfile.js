@@ -22,22 +22,8 @@ const buildDocsTask = createTask({
   call: tasks.buildSite,
 })
 
-const docsPreviewTask = createTask({
-  name: 'preview:docs',
-  desc: 'Serve and watch docs only',
-  call: tasks.docsPreview,
-})
-
-const uiPreviewTask = createTask({
-  name: 'preview:ui',
-  desc: 'Serve docs + watch UI changes',
-  call: tasks.uiPreview,
-})
-
 module.exports = exportTasks(
   buildUiTask,
   buildApiDocsTask,
-  buildDocsTask,
-  docsPreviewTask,
-  uiPreviewTask
+  buildDocsTask
 )

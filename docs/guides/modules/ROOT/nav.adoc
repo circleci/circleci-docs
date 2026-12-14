@@ -45,6 +45,7 @@
 *** xref:orchestrate:config-templating.adoc[Config templating]
 *** xref:orchestrate:use-a-github-actions-workflow-file-as-your-pipeline-configuration.adoc[Use a GitHub Actions workflow file as your pipeline configuration]
 *** xref:orchestrate:set-up-multiple-configuration-files-for-a-project.adoc[Set up multiple configuration files for a project]
+*** xref:orchestrate:centralized-config-management-overview.adoc[Centralized config management overview]
 *** xref:orchestrate:how-to-override-config.adoc[Override configuration]
 *** xref:orchestrate:using-shell-scripts.adoc[Using shell scripts]
 *** xref:orchestrate:migrate-from-deploy-to-run.adoc[Migrate from deploy to run]
@@ -54,6 +55,8 @@
 *** xref:orchestrate:github-trigger-event-options.adoc[GitHub trigger event options]
 *** xref:orchestrate:gitlab-trigger-options.adoc[GitLab trigger options]
 *** xref:orchestrate:cursor-origin-trigger-event-options.adoc[Cursor Origin trigger event options]
+*** xref:orchestrate:forgejo-trigger-event-options.adoc[Forgejo trigger event options]
+*** xref:orchestrate:custom-trigger-rules.adoc[Custom trigger rules]
 *** xref:orchestrate:custom-webhooks.adoc[Custom webhooks]
 *** xref:orchestrate:set-up-cross-repo-triggers-for-library-consumers.adoc[Set up cross-repo triggers for library consumers]
 ** Schedule triggers
@@ -130,6 +133,7 @@
 * Testing on CircleCI
 ** xref:test:test.adoc[Automated testing]
 ** xref:test:collect-test-data.adoc[Upload test results]
+** xref:test:test-analytics.adoc[Test analytics]
 ** Smarter Testing
 *** xref:test:smarter-testing-overview.adoc[Smarter Testing overview]
 *** xref:test:getting-started-with-smarter-testing.adoc[Get started with Smarter Testing]
@@ -198,6 +202,7 @@
 *** xref:optimize:persist-data.adoc[Persisting data overview]
 *** xref:optimize:caching.adoc[Caching dependencies]
 *** xref:optimize:build-tool-cache.adoc[Build tool cache]
+*** xref:optimize:incremental-bazel-builds.adoc[Run incremental Bazel builds]
 *** xref:optimize:artifacts.adoc[Store build artifacts]
 ** Speed
 *** xref:optimize:concurrency.adoc[Concurrency]
@@ -218,7 +223,7 @@
 ** xref:reference:ROOT:insights-glossary.adoc[Insights glossary]
 
 * Manage roles, permissions, and authentication
-** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations guide]
+** xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, organizations, and integrations]
 ** xref:permissions-authentication:manage-email-addresses.adoc[Manage email addresses]
 ** Roles and permissions
 *** xref:permissions-authentication:roles-and-permissions-overview.adoc[Roles and permissions overview]
@@ -228,8 +233,11 @@
 ** SSO authentication
 *** xref:permissions-authentication:sso-overview.adoc[SSO overview]
 *** xref:permissions-authentication:set-up-sso.adoc[SSO setup]
-*** xref:permissions-authentication:sso-group-mapping.adoc[Set up SSO group mapping with Okta]
+*** xref:permissions-authentication:share-an-sso-connection.adoc[Share an SSO connection across organizations]
+*** xref:permissions-authentication:sso-group-mapping.adoc[Configure your identity provider for SSO group mapping]
+*** xref:permissions-authentication:configure-circleci-group-mapping.adoc[Configure CircleCI for SSO group mapping]
 *** xref:permissions-authentication:sign-in-to-an-sso-enabled-organization.adoc[Sign in to an SSO-enabled org]
+*** xref:permissions-authentication:use-personal-api-tokens-with-sso.adoc[Use personal API tokens with SSO]
 ** Multi-factor authentication (MFA)
 *** xref:permissions-authentication:mfa.adoc[MFA overview]
 ** OIDC tokens
@@ -277,11 +285,14 @@
 
 * Integration
 ** xref:integration:add-ssh-key.adoc[Add SSH Keys]
+** xref:integration:add-a-user-key.adoc[Add a user key]
 ** VCS integration
 *** xref:integration:set-up-vcs-connections.adoc[Set up VCS connections]
+*** xref:integration:manage-account-integrations.adoc[Manage account integrations]
 *** xref:integration:version-control-system-integration-overview.adoc[VCS, pipeline types, and feature support]
 *** xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server integration]
 *** xref:guides:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth org]
+*** xref:integration:migrate-from-github-oauth-to-github-app.adoc[Migrate from the GitHub OAuth app to the GitHub App]
 *** xref:integration:status-updates.adoc[Status updates overview]
 *** xref:integration:pull-request-build-settings.adoc[Pull request build settings]
 *** xref:integration:oss.adoc[Build open source projects]

@@ -4,6 +4,7 @@
 ** xref:reusing-config.adoc[Reusable configuration reference]
 ** xref:variables.adoc[Project values and variables]
 ** xref:testsuite-configuration-reference.adoc[Testsuite configuration reference]
+** xref:junit-xml-by-test-runner.adoc[Output JUnit XML from your test runner]
 ** xref:config-policy-reference.adoc[Config policy reference]
 ** xref:guides:optimize:optimizations.adoc[Optimization reference]
 ** xref:outbound-webhooks-reference.adoc[Outbound webhooks reference]

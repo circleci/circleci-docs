@@ -1,0 +1,1 @@
+. If your repo does not already contain a CircleCI config file, CircleCI provides an AI prompt for you to use with your preferred agent. The agent generates a config and commits it to your repo on a new branch. If your repo already contains a CircleCI config file, CircleCI displays it. Once you have your config, select btn:[Review].

@@ -1,0 +1,59 @@
+= Migrate from the GitHub OAuth app to the GitHub App
+:page-platform: Cloud
+:page-vcs: github
+:page-plan: Free, Performance, Scale
+:page-audience: admin
+:page-description: Move a CircleCI organization from the GitHub OAuth app integration to a new organization that uses only the CircleCI GitHub App.
+:experimental:
+
+[#Moving-from-github-oauth-app-to-github-app]
+== Decide whether to migrate
+
+Moving from an organization integrated with the GitHub OAuth app to an organization integrated with CircleCI's GitHub App means creating a new organization and moving your projects into it. Decide first whether you need to migrate at all:
+
+* If your motivation for moving is to **leverage new functionality that is only available to the GitHub App integration**, you do not need to migrate. Install the GitHub App alongside your existing OAuth app integration instead. See the xref:guides:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth Organization] page.
+* If the motivation is to **remove the OAuth app integration** for security, compliance, or other reasons, follow the steps on this page.
+
+[#Steps-to-migrate-to-an-organization-without-default-GitHub-OAuth-integration]
+== Migrate to an organization without a default GitHub OAuth integration
+
+The steps on this page migrate your organization as follows:
+
+* *From* an organization integrated with GitHub through the OAuth integration by default (identifiable by `/github/` or `/gh/` in the URL).
+* *To* an organization that does not have a default OAuth integration with GitHub (identifiable by `/circleci/` in the URL).
+
+=== Before you start
+
+* You can not currently automate migrating your organization from the GitHub OAuth app to CircleCI's GitHub App integration.
+* Confirm that you do not immediately need any of the functionality that is currently unsupported for GitHub App pipelines. For a matrix of feature support see the xref:integration:version-control-system-integration-overview.adoc[Version Control System Integration Overview] page.
+* The steps include *creating a new org*. If you need to transfer private orbs or self-hosted runner resource classes to your new org, contact link:https://support.circleci.com/[Support at CircleCI] before you create the new org.
+* If you have a dedicated account team at CircleCI, contact them first to discuss your migration.
+
+=== Migrate your organization
+
+. From your existing CircleCI organization in the CircleCI web app, select the organization dropdown in the top-left corner.
+. At the bottom of the drop-down, select btn:[Create New Organization].
+. On the "Connect your code" page, select btn:[Connect] next to "GitHub".
+. You will be redirected to GitHub to install the CircleCI GitHub App into your GitHub organization. You can install the CircleCI GitHub App into the same GitHub organization that already uses the GitHub OAuth App integration. This works as long as your original CircleCI organization is not already connected to it.
+. Follow the instructions to create a project that is connected to one of your GitHub repositories.
+. If you are on a **paid** pricing plan:
+.. Navigate back to the organization that is connected to the GitHub OAuth app.
+.. Select **Plan** in the CircleCI web app.
+.. Select the "Share and Transfer" tab.
+.. Select btn:[Add shared organization] and choose the new organization that you just created that integrates with CircleCI's GitHub App.
+. Navigate to the project that you created in the new organization that is integrated with the GitHub App. Match any custom project settings that you had from your previous project to this new project on the **Project Settings** page.  This includes things like environment variables and outbound webhooks.
+. Perform a test push of code to your repository to ensure that a pipeline is triggered and is working as expected in your **new** CircleCI organization.
+. If the repository you connected is also connected to your previous CircleCI organization, CircleCI starts pipelines for both organizations on every push. If your test push was successful, go to **Project Settings** in your organization connected to the GitHub OAuth App (your "old" org) and select btn:[Stop Building]. This ensures that push events to your repository only trigger pipelines in the project connected to your GitHub App organization.
+. For each remaining project from your previous organization, select menu:Projects[Create a Project]. Then match its settings, test it, and stop building the old project.
+. If you are using contexts, you will need to recreate the contexts in your new organization. See the xref:security:contexts.adoc[Contexts] page for more information.
+. Invite your teammates to the new organization (the one that is integrated with the CircleCI GitHub App) using the instructions on the xref:getting-started:invite-your-team.adoc[Invite Your Team] page.
+. If you are on a **paid** pricing plan and shared the organization earlier:
+.. Navigate back to the "old" organization and select menu:Plan[Share and Transfer].
+.. Select the icon:cancel[Cancel icon] next to the "new" organization to remove the shared relationship between the "new" and "old" organizations.
+.. Select btn:[Transfer Plan] and follow the instructions to transfer the plan from the "old" organization to the "new" organization.
+
+You now have a GitHub App-integrated organization that has the same payment plan and projects as your previous organization. If you get logged out, you can continue to use the "Login with GitHub" button on link:https://circleci.com/login[the CircleCI login page] as long as the old organization is not deleted.
+
+== What is not carried over
+
+Data from xref:insights:insights.adoc[Insights] and historical pipeline runs will not be present in your new organization. Contexts will not be present until you recreate them for your new org.

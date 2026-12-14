@@ -52,6 +52,17 @@ The main body of the guide should be broken into logical steps, with headings fo
 
 Write the section headings with an active voice to show what will be done. The reader should ideally be able to read the page table of contents and understand what they will achieve and how.
 
+Follow these rules so the reader can work from the top of the page to the bottom without jumping around:
+
+* *One goal per page.* Put tasks that manage what the reader created, such as updating or deleting it, in their own section after the steps. Put long tables of options and fields in a reference section, and link to them from the step.
+* *Order the steps as the reader does them.* Every step uses only what the prerequisites and earlier steps gave the reader. Give the information before the decision that needs it. For example, list the available options before you ask the reader to choose one.
+* *Start each step heading with a verb and state the outcome.* "Create the trigger" works. "Event types" does not.
+* *Open each step with what the reader does and what they have at the end of it.* One or two sentences are enough.
+* *Keep the procedure and the reference apart.* A step holds the actions. A table of every possible value belongs in the reference section.
+* *End the steps with a check.* Show the reader how to confirm that it worked.
+
+Before you write a long how-to, list the steps and the outcome of each one. Read the list from top to bottom. If a step needs something that a later step explains, reorder the list first.
+
 In a how-to guide, you might walk the reader through an example scenario. Examples should be based on real-world use cases as much as possible and address business objectives.
 
 === 1.1 This is a subsection title
@@ -186,10 +197,6 @@ Content for Tab B
 ====
 
 Use tabs to show options for a single task when there are multiple ways to achieve the same outcome, or to show how to configure a thing in multiple ways.
-
-== Conclusion
-
-End the guide with a conclusion section that summarizes what was covered.
 
 == Next steps
 

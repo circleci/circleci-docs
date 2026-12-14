@@ -1,6 +1,6 @@
 = Set a nightly schedule trigger
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, bitbucket, cursor-origin
+:page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-description: Create a schedule trigger that triggers a pipeline run at midnight every night. You can set the schedule in the CircleCI web app or with the API.
@@ -27,7 +27,7 @@ To set a schedule with the API, you will need your CircleCI personal API token. 
 
 [tabs]
 ====
-GitHub App, GitHub Enterprise Server, and Cursor Origin::
+GitHub App, GitHub Enterprise Server, Cursor Origin, and Forgejo::
 +
 --
 include::ROOT:partial$pipelines-and-triggers/find-pipeline-definition-id-api.adoc[]

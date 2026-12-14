@@ -1,0 +1,53 @@
+= Test analytics
+:page-description: Test analytics shows the health of a project's tests in one place: success rate, flaky tests, run times and time saved.
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:experimental:
+
+Test analytics shows the health of a project's tests on one page: 
+
+* How often tests pass.
+* Which tests are flaky
+* How long jobs and tests take.
+* How much time Smarter Testing saved (with test impact analysis on).
+
+Test analytics is available on every plan for projects that upload test results. The test analytics page displays an empty state until a project is set up to upload test results. See the xref:collect-test-data.adoc[Upload Test Results] guide for more information.
+
+GitHub OAuth and Bitbucket organizations also keep xref:insights:insights-tests.adoc[Test Insights] (select *Insights* in the sidebar, drill down to a workflow, and select the *Tests* tab). To check your organization type, see xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#organizations[Organizations].
+
+== Open test analytics
+
+You can access test analytics from a few places in the CircleCI web app:
+
+* Select *Insights* in the sidebar and then follow the link to *Test Analytics*.
+* Select *Projects* in the sidebar, find your project, select the ellipsis menu icon icon:more[Ellipsis menu icon] and select *Test Analytics*.
+* On a Project overview page, select the btn:[Test Analytics] at the top.
+
+Alternatively, go to one of the following URLs depending on your organization type:
+
+* `https://app.circleci.com/test-analytics/<vcs>/<org>/<project>` for `github` or `bitbucket` organizations. 
+* `https://app.circleci.com/test-analytics/<project-slug>` for `circleci` type organizations.
+
+== What test analytics shows
+
+The summary cards and charts cover the last 7 days. Use the job filter to focus the page on one job, and the date range filter to choose which test runs the *Tests* and *Jobs* tabs cover.
+
+* *Success rate*: the share of test runs that passed.
+* *Flaky test runs*: the share of test runs flagged as flaky.
+* *Estimated time saved*: with test impact analysis on, time saved through shorter runs that selected tests compared to full runs of the same test suite. It shows 0 when there was no full run to compare with.
+* *Test runs over time*: test runs per day, by status (passed, failed, skipped and flaky).
+* *Average test job runtime trend*.
+* *Tests* tab: each test's file, job, duration, flakiness and success rate, with search.
+* *Jobs* tab: the same metrics for each job.
+
+== How far back the data goes
+
+Test analytics shows up to the last 30 days of test results.
+
+== Next steps
+
+* xref:getting-started-with-smarter-testing.adoc[Get Started With Smarter Testing]
+* xref:set-up-test-impact-analysis.adoc[Set Up Test Impact Analysis]
+* xref:auto-rerun-failed-tests.adoc[Auto Rerun Failed Tests]

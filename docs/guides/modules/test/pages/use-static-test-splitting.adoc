@@ -20,7 +20,7 @@ Before using static test splitting, ensure you have completed the xref:getting-s
 
 * Verified your tests run successfully with the `testsuite` command.
 * Uploaded your test results, so CircleCI has the JUnit timing data it uses to split your tests:
-** If you are using the built-in test suite (using `circleci testsuite run` without a `test-suites.yml` file) your test results are uploaded to CircleCI automatically because the `store-test-results` option is enabled.
+** If you are using a built-in test suite (using `circleci testsuite run` without a `test-suites.yml` file) your test results are uploaded to CircleCI automatically because the `store-test-results` option is enabled.
 ** If you are maintaining your own `test-suites.yml` file, set the `store-test-results` config option to `true` or add a `store_test_results` step to your pipeline configuration. See the xref:reference:ROOT:testsuite-configuration-reference.adoc#store-test-results[Testsuite Configuration Reference] and the xref:collect-test-data.adoc[Upload Test Results] guide.
 
 == 1. Set parallelism on your job

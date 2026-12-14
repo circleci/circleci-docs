@@ -1,0 +1,105 @@
+/* YouTube click-to-play placeholder (WBCT-1564). Plain CSS, because Tailwind
+   classes only apply to markup in the UI source. */
+.video-facade,
+.video-facade-iframe {
+  display: block;
+  /* A fixed width, because the children are absolutely positioned and a
+     percentage width would collapse to 0 */
+  width: 640px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.video-facade {
+  position: relative;
+  overflow: hidden;
+  background: #161616;
+  color: #fff;
+}
+
+.video-facade-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-facade-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+
+.video-facade-play svg {
+  position: relative;
+}
+
+.video-facade-play:focus-visible {
+  outline: 3px solid var(--color-slime-green);
+  outline-offset: -3px;
+}
+
+.video-facade-notice {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: rgb(22 22 22 / 0.9);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: start;
+}
+
+/* Narrow screens: put the notice under the poster so it doesn't cover the play button */
+@media (width < 30rem) {
+  .video-facade {
+    aspect-ratio: auto;
+  }
+
+  .video-facade-play {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .video-facade-notice {
+    position: static;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+.video-facade-notice a,
+.video-facade-notice a:visited {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Full column width, so max-width: 100% caps the placeholder on narrow columns */
+.doc .videoblock .content {
+  align-self: stretch;
+  text-align: center;
+}
+
+.doc .videoblock .video-facade,
+.doc .videoblock .video-facade-iframe {
+  margin-inline: auto;
+}

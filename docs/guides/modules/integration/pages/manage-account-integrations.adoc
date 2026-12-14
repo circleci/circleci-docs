@@ -1,0 +1,88 @@
+= Manage account integrations
+:page-platform: Cloud, Server
+:page-vcs: github, bitbucket
+:page-plan: Free, Performance, Scale
+:page-server-min-version: "4.7"
+:page-audience: developer
+:page-description: Disconnect a GitHub OAuth or Bitbucket Cloud account from your CircleCI user account, move it to another user account, or restore access after GitHub limits.
+:experimental:
+
+An account integration is the link between your CircleCI user account and your account with a version control system (VCS) provider. Manage these links when you connected the wrong VCS account, joined the wrong organization, or need to use a VCS account with a different CircleCI user account. This page also covers restoring CircleCI's access when a GitHub organization restricts third-party applications.
+
+Account integrations belong to your user account and are listed at menu:User Settings[Account Integrations]. This page applies only to GitHub OAuth app and Bitbucket Cloud connections.
+ifndef::server[]
+To connect a VCS provider to a CircleCI organization instead, see the xref:integration:set-up-vcs-connections.adoc[Set Up VCS Connections] page.
+endif::server[]
+
+[#disconnect-a-github-oauth-or-bitbucket-cloud-account-from-your-user-account]
+== Disconnect a GitHub OAuth or Bitbucket Cloud account from your user account
+
+When you disconnect a GitHub OAuth app or Bitbucket Cloud connection, CircleCI removes the matching `github` or `bitbucket` organization, and any existing personal API keys are invalidated. Any SSH keys or deploy keys may also be invalidated. Disconnect a VCS connection when issues arise, for example:
+
+* You joined the wrong organization.
+* You connected with the wrong GitHub or Bitbucket user account.
+* The organization name changed in your VCS.
+
+Follow these steps to disconnect your CircleCI account from GitHub or Bitbucket Cloud.
+
+include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
+. Select **Account Integrations**.
+. A list of connections appears, along with the GitHub or Bitbucket organizations they are associated with. Select btn:[Disconnect] next to the connection you want to disconnect.
+
+After you disconnect, CircleCI redirects you to the login page. To reconnect your account, log in to CircleCI using your GitHub or Bitbucket social login credentials.
+
+ifndef::server[]
+[#move-a-connection-to-another-user-account]
+== Move a connection to another user account
+
+You can connect a GitHub account through the GitHub OAuth app to only one CircleCI user account. To use a GitHub or Bitbucket Cloud account with a different CircleCI user account, move the connection.
+
+. Disconnect the connection from the user account that currently holds it. Follow the steps in <<disconnect-a-github-oauth-or-bitbucket-cloud-account-from-your-user-account>>.
+. Log in to the other user account, for example an account that you log in to with an email address and password.
+. Connect the GitHub or Bitbucket Cloud account to that user account. For steps, see the xref:getting-started:create-an-organization.adoc[Create an Organization] page. Use the section for the organization type you are connecting.
+endif::server[]
+
+[#github-third-party-application-restrictions-for-oauth-integrations]
+== GitHub third party application restrictions for OAuth integrations
+
+GitHub provides the ability to approve third party application access on a link:https://help.github.com/articles/about-third-party-application-restrictions/[per-organization level].
+
+By default, OAuth tokens do not have access to organization data when third party access restrictions are enabled. You must request access on a per organization basis, either during the OAuth process or later, and an organization admin must approve the request.
+
+If you are a GitHub organization owner or admin, you can enable third party access restrictions. For steps see the link:https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/enabling-oauth-app-access-restrictions-for-your-organization[GitHub docs].
+
+If you enable these restrictions on an organization for which CircleCI has been running builds, CircleCI stops receiving push event hooks from GitHub, and does not build new pushes. GitHub also denies API calls, causing, for instance, rebuilds of old builds to fail the source checkout. To get CircleCI working again, grant access to the CircleCI application.
+
+=== Re-enable CircleCI for a GitHub organization
+
+To re-enable CircleCI after enabling third-party application restrictions for a GitHub organization, open the CircleCI application in your GitHub settings.
+
+ifndef::server[]
+Go to link:https://github.com/settings/connections/applications/78a2ba87f071c28e65bb[GitHub Settings], and in the **Organization access** section, you have the option to:
+endif::server[]
+ifdef::server[]
+In your GitHub settings, select *Applications*, then the *Authorized OAuth Apps* tab, and select the CircleCI OAuth app that your Server administrator set up. In the **Organization access** section, you have the option to:
+endif::server[]
+
+* Request access if you are not an admin.
+* Grant access if you are an admin.
+
+=== Request access as an organization member
+
+If you are a member of a GitHub organization but not an admin, request access for CircleCI.
+
+. Request access in one of the following ways. An admin must approve the request.
+** Select **Request** to send a message to an admin of your organization.
+** Select **Request approval from owners** to send an email to your organization's owners.
+. While you wait for approval, **Access request pending** appears next to your organization's name.
+
+When your organization approves CircleCI, a checkmark appears next to your organization's name.
+
+=== Grant access as an organization owner
+
+If you are an owner of your organization (an admin), grant access to CircleCI.
+
+. Select **Grant**.
+. If GitHub asks you to confirm your password, enter it to authorize the application.
+
+When you approve CircleCI, a checkmark appears next to your organization's name. After access is granted, CircleCI works again.

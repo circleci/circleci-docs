@@ -95,7 +95,7 @@ The CircleCI docs MCP server exposes the following tools to AI assistants:
 |===
 |Tool |Description
 
-|`search_circleci_knowledge_sources`
+|`search_circle_ci_knowledge_sources`
 |Searches CircleCI documentation and knowledge sources. Returns the most relevant content chunks in descending order of relevance. Each chunk includes the source URL and content in Markdown.
 
 |`give_feedback`

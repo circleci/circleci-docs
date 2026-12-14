@@ -13,6 +13,7 @@ Skills live in two places:
 |---|---|
 | `partials` | Find, insert, or create shared partials and examples. |
 | `vale-linter` | Run Vale and fix style errors. |
+| `write-how-to` | Write or restructure a how-to page, outline first. |
 
 ## Team skills
 
@@ -35,7 +36,7 @@ Reviews CircleCI documentation pages for quality, clarity, and adherence to styl
 - Section introductions
 - Consistency (internal and with related docs)
 - Repetition
-- Flow and structure, including Prerequisites on how-to pages
+- Flow and structure, including Prerequisites on how-to pages and step order, step outcomes, and a check at the end of a how-to
 - Partial and example reuse (hand-written content that should use, or become, a shared partial or example)
 
 **Output:** Saves a markdown report to the repository root as `content-review-[page-name].md`
@@ -50,6 +51,9 @@ Runs the Vale prose linter on CircleCI documentation files to identify and fix s
 
 ### monthly-docs-report (team)
 Builds the docs team's monthly update from GitHub, Slack, Linear, Amplitude, Kapa and the Grafana traffic panel. Drafts it locally, then publishes it as a Linear Document on the DOC team after the author approves it.
+
+### write-how-to
+Builds an outline for a how-to page before any prose is written: the goal, the audience, each step with its outcome, what each step needs, and a final check step. Tests the outline for order, then writes or restructures the page. The general flow rules are in `template-how-to.adoc`. The skill adds the outline and its checks. Hands off to the `partials` and `vale-linter` skills.
 
 ### partials
 Discovers, previews, and inserts reusable AsciiDoc partials and shared code examples with the correct `include::` syntax. Also proposes when new or existing content should become a shared partial or example, then creates it and replaces duplicates after confirmation. Use when writing or editing docs that need shared navigation steps, notes, FAQs, resource tables, config snippets, or other repeated content. Other docs-authoring skills should follow this skill instead of copying reusable content.

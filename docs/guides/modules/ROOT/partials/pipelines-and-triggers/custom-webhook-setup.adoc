@@ -1,8 +1,8 @@
 include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . Select **Project Setup** in the sidebar.
-. If there is already a GitHub App pipeline set up that you want to trigger with your custom webhook, proceed to the **Triggers** step below (step 6).  If not, select btn:[Add Pipeline]. You can find guidance on setting up a pipeline in the xref:orchestrate:pipelines.adoc#add-or-edit-a-pipeline[Pipelines Overview and Setup] page.
+. If there is already a pipeline set up that you want to trigger with your custom webhook, proceed to the next step. If not, select btn:[Add Pipeline]. You can find guidance on setting up a pipeline in the xref:orchestrate:pipelines.adoc#add-or-edit-a-pipeline[Pipelines Overview and Setup] page.
 +
-NOTE: If you have not installed the CircleCI GitHub App into your GitHub organization you will be prompted to do so. Installing the GitHub App is a one-time step that can be done by an organization admin. Once installed, further GitHub App pipelines can be set up without this installation step. For a detailed guide to using both OAuth and GitHub App integrations, see the xref:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth Organization] page. If you run into issues when installing the GitHub App, for example, App looks installed on GitHub, but does not show up on CircleCI, submit a request through link:https://forms.gle/aaVERZNNvzsDLJJ46[this form].
+NOTE: For GitHub App pipelines, if you have not installed the CircleCI GitHub App into your GitHub organization you will be prompted to do so. Installing the GitHub App is a one-time step that can be done by an organization admin. Once installed, further GitHub App pipelines can be set up without this installation step. For a detailed guide to using both OAuth and GitHub App integrations, see the xref:integration:using-the-circleci-github-app-in-an-oauth-org.adoc[Using the CircleCI GitHub App in an OAuth Organization] page. If you run into issues when installing the GitHub App, for example, App looks installed on GitHub, but does not show up on CircleCI, submit a request through link:https://forms.gle/aaVERZNNvzsDLJJ46[this form].
 . Select btn:[Custom webhook +] at the bottom of the pipeline box.
 . Enter a descriptive name for the webhook event.
 . Enter the name of the event source for the trigger. For example, if you are setting up a custom webhook to run pipelines on events from Datadog, enter "Datadog" here.
@@ -12,6 +12,6 @@ NOTE: If you have not installed the CircleCI GitHub App into your GitHub organiz
 image::guides:ROOT:triggers/custom-webhooks-add-trigger.png[screenshot showing adding a custom webhook trigger]
 +
 . Select btn:[Save].
-. You will see a webhook endpoint URL and secret. You can use these to set up your webhook trigger from your external source. Copy the Webhook URL and use it in your trigger source appended with the secret.
+. You will see a webhook secret and a webhook URL. Select btn:[Copy] next to the webhook URL. The copied URL already ends with `?secret=` and your secret, so use it as it is in your trigger source. Do not add the secret again.
 +
-CAUTION: The secret will not be shown again so be sure to copy the URL before clicking **Done**.
+CAUTION: The secret will not be shown again so be sure to copy the URL before clicking **Done**. Later, you can view the URL without the secret by selecting the trigger. If you want to store the secret separately, for example as an environment variable, select btn:[Copy] next to the secret as well.

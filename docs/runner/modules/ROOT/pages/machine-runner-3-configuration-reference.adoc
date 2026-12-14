@@ -281,7 +281,7 @@ runner:
 
 `$CIRCLECI_RUNNER_CACHE_TASK_AGENT`
 
-When set to true, machine runner will not clear the task-agent cache when the agent shuts down. On startup, the machine agent checks for an already downloaded task agent. It uses that task-agent unless a newer version is available for download. This feature is off by default. This may be particularly useful for Windows which relies on `single-task` mode.
+When set to true, machine runner will not clear the task-agent cache when the agent shuts down. On startup, the machine agent checks for an already downloaded task agent. It uses that task-agent unless a newer version is available for download. This feature is off by default. This may be particularly useful for Windows installs that use `single-task` mode, such as installs from the legacy Windows Server install script.
 
 Example:
 
@@ -406,6 +406,131 @@ Task-agent runs an embedded SSH server and agent on a dedicated port when the â€
 * The SSH server is configured for public key authentication. Anyone with permission to initiate a job can rerun it with SSH. However, only the user who initiated the rerun will have their SSH public keys added to the server for the duration of the SSH session.
 * Rerunning a job with SSH holds the job open for *two hours* if a connection is made to the SSH server. If no connection is made the job is held open for *ten minutes* unless cancelled. While in this state, the job is counted against an organization's concurrency limit, and the task-agent will be unavailable to handle other jobs.
 * Cancel an SSH rerun job explicitly (through the web UI or CLI) when you finish debugging.
+
+---
+
+[#observability-metrics-destination]
+=== observability.metrics_destination
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_METRICS_DESTINATION`
+
+This parameter sets where the machine runner sends its metrics. The possible values are:
+
+* `none`: The runner sends no metrics.
+* `otel`: The runner sends metrics over OTLP to the OpenTelemetry collector set by `observability.otel.host`.
+
+NOTE: The default value is `none`. This parameter is available in machine runner 3.1.15 and later. Refer to xref:send-machine-runner-3-metrics.adoc[Send Machine Runner 3 Metrics to OpenTelemetry] for the metrics the runner sends.
+
+Example:
+
+```yaml
+observability:
+  metrics_destination: otel
+```
+
+---
+
+[#observability-otel-host]
+=== observability.otel.host
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_OTEL_HOST`
+
+The host name or IP address of the OpenTelemetry collector. You must set this parameter when `observability.metrics_destination` is `otel`. The runner does not start without it.
+
+Example:
+
+```yaml
+observability:
+  otel:
+    host: otel-collector.example.com
+```
+
+---
+
+[#observability-otel-port]
+=== observability.otel.port
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_OTEL_PORT`
+
+The port of the OpenTelemetry collector. The usual port is `4317` for `grpc` and `4318` for `http`.
+
+NOTE: The default value is `4317`. The default does not change with the protocol, so set the port to `4318` when you use `http`.
+
+Example:
+
+```yaml
+observability:
+  otel:
+    port: 4318
+```
+
+---
+
+[#observability-otel-protocol]
+=== observability.otel.protocol
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_OTEL_PROTOCOL`
+
+The OTLP protocol that the runner uses to send metrics. The possible values are:
+
+* `grpc`
+* `http`
+
+NOTE: The default value is `grpc`.
+
+Example:
+
+```yaml
+observability:
+  otel:
+    protocol: http
+```
+
+---
+
+[#observability-otel-secure]
+=== observability.otel.secure
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_OTEL_SECURE`
+
+This flag makes the runner connect to the OpenTelemetry collector with TLS.
+
+The possible values are:
+
+* `true`
+* `false`
+
+NOTE: The default value is `false`.
+
+Example:
+
+```yaml
+observability:
+  otel:
+    secure: true
+```
+
+---
+
+[#observability-otel-temporality]
+=== observability.otel.temporality
+
+`$CIRCLECI_RUNNER_OBSERVABILITY_OTEL_TEMPORALITY`
+
+This parameter sets the temporality of the metrics. The possible values are:
+
+* `delta`
+* `cumulative`
+
+NOTE: The default value is `delta`. Use `cumulative` for a collector with a Prometheus exporter. Refer to xref:send-machine-runner-3-metrics.adoc#choose-temporality[Choose Delta or Cumulative Temporality] for more information.
+
+Example:
+
+```yaml
+observability:
+  otel:
+    temporality: cumulative
+```
 
 ---
 

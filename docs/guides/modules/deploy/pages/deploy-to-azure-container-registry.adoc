@@ -61,7 +61,7 @@ workflows:
           filters: pipeline.git.branch == "main" # only run the build-and-push-image job on the main branch
 ```
 
-If pushing to your repository is required, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#enable-project-to-check-out-additional-private-repositories[Users, Organizations, and Integrations Guide]. Then, configure the Azure Web App to use your production branch.
+If pushing to your repository is required, see the xref:integration:add-ssh-key.adoc#choose-a-key-type[Choose Between a User Key and an Additional SSH Key] section. Then, configure the Azure Web App to use your production branch.
 
 ifndef::server[]
 [#track-deployments-with-deploy-markers]

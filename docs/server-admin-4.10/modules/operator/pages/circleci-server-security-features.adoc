@@ -52,6 +52,23 @@ To use CircleCI you will set up a direct connection with your instance of GitHub
 * When code is pushed.
 * When a user is added.
 
+[#deploy-key-algorithm]
+==== Deploy key algorithm
+
+CircleCI Server generates an Ed25519 deploy key for each project by default. If your organization requires RSA keys, set `checkout.sshKeyType` to `ssh-rsa` in your `values.yaml` override file:
+
+[source,yaml]
+----
+checkout:
+  sshKeyType: "ssh-rsa"
+----
+
+Apply the change with `helm upgrade`. CircleCI Server generates RSA deploy keys at 4096 bits. Leave `checkout.sshKeyType` empty to use the Ed25519 default.
+
+The setting applies to deploy keys that CircleCI Server generates after you apply the change. Existing deploy keys keep their current algorithm.
+
+For the full list of Helm values, see xref:installation:installation-reference.adoc[Installation Reference].
+
 [#dependency-and-cource-caches]
 === Dependency and source caches
 

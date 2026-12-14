@@ -25,6 +25,7 @@ Skills are task instructions in `skills/<name>/SKILL.md`. Before you start docs 
 | When you | Read first |
 |---|---|
 | Write or edit any `.adoc` page, or touch shared content such as partials, examples, or repeated steps | `skills/partials/SKILL.md` |
+| Write or restructure a how-to page | `skills/write-how-to/SKILL.md` |
 | Run Vale or fix Vale errors | `skills/vale-linter/SKILL.md` |
 
 Ignore the skills in `skills/team/`. They are for the docs team's internal workflows (reviews, reports, and the docs bot).
@@ -202,6 +203,9 @@ Readers and agents often reach a page, a section, or a single code block without
 - **Make each tab complete.** Use tabs for alternatives, such as one tab per VCS. Each tab holds the full steps for its option. Required information never appears in only one tab.
 - **Make code blocks self-contained.** Put the key explanation in comments inside the block, not only in the text around it. Show the full job or workflow, not fragments.
 - **Put a Prerequisites section before the first step** on a how-to page.
+- **Order how-to steps as the reader does them.** A step uses only what the prerequisites and earlier steps gave the reader. Give information before the decision that needs it, for example list the options before you ask the reader to choose one.
+- **Start each how-to step heading with a verb and state the outcome.** Open the step with what the reader does and what they have at the end of it.
+- **Keep the procedure and the reference apart.** A how-to has one goal. Put long tables of fields or options in a reference section and link to them from the step. Put update and delete tasks after the steps. End the steps with a check that the result worked. The full rules are in `docs/contributors/modules/templates/pages/template-how-to.adoc`.
 - **Do not repeat an explanation** without a purpose. Link to it, or use a partial if it must appear in more than one place. See [Reusable Partials](#reusable-partials).
 - **Match tone to the audience in `:page-audience:`.** Pages for `admin` readers, such as Server administration, use a professional, technical tone. All other pages use a friendly, authoritative tone for a junior engineer.
 
@@ -320,6 +324,7 @@ some code
 - **Capitalize first word** of each list item
 - **Use periods** if item is a full sentence or completes the intro stem
 - **Split literal-heavy paragraphs into lists**: a paragraph with three or more inline code spans or literal values is hard to read. Use a bulleted or description list where it fits, for example one item per format or variant
+- **Use a bulleted list for an inline series that is hard to read**: when a sentence lists three or more items that are links, long names, or items with their own detail, use a bulleted list instead. For example, a sentence that points to one xref per integration reads better as an intro line followed by one bullet per xref
 
 ### Tables
 - Wrap tables in scrollable container:
@@ -459,7 +464,7 @@ endif::server[]
 **Rules:**
 
 - Use `ifndef::server[]` for Cloud-only content and `ifdef::server[]` for Server-only content. Never test for a `cloud` attribute, because partials are shared with the `reference` component. Vale (`ServerConditionals`) enforces some of these rules.
-- **Cloud output must not change** when you add conditionals to an existing page. Keep the original Cloud text byte-for-byte inside `ifndef::server[]`. Put wanted Cloud wording changes in a separate commit or pull request.
+- **Cloud output must not change** when you add conditionals to an existing page. Keep the original Cloud text byte-for-byte inside `ifndef::server[]`. Put wanted Cloud wording changes in a separate commit or pull request. See "Commit order" below.
 - Whole-page availability comes from metadata (`:page-platform:`, `:page-server-min-version:`, `:page-server-deprecated-in:`), not conditionals. Never wrap page attributes, such as `:page-description:`, in conditionals.
 - In a `[tabs]` block, a conditional may wrap a complete tab, from its `Label::` line to the end of its body. Do not put a conditional inside a tab body or around part of a tab. When only part of a tab differs, move the tab body into a partial and include it in the tab and in an `ifdef::server[]` block.
 - Do not put a directive mid-sentence. Write two complete sentences.
@@ -468,6 +473,13 @@ endif::server[]
 - Wrap an xref to a Cloud-only page (`:page-platform: Cloud`) in `ifndef::server[]`. The Server build replaces unwrapped links with plain text and lists them in `extensions/.temp/guides-server-unlinked.md`. The `maxunlinkedxrefs` setting in `antora-playbook.yml` fails the build if the count rises.
 - On Server, name the web app without a link. Link to `app.circleci.com` only on Cloud. When an example uses `circleci.com`, add a Server note to replace it with the Server hostname.
 - The pipeline type table in `docs/guides/modules/integration/pages/version-control-system-integration-overview.adoc` ("GitHub OAuth on Server" column) is the source of truth for Server support. If unsure, ask rather than guess.
+
+**Commit order.** Some tasks need both a conditional and a Cloud wording change on the same page. Make two commits in this order. Never put both changes in one commit. factory-bot fails a pull request that does.
+
+1. Add only the directive lines and the Server variant. Do not edit Cloud text. The diff shows added lines only, or moved lines that are unchanged.
+2. Change the Cloud wording.
+
+Check the diff of the first commit before you commit. A pushed history cannot be split, because force-push is not allowed. Decide the split before the first commit.
 
 **Verify.** Build `main` and your branch with `npm run build:docs`, then diff the HTML in `build/`. Ignore `edit/<branch>/` URLs and timestamps in the sitemap and `llms.txt`. Treat any other difference as a real change to Cloud output. To preview the Server build, set `enabled: true` on the `guides-versions-extension.js` entry in `antora-playbook.yml`, and do not commit that change.
 
@@ -482,7 +494,7 @@ Vale (rules in `styles/`) catches most wording and punctuation problems. Watch f
 5. Underscore heading IDs (`<<_install_circleci_agent_skills>>`) instead of the site kebab-case ID (`<<install-circleci-agent-skills>>`)
 6. Semicolons, en dashes, or dashes that separate an item from its description
 7. Documenting planned or future behavior, such as "will be supported from v5.0"
-8. Paragraphs dense with inline code or literal values that should be a bulleted list
+8. Paragraphs dense with inline code, literal values, or xrefs that should be a bulleted list
 9. A date at the end of a sentence about a change, so it reads as when the action happens
 10. A numbered list for alternatives the reader chooses between
 11. `TODO` notes, or descriptions of history such as "previously" or "now supports", left in a page or schema
@@ -606,7 +618,7 @@ xref:reference:configuration-reference.adoc[Config Reference]
 npm run start:dev
 ```
 
-Opens http://localhost:5000 with live reload
+Serves the site at http://localhost:3000 and reloads open tabs after each rebuild
 
 ### Build Commands
 
@@ -667,7 +679,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
 
 - `:page-content-type:` - Optional. One or more Diátaxis types, comma-separated: `tutorial`, `how-to`, `reference`, `explanation`. A page can legitimately carry more than one.
 
-- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`. Use `all` on its own — never combine it with specific providers.
+- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`, `forgejo`. Use `all` on its own — never combine it with specific providers.
 
 - `:page-badge:` - Optional. One of `Beta`, `Preview`, `Deprecated`. Never `New` — it's date-relative and goes stale as soon as someone forgets to remove it.
 

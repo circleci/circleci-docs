@@ -1,0 +1,271 @@
+= Install machine runner 3 on Windows (unified script)
+:page-platform: Cloud, Server
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-server-min-version: "4.4"
+:page-audience: developer
+:page-description: Instructions on how to install CircleCI's machine runner 3 on Windows Desktop and Windows Server, on AMD64 and ARM64, using the unified install script.
+:experimental:
+:machine:
+:windows:
+
+This page describes how to install CircleCI's machine runner 3 on Windows using the unified install script. The script supports:
+
+* Windows Desktop and Windows Server.
+* AMD64 and ARM64 machines. The script detects the machine's architecture and downloads the matching runner binary.
+* Two run modes: <<#windows-service-mode,Windows Service Mode>> and <<#autologon-mode,Autologon Mode>>.
+
+NOTE: The legacy Windows Server install script is still available and documented in xref:install-machine-runner-3-on-windows.adoc[Legacy Install of Machine Runner 3 on Windows Server]. Use this page for new installations.
+
+[#supported-windows-versions]
+== Supported Windows versions
+
+CircleCI tests machine runner 3 on the Windows versions in the following table.
+
+[.table-scroll]
+--
+[cols=2*, options="header"]
+|===
+| Windows version
+| Machine runner 3
+
+| Windows Server 2025
+| Compatible
+
+| Windows Server 2022
+| Compatible
+
+| Windows Server 2019
+| Compatible
+
+| Windows 11
+| Compatible
+
+| Windows Server 2016 and older
+| Not compatible
+|===
+--
+
+NOTE: Windows Server 2025 and Windows 11 version 24H2 share the same Windows build.
+
+[#prerequisites]
+== Prerequisites
+
+* Administrator access to the Windows machine.
+* A machine that can create local users. The script creates a local administrator user, named `circleci` by default, that runs CircleCI jobs.
+* The xref:guides:toolkit:local-cli.adoc[CircleCI CLI] if you wish to create the resource class and token from the command line.
+* On a Windows Server in a domain environment, the server must be a domain member. The self-hosted runner cannot run on a Windows Server operating as a domain controller.
+
+NOTE: The install script also installs Chocolatey, Git, and Gzip.
+
+[#self-hosted-runner-terms-agreement]
+== Self-hosted runner terms agreement
+
+include::ROOT:partial$runner/terms.adoc[]
+
+[#create-namespace-and-resource-class]
+== 1. Create namespace and resource class
+
+[tabs]
+====
+Web app installation::
++
+--
+include::ROOT:partial$runner/install-with-web-app-steps.adoc[]
+--
+CLI installation::
++
+--
+include::ROOT:partial$runner/install-with-cli-steps.adoc[]
+
+--
+====
+
+[#choose-an-install-mode]
+== 2. Choose an install mode
+
+The install script supports two run modes. Choose the one that matches the jobs you run. You can only use one mode on a machine, and you cannot use `-Service` and `-Autologon` together.
+
+[.table-scroll]
+--
+[cols=3*, options="header"]
+|===
+| | Windows service (`-Service`) | Autologon (`-Autologon`)
+
+| Use for
+| Jobs that do not need a Desktop session, such as builds and unit tests.
+| Jobs that need a Desktop session or an interactive shell, such as UI testing.
+|===
+--
+
+If you are not sure which to use, choose the Windows service. See <<#windows-service-mode,Windows Service Mode>> and <<#autologon-mode,Autologon Mode>> for how each works, and <<#autologon-security,Autologon Security Considerations>> before you choose autologon.
+
+[#installation-steps]
+== 3. Run the install script
+
+. Download the https://github.com/CircleCI-Public/runner-installation-files/tree/main/windows-install/circleci-runner[`Install-CircleCIRunner-Unified.ps1` script] from GitHub to an accessible location.
+
+. Open PowerShell as an administrator and navigate to the directory where you placed the script file.
+
+. Run the script with `-ExecutionPolicy Bypass`, and the options for your chosen mode. For example, to install as a Windows service:
++
+[,powershell]
+----
+powershell.exe -ExecutionPolicy Bypass -File .\Install-CircleCIRunner-Unified.ps1 `
+  -RunnerToken "<runner-token>" `
+  -RunnerName "<runner-name>" `
+  -Service
+----
++
+Or, to install with autologon:
++
+[,powershell]
+----
+powershell.exe -ExecutionPolicy Bypass -File .\Install-CircleCIRunner-Unified.ps1 `
+  -RunnerToken "<runner-token>" `
+  -RunnerName "<runner-name>" `
+  -Autologon
+----
++
+NOTE: The script needs to be run with `-ExecutionPolicy Bypass`. The default execution policy blocks it on Windows Desktop. On Windows Server it is also blocked if you downloaded the script through a browser.
+
+. If you installed with `-Autologon`, restart the machine.
+
+After your setup completes, the runner begins looking for jobs to process.
+
+include::ROOT:partial$runner/machine-runner-example.adoc[]
+
+[#script-parameters]
+=== Script parameters
+
+[.table-scroll]
+--
+[cols=3*, options="header"]
+|===
+| Parameter
+| Required
+| Description
+
+| `-RunnerToken`
+| Yes
+| The runner authentication token.
+
+| `-RunnerName`
+| Yes
+| The name of this runner instance.
+
+| `-ApiUrl`
+| No
+| The runner API URL. For a CircleCI Server installation, set this to the hostname of your server installation, for example `https://circleci.example.com`. Leave it unset to use CircleCI Cloud.
+
+| `-Username`
+| No
+| The local user that runs CircleCI jobs. The default is `circleci`. Pass the same value to the uninstall script.
+
+| `-Service`
+| No
+| Run the runner as a Windows service.
+
+| `-Autologon`
+| No
+| Sign in as the runner user at startup and run the runner in that session. Autologon is one setting for the whole machine. The install stops if the machine is already set to sign in as another user.
+
+| `-AgentBinaryPath`
+| No
+| Install the given `circleci-runner.exe` for this machine's architecture, instead of downloading the released version. Nothing checks that the binary is the right one. Git and Gzip are still installed from the internet.
+|===
+--
+
+If you do not pass `-Service` or `-Autologon`, the script installs the runner but does not start it.
+
+The script installs the runner to `C:\Program Files\CircleCI` and writes the runner configuration to `runner-agent-config.yaml` in that directory. Only administrators and the runner user can read the file. See xref:machine-runner-3-configuration-reference.adoc[Machine Runner 3 Configuration Reference] for the available settings. The runner log is written to `circleci-runner.log` in the same directory.
+
+[#windows-service-mode]
+== Windows service mode
+
+With `-Service`, the script registers the runner as the `CircleCIRunner` Windows service, running as the runner user. The service:
+
+* Starts automatically at boot, after the other services.
+* Restarts after 5 seconds if it fails.
+* Is started by the script when the install completes.
+
+[#autologon-mode]
+== Autologon mode
+
+With `-Autologon`, the script sets the machine to sign in as the runner user at startup, and registers a scheduled task that starts the runner at that sign-in. This gives the runner a Desktop session, which suits UI testing and jobs that need an interactive shell. To keep that session available, the script also stops the display and machine from turning off or sleeping, and turns off the screensaver and lock screen.
+
+Autologon starts the runner at every restart or reboot, so the runner survives machine recycles without manual intervention. If the runner exits, the scheduled task starts it again within a minute.
+
+[#autologon-security]
+=== Autologon security considerations
+
+[WARNING]
+====
+Autologon has a security trade-off. Consider it before you use it.
+
+* The machine boots into a logged-in administrator session.
+* The runner user's password is stored on the machine so that Windows can sign in at startup. Any local administrator on the machine, including CircleCI jobs, can read the stored password.
+* Anyone with physical access to the machine can reach the logged-in session.
+====
+
+Only use autologon on machines where you accept these risks, for example, on a dedicated machine that does not hold other secrets.
+
+[#autologon-rdp]
+=== Remote Desktop sessions and UI tests
+
+If you connect to an autologon machine over Remote Desktop (RDP), disconnecting from the RDP session locks the session. A locked session breaks UI tests that are running.
+
+To avoid this, use `tscon` from an administrator command prompt to hand the session back to the machine's console before you disconnect:
+
+[,powershell]
+----
+tscon <session-id> /dest:console
+----
+
+Find the session ID with `query user`.
+
+[#how-jobs-run-on-windows]
+== How jobs run on Windows
+
+The unified script runs the runner in xref:machine-runner-3-configuration-reference.adoc#runner-mode[`continuous` Mode], rather than `single-task` mode. The runner claims a task, runs it, and then claims the next one, as on Linux and macOS.
+
+Because the runner does not restart the user session after each job, be aware that:
+
+* Processes that a job starts outside the job's process tree carry over between jobs. Examples are COM servers and scheduled tasks.
+* User profile state, such as files in the user's profile and registry settings, carries over between jobs.
+
+Design your jobs so that they do not depend on a clean user session, and clean up anything they start outside the job's process tree.
+
+[#uninstall]
+== Uninstall
+
+The unified uninstall script removes the runner, whether you installed it as a Windows service or with autologon.
+
+. Download the https://github.com/CircleCI-Public/runner-installation-files/tree/main/windows-install/circleci-runner[`Uninstall-CircleCIRunner-Unified.ps1` script] from GitHub to an accessible location.
+
+. Open PowerShell as an administrator and navigate to the directory where you placed the script file.
+
+. Enter the following in your PowerShell:
++
+[,powershell]
+----
+powershell.exe -ExecutionPolicy Bypass -File .\Uninstall-CircleCIRunner-Unified.ps1
+----
++
+If you used a different `-Username` or install directory, pass them to the script with `-Username` and `-InstallDir`.
+
+The script removes the `CircleCIRunner` service and the autologon setup, if present. If it removes an autologon setup, it also restores the lock screen, screensaver, and sleep settings. You can run the script again, or after a partial install.
+
+NOTE: Use the legacy uninstall script, as described in xref:install-machine-runner-3-on-windows.adoc#uninstall-reinstall-steps[Uninstall / Reinstall Steps], for runners installed with the legacy install script.
+
+[#troubleshooting]
+== Troubleshooting
+
+Refer to the xref:troubleshoot-self-hosted-runner.adoc#machine-runner[Troubleshoot Machine Runner] guide if you encounter issues installing or running machine runner on Windows.
+
+[#additional-resources]
+== Additional resources
+
+- xref:install-machine-runner-3-on-windows.adoc[Legacy Install of Machine Runner 3 on Windows Server]
+- xref:machine-runner-3-manual-installation-on-windows.adoc[Manual Installation for Machine Runner 3 on Windows]
+- xref:machine-runner-3-configuration-reference.adoc[Machine Runner 3 Configuration Reference]

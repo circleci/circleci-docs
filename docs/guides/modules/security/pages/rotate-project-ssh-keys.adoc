@@ -89,7 +89,7 @@ The Bitbucket URL is typically `\https://bitbucket.org/<org>/<project>/admin/acc
 
 . Take note of the current key information to rotate.
 . Delete the user key by clicking the **X**.
-. Add a new user key following the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Create a User Key] instructions.
+. Add a new user key following the xref:integration:add-a-user-key.adoc#create-a-user-key[Create a User Key] instructions.
 . Go to Bitbucket's user account settings to delete the matching public key.
 +
 The Bitbucket URL is typically `\https://bitbucket.org/account/settings/ssh-keys/`. The user names the keys, therefore, CircleCI does not know if the key name contains the string `CircleCI`. Remove any key created before the rotation.

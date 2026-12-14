@@ -141,7 +141,7 @@ In this quickstart guide, we will deploy to link:https://www.heroku.com/[Heroku]
 [,yaml]
 ----
 orbs:
-  node: circleci/node@4.7.0
+  node: circleci/node@5.0.2
   heroku: circleci/heroku@1.2.6
 ----
 

@@ -72,8 +72,8 @@ For each file found during coverage analysis, a fast non-cryptographic hash of i
     }
   },
   "edges": {
-    "src/api/handlers.test.ts": ["1", "2", "3"],
-    "src/data/repository.test.ts": ["3", "4"]
+    "src/api/handlers.test.ts": [1, 2, 3],
+    "src/data/repository.test.ts": [3, 4]
   }
 }
 ----

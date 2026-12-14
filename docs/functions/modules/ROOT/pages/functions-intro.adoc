@@ -10,15 +10,20 @@ Functions are versioned, tested programs that set up the tools your jobs need. U
 * Install languages, command-line tools, and browsers in any job.
 * Install and cache your project's dependencies.
 * Configure credentials for cloud providers and registries.
-* Pin the tools your pipeline depends on to known versions.
+* Pin the tools your pipeline depends on to exact, immutable versions.
 * Catch version and flag mistakes when your configuration compiles.
 
 CircleCI writes, tests, and publishes the functions in the xref:functions-catalog.adoc[Functions Catalog]. For how commands, flags, and versions work, refer to xref:functions-concepts.adoc[Functions Concepts].
 
+[#requirements]
+== Requirements
+
+Agent discovery and configuration need CircleCI CLI 1.8.0 or later. To update the CLI, use the package manager you installed it with, then run `circleci --version` to check the version.
+
 [#use-a-function]
 == Use a function
 
-A function is identified by its _name_ and a _version_. The name is the full path of the function, for example `github.com/circleci-functions/setup-node`. The name is followed by an `@` symbol and the exact version to use, for example `github.com/circleci-functions/setup-node@v0.4.0`.
+A function is identified by its _name_ and a _version_. The name is the full path of the function, for example `github.com/circleci-functions/setup-node`. The name is followed by an `@` symbol and the exact version to use, for example `github.com/circleci-functions/setup-node@v0.6.0`.
 
 Declare a function under the `functions` key in your configuration file:
 
@@ -32,7 +37,7 @@ Node::
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 ----
 --
 Generic::
@@ -58,7 +63,7 @@ The following job installs Node.js, then runs the `setup-node` function's `insta
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 
 jobs:
   test:
@@ -102,7 +107,7 @@ With the function::
 version: 2.1
 
 functions:
-  node: github.com/circleci-functions/setup-node@v0.4.0
+  node: github.com/circleci-functions/setup-node@v0.6.0
 
 jobs:
   test:
@@ -181,6 +186,14 @@ The xref:guides:toolkit:circleci-cli.adoc[CircleCI CLI] includes a `function` co
 | Move a declared function to its latest version, or to the version you pass with `--version`.
 |===
 --
+
+[#limitations]
+== Limitations
+
+Functions have the following limitations:
+
+* Writing and publishing your own functions is not supported.
+* Running functions on self-hosted runners is not supported.
 
 [#see-also]
 == See also

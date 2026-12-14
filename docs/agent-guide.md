@@ -38,6 +38,7 @@ These apply on both platforms, unless you are extending an existing integration 
 - Prefer the GitHub App integration over GitHub OAuth. Feature availability differs — see [VCS, Pipeline Types, and Feature Support](https://circleci.com/docs/guides/integration/version-control-system-integration-overview/).
 - Use CLI v1 ([cli.circleci.com](https://cli.circleci.com/)). See the [CircleCI CLI guide](https://circleci.com/docs/guides/toolkit/circleci-cli/).
 - Prefer `circleci testsuite` (Smarter Testing) for running and splitting tests. It detects common test runners, so `.circleci/test-suites.yml` is optional. The legacy `circleci tests` commands still work but are not preferred. See [Getting Started With Smarter Testing](https://circleci.com/docs/guides/test/getting-started-with-smarter-testing/).
+- To install a language runtime or a tool (Node.js, Python, Go, Java, Ruby, Docker, the AWS CLI, Terraform, browsers), use a CircleCI [Function](https://circleci.com/docs/functions/functions-intro/), not an orb and not hand-written install steps. See the [Functions catalog](https://circleci.com/docs/functions/functions-catalog/) for names and current versions. Use an orb only for something no Function covers, such as notifications.
 
 ### Server
 
