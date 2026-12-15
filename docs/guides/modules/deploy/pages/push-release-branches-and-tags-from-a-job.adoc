@@ -4,6 +4,7 @@
 :page-audience: developer
 :page-description: Cut a release branch or tag from a CircleCI job, push it to your repository with write credentials, and record the run, workflow, and job IDs.
 :experimental:
+:page-show-readtime: true
 
 Some release steps need a job to write back to your repository, such as cutting a release branch or tagging a commit. The credentials CircleCI uses to check out your code cannot push. They give read access only, or they are not SSH credentials at all. A push from a job fails until you add credentials that can write.
 
@@ -24,7 +25,9 @@ The key type depends on your project type. Select the option that matches your p
 * **GitHub OAuth and Bitbucket projects:** use a user key or an additional SSH key.
 ** A user key is quicker to set up. You add it in CircleCI only, and the job needs no key configuration. A user key has the access of the GitHub or Bitbucket account that adds it, so it reaches every repository that account can reach. We recommend using a dedicated machine user account.
 ** An additional SSH key reaches one repository on GitHub, so it limits the damage if the key leaks.
-* **All other projects:** use an additional SSH key. These projects have no user key. They include GitHub App, GitLab, and Forgejo projects. They also include GitHub Enterprise Server and Cursor Origin projects.
+* **`circleci` type organizations:** use an additional SSH key. These organizations have no user key.
+
+Any project can use an additional SSH key.
 
 For more on the trade-offs, see xref:integration:add-a-user-key.adoc#best-practices-for-ssh-keys[Best Practices for SSH Keys] and xref:integration:add-ssh-key.adoc#choose-a-key-type[Choose Between a User Key and an Additional SSH Key].
 
@@ -161,20 +164,17 @@ workflows:
 
 Commit this configuration to the branch you trigger from, for example `main`.
 
-When you push the branch and the tag together, `[skip ci]` skips the pipeline for the branch but not for the tag. If a workflow in your configuration has a tag filter that matches the tag, the tag push starts that workflow. See xref:orchestrate:skip-build.adoc[Skip CI, Auto-Cancel, and Block New Pipelines].
+Some things to note at this point:
 
-If the push fails with a read-only error, SSH offered the read-only checkout key before your key. See xref:integration:add-ssh-key.adoc#using-specific-ssh-keys-for-a-job[Using Specific SSH Keys for a Job].
+* When you push the branch and the tag together, `[skip ci]` skips the pipeline for the branch but not for the tag. If a workflow in your configuration has a tag filter that matches the tag, the tag push starts that workflow. See xref:orchestrate:skip-build.adoc[Skip CI, Auto-Cancel, and Block New Pipelines].
+
+* If the push fails with a read-only error, SSH offered the read-only checkout key before your key. See xref:integration:add-ssh-key.adoc#using-specific-ssh-keys-for-a-job[Using Specific SSH Keys for a Job].
 
 == 4. Trigger the release job
 
-Trigger a pipeline run that sets the `run-release` parameter. The response contains the run ID, which you can save before the job starts.
+Trigger a pipeline run that sets the `run-release` parameter. CircleCI generates each ID when it creates the run, so the response contains the run ID before the job starts.
 
-Replace the following values in these commands:
-
-* `<project-slug>`: your project slug. For GitHub OAuth projects it is `gh/<organization>/<repo>`, and for Bitbucket projects it is `bb/<workspace>/<repo>`. For other projects it is `circleci/<organization-id>/<project-id>`. Copy both IDs from the project URL in the web app.
-* `<project-id>`: the ID of your project.
-* `<pipeline-definition-id>`: the ID of your pipeline definition.
-* `<release-version>`: the version to release, for example `1.4.0`.
+Replace all the values in angle brackets. For help finding the right values, see xref:toolkit:how-to-find-ids.adoc[How to Find IDs]. Set `<release-version>` to the version to release, for example `1.4.0`.
 
 [tabs]
 ====
@@ -235,7 +235,7 @@ GitHub OAuth and Bitbucket projects need the `filter[project_id]` query paramete
 
 == 5. Check the push and read the IDs from outside CircleCI
 
-Confirm that the branch and tag reached your repository, then retrieve the workflow and job IDs from CircleCI and compare them with the IDs recorded on the release.
+Confirm that the branch and tag reached your repository, then retrieve the workflow and job IDs from CircleCI and compare them with the IDs recorded on the release. CircleCI generates the workflow and job IDs when it creates the workflow and job, so they are available once the workflow starts.
 
 . Fetch the release and read the IDs in the commit message. Replace `<release-version>` with your version.
 +
@@ -287,24 +287,15 @@ curl -g --url "https://circleci.com/api/v3/jobs?filter[workflow_id]=<workflow-id
 ====
 . Compare the workflow and job IDs in the response with the IDs in the commit and tag messages.
 
-== When each ID is available
+== 6. Rotate the key
 
-CircleCI generates each ID when it creates the run, workflow, or job. The trigger response in step 4 returns the run ID before the job starts. The workflow and job IDs are available through step 5, after the workflow and job exist.
+Rotate the key on a regular schedule. Follow the guide for the key type you chose in step 1.
 
-== Use numbers as well as IDs
-
-Each pipeline and job also has a number that is easier to read, but IDs are the stable identifiers to rely on. To record a number as well, add `<< pipeline.number >>` for the pipeline number, or `$CIRCLE_BUILD_NUM` for the job number, to the commit and tag messages in step 3. For all variables, see the xref:reference:ROOT:variables.adoc[Project Values and Variables] reference.
-
-== Rotate the key
-
-The steps depend on the key type you chose in step 1.
-
-* **User key:** delete the user key, add a new one, then delete the matching public key from your VCS account. The release job needs no change, because it has no key configuration. See xref:security:rotate-project-ssh-keys.adoc#rotate-a-user-key-github-oauth-app[Rotate a User Key] for GitHub projects, and xref:security:rotate-project-ssh-keys.adoc#rotate-a-user-key-bitbucket[Rotate a User Key] for Bitbucket projects.
-* **Additional SSH key:** add a new key pair, update the fingerprint in your configuration, then remove the old key from both places. See xref:security:rotate-project-ssh-keys.adoc[Rotate Project SSH Keys].
+* **User key:** see xref:security:rotate-project-ssh-keys.adoc#rotate-a-user-key-github-oauth-app[Rotate a User Key] for GitHub projects, and xref:security:rotate-project-ssh-keys.adoc#rotate-a-user-key-bitbucket[Rotate a User Key] for Bitbucket projects.
+* **Additional SSH key:** see xref:security:rotate-project-ssh-keys.adoc[Rotate Project SSH Keys].
 
 == Next steps
 
 * xref:integration:add-a-user-key.adoc[Add a User Key]
 * xref:integration:add-ssh-key.adoc[Add Additional SSH Keys]
-* xref:reference:ROOT:variables.adoc[Project Values and Variables]
 * xref:orchestrate:skip-build.adoc[Skip CI, Auto-Cancel, and Block New Pipelines]
