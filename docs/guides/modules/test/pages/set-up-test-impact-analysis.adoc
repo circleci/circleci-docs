@@ -288,6 +288,11 @@ No changes are required. The default behavior already handles both.
 
 This approach runs analysis concurrently with the rest of your workflow jobs. It can reduce overall workflow time if analyzing tests takes longer than running tests.
 
+[WARNING]
+====
+Start the analysis job alongside the test job, as in the example below. If it waits for the test job to finish, for example with `requires`, the CLI logs `Detected rerun, skipping previously successful test atoms` and analyzes few or no test atoms. If analysis has to run after your tests, keep it in the test job instead by removing `--analyze-tests="none"`.
+====
+
 .CircleCI configuration with a separate analysis job
 [source,yaml]
 ----
