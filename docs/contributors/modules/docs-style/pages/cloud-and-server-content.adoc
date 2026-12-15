@@ -27,7 +27,7 @@ Most content is the same on Cloud and Server. Conditional content costs reviewer
 
 Use page metadata, not conditionals, to say where a whole page is available.
 
-* `:page-platform: Cloud` removes the page from the Server build. Use `:page-platform: Cloud, Server` when both builds include it.
+* `:page-platform: Cloud` removes the page from the Server build. Use `:page-platform: Cloud, Server` when both builds include it. The Platform row of the availability panel under the page title shows this value.
 * `:page-server-min-version:` and `:page-server-deprecated-in:` control which Server versions include the page.
 
 Do not wrap page attributes, such as `:page-description:`, in conditionals. Metadata must be the same in every build. See the page attribute reference in `AGENTS.md` for the full list.

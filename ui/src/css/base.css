@@ -349,12 +349,12 @@ html[data-theme="dark"] [data-page-navigation] [data-navigation-tree-toggle] but
   color: var(--dark-text-muted);
 }
 
-/* Article info bar calendar icon color in dark mode */
+/* Icon color for .text-link-on-light links in dark mode */
 html[data-theme="dark"] .text-link-on-light svg {
   color: var(--dark-text-primary);
 }
 
-/* Article info bar markdown dropdown arrow color in dark mode */
+/* Markdown dropdown arrow color in dark mode */
 [data-dropdown-button] svg {
   color: var(--color-terminal-black);
 }

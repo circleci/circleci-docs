@@ -83,7 +83,6 @@ asciidoc:
   - ./extensions/theme-icon-extension.js
   - ./extensions/cloud-link-extension.js
   - ./extensions/subsection-badge-extension.js
-  - ./extensions/page-availability-extension.js
 urls:
   latest_version_segment: latest
   latest_version_segment_strategy: redirect:to
@@ -140,6 +139,7 @@ antora:
       - 'icons/*.svg'
   - require: ./extensions/llms-txt-generator-extension.js
   - require: ./extensions/agents-md-generator-extension.js
+  - require: ./extensions/page-availability-data-extension.js
   - require: ./extensions/guides-versions-extension.js
     # When Server 5.0 ships and this moves to '5.0', decide what 4.x readers get.
     # One option is to freeze the 4.10 guides as a separate archive site and use
