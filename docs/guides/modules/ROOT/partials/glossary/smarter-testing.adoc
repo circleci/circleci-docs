@@ -15,7 +15,7 @@ A Smarter Testing capability with a credit charge. Auto rerun failed tests autom
 
 Dynamic parallelism::
 // tag::dynamic-parallelism[]
-A Smarter Testing capability with a credit charge. Dynamic parallelism sets a test job's parallelism when the pipeline runs, either by scaling it with the selected test atoms or by targeting a duration for each parallel node. Dynamic parallelism is experimental. See the xref:guides:test:set-parallelism-dynamically.adoc[Set Parallelism Dynamically] page.
+A Smarter Testing capability with a credit charge. Dynamic parallelism sets a test job's parallelism when the pipeline runs, either by scaling it with the selected test atoms or by targeting a duration for each parallel node. Dynamic parallelism is generally available. Its configuration sits under the `experimental` key for now and will move in a future release. See the xref:guides:test:set-parallelism-dynamically.adoc[Set Parallelism Dynamically] page.
 // end::dynamic-parallelism[]
 
 Dynamic test splitting::
