@@ -163,9 +163,6 @@ You can categorize your orb for better discoverability in the link:https://circl
 [#listing-categories]
 ==== Listing categories
 
-.Example of showing listing categories using the CLI
-image::guides:ROOT:orb-categories-list-categories.png[Example of showing listing categories using the CLI]
-
 You can select up to two categories for your orb. These are the available categories:
 
 * Artifacts/Registry
@@ -190,7 +187,11 @@ The list of categories can also be obtained by running the `circleci orb list-ca
 ==== Add an orb to a category
 
 .Adding an orb category
-image::guides:ROOT:orb-categories-add-to-category.png[Adding an orb category]
+[source,console]
+----
+$ circleci orb add-to-category circleci/terraform "Infra Automation"
+circleci/terraform is successfully added to the "Infra Automation" category.
+----
 
 Add your orb to your chosen category by running `circleci orb add-to-category <namespace>/<orb> "<category-name>"`. You can view the detailed docs for this command link:https://cli.circleci.com/reference/[in the CLI documentation].
 
@@ -198,7 +199,11 @@ Add your orb to your chosen category by running `circleci orb add-to-category <n
 ==== Remove an orb from a category
 
 .Removing an orb from a category
-image::guides:ROOT:orb-categories-remove-from-category.png[Removing an orb from a category]
+[source,console]
+----
+$ circleci orb remove-from-category circleci/terraform "Infra Automation"
+circleci/terraform is successfully removed from the "Infra Automation" category.
+----
 
 Remove an orb from a category by running `circleci orb remove-from-category <namespace>/<orb> "<category-name>"`. You can view the detailed docs for this command link:https://cli.circleci.com/reference/[in the CLI documentation].
 
@@ -206,7 +211,31 @@ Remove an orb from a category by running `circleci orb remove-from-category <nam
 ==== Viewing an orb's categorizations
 
 .Show which categorizations have been added to an orb
-image::guides:ROOT:orb-categories-orb-info.png[Show which categorizations have been added to an orb]
+[source,console]
+----
+$ circleci orb info circleci/terraform
+
+Latest: circleci/terraform@1.0.1
+Last-updated: <timestamp>
+Created: <timestamp>
+Total-revisions: 2
+
+Total-commands: 6
+Total-executors: 1
+Total-jobs: 6
+
+## Statistics (30 days):
+Builds: 1580
+Projects: 64
+Orgs: 44
+
+## Categories:
+Deployment
+Infra Automation
+
+Learn more about this orb online in the CircleCI Orb Registry:
+https://circleci.com/orbs/registry/orb/circleci/terraform
+----
 
 To see which categorizations have been applied to an orb, check the output of `circleci orb info <namespace>/<orb>` for a list. You can view the detailed docs for this command link:https://cli.circleci.com/reference/[in the CLI documentation].
 
