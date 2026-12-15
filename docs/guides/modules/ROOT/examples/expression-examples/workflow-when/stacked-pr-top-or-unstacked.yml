@@ -1,0 +1,6 @@
+workflows:
+  integration-tests:
+    # Runs on the top pull request of a stack, and on pull requests that are not in a stack
+    when: not pipeline.event.context.stack.size or pipeline.event.context.stack.position == pipeline.event.context.stack.size
+    jobs:
+      - integration-tests
