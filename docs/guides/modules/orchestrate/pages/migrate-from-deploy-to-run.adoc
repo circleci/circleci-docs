@@ -11,7 +11,7 @@
 [#introduction]
 == Introduction
 
-A configuration file that uses the deprecated `deploy` step _must_ be converted, and _all_ instances of the `deploy` step must be removed, regardless of whether or not xref:optimize:parallelism-faster-jobs.adoc[Parallelism] is used in the job.
+A configuration file that uses the deprecated `deploy` step _must_ be converted, and _all_ instances of the `deploy` step must be removed. This applies whether or not the job uses xref:optimize:parallelism-faster-jobs.adoc[Parallelism].
 
 - *Does your job have parallelism of 1?* Swap out the `deploy` key for the xref:reference:ROOT:configuration-reference.adoc#run[`run`] key. Nothing more is needed to migrate.
 
