@@ -26,6 +26,7 @@ For each object in the panel, you can trigger certain events on hover.
 Runs are the top-level tree item in the panel, and they contain your workflows. Hovering over a run lets you:
 
 - Open in browser, to view run details in the CircleCI app in your default web browser
+- Open run in YAML, to open the configuration file used for the run in an editor tab
 
 [#workflow]
 === Workflow
@@ -76,14 +77,10 @@ ifndef::server[]
 NOTE: **GitHub App and GitLab projects:** Re-run with SSH from {ide} is not yet available for projects in a `circleci` type organization. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
 endif::server[]
 
-Re-run jobs with SSH directly from {ide} in one of two ways:
-
-* Open the job detail page, then select the **SSH** button on the top right.
-
-* Or, hover over the job in the Runs panel, and select the SSH action button next to the job name.
+Re-run jobs with SSH directly from {ide}. Hover over the job in the Runs panel, and select the SSH action button next to the job name.
 
 ifdef::vscode[]
-In both cases, you will be presented with two options:
+You will then be presented with two options:
 
 * Open an SSH session in the terminal.
 
@@ -92,7 +89,7 @@ In both cases, you will be presented with two options:
 Using a remote development window requires the official {ide} link:https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh[Remote - SSH] extension. You can find more information on remote development in {ide} using SSH in the link:https://code.visualstudio.com/docs/remote/ssh[{ide} docs].
 endif::vscode[]
 ifndef::vscode[]
-In both cases, the extension opens an SSH session in the terminal.
+The extension then opens an SSH session in the terminal.
 endif::vscode[]
 
 To re-run your job with SSH, you will first have to set the path to your GitHub or Bitbucket SSH key. The first time you attempt to re-run with SSH, the extension will guide you to select the path of the relevant SSH key. If you skipped this step or want to modify the path later, update it in the **SSH** section of the CircleCI {ide} extension settings.
@@ -127,7 +124,7 @@ The status bar can display the following statuses:
 
 The {ide} extension also provides in-file contextual help for your CircleCI configs, including:
 
-- **Rich code navigation through "go-to-definition" and "go-to-reference" commands.** Hover over a job name or executor parameter to verify its definition or view where they are referenced elsewhere in the file. You can also explore the definition of orb-defined commands or parameters.
+- **Rich code navigation through "go-to-definition" and "go-to-reference" commands.** Hover over a job name or executor parameter to verify its definition or view where they are referenced elsewhere in the file. You can also explore the definition of orb-defined commands or parameters. Hovering over an orb shows its description, commands, and executors, with a link to the orb registry.
 +
 .Go-to-Definition Feature
 image::guides:ROOT:vs_code_extension_config_helper_go-to-definition-optimised.gif[Screenshot showing the definition available on hover]
