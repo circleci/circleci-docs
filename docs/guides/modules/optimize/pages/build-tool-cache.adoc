@@ -4,6 +4,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Use with_tool_cache to transparently back Gradle, Bazel, Turborepo, and Xcode build caches with a CircleCI-managed remote cache.
 :experimental:
 

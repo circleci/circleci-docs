@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Use the Android machine image on the Linux machine executor with the Android orb or manual configuration, and review resource classes and preinstalled tools.
 :page-aliases: guides:execution-managed:android-machine-image.adoc
 :experimental:

@@ -4,6 +4,7 @@
 :page-plan: Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to write and manage config policies for CircleCI project configurations.
 :experimental:
 

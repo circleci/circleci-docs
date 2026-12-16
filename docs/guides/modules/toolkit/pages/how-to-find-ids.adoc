@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Find CircleCI element IDs and slugs using the web app, API, or CLI. Covers user, organization, project, pipeline run, workflow, and job IDs.
 :experimental:
 

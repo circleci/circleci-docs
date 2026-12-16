@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, explanation, reference
 :page-description: Create and use contexts to secure and share environment variables across projects, and restrict contexts by security group, project or expression.
 :experimental:
 

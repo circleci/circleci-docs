@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Create and embed a CircleCI status badge that shows your project's build status in a README or any other web page or document.
 :experimental:
 

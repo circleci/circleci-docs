@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Create a project in CircleCI to give CircleCI access to the code in your repository, so it can check out that code and run pipelines against it.
 :experimental:
 

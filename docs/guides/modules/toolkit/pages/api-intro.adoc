@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Introduction to the CircleCI API versions and their capabilities including a how to choose the right API version for your use case.
 :page-aliases: reference:ROOT:api-homepage.adoc
 :experimental:

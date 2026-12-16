@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: A guide to understanding user accounts, organizations and integrations with version control systems in CircleCI.
 :experimental:
 :page-aliases: integration:github-apps-integration.adoc, integration:github-integration.adoc, integration:bitbucket-integration.adoc, integration:gitlab-integration.adoc, integration:bitbucket-data-center-integration.adoc

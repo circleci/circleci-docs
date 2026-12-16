@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn how CircleCI centralized config management helps platform teams standardize CI/CD pipelines across your organization while preserving team flexibility.
 :experimental:
 

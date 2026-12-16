@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Key differences between Jenkins and CircleCI for migration, covering job configuration, plugins, distributed builds, containers and parallelism.
 :experimental:
 

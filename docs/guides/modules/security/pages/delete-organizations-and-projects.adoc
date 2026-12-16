@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Steps for deleting an organization or a project connected to CircleCI, and what to do if you only want to stop building a project.
 :experimental:
 

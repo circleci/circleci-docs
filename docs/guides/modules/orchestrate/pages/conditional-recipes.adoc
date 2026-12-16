@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Recipes for running workflows, jobs and steps conditionally using expressions, pipeline parameters and logic statements.
 :experimental:
 

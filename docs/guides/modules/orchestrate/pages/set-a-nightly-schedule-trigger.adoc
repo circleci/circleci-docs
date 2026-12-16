@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Create a schedule trigger that triggers a pipeline run at midnight every night. You can set the schedule in the CircleCI web app or with the API.
 :experimental:
 :page-aliases: set-a-nightly-scheduled-pipeline.adoc

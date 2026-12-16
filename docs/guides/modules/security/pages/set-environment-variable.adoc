@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Set environment variables for your CircleCI pipelines in a shell command, step, job, context, project or container, and encode multi-line values.
 :experimental:
 

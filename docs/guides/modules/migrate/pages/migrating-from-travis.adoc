@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Migrate from Travis CI to CircleCI, covering configuration files, caching dependencies, environment variables and uploading artifacts.
 :experimental:
 

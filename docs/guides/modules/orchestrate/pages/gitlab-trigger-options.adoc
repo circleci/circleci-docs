@@ -3,6 +3,7 @@
 :page-vcs: gitlab, gitlab-self-hosted
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference
 :page-description: Use GitLab trigger filters to decide when a trigger starts a build, choosing from common options or building your own rules with a custom filter.
 :experimental:
 

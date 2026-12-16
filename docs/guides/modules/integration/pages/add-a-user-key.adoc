@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Add a user key to your CircleCI project so jobs can push commits and check out multiple private repositories using the access of a VCS account.
 :experimental:
 
