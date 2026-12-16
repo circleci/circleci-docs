@@ -323,17 +323,17 @@ In this example, you have:
 
 Using what you have learned above, you are ready to create some powerful pipelines.
 
-[#visual-studio-code-extension]
-## VS Code extension
+[#ide-extensions]
+## IDE extensions
 
-If you use VS Code, you might find the official xref:toolkit:vs-code-extension-overview.adoc[CircleCI Extension] useful when writing, editing, navigating and troubleshooting your YAML config files.
+If you use VS Code, Cursor, or a JetBrains IDE, you might find the official CircleCI extension useful when writing, editing, navigating and troubleshooting your YAML config files. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension Overview], the xref:toolkit:cursor-extension-overview.adoc[Cursor Extension Overview], and the xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin Overview].
 
-The extension provides real-time syntax highlighting and validation, assisted navigation through go-to-definition and go-to-reference commands, usage hints, and autocomplete suggestions.
+The extensions provide real-time syntax highlighting and validation, assisted navigation through go-to-definition and go-to-reference commands, usage hints, and autocomplete suggestions.
 
 .Screenshot showing the definition available on hover
 image::guides:ROOT:vs_code_extension_config_helper_go-to-definition-optimised.gif[Screenshot showing the definition available on hover]
 
-The CircleCI VS Code extension is available to download on the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[VS Code marketplace.]
+The CircleCI extension is available to download from the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[VS Code marketplace], the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry] for Cursor, and the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace].
 
 [#see-also]
 == See also

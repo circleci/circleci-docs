@@ -1,0 +1,42 @@
+= Get started with the Cursor extension
+:page-platform: Cloud, Server
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-server-min-version: "4.7"
+:page-audience: developer
+:page-description: A quickstart for the CircleCI extension for Cursor: install it, authenticate, set up your project, and configure the pipelines panel and notifications.
+:experimental:
+:ide: Cursor
+
+This tutorial is a quickstart guide to setting up and using the official CircleCI extension in Cursor. You can read more about the extension's capabilities in the xref:cursor-extension-overview.adoc[Cursor Extension Overview].
+
+[#prerequisites]
+== Prerequisites
+
+Before starting this tutorial, make sure you have:
+
+* Installed Cursor, in a version based on VS Code `1.101` or above.
+
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account.
+endif::server[]
+
+* A xref:getting-started:create-project.adoc[Project] you follow that is building on CircleCI.
+ifdef::server[]
+
+* Your self-hosted CircleCI Server URL.
+endif::server[]
+
+[#install-the-extension]
+== 1. Install the extension
+
+You can install the CircleCI extension in two ways:
+
+* In Cursor, click the **Extensions** icon on the left-hand Activity Bar, search for "CircleCI", then select the extension published by CircleCI.
+
+* Or, download the extension from the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry].
+
+include::ROOT:partial$ide-extension/extension-setup-steps.adoc[]

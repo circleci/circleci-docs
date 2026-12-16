@@ -1,0 +1,30 @@
+= Cursor extension overview
+:page-platform: Cloud, Server
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-server-min-version: "4.7"
+:page-audience: developer
+:page-description: Learn about how the CircleCI extension for Cursor can help you manage your pipelines, workflows and jobs.
+:experimental:
+:ide: Cursor
+
+The official CircleCI extension enables you to manage your CircleCI pipelines directly from Cursor. It is the same extension as the xref:vs-code-extension-overview.adoc[VS Code Extension], published to the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry] that Cursor installs extensions from.
+
+[#introduction]
+== Introduction
+
+The extension includes:
+
+- The **Pipeline Manager**, which lets you view and manage pipelines within the IDE (integrated development environment). The pipeline manager allows you to identify issues and take immediate action on your pipelines without switching between Cursor and your browser.
+- The **Config Helper**, which provides in-file help with navigating, writing, and editing configuration files.
+
+ifndef::server[]
+NOTE: Currently only the **Config Helper** is available for projects in a `circleci` type organization. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
+endif::server[]
+
+[#install-the-cursor-extension]
+== Install the extension in Cursor
+
+For installation and setup instructions, see xref:get-started-with-the-cursor-extension.adoc[Get Started With the Cursor Extension]. You can also open the link:https://open-vsx.org/extension/circleci/circleci[Open VSX page], or search for the official CircleCI extension on the Extensions tab in Cursor.
+
+include::ROOT:partial$ide-extension/extension-features.adoc[]
