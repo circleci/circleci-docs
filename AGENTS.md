@@ -518,7 +518,7 @@ Vale (rules in `styles/`, configuration in `.vale.ini`) and the build enforce mo
 
 ### Installing Vale
 
-CI pins Vale to v3.32.0, set as the `tag` of the `vale/default` executor in `.circleci/config.yml`. Install the same version locally, because rule behavior can change between releases. To move to a newer release, update the tag in both jobs and the version here in the same PR.
+CI pins Vale to v3.32.0, set as the `tag` of the `vale/default` executor in `.circleci/config.yml`. Install the same version locally, because rule behavior can change between releases. Renovate opens a "Vale" PR for each new release that updates both CI tags and the versions on this page. It does not merge itself. Before you merge it, run `vale --minAlertLevel error docs` with the current version and then with the new one, and compare the error counts. CI lints only the pages a PR changes, so it cannot catch new errors on existing pages.
 
 On macOS, `brew install vale` (or `brew upgrade vale`) installs the latest release. Check that `vale --version` matches the CI pin. On Linux, including cloud agents:
 

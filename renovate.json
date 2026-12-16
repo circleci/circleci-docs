@@ -9,6 +9,28 @@
     "gomodTidy",
     "gomodUpdateImportPaths"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Vale image tag pinned on the vale/default orb executor",
+      "managerFilePatterns": ["/^\\.circleci/config\\.yml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+tag: (?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Vale version named in the AGENTS.md install instructions",
+      "managerFilePatterns": ["/^AGENTS\\.md$/"],
+      "matchStrings": [
+        "pins Vale to v(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+        "VALE_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "vale-cli/vale",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
@@ -20,6 +42,13 @@
         "after 9am and before 12pm on wednesday",
         "after 9am and before 12pm on thursday"
       ]
+    },
+    {
+      "description": "Vale releases can change rule behavior, so review them by hand. CI lints only changed pages, so a Vale PR passes even when the new release adds errors to existing pages.",
+      "matchPackageNames": ["jdkato/vale", "vale-cli/vale"],
+      "groupName": "Vale",
+      "automerge": false,
+      "labels": ["dependencies", "vale"]
     }
   ]
 }
