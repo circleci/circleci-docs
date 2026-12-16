@@ -4,7 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-content-type: how-to
+:page-content-type: how-to, explanation
 :page-description: Send CircleCI jobs to self-hosted runners that your admin has set up, using a runner resource class with the machine or Docker executor.
 :experimental:
 
