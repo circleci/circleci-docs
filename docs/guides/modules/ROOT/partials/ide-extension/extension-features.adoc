@@ -54,7 +54,7 @@ Selecting a job opens its details in an editor tab. The tab has four sections:
 
 - **Steps**: lists each step of the job with its duration. Select a step to see its output.
 
-- **Tests**: shows xref:test:test.adoc[Tests], if you have configured test metadata to be available. Tests that CircleCI has detected as flaky will be prefaced by the indication `[FLAKY]`.
+- **Tests**: shows xref:test:test.adoc[Tests], if you have configured test metadata to be available.
 
 - **Artifacts**: shows xref:optimize:artifacts.adoc[Artifacts], if any are created by the job. You can download an artifact by clicking on it.
 
@@ -72,10 +72,6 @@ The **Org secrets** section lists the contexts in your organization. Select **Lo
 
 [#re-run-with-ssh]
 === Re-run with SSH
-
-ifndef::server[]
-NOTE: **GitHub App and GitLab projects:** Re-run with SSH from {ide} is not yet available for projects in a `circleci` type organization. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
-endif::server[]
 
 Re-run jobs with SSH directly from {ide}. Hover over the job in the Runs panel, and select the SSH action button next to the job name.
 
@@ -106,33 +102,14 @@ If you are not following a workflow in the Runs panel, you cannot be notified ab
 
 NOTE: We do not recommend enabling notifications for when a status changes to "Running", which may result in too many notifications to be useful.
 
-[#status-bar]
-=== Status bar
-
-The status bar provides information at-a-glance about the status of the CircleCI extension, your project, and your most recent workflow.
-
-The status bar can display the following statuses:
-
-- **Not logged in**: Upon clicking on the status bar, a CircleCI login page will open.
-
-- **No project**: Upon clicking on the status bar, the settings page will open so you can select a project.
-
-- **Success / Needs Approval / Failed**, and other workflow statuses: this refers to the status of the top (that is, the most recent) run in your panel. Upon clicking on the status bar, the associated workflow will come into focus on the Runs panel.
-
 [#config-helper]
 == Config helper
 
 The {ide} extension also provides in-file contextual help for your CircleCI configs, including:
 
-- **Rich code navigation through "go-to-definition" and "go-to-reference" commands.** Hover over a job name or executor parameter to verify its definition or view where they are referenced elsewhere in the file. You can also explore the definition of orb-defined commands or parameters. Hovering over an orb shows its description, commands, and executors, with a link to the orb registry.
-
-- **Contextual documentation and usage hints when hovering on specific keys.** This helps you avoid having to frequently switch to your browser to check the documentation when editing your configuration. Links to the official CircleCI docs are also provided on hover, for easier navigation.
+- **Contextual documentation and usage hints when hovering on specific keys.** This helps you avoid having to frequently switch to your browser to check the documentation when editing your configuration. Links to the official CircleCI docs are also provided on hover, for easier navigation. Hovering over an orb shows its description, commands, and executors, with a link to the orb registry.
 
 - **Syntax validation**. This helps you identify typos, incorrect use of parameters, incomplete definitions, wrong types, invalid or deprecated machine versions, etc. Errors are underlined in the editor. Hover over an error to see its message, with **View Problem** and **Quick Fix** actions. The errors are also listed in the **Problems** panel.
-
-- **Usage warnings**. This helps you identify deprecated parameters, unused jobs or executors, or missing properties that prevent you from taking advantage of CircleCI’s full capabilities.
-
-- **Auto completion**. Auto completion is available with both built-in keys and parameters as well as user-defined variables.
 
 [#config-validation-commands]
 === Config validation commands

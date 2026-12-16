@@ -19,10 +19,6 @@ The extension includes:
 - The **Project secrets** and **Org secrets** sections, which list your project's environment variables and your organization's contexts.
 - The **Config Helper**, which provides in-file help with navigating, writing, and editing configuration files.
 
-ifndef::server[]
-NOTE: Currently only the **Config Helper** is available for projects in a `circleci` type organization. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
-endif::server[]
-
 [#install-the-cursor-extension]
 == Install the extension in Cursor
 

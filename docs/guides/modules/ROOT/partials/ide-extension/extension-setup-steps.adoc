@@ -9,15 +9,7 @@ ifdef::server[Check **I'm a CircleCI Server customer**, then enter your self-hos
 [#set-up-your-project-in-vs-code]
 == 3. Set up your project in {ide}
 
-If your {ide} workspace contains one or more CircleCI projects, the extension will detect them automatically, and the Runs panel will be populated with your most recent runs.
-
-If no project is detected, select the **Choose project for runs** icon at the top of the Runs panel and select your project. Only projects you follow are listed.
-
-ifndef::server[]
-NOTE: **GitHub App and GitLab projects:** The extension does not yet support automatic detection for projects in a `circleci` type organization. Select your project manually with the **Choose project for runs** icon. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
-endif::server[]
-
-NOTE: Your manual selection will only persist if no projects are detected automatically.
+Select the **Choose project for runs** icon at the top of the Runs panel, then select your project.
 
 [#configure-the-runs-panel]
 == 4. Configure the Runs panel in {ide}
@@ -60,10 +52,6 @@ ifdef::vscode[]
 To open an SSH session in a dedicated {ide} remote window, you need to install the link:https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer[official Remote Explorer extension for {ide}].
 endif::vscode[]
 
-ifndef::server[]
-NOTE: **GitHub App and GitLab projects:** Re-run with SSH from {ide} is not yet available for projects in a `circleci` type organization. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
-endif::server[]
-
 [#open-a-config-file-to-test-language-support-features]
 == 7. Open a config file to test language support features
 
@@ -75,7 +63,6 @@ Even without taking any further action, you will see:
 
 * Syntax coloration is applied.
 * Red warnings appear if you introduce syntax errors.
-* You are able to use go-to-definition commands on the file.
 +
 TIP: If you do not see any syntax coloration, you might be using a {ide} theme that is not compatible with our syntax highlighting.
 
