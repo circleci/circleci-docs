@@ -38,9 +38,6 @@ When the CircleCI GitHub App is installed for your organization, GitHub starts t
 
 These steps also apply to GitHub Enterprise Server pipelines, which use the GitHub App integration. See the xref:integration:github-enterprise-server-integration.adoc[GitHub Enterprise Server Integration] page for more information.
 
-.Screenshot showing the add trigger form for GitHub App
-image::guides:ROOT:triggers/add-trigger-github.png[Add a trigger]
-
 include::guides:ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 +
 . Select *Project Setup* in the sidebar.

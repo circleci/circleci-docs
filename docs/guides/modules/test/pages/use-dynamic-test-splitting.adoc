@@ -44,11 +44,6 @@ When you configure parallelism in your job and enable dynamic test splitting, Sm
 * Gives each later-starting node a smaller batch size so all nodes finish at the same time.
 * Evenly distributes the remaining tests across all nodes.
 
-.Static test splitting with uneven node start times
-image::guides:ROOT:test/static-test-splitting-uneven-nodes.png[Job timings with static test splitting,role=icon-light]
-.Static test splitting with uneven node start times
-image::guides:ROOT:test/static-test-splitting-uneven-nodes-dark.png[Job timings with static test splitting,role=icon-dark]
-
 .Dynamic test splitting with uneven node start times
 image::guides:ROOT:test/dynamic-test-splitting-uneven-nodes.png[Job timings with dynamic test splitting,role=icon-light]
 .Dynamic test splitting with uneven node start times

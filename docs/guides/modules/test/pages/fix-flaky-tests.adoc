@@ -68,9 +68,6 @@ To set up a "Fix flaky tests" task follow these steps:
 
 When you select btn:[Start task] Chunk starts running immediately and follows the schedule you set up.
 
-.Chunk Assign Task modal
-image::guides:ROOT:chunk/assign-task.png[Chunk assign task modal]
-
 === Chunk environment setup
 
 To improve verification success, create an "agent environment" CircleCI YAML file to help Chunk set up the environment in which it runs your tests. See the xref:guides:toolkit:chunk-setup-and-overview.adoc#chunk-environment-setup[Chunk Environment Setup] section for more information.
@@ -156,9 +153,6 @@ Chunk tasks can be one of two types:
 
 *Manual tasks*:: Created by prompting Chunk from the chat interface. Manual tasks appear in the list view immediately after first message to Chunk.
 *Schedule tasks*:: Created via the btn:[Schedule a task] button. Schedule tasks appear once the task runs on the selected schedule and if Chunk was able to open a fixPR.
-
-.See Chunk tasks listed below chat interface
-image::guides:ROOT:chunk/chunk-chat.png[Chunk tasks listed in chat view]
 
 Once a fix is available the row is marked as "PR opened". Select a row to view the task overview. This includes the following information:
 

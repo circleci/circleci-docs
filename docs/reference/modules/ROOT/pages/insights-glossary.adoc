@@ -77,9 +77,6 @@ Organization-level metrics allow you to analyze your organization's performance.
 [#workflow-metrics]
 == Workflow Metrics
 
-.Workflow metrics
-image::guides:ROOT:insights-workflow-metrics.png[Workflow metrics example]
-
 [.table-scroll]
 --
 [cols="1,2", options="header"]
@@ -139,9 +136,6 @@ For percentile metrics like duration, approximation methods are used to find the
 === Representations of trend data
 
 This section describes how your trend data may appear across various metrics.
-
-.Trend data representations
-image::guides:ROOT:insights_trend_data.png[Trends data example]
 
 * *Green*: The metric is trending in the right direction.
 * *Red*: The metric is trending in the wrong direction.

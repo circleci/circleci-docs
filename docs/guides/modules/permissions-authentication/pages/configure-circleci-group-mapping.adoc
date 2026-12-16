@@ -27,9 +27,6 @@ SSO group mapping works only for standalone organizations (those of type `circle
 . Enter the name of your IdP group under "SAML group name" and select the corresponding CircleCI group you want to map it to.
 . Select btn:[Add mapping] in the form to save your configuration.
 
-.SSO group attribute settings in CircleCI
-image::guides:ROOT:authentication/sso-group-mapping-open.png[Screenshot of the SSO group attribute settings]
-
 Once you have completed these steps, user assignments for any groups you have added to group mappings are automatically updated when users authenticate through SSO into CircleCI.
 
 == Next steps
