@@ -33,6 +33,14 @@ Set `:page-audience:` to match. If none of the allowed values fits the page, say
 
 Ask the user only if you can't tell the goal or the audience from the request or the source material.
 
+### Plan the testing
+
+If the procedure differs by provider, project type, plan, or Cloud and Server, list every variant before you outline. Say which variants you can test and which you can't. Test each variant you can before you write the page, because testing often changes the content. Record the untested variants in the PR description.
+
+### Check the roles
+
+Prerequisites name the role or access level a step needs, such as Organization Admin. Do not write "permission to..." or "access to...". If the docs don't state the role, find it in the roles and permissions pages or ask engineering. If you can't get an answer yet, tell the user and track the gap in a ticket. Don't write a placeholder into the page without telling them.
+
 ## Step 2: Draft the outline
 
 Write the outline as a list before any prose. For each step, give:
@@ -40,6 +48,7 @@ Write the outline as a list before any prose. For each step, give:
 - **Heading:** A verb and the outcome, such as "Create the trigger".
 - **Outcome:** What the reader has when the step is done. A value, a created resource, or a passing check.
 - **Needs:** Anything from an earlier step or from Prerequisites that the step uses.
+- **Existing guide:** The page that already covers this step, if there is one. Search the repo for it before you outline. Link to that page instead of repeating its steps.
 
 Add a final step that checks the result worked, such as a request that returns the new resource or a pipeline that runs.
 
@@ -54,6 +63,10 @@ Check the outline against these tests. Fix the outline, not the wording.
 3. **Procedure and reference apart:** Lookup tables, field lists, and value glossaries sit after the steps, not between them. Management tasks such as update, list, and delete sit after the steps as well.
 4. **Verify:** The last step proves the goal is met.
 5. **Prerequisites:** Each one is something the reader must already have. A step that creates it belongs in the outline, not in Prerequisites.
+6. **No duplicated procedures:** If another page already holds the steps, link to it. Put anything new you learned about that procedure into that page, in a separate PR if the change is large. If the guide needs changes to other pages, plan a stack of PRs now.
+7. **Sections after the steps earn their place:** Keep a section only if a reader who finished the steps needs it. Put a fact in the step it belongs to. Don't add a section that says what you can't do, or that answers a question nobody asked. If a follow-up task matters, make it a numbered step that links to the relevant guide.
+8. **Placeholders:** Don't define each `<value>` in a list. Say to replace the values in angle brackets, and link to the page that explains how to find them, such as `how-to-find-ids.adoc`.
+9. **One wording for advice:** State a recommendation once, in the step where it matters. Use "we recommend" on every page. Don't mix in "must" or "never" unless the product enforces it.
 
 ## Step 4: Write the page
 
@@ -69,6 +82,10 @@ Check the outline against these tests. Fix the outline, not the wording.
 2. Run Vale, following `skills/vale-linter/SKILL.md`.
 3. Run `node scripts/check-metadata.js` on the page.
 4. Build the docs locally and confirm there are no new errors or unused-media warnings.
+5. Check for what the factory-bot review flags most:
+   - Link text in title case.
+   - Advice repeated across steps.
+   - Any change that weakens existing guidance. Name it in the PR description.
 
 ## When restructuring an existing page
 

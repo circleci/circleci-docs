@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Manage releases from the CircleCI web app with the CircleCI release agent: restore a version, scale or restart a component, and retry a rollout.
 :experimental:
 :page-aliases: manage-deploys.adoc
@@ -20,9 +21,6 @@ Before following the steps below, ensure the environment integration has been se
 == Restore version
 
 The btn:[Restore Version] action restores a previously deployed version of a component.
-
-.Restore version button
-image::guides:ROOT:releases/restore-version.png[Screenshot showing the restore version button]
 
 [#restore-steps]
 === Steps
@@ -66,9 +64,6 @@ kubectl rollout undo deployment/<deployment-name> -n <namespace> --to-revision=<
 
 The btn:[Scale Component] action allows you to scale up or down a currently live version of a component.
 
-.Scale component button
-image::guides:ROOT:releases/scale-component.png[Screenshot showing the scale component button]
-
 [#scale-steps]
 === Steps
 
@@ -105,9 +100,6 @@ kubectl patch deployment <deployment_name> -n <namespace> --type='json' -p='[{"o
 
 The btn:[Restart Component] action allows you to restart a currently live version of a component.
 
-.Restart component button
-image::guides:ROOT:releases/restart-component.png[Screenshot showing the restart component button]
-
 [#start-steps]
 === Steps
 
@@ -143,9 +135,6 @@ NOTE: You can use this action if you are using link:https://argoproj.github.io/a
 
 Use the btn:[Retry Rollout] action to retry a Rollout that has failed. For more information about this action, see link:https://argo-rollouts.readthedocs.io/en/latest/generated/kubectl-argo-rollouts/kubectl-argo-rollouts_retry/[Argo Rollout retry].
 
-.Retry Rollout button
-image::guides:ROOT:releases/retry-rollout.png[Screenshot showing the retry Rollout button]
-
 [#retry-steps]
 === Steps
 
@@ -176,9 +165,6 @@ Use the btn:[Promote] or btn:[Promote All] action to progress a deployment that 
 * btn:[Promote All] to skip all steps and complete the deployment.
 
 The btn:[Promote] a step and btn:[Promote All] options are visible in the step view on the deployment details page. Access this view by selecting a version number in the deploys UI.
-
-.Promote options
-image::guides:ROOT:releases/promote-options.png[Screenshot showing the promote deploy step options]
 
 For more information on the Rollouts Promote commands see the link:https://argo-rollouts.readthedocs.io/en/stable/generated/kubectl-argo-rollouts/kubectl-argo-rollouts_promote/[Argo Rollouts docs for Rollouts Promote].
 
@@ -213,9 +199,6 @@ kubectl argo rollouts promote --full <rollout-name>
 Use the btn:[Cancel Rollout] action to stop a deployment from progressing, and revert all steps. For more information see the link:https://argo-rollouts.readthedocs.io/en/stable/generated/kubectl-argo-rollouts/kubectl-argo-rollouts_abort/[Argo Rollouts docs for Rollouts Abort].
 
 NOTE: You can use this action if you are using link:https://argoproj.github.io/argo-rollouts/[Argo Rollouts]
-
-.Cancel Rollout
-image::guides:ROOT:releases/promote-options.png[Screenshot showing the cancel Rollout button]
 
 [#cancel-steps]
 === Steps

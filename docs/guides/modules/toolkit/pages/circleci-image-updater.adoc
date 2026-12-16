@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: The CircleCI image updater is an Alpha script that finds deprecated machine images you need to update across your organization's repositories.
 :experimental:
 

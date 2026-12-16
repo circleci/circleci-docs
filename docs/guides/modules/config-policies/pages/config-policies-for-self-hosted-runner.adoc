@@ -4,6 +4,7 @@
 :page-plan: Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to write a policy to restrict which projects can run jobs on a self-hosted runner.
 :experimental:
 

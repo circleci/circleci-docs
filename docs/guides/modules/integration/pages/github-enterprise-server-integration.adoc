@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-badge: Beta
+:page-content-type: explanation
 :page-description: Connect your self-hosted GitHub Enterprise Server instance to CircleCI Cloud.
 :experimental:
 :icons: font

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Enable AI features in CircleCI including natural language to cron translation, deploy markers, and AI pipeline editor
 :experimental:
 :page-show-readtime: true

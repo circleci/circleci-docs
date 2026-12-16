@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: This document describes how to use the official CircleCI pre-built Docker container images for a database service in CircleCI.
 :experimental:
 

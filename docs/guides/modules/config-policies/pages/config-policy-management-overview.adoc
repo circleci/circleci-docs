@@ -4,6 +4,7 @@
 :page-plan: Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Use config policies to set organization-level rules that govern which configuration elements your CircleCI projects must use, may use, or cannot use.
 :experimental:
 

@@ -3,6 +3,7 @@
 :page-vcs: github
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Use the CircleCI GitHub App alongside the GitHub OAuth app in an OAuth organization, and see how each integration affects project and pipeline types.
 :experimental:
 

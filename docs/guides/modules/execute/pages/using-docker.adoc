@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference, explanation, how-to
 :page-description: Learn how to configure your jobs to run in the Docker execution environment
 :page-aliases: guides:execution-managed:using-docker.adoc
 :experimental:

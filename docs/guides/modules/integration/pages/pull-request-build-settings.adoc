@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Choose which pull requests CircleCI builds: build only pull requests, build pull requests from forks, and pass secrets to builds from forks.
 :experimental:
 

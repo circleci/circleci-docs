@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn how to manage and monitor your CircleCI credit usage by setting spending limits at the organization and project level.
 :experimental:
 

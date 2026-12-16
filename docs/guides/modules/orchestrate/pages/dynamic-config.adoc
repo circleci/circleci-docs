@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Get an overview of CircleCI dynamic configuration, which lets you generate or assemble configuration at runtime to match your project's needs.
 :experimental:
 

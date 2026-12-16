@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer, admin
+:page-content-type: how-to
 :page-description: Map your identity provider's SAML groups to CircleCI groups so SSO sign-in assigns users automatically.
 :experimental:
 

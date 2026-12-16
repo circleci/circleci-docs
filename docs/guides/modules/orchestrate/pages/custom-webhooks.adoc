@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Use webhooks to integrate with third-party services and subscribe to CircleCI events
 :experimental:
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference, how-to
 :page-description: Learn about pipeline values and pipeline parameters, and how to use them in your CircleCI configuration.
 :experimental:
 

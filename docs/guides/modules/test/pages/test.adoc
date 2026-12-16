@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation
 :page-description: An overview of running automated tests in CircleCI pipelines, storing test results, and choosing the right test tooling for your platform.
 :experimental:
 

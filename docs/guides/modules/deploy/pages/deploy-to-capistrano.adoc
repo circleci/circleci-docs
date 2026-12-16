@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Use this example CircleCI configuration to run Capistrano deployment commands from a job once your project is set up to use Capistrano.
 :experimental:
 

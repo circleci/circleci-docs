@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: This document describes the basic features and settings available in the CircleCI web app.
 :experimental:
 

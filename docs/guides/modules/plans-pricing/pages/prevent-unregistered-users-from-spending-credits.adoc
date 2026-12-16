@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: A how-to guide to configuring your org so that unregistered users will not be able to perform actions that spend credits.
 :experimental:
 

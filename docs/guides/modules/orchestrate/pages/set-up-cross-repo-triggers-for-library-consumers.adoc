@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to automatically trigger consumer repository pipelines when you tag a new library release.
 :experimental:
 :page-show-readtime: true

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Migrate an existing launch agent installation on Linux to machine runner 3. Uninstall launch agent, then install the machine runner 3 agent.
 :page-aliases: guides:execution-runner:migrate-from-launch-agent-to-machine-runner-3-on-linux.adoc
 :experimental:

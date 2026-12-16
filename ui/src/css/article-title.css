@@ -1,0 +1,108 @@
+/* Page title and badges: the plan badge (availability-plan) and the Preview/Beta
+   badge (page-badge) sit after the last word of the title on tablet and desktop,
+   and above the title on mobile. The badges are outside the h1 so its accessible
+   name stays the page title. */
+
+/* Mobile: badges above the title */
+.doc .page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0 16px;
+}
+
+.doc .page-title h1.page {
+  display: block;
+  margin: 0;
+  order: 2;
+}
+
+.page-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  order: 1;
+}
+
+/* Tablet and desktop: badges flow inline after the last word of the title */
+@media screen and (min-width: 768px) {
+  /* Size the block's lines to the h1 (32px, line-height 1.3) so a line holding the
+     badges is as tall as a title line. The space between the h1 and the badges
+     renders at 32px (about 8px), which is the gap, so the badges need no margin.
+
+     nowrap here, normal on the h1: the title wraps as usual, but the boundary
+     between its last word and the badges belongs to this block, so it can't break.
+     The last word moves down with the badges instead of leaving them on their own. */
+  .doc .page-title {
+    display: block;
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .doc .page-title h1.page {
+    display: inline;
+    white-space: normal;
+  }
+
+  /* Raise the badge row's baseline (the badge text baseline) 5px above the title
+     baseline, which centres the badge on the 32px title capitals. Tuned by eye. */
+  .page-badges {
+    display: inline-flex;
+    gap: 8px;
+    vertical-align: 5px;
+  }
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--badge-status-border);
+  border-radius: 100px;
+  background: var(--badge-status-bg);
+  color: var(--badge-status-text);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.page-badge-plan {
+  border-color: var(--badge-plan-border);
+  background: var(--badge-plan-bg);
+  color: var(--badge-plan-text);
+}
+
+/* The plan badge links to the plans overview. .doc a would recolour and
+   underline it, so restate the badge look. Hover darkens the border. */
+.doc a.page-badge-plan {
+  color: var(--badge-plan-text);
+  text-decoration: none;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.doc a.page-badge-plan:hover {
+  border-color: var(--badge-plan-text);
+  color: var(--badge-plan-text);
+}
+
+.page-badge-icon {
+  flex-shrink: 0;
+}
+
+/* Compact version of the neutral badge, used in the navigation */
+.nav-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--badge-status-border);
+  border-radius: 100px;
+  background: var(--badge-status-bg);
+  color: var(--badge-status-text);
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
