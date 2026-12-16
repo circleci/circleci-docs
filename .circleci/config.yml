@@ -57,7 +57,10 @@ jobs:
           command: node scripts/check-metadata.js
 
   test-vale-rules:
-    executor: vale/default
+    # Keep this tag in step with the vale/lint job below and AGENTS.md.
+    executor:
+      name: vale/default
+      tag: v3.32.0
     resource_class: small
     steps:
       - checkout
@@ -241,6 +244,10 @@ workflows:
   main:
     jobs:
       - vale/lint:
+          # Pinned so a new Vale release cannot change lint results without a change here.
+          executor:
+            name: vale/default
+            tag: v3.32.0
           reference_branch: main
           base_dir: docs
           filters: pipeline.git.branch != "main"
