@@ -213,31 +213,59 @@ Remove an orb from a category by running `circleci orb remove-from-category <nam
 .Show which categorizations have been added to an orb
 [source,console]
 ----
-$ circleci orb info circleci/terraform
+$ circleci orb get circleci/terraform
 
-Latest: circleci/terraform@1.0.1
-Last-updated: <timestamp>
-Created: <timestamp>
-Total-revisions: 2
+Orb
 
-Total-commands: 6
-Total-executors: 1
-Total-jobs: 6
+• ID: cb3b1cae-200a-4fff-9ff8-163a68b11f11
+• Name: circleci/terraform
+• Namespace:
+• Latest Version: 4.0.0
+• Created:
+• Private: no
+• Listed: yes
 
-## Statistics (30 days):
-Builds: 1580
-Projects: 64
-Orgs: 44
+## Categories
 
-## Categories:
-Deployment
-Infra Automation
+• Infra Automation
+• Deployment
 
-Learn more about this orb online in the CircleCI Orb Registry:
-https://circleci.com/orbs/registry/orb/circleci/terraform
+## Versions
+
+• 4.0.0
+• 3.7.0
+• 3.6.0
+• 3.5.1
+• 3.5.0
+• 3.4.0
+• 3.3.0
+• 3.2.1
+• 3.2.0
+• 3.1.0
+• 3.0.1
+• 3.0.0
+• 2.1.0
+• 2.0.2
+• 2.0.1
+• 2.0.0
+• 1.3.1
+• 1.3.0
+• 1.2.1
+• 1.2.0
+• 1.1.1
+• 1.1.0
+• 1.0.2
+• 1.0.1
+• 1.0.0
+
+## Last 30 Days
+
+• Builds: 564182
+• Projects: 2709
+• Orgs: 584
 ----
 
-To see which categorizations have been applied to an orb, check the output of `circleci orb info <namespace>/<orb>` for a list. You can view the detailed docs for this command link:https://cli.circleci.com/reference/[in the CLI documentation].
+To see which categorizations have been applied to an orb, check the output of `circleci orb get <namespace>/<orb>` for a list. You can view the detailed docs for this command link:https://cli.circleci.com/reference/[in the CLI documentation].
 
 
 
