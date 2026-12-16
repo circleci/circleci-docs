@@ -47,9 +47,6 @@ endif::vscode[]
 
 The SSH functionality uses the same key that you use for your VCS. The easiest way to configure SSH keys for the extension is to try re-running a job with SSH, by clicking on the action icon next to the job.
 
-.Failed Job with Rerun With SSH
-image::guides:ROOT:vs_code_extension_rerun_job_ssh.png[Failed job with rerun with SSH icon]
-
 ifdef::vscode[]
 In the Command Palette, you will be asked to select whether you want to start an SSH session in the terminal or in a remote window. The extension will then try to find your key automatically. Follow the prompts to finish configuring your SSH key.
 endif::vscode[]

@@ -229,9 +229,6 @@ If you use VS Code, Cursor, or a JetBrains IDE, you can also monitor and interac
 * Approve, re-run, and debug jobs with SSH.
 * Get notified when your workflows fail or need approval (VS Code and Cursor).
 
-.VS Code extension job details
-image::guides:ROOT:vs_code_extension_job-details.png[Screenshot showing the detailed view of a failed test]
-
 The CircleCI extension is available to download from the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[VS Code marketplace], the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry] for Cursor, and the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace].
 
 [#troubleshooting]

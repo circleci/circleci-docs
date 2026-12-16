@@ -42,7 +42,9 @@ xref:orchestrate:jobs-steps.adoc[Jobs] are nested under each workflow. Hovering 
 
 - Cancel the job (only if the job is running)
 
-- Re-run the job with SSH (refer to the xref:#re-run-with-ssh[Re-run With SSH] section below for more information)
+- Rerun the job
+
+- Rerun the job with SSH (refer to the xref:#re-run-with-ssh[Re-run With SSH] section below for more information)
 
 [#job-details]
 === Job details
@@ -55,7 +57,7 @@ Selecting a job opens its details in an editor tab. The tab has four sections:
 
 - **Artifacts**: shows xref:optimize:artifacts.adoc[Artifacts], if any are created by the job. You can download an artifact by clicking on it.
 
-- **Resource usage**
+- **Resource usage**: shows the job's resource class, and CPU and memory charts. Each chart marks the resource class limit and shows the peak as a percentage of that limit. A summary table lists the minimum, mean, and maximum for CPU and memory, and the network traffic in and out.
 
 [#project-secrets]
 == Project secrets
