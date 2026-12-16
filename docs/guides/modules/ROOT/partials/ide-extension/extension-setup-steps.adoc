@@ -77,9 +77,6 @@ Even without taking any further action, you will see:
 * Red warnings appear if you introduce syntax errors.
 * You are able to use go-to-definition commands on the file.
 +
-.Go-to Definition in Config
-image::guides:ROOT:vs_code_extension_config_helper-overview-optimised.gif[Go-to definition in config]
-+
 TIP: If you do not see any syntax coloration, you might be using a {ide} theme that is not compatible with our syntax highlighting.
 
 . Open the **Problems** panel to access diagnostics. The panel lists warnings and issues detected by the extension.

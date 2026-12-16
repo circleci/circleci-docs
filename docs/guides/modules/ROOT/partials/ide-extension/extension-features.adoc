@@ -125,29 +125,14 @@ The status bar can display the following statuses:
 The {ide} extension also provides in-file contextual help for your CircleCI configs, including:
 
 - **Rich code navigation through "go-to-definition" and "go-to-reference" commands.** Hover over a job name or executor parameter to verify its definition or view where they are referenced elsewhere in the file. You can also explore the definition of orb-defined commands or parameters. Hovering over an orb shows its description, commands, and executors, with a link to the orb registry.
-+
-.Go-to-Definition Feature
-image::guides:ROOT:vs_code_extension_config_helper_go-to-definition-optimised.gif[Screenshot showing the definition available on hover]
 
 - **Contextual documentation and usage hints when hovering on specific keys.** This helps you avoid having to frequently switch to your browser to check the documentation when editing your configuration. Links to the official CircleCI docs are also provided on hover, for easier navigation.
-+
-.On-Hover Documentation
-image::guides:ROOT:vs_code_extension_config_helper_on-hover-documentation.png[Screenshot showing the contextual information on hover]
 
-- **Syntax validation**. This helps you identify typos, incorrect use of parameters, incomplete definitions, wrong types, invalid or deprecated machine versions, etc.
-+
-.Syntax Validation
-image::guides:ROOT:vs_code_extension_config_helper_syntax-validation.gif[Screenshot showing the syntax highlighting when an error is identified]
+- **Syntax validation**. This helps you identify typos, incorrect use of parameters, incomplete definitions, wrong types, invalid or deprecated machine versions, etc. Errors are underlined in the editor. Hover over an error to see its message, with **View Problem** and **Quick Fix** actions. The errors are also listed in the **Problems** panel.
 
 - **Usage warnings**. This helps you identify deprecated parameters, unused jobs or executors, or missing properties that prevent you from taking advantage of CircleCI’s full capabilities.
-+
-.Usage Warnings
-image::guides:ROOT:vs_code_extension_config_helper_usage-warning.png[Screenshot showing code highlighting to warn on an unused job]
 
 - **Auto completion**. Auto completion is available with both built-in keys and parameters as well as user-defined variables.
-+
-.Autocomplete
-image::guides:ROOT:vs_code_extension_config_helper_autocomplete.png[Screenshot showing two suggestions to autocomplete the line of code]
 
 [#config-validation-commands]
 === Config validation commands
