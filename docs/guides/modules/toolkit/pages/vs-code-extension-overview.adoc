@@ -16,7 +16,8 @@ The CircleCI Visual Studio Code extension enables you to manage your CircleCI pi
 
 The VS Code extension includes:
 
-- The **Pipeline Manager**, which lets you view and manage pipelines within the IDE (integrated development environment). The pipeline manager allows you to identify issues and take immediate action on your pipelines without switching between VS Code and your browser.
+- The **Runs** panel, which lets you view and manage runs within the IDE (integrated development environment). The panel allows you to identify issues and take immediate action on your runs without switching between VS Code and your browser.
+- The **Project secrets** and **Org secrets** sections, which list your project's environment variables and your organization's contexts.
 - The **Config Helper**, which provides in-file help with navigating, writing, and editing configuration files.
 
 ifndef::server[]

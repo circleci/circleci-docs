@@ -9,37 +9,31 @@ ifdef::server[Check **I'm a CircleCI Server customer**, then enter your self-hos
 [#set-up-your-project-in-vs-code]
 == 3. Set up your project in {ide}
 
-If your {ide} workspace contains one or more CircleCI projects, the extension will detect them automatically, and the pipelines panel will be populated with your most recent pipelines.
+If your {ide} workspace contains one or more CircleCI projects, the extension will detect them automatically, and the Runs panel will be populated with your most recent runs.
 
-If no project is detected, open the extension settings page and select your projects manually. You can open it through the {ide} command `CircleCI: Open Settings`, or by clicking the settings icon icon:settings[Settings icon] at the top of the pipelines panel. Only projects you follow are listed.
+If no project is detected, select the **Choose project for runs** icon at the top of the Runs panel and select your project. Only projects you follow are listed.
 
 ifndef::server[]
-NOTE: **GitHub App and GitLab projects:** The pipelines manager does not yet support automatic detection for projects in a `circleci` type organization. Select your project manually from the settings page. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
+NOTE: **GitHub App and GitLab projects:** The extension does not yet support automatic detection for projects in a `circleci` type organization. Select your project manually with the **Choose project for runs** icon. For more information on organization types, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc[Users, Organizations, and Integrations Guide].
 endif::server[]
-
-.The Pipelines Panel
-image::guides:ROOT:vs_code_extension_pipelines_panel_zoomed.png[The pipelines panel displays pipelines you follow.]
 
 NOTE: Your manual selection will only persist if no projects are detected automatically.
 
-[#configure-the-pipelines-panel-in-vs-code]
-== 4. Configure the pipelines panel in {ide}
+[#configure-the-runs-panel]
+== 4. Configure the Runs panel in {ide}
 
-By default, the pipelines panel displays all the latest pipelines run on your project. However, you can also configure it to show only the pipelines you are interested in. You can do so in the extension's settings page (run `CircleCI: Open Settings` from the Command Palette, or click on the settings icon icon:settings[Settings icon] at the top of the pipelines panel).
+By default, the Runs panel displays the latest runs on your project. You can also configure it to show only the runs you are interested in, with the filter icons in the panel toolbar:
 
-Specifically, you can choose to display:
-
-* All pipelines triggered by any user (author), or only pipelines you trigger.
-* All branches, only your current branch, or a specific branch.
-** You can also choose to “Always display default branch.”
-* Only pipelines that include workflows with specific statuses.
+* **Filter runs by branch**
+* **Filter runs by status**
+* **Filter runs by creation time**
 
 [#configure-notifications]
 == 5. Configure notifications
 
-By default, you will receive {ide} pop-up notifications every time one of the workflows in your pipelines panel enters a failing status, or needs your approval.
+By default, you will receive {ide} pop-up notifications every time one of the workflows in your Runs panel enters a failing status, or needs your approval.
 
-You can configure specific workflow status changes you want to be notified for in the Settings page.
+You can configure specific workflow status changes you want to be notified for in the Settings page. To open it, select **Open settings** from the more actions menu (**...**) in the Runs panel toolbar. To turn notifications off, select **Disable workflow status notifications** from the same menu.
 
 [#configure-ssh-keys]
 == 6. Configure SSH keys
