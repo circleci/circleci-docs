@@ -89,7 +89,7 @@ For the rules and an example, see xref:guides:orchestrate:automatic-reruns.adoc#
 
 == Outputs
 
-A function step can set _outputs_, which are named values that later steps in the same job read. Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<name> }}`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
+A function step can set _outputs_: named values that later steps in the same job read. Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<name> }}`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 
 [#aliases]
 == Aliases
