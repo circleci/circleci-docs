@@ -176,9 +176,6 @@ Replace `<bucket-name>` with the name of your S3 bucket.
 .. **Region**: The AWS region where you created your S3 bucket.
 .. **S3 Bucket Name**: The name of the S3 bucket to receive the streamed audit logs.
 .. **Role ARN**: The Amazon Resource Name (ARN) for the IAM role CircleCI uses to access your S3 bucket.
-+
-.Connect CircleCI to AWS
-image::guides:ROOT:connect-circleci-aws.png[Connect CircleCI to AWS]
 
 . Select btn:[Connect CircleCI to AWS].
 . When the connection to your S3 bucket is successfully validated, image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected** appears under **Status**.
@@ -262,10 +259,6 @@ NOTE: Ensure your **AWS S3 compatible server's** network configuration allows ne
 .. **S3 Bucket Name**: The exact name of the bucket you created.
 .. **Role ARN**: The role identifier recognized by your provider (for example, a provider-specific role ID/ARN).
 .. **Endpoint**: The HTTPS endpoint of your S3-compatible API (for example, `\https://s3.<region>.<provider-domain>` or your custom host and port).
-. The configuration form appears as follows:
-+
-.Connect CircleCI to S3-compatible storage
-image::guides:ROOT:form-s3-compatible-audit-logs.png[Connect CircleCI to S3-compatible storage]
 . Select btn:[Connect CircleCI to S3-compatible service].
 
 When CircleCI validates the connection, the **Status** shows image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected**. Creating a streaming configuration pushes an empty file named `circleci_connectivity_test_<timestamp>` to the configured bucket to verify permissions.
