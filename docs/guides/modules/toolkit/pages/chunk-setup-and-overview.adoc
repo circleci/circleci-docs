@@ -243,8 +243,6 @@ Fix error (Beta)::
 --
 btn:[Fix error (Beta)] appears in the step output header on the job page, next to btn:[Explain error].
 
-.Fix error (Beta) button in step output
-image::guides:ROOT:chunk/fix-error-job-page.png[Fix error (Beta) button in step output]
 --
 Fix job (Beta)::
 +
@@ -252,13 +250,7 @@ Fix job (Beta)::
 btn:[Fix job (Beta)] appears:
 
 * In the job header on the job page.
-+
-.Fix job (Beta) button in the job header
-image::guides:ROOT:chunk/fix-job-job-page.png[Fix job (Beta) button in the job header]
 * On hover, next to a failed job in the pipeline list.
-+
-.Fix job (Beta) button in the pipeline list
-image::guides:ROOT:chunk/fix-job-pipeline-page.png[Fix job (Beta) button on hover in the pipeline list]
 --
 Fix workflow (Beta)::
 +
@@ -266,14 +258,8 @@ Fix workflow (Beta)::
 btn:[Fix workflow (Beta)] appears:
 
 * Next to a failed pipeline row in the pipeline list, to the left of the ellipsis icon (icon:more[Ellipsis icon]).
-+
-.Fix workflow (Beta) button in the pipeline list
-image::guides:ROOT:chunk/fix-workflow-pipeline-page.png[Fix workflow (Beta) button on the pipeline list]
 
 * In the workflow header on the workflow page.
-+
-.Fix workflow (Beta) button in the workflow header
-image::guides:ROOT:chunk/fix-workflow-workflow-page.png[Fix workflow (Beta) button in the workflow header]
 --
 ====
 
@@ -510,9 +496,6 @@ For the full list of IP addresses and information on credit usage, see the xref:
 . In the CircleCI web app, select **Organization Settings** from the sidebar.
 . Select **Chunk** from the left menu.
 . Scroll to the bottom of the page and enable the **Enable IP Ranges in Chunk Tasks** toggle.
-+
-.Enable IP Ranges in Chunk Tasks toggle
-image::guides:ROOT:chunk/chunk-ip-ranges-toggle.png[Enable IP Ranges in Chunk Tasks toggle]
 
 Once enabled, the setup stage (stage 1) will automatically route traffic through CircleCI's known IP addresses.
 
@@ -577,9 +560,6 @@ Chunk sends an email digest at 09:00 UTC every Monday summarizing your team's Ch
 * Failed tasks.
 * Most recent tasks that resulted in an open PR, ready for your review.
 
-.Chunk tasks weekly digest email
-image::guides:ROOT:chunk/chunk-weekly-email-digest.png[Chunk tasks weekly digest email]
-
 Select **Review tasks** in the digest email to open Chunk tasks that resulted in a pull request being opened. These tasks may not still have an open pull request.
 
 To disable the digest:
@@ -601,9 +581,6 @@ Chunk's logs are stored by CircleCI for 90 days. The 90-day retention period app
 === I cannot see the Chunk option in the sidebar
 
 If you do not see Chunk image:guides:ROOT:icons/chunk.svg[Chunk icon, role="no-border"] in the sidebar, you may not have the **Allow Chunk tasks** option enabled. Navigate to menu:Org[Advanced] and toggle on **Allow Chunk tasks**.
-
-.Org > Advanced > Allow Chunk tasks
-image::guides:ROOT:chunk/allow-chunk-tasks.png[Allow Chunk tasks]
 
 === I cannot get my OpenAI organization verified
 

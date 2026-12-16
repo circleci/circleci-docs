@@ -179,9 +179,6 @@ Replace `<bucket-name>` with the name of your S3 bucket.
 .. **Region**: The AWS region where you created your S3 bucket.
 .. **S3 Bucket Name**: The name of the S3 bucket to receive the streamed audit logs.
 .. **Role ARN**: The Amazon Resource Name (ARN) for the IAM role CircleCI uses to access your S3 bucket.
-+
-.Connect CircleCI to AWS
-image::guides:ROOT:connect-circleci-aws.png[Connect CircleCI to AWS]
 
 . Select btn:[Connect CircleCI to AWS].
 . When the connection to your S3 bucket is successfully validated, image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected** appears under **Status**.
@@ -265,10 +262,6 @@ NOTE: Ensure your **AWS S3 compatible server's** network configuration allows ne
 .. **S3 Bucket Name**: The exact name of the bucket you created.
 .. **Role ARN**: The role identifier recognized by your provider (for example, a provider-specific role ID/ARN).
 .. **Endpoint**: The HTTPS endpoint of your S3-compatible API (for example, `\https://s3.<region>.<provider-domain>` or your custom host and port).
-. The configuration form appears as follows:
-+
-.Connect CircleCI to S3-compatible storage
-image::guides:ROOT:form-s3-compatible-audit-logs.png[Connect CircleCI to S3-compatible storage]
 . Select btn:[Connect CircleCI to S3-compatible service].
 
 When CircleCI validates the connection, the **Status** shows image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected**. Creating a streaming configuration pushes an empty file named `circleci_connectivity_test_<timestamp>` to the configured bucket to verify permissions.
@@ -282,9 +275,6 @@ Once configured, you can view and manage audit log streams. The following option
 - View destination details: Select the details icon icon:panel-right-open[Details icon] under **Actions** to open the **Configuration details** panel. The panel shows the storage type, bucket name, bucket prefix, region, endpoint, and role ARN of the stream. Fields that the stream does not use do not show. For example, an Amazon S3 stream has no endpoint.
 - Delete configuration: Select the trash icon under **Actions** to remove the streaming setup. In the popup warning, select btn:[Delete] to confirm.
 - Restart streaming: Toggle the switch to resume paused streams.
-
-.Audit log stream actions
-image::guides:ROOT:audit-log-stream-actions.png[Audit log stream actions]
 
 .Configuration details panel
 image::guides:ROOT:audit-log-stream-configuration-details.png[Configuration details panel showing the storage type, bucket name, bucket prefix, region, and role ARN of an audit log stream]
