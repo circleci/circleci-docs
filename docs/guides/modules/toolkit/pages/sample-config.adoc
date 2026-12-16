@@ -18,11 +18,7 @@ If you would like to get set up right away, see our language-specific quickstart
 
 == Tools for editing configuration files
 
-CircleCI has created extensions for xref:vs-code-extension-overview.adoc[VS Code], xref:cursor-extension-overview.adoc[Cursor], and xref:jetbrains-plugin-overview.adoc[JetBrains IDEs] that reduce context switching between the web app and your IDE through a set of helpful features.
-
-The extensions reduce the time to create, modify, and troubleshoot configuration files through real-time syntax validation, highlighting, and autocomplete suggestions. Authenticating the extension with your CircleCI account will also allow you to visualize and manage your CircleCI pipelines directly from your code editor.
-
-The CircleCI extension is available to download from the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[VS Code marketplace], the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry] for Cursor, and the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace].
+CircleCI provides extensions for xref:vs-code-extension-overview.adoc[VS Code], xref:cursor-extension-overview.adoc[Cursor], and xref:jetbrains-plugin-overview.adoc[JetBrains IDEs] that help you create, modify, and troubleshoot configuration files.
 
 [#simple-configuration-examples]
 == Simple configuration examples
