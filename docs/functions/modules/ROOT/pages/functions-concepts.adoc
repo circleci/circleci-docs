@@ -89,22 +89,7 @@ For the rules and an example, see xref:guides:orchestrate:automatic-reruns.adoc#
 
 == Outputs
 
-A function step can set _outputs_, which are named values that later steps in the same job read. For example, a build step can set an image digest, and a later step can pass that digest to a deploy function.
-
-Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<name> }}`:
-
-[,yaml]
-----
-steps:
-  - setup-docker/build:
-      id: image
-      with:
-        image: myorg/app
-        push: true
-  - run: echo "Built ${{ steps.image.outputs.digest }}"
-----
-
-Each function declares the outputs it sets, with a name and a type, and CircleCI checks every reference when your configuration compiles. To list the outputs a function sets, run `circleci function get <name>`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
+A function step can set _outputs_, which are named values that later steps in the same job read. Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<name> }}`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 
 [#aliases]
 == Aliases

@@ -1,5 +1,6 @@
 = Use step outputs to share data between steps
 :page-badge: Beta
+:page-plan: Free, Performance, Scale
 :page-platform: Cloud
 :page-audience: developer
 :page-description: Pass values from one step to later steps in the same job, and read them in run commands, function flags, and cache keys.
@@ -13,7 +14,7 @@ Use step outputs to:
 * Pass a URL or an ID from a deploy step to a test or notification step.
 * Key a cache on a value that is only known once the job is running.
 
-NOTE: Only xref:functions:ROOT:functions-intro.adoc[Function] steps set outputs. A `run` step, or any other built-in step, cannot set outputs. Any later step can read them, in the places described in the <<where-you-can-read-outputs>> section.
+Only xref:functions:ROOT:functions-intro.adoc[Function] steps set outputs. A `run` step, or any other built-in step, cannot set outputs. Any later step can read them, in the places described in the <<where-you-can-read-outputs>> section.
 
 == Compare step outputs with files and BASH_ENV
 
@@ -124,7 +125,7 @@ A reference anywhere else fails compilation. This includes a step's `name` and `
 
 === Read outputs in a run step
 
-CircleCI does not paste an output's value into your command. It replaces each reference with a shell variable that holds the value, and sets that variable for the step only. In a `bash` step, `${{ steps.image.outputs.digest }}` becomes a variable such as `+${__CIRCLE_OUTPUT_1}+`.
+CircleCI does not paste an output's value into your command. It replaces each reference with a shell variable that holds the value, and sets that variable for the step only. In a `bash` step, `${{ steps.image.outputs.digest }}` becomes a shell variable that holds the digest.
 
 Write a reference where you would write a shell variable:
 
@@ -168,7 +169,7 @@ workflows:
       - build
 ----
 
-A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps.
+A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps. Any other shell, such as `python` or a custom path, is treated as a POSIX shell. If that shell does not expand `${VARIABLE}`, the step does not fail, and the command receives the variable's text instead of the value.
 
 === Pass outputs to a function step
 
@@ -270,9 +271,9 @@ workflows:
 
 == Secret outputs
 
-A function can declare an output as secret. CircleCI masks a secret value in the job output from the moment the step sets it, including in the rest of that step's own output.
+A function can declare an output as secret. CircleCI masks a secret value in the job output once the function step sets it.
 
-Secret outputs follow the same rules as xref:guides:security:env-vars.adoc#secrets-masking[Secrets Masking] for environment variables. A value shorter than four characters, or a value of `true` or `false`, is not masked.
+Secret outputs follow the same rules as xref:guides:security:env-vars.adoc#secrets-masking[Secrets Masking] for environment variables. A value shorter than four characters, or a value of `true` or `false` in all lowercase or all uppercase, is not masked.
 
 == Find the outputs a function sets
 
@@ -290,9 +291,9 @@ Editors that use the CircleCI YAML language server complete step ids and output 
 * Only function steps set outputs. Steps can only read the outputs of function steps that have an `id`.
 * Outputs stay within a job. To pass data to other jobs, use xref:guides:orchestrate:workspaces.adoc[Workspaces].
 * A step reads only the outputs of steps before it. A step cannot read its own outputs.
+* A `run` step reads outputs only in POSIX shells and PowerShell. For the other shells, see <<read-outputs-in-a-run-step>>.
 * A whole list can only be passed to a function flag. Everywhere else, read one item with an index.
 * An index past the end of a list fails the reading step. The list's length is only known once the job runs, so compilation cannot catch it.
-* A `run` step that uses `cmd.exe`, `ruby`, or `node` as its shell cannot read outputs.
 * When a function step runs again because of xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns], each attempt starts with no outputs. Later steps read the outputs of the final attempt.
 * References are only filled in for jobs that have a function step. In any other job, text that looks like a reference is left as written.
 
@@ -304,7 +305,7 @@ When your configuration compiles, CircleCI checks every reference in jobs that h
 
 [source,text]
 ----
-The reference '${{ steps.image.outputs.digests }}' in job 'build' is invalid: 'digests' is not an output of github.com/circleci-functions/setup-docker@v0.7.0. Outputs: digest, image-refs.
+The reference '${{ steps.image.outputs.digests }}' in job 'build' is invalid: 'digests' is not an output of github.com/circleci-functions/setup-docker@v0.7.0. Outputs: digest, digest-ref, image-refs.
 ----
 
 The error names the job and the reference, followed by the problem:
