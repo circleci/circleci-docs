@@ -169,7 +169,7 @@ workflows:
       - build
 ----
 
-A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps. Any other shell, such as `python` or a custom path, is treated as a POSIX shell. If that shell does not expand `${VARIABLE}`, the step does not fail, and the command receives the variable's text instead of the value.
+A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps. Any other shell, such as `python` or a custom path, is treated as a POSIX shell. If that shell does not expand `+${VARIABLE}+`, the step does not fail, and the command receives the variable's text instead of the value.
 
 === Pass outputs to a function step
 
