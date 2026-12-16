@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: An introduction to SAML single sign-on (SSO) for CircleCI. How it works, its benefits, and current limitations.
 :experimental:
 

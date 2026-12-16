@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Test your registry orbs with validation, unit testing and integration testing, using the orb-tools pipeline to catch breaking changes before release.
 :experimental:
 

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to pull an image from GCP Artifact Registry using OIDC authentication
 :experimental:
 

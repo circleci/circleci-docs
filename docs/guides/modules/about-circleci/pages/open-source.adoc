@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference
 :page-description: List and acknowledgements for open-source projects and libraries that are used in CircleCI products and services.
 :experimental:
 

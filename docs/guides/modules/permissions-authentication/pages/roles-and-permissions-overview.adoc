@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, gitlab, gitlab-self-hosted, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: An overview of the various project and organization roles in CircleCI and the permissions associated with each role.
 :experimental:
 

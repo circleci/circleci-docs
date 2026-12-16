@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Roll back a deployment to a previous stable version using a CircleCI rollback pipeline or workflow re-run.
 :experimental:
 :page-show-readtime: true

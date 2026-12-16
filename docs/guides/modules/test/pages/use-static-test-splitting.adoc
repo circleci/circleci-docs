@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, explanation
 :page-description: Split your tests across parallel nodes with the free, built-in static test splitting in Smarter Testing.
 
 Static test splitting reduces overall job time by dividing your tests across parallel execution nodes. It is built in to `circleci testsuite run` and is free, with no extra configuration in `test-suites.yml`.

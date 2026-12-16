@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Learn how to configure a your jobs to run in the Windows execution environment.
 :page-aliases: guides:execution-managed:using-windows.adoc
 :experimental:

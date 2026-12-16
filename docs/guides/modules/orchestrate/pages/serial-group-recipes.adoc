@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.9"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Recipes for using serial groups to run jobs one at a time across your organization, such as deployments, database migrations, and shared test resources.
 :experimental:
 

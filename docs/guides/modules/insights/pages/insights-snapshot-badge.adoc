@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Generate a badge that displays Insights metrics for a project. The Insights snapshot badge feature is set to be deprecated.
 :experimental:
 

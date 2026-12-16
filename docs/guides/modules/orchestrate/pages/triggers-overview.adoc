@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Explore the ways to trigger pipelines in CircleCI, from repository events and custom webhooks to the web app, the API, and schedules.
 :experimental:
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference
 :page-description: Examples and guides for building, testing and deploying applications on CircleCI, organized by programming language, framework and platform.
 :experimental:
 

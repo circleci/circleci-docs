@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation, reference
 :page-description: Learn how to use the override-with key in CircleCI to standardize pipelines across your organization while maintaining team flexibility.
 :experimental:
 

@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Configure a CircleCI rollback pipeline to revert a deployment to a previous stable version.
 :experimental:
 

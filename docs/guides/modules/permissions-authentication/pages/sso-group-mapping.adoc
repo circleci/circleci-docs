@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer, admin
+:page-content-type: how-to
 :page-description: Configure your identity provider's SAML group attribute statement so CircleCI can map SSO users to CircleCI groups.
 :experimental:
 

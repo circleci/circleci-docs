@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.3"
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: Review container runner performance benchmarks and recommendations for agent replica count, concurrent tasks per replica, and node types.
 :page-aliases: guides:execution-runner:container-runner-performance-benchmarks.adoc
 :experimental:

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Learn the basics of release management for your Kubernetes deployments with CircleCI.
 :experimental:
 

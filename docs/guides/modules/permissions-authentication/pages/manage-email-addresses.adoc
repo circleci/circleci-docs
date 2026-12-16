@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to add, update, or remove email addresses associated with your CircleCI account.
 :experimental:
 

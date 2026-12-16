@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Instructions on how to install CircleCI's machine runner 3 on Windows Desktop and Windows Server, on AMD64 and ARM64, using the unified install script.
 :experimental:
 :machine:

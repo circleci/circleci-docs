@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Learn how to use OpenID Connect ID tokens for access to compatible cloud services.
 :experimental:
 

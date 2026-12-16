@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: See how CircleCI reports pipeline status to your VCS with commit statuses, GitHub Checks, Cursor Origin checks, and Forgejo statuses, and how to set up each.
 :experimental:
 

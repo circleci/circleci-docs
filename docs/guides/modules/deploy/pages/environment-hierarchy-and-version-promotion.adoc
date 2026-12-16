@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Learn how to use environment hierarchy and version promotion to manage your deployments through multiple environments.
 :experimental:
 

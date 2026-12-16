@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Configure release validation by editing your CircleCI configuration file, or when you prefer to write the validation policy yourself.
 :experimental:
 

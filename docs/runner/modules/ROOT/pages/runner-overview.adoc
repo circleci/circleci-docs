@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Learn how CircleCI's self-hosted runners enable you to use your own infrastructure for running jobs.
 :experimental:
 :page-aliases: guides:execution-runner:runner-on-kubernetes.adoc, guides:execution-runner:runner-overview.adoc
