@@ -518,10 +518,12 @@ Vale (rules in `styles/`, configuration in `.vale.ini`) and the build enforce mo
 
 ### Installing Vale
 
-CI runs the `jdkato/vale:latest` image, so install the latest Vale. On macOS, `brew install vale` (or `brew upgrade vale`). On Linux, including cloud agents:
+CI pins Vale to v3.32.0, set as the `tag` of the `vale/default` executor in `.circleci/config.yml`. Install the same version locally, because rule behavior can change between releases. Renovate opens a "Vale" PR for each new release that updates both CI tags and the versions on this page. It does not merge itself. Before you merge it, run `vale --minAlertLevel error docs` with the current version and then with the new one, and compare the error counts. CI lints only the pages a PR changes, so it cannot catch new errors on existing pages.
+
+On macOS, `brew install vale` (or `brew upgrade vale`) installs the latest release. Check that `vale --version` matches the CI pin. On Linux, including cloud agents:
 
 ```bash
-VALE_VERSION=$(curl -sL https://api.github.com/repos/vale-cli/vale/releases/latest | grep -o '"tag_name": *"v[^"]*' | cut -d'v' -f2)
+VALE_VERSION=3.32.0
 curl -sL "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" -o /tmp/vale.tar.gz
 tar -xzf /tmp/vale.tar.gz -C /tmp && sudo mv /tmp/vale /usr/local/bin/
 sudo apt-get update && sudo apt-get install -y asciidoctor   # Vale needs it to parse AsciiDoc

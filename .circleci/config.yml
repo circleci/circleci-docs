@@ -57,7 +57,11 @@ jobs:
           command: node scripts/check-metadata.js
 
   test-vale-rules:
-    executor: vale/default
+    # Renovate updates this tag, the vale/lint tag below, and AGENTS.md together.
+    executor:
+      name: vale/default
+      # renovate: datasource=docker depName=jdkato/vale
+      tag: v3.32.0
     resource_class: small
     steps:
       - checkout
@@ -241,6 +245,11 @@ workflows:
   main:
     jobs:
       - vale/lint:
+          # Pinned so a new Vale release cannot change lint results without a change here.
+          executor:
+            name: vale/default
+            # renovate: datasource=docker depName=jdkato/vale
+            tag: v3.32.0
           reference_branch: main
           base_dir: docs
           filters: pipeline.git.branch != "main"
