@@ -110,9 +110,6 @@ include::ROOT:partial$create-project/choose-a-repo.adoc[]
 
 . In the Create New Project window, you have some options:
 +
-.Set up your new GitLab self-managed project
-image::guides:ROOT:create-project/create-new-gitlab-self-managed-project.png[Create new project window]
-+
 ****
 If you set up your GitLab self-managed instance you will see your instance URL and known_hosts. If not see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#vcs-integration[Integration Instructions].
 ****

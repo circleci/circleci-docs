@@ -22,9 +22,6 @@ Deploy markers provide a lightweight way to log your deployments. Once you have 
 .Deploys timeline with failed deployment
 image::guides:ROOT:deploy/deploys-timeline-fail-banner.png[Deploy timeline with failed deployment]
 
-.Deploys timeline with no deployments requiring troubleshooting
-image::guides:ROOT:releases/dashboard.png[Deploys timeline with no deployments requiring troubleshooting]
-
 Deploy markers also enable you to use the rollback and deploy features:
 
 * Rollback pipelines: Manually revert to a previous version of a component from the CircleCI web app. See the xref:set-up-rollbacks.adoc[Set Up Rollbacks] guide for more details.

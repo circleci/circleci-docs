@@ -26,9 +26,6 @@ To deploy a component using the deploy pipeline you can select the btn:[Deploy] 
 . Select the *Overview* link for your project.
 . Select btn:[Deploy]. This opens the deploy execution modal.
 +
-.Deploy execution modal
-image::guides:ROOT:deploy/deploy-execution-modal.png[Deploy execution modal]
-+
 The modal displays several configuration options with parameters auto-filled based on your deploy configuration. The following sections explain each required property:
 +
 *Component Name*:: The name of the component you wish to deploy. If your project deploys multiple components, this helps you choose a specific component you want to deploy.

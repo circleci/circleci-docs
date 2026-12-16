@@ -149,23 +149,14 @@ In CircleCI, contexts allow you to secure and share environment variables across
 In CircleCI:
 
 . Select the **Org** page.
-+
-.Guides:Root:Slack Orb Organization Settings
-image::guides:ROOT:slack-orb-organization-settings.png[Org]
 
 . Under Context, select the blue *Create Context* button and add a unique name, such as `slack-secrets` (that is the name specified in the `config.yml` file above).
-+
-.Guides:Root:Slack Orb Create Context
-image::guides:ROOT:slack-orb-create-context.png[Create Context]
 
 . Select the blue **Create Context** button.
 . Select the name of the context you just created.
 . Select the blue *Add Environment Variable* button and enter your first key value pair.
 * The Environment Variable Name is `SLACK_ACCESS_TOKEN`.
 * The value is your Slack Bot User OAuth Access Token.
-+
-.Guides:Root:Slack Orb Environment Variable
-image::guides:ROOT:slack-orb-environment-variable.png[Add Environment Variable]
 +
 . Select the **Add Environment Variable** button to save it.
 . Select the blue **Add Environment Variable** button again.

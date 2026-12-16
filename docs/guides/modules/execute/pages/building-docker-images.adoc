@@ -34,10 +34,7 @@ jobs:
 
 Using `setup_remote_docker` for a job means that all Docker commands execute locally on the same virtual machine that spins up the primary container.
 
-In the CircleCI web app, jobs that run in the remote Docker environment have the **Remote Docker** label, as follows:
-
-.Remote Docker label
-image::guides:ROOT:remote-docker-label.png[Remote Docker label]
+In the CircleCI web app, jobs that run in the remote Docker environment have the **Remote Docker** label.
 
 CAUTION: Only use `setup_remote_docker` key for jobs where your primary executor _is_ a Docker container. If your job uses a VM rather than a container (for example, your executor is `machine`) you do *not* need to use the `setup_remote_docker` key. For an example, see <<run-docker-commands-using-the-machine-executor,Run Docker commands using the `machine` executor>>.
 

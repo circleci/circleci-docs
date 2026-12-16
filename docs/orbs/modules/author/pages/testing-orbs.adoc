@@ -155,9 +155,6 @@ workflows:
 
 Review Checks output to JUnit XML format and are automatically uploaded to CircleCI to be displayed natively in the UI.
 
-.Example of orb-tools review check RC008
-image::guides:ROOT:orbtools-rc008.png[orb-tools review check RC008]
-
 When you click into the error you will receive more information including the file and line number in the code where the error was found, and a suggestion for resolution.
 
 CAUTION: The `orb-tools/review` job cannot currently be run locally. Its results are output as JUnit XML and uploaded to CircleCI, which the local execute command does not support at this time.

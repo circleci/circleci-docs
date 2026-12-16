@@ -136,9 +136,6 @@ image::guides:ROOT:releases/release-agent-setup.png[Screenshot showing the relea
 *** Install CircleCI's release agent into your Kubernetes cluster with Helm.
 ** *Component setup*, which has the following steps:
 +
-.Component setup
-image::guides:ROOT:releases/component-setup.png[Screenshot showing the component setup page]
-+
 *** Add CircleCI components and enable deployment tracking.
 *** Display component deployment trigger (optional).
 *** Configure component deployment actions (optional).

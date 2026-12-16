@@ -35,7 +35,6 @@ CircleCI web app::
 . Fill out the *Name*, *URL Prefix*, and *Auth* fields.
 . Select btn:[Add URL Prefix].
 
-image::guides:ROOT:add-allow-list-url-prefix-modal.png[Add URL Prefix modal]
 --
 API::
 +
@@ -124,7 +123,6 @@ CircleCI web app::
 . Scroll to the *Allowed URL Orb prefixes* section.
 . Select the btn:[Delete] icon next to the allow-list entry to delete.
 
-image::guides:ROOT:delete-url-prefix.png[Delete URL Prefix modal]
 --
 API::
 +

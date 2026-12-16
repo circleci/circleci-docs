@@ -115,9 +115,6 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . Expand the **Workflow Completed** category.
 . Confirm that **On default branch (failed, error, unauthorized)** is enabled. Select or clear an option to change it.
 
-.Project Settings > Slack Notifications showing the channel configuration and events
-image::guides:ROOT:slack-integration/project-settings-slack-notifications.png[Screenshot of Project Settings showing the Slack Notifications page. A Slack channel ID is shown with edit and delete icons. Below, the Events section shows Workflow Completed expanded with On default branch (failed, error, unauthorized) checked]
-
 The following image shows an example notification for a failed workflow.
 
 .CircleCI Slack integration notification for a failed workflow

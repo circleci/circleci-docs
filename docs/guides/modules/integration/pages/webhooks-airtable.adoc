@@ -58,14 +58,8 @@ Finally, add one last column, but this time use the "date" data type:
 === 4. Connect to CircleCI
 
 . With your webhook URL from Airtable in hand, open the project settings for the repository you want to monitor on CircleCI, and select "Webhooks" from the side panel.
-+
-.Set up webhooks on CircleCI
-image::guides:ROOT:webhooks/webhook_airtable_5.png[Set up webhooks on CircleCI]
 
 . Select "Add Webhook" and enter a name for the webhook and the webhook URL you copied earlier. Select the "Job Completed" event, then save by selecting "Add Webhook" again.
-+
-.Entering details for a webhook
-image::guides:ROOT:webhooks/webhook_airtable_6.png[Entering details for a webhook]
 
 [#trigger-a-test-webhook]
 === 5. Trigger a test webhook

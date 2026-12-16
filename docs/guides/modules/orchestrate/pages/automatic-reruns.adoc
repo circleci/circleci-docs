@@ -208,9 +208,6 @@ Automatic step reruns are indicated on the job page in the CircleCI web app.
 
 In this example the run tests step is configured to rerun up to 3 times if it fails with a delay of one minute between attempts.
 
-.Automatic step reruns in the CircleCI web app
-image::guides:ROOT:orchestrate-and-trigger/automatic-step-rerun.png[Automatic step reruns UI]
-
 === Get details via the API
 You can get information about automatic reruns via the CircleCI APIs.
 

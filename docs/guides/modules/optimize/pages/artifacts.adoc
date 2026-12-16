@@ -145,9 +145,6 @@ The `ulimit -c unlimited` removes the file size limit on core dump files. With t
 
 Finally, the core dump files are stored to the artifacts service with `store_artifacts` in the `/tmp/core_dumps` directory.
 
-.Core dump file in Artifacts page
-image::guides:ROOT:core_dumps.png[Core dump file in Artifacts page]
-
 When CircleCI runs a job, a link to the core dump file appears in the *Artifacts* tab of the *Job* page.
 
 [#downloading-all-artifacts-for-a-build-on-circleci]

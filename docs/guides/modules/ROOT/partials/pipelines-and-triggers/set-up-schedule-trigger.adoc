@@ -26,9 +26,6 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 . Select **Triggers** in the sidebar.
 . Select btn:[Add Trigger].
-+
-.Screenshot showing the schedule trigger form
-image::guides:ROOT:pipelines-scheduled-trigger-form.png[Schedule triggers web app form]
 ** Give your trigger a descriptive name.
 ** Enter an optional trigger description.
 ** Select the pipeline to run.

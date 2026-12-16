@@ -46,9 +46,6 @@ image::guides:ROOT:rerun-job-with-ssh.png[Screenshot showing rerun job with SSH 
 . To see the connection details, expand the *Enable SSH* section in the job output where you will see the SSH command needed to connect. The details are displayed again in the *Wait for SSH* section at the end of the job.
 +
 NOTE: After clicking btn:[Rerun Job With SSH], if your job does not populate the Enable SSH step, you have not added an SSH key to your cloudlink:job-ssh-keys[User Settings].
-+
-.Screenshot showing SSH connection details in the Enable SSH section
-image::guides:ROOT:rerun-job-connect.png[Screenshot showing SSH connection details in the Enable SSH section]
 
 . Run the connection command given in the job output.
 +

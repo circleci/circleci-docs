@@ -227,9 +227,6 @@ workflows:
 
 The link:https://circleci.com/developer/orbs[Orb Registry] is an open repository of all published registry orbs. Find the orb for your stack or consider developing and publishing your own orb. Find more information on xref:author:orb-author.adoc[Authoring Orbs].
 
-.The Orb Registry
-image::guides:ROOT:orbs-registry.png[Orb Registry]
-
 [#orb-designation]
 === Registry orb designations
 

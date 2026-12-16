@@ -63,9 +63,6 @@ To perform a rollback using the rollback pipeline you can select the btn:[Rollba
 . Select btn:[Rollback].
 . Select btn:[Rollback by running rollback pipeline]. This opens the rollback execution modal.
 +
-.Rollback modal
-image::guides:ROOT:deploy/rollback-execution-modal.png[Rollback execution modal]
-+
 The modal displays several configuration options with parameters auto-filled based on your rollback configuration. The following sections explain each required property:
 +
 *Component Name*:: The name of the component you wish to roll back. If your project deploys multiple components, this helps you choose a specific component you want to roll back.

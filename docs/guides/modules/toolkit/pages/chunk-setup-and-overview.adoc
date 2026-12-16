@@ -134,8 +134,6 @@ Anthropic::
 --
 Enter your Anthropic API key. You can generate a key in the link:https://console.anthropic.com/settings/keys[Anthropic console, window=_blank].
 
-.Set up your model provider API key
-image::guides:ROOT:chunk/chunk-setup-model-provider.png[Set up your model provider API key]
 --
 
 OpenAI::
@@ -332,9 +330,6 @@ When scheduling a task, store your `cci-agent-setup.yml` in your repository and 
 When using the chat interface, use the environment selector below the chat text field to set up your environment. If you keep the **Default** environment selected, Chunk will look for a `cci-agent-setup.yml` file in the root of your repository. If you want to name this file differently, create a custom environment and provide Chunk with the name of the file.
 
 You can also add secrets (environment variables) to Chunk's environment here if needed. These secrets will be added to a context named `chunk-<your-environment-name>`.
-
-.Creating an environment for Chunk to use
-image::guides:ROOT:chunk/chunk-create-environment.png[Create an environment for Chunk to use]
 
 === Example cci-agent-setup.yml files
 

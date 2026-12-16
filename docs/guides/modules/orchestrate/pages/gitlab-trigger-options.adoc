@@ -31,9 +31,6 @@ image::guides:ROOT:triggers/gitlab-cloud-trigger-filter-only-mr.png[Trigger deta
 
 == Custom trigger filters
 
-.Custom Trigger Filters
-image::guides:ROOT:triggers/gitlab-trigger-customize-edit.png[Custom trigger filters]
-
 Each filter follows a specific format:
 
 * Parameter name.

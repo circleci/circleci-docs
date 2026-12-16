@@ -102,8 +102,6 @@ Once you have set up a pipeline you need to set up a trigger to connect it to. S
 GitLab::
 +
 --
-.Add a pipeline
-image::guides:ROOT:add-pipeline.png[Add a pipeline]
 
 To add or edit a pipeline, follow these steps:
 
