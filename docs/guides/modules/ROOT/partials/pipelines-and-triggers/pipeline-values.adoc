@@ -312,7 +312,7 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#GitLab# +
 [.nowrap]#Forgejo#
 | String
-| The VCS login of the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
+| The VCS username of the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
@@ -367,7 +367,7 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Forgejo#
 | String
-| The VCS login of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
@@ -629,7 +629,7 @@ d| [.nowrap]#GitHub App# +
 | String
 | The ID of the actor that triggered the pipeline run. For VCS events, this is the event sender's VCS provider ID. For API and scheduled runs, it identifies the CircleCI user. For custom webhooks, it is a fixed ID that does not identify a user.
 | [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
 
 | `pipeline.event.provider_login`
 d| [.nowrap]#GitHub App# +
@@ -641,7 +641,7 @@ d| [.nowrap]#GitHub App# +
 | String
 | The login of the actor that triggered the pipeline run. For VCS events, this is the event sender's login. For API and scheduled runs, it is the CircleCI user's login, or `Scheduled` for system schedules. For custom webhooks, it is `inbound-webhook`. For Bitbucket Cloud, it is the Bitbucket username if the actor has a CircleCI account, otherwise their nickname or display name. For Cursor Origin push and pull request events, it is the app's slug for apps, and is absent for users and service accounts.
 | [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
 
 | `pipeline.event.github.after`
 d| [.nowrap]#GitHub App# +
