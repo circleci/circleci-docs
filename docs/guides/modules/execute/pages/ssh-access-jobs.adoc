@@ -198,7 +198,7 @@ endif::server[]
 You must authenticate as the user who triggered the rerun and who has access to the project. Verify your username appears in the "Enable SSH" step.
 
 ifndef::server[]
-If you are authenticating as the wrong user, set the SSH key for `ssh.circleci.com` in your SSH config. See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH key for ssh.circleci.com>>. On a self-hosted runner, specify a different SSH key using `ssh -i`. See the next section for guidance on confirming which key is being offered.
+If you are authenticating as the wrong user, set the SSH key for `ssh.circleci.com` in your SSH config. See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH Key for ssh.circleci.com>>. On a self-hosted runner, specify a different SSH key using `ssh -i`. See the next section for guidance on confirming which key is being offered.
 endif::server[]
 ifdef::server[]
 If you are authenticating as the wrong user, specify a different SSH key using `ssh -i`. See the next section for guidance on confirming which key is being offered.
@@ -255,7 +255,7 @@ Host ssh.circleci.com
   IdentitiesOnly yes
 ----
 +
-See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH key for ssh.circleci.com>>. On a self-hosted runner, add the `-i` command-line argument to the address and port command from the job output instead. For example, `ssh -i /Users/me/.SSH/id_ed25519_github -p <port> <address>`.
+See <<choose-the-ssh-key-for-ssh-circleci-com,Choose the SSH Key for ssh.circleci.com>>. On a self-hosted runner, add the `-i` command-line argument to the address and port command from the job output instead. For example, `ssh -i /Users/me/.SSH/id_ed25519_github -p <port> <address>`.
 endif::server[]
 ifdef::server[]
 . If it was not offered, you can specify it using the `-i` command-line argument to SSH. For example:
