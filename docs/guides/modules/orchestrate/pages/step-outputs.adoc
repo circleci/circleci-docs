@@ -250,7 +250,7 @@ jobs:
           command: |
             mkdir -p scan-results
             if [ ! -f scan-results/report.json ]; then
-              ./scripts/scan-image.sh "${{ steps.image.outputs.image-refs[0] }}" > scan-results/report.json
+              ./scripts/scan-image.sh "${{ steps.image.outputs.digest-ref }}" > scan-results/report.json
             fi
       - save_cache:
           key: scan-results-${{ steps.image.outputs.digest }}
