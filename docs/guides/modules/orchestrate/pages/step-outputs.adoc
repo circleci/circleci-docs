@@ -278,7 +278,7 @@ Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functio
 $ circleci function get <function-name>
 ----
 
-Use the function's name, not the alias you chose in your configuration. A name on its own, such as `setup-docker`, resolves to `github.com/circleci-functions`. For a function published elsewhere, use the full name, such as `github.com/myorg/my-function`.
+Use the function's name, not the alias you chose in your configuration. For example, use `setup-docker`.
 
 The command shows the latest version of the function. To show a different version, such as the one your configuration pins, add `--version <version>`. The Outputs table lists each output's name, type, description, and whether it is secret. For example, `circleci function get setup-docker` prints:
 
