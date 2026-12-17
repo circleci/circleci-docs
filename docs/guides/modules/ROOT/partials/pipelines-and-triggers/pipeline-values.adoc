@@ -129,6 +129,8 @@ Values prefixed with `+pipeline.git.*+` describe the git state of the code Circl
 * The commit or branch that triggered the event.
 * The commit or branch used to fetch the configuration file.
 
+The `+pipeline.git.commit.author_*+` values describe the author of the checkout commit, the person who wrote the change. The `+pipeline.git.commit.committer_*+` values describe the committer, the person or service that last applied the commit. The committer can differ from the author, for example after a rebase or a cherry-pick.
+
 [.table-scroll]
 --
 [.datatable.no-sort-col-3,cols="6*", options="header"]
@@ -279,17 +281,116 @@ d| [.nowrap]#GitHub App# +
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
+| `pipeline.git.commit.author_name`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The name of the author of the checkout commit.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.author_email`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The email address of the author of the checkout commit.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
 | `pipeline.git.commit.author_login`
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#GitLab# +
+[.nowrap]#Forgejo#
+| String
+| The VCS username of the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.author_provider_id`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Forgejo#
+| String
+| The VCS provider's ID for the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.git.commit.author_date`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| The VCS username of the author of the checkout commit. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
+| The author date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.committer_name`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The name of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.committer_email`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The email address of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.committer_login`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Forgejo#
+| String
+| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
+
+| `pipeline.git.commit.committer_provider_id`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Forgejo#
+| String
+| The VCS provider's ID for the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
+
+| `pipeline.git.commit.committer_date`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The committer date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
 
 | `pipeline.git.base_revision`
 d| [.nowrap]#GitHub OAuth# +
@@ -375,6 +476,8 @@ d| [.nowrap]#GitHub App# +
 === Trigger and event information
 
 These values describe how and why the pipeline was triggered, including the event source, timing, and any event-specific data passed by the VCS provider.
+
+The `pipeline.event.provider_actor_id` and `pipeline.event.provider_login` values identify the actor that triggered the pipeline run. The actor can be a different person from the commit author and committer. For example, the actor can be the user who pushed or opened a pull request, a user who called the API, or a schedule.
 
 [WARNING]
 ====
@@ -515,6 +618,30 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 endif::server[]
+
+| `pipeline.event.provider_actor_id`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The ID of the actor that triggered the pipeline run. For VCS events, this is the event sender's VCS provider ID. For API and scheduled runs, it identifies the CircleCI user. For custom webhooks, it is a fixed ID that does not identify a user.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.event.provider_login`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The login of the actor that triggered the pipeline run. For VCS events, this is the event sender's login. For API and scheduled runs, it is the CircleCI user's login, or `Scheduled` for system schedules. For custom webhooks, it is `inbound-webhook`. For Bitbucket Cloud, it is the Bitbucket username if the actor has a CircleCI account, otherwise their nickname or display name. For Cursor Origin push and pull request events, it is the app's slug for apps, and is absent for users and service accounts.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
 
 | `pipeline.event.github.after`
 d| [.nowrap]#GitHub App# +
@@ -755,7 +882,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|No direct replacement is available. If this value is critical to your workflows, contact CircleCI Support.
+|Use `pipeline.event.provider_actor_id` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -764,7 +891,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.sender.login` instead.
+|Use `pipeline.event.provider_login` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -773,7 +900,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.sender.login` instead.
+|Use `pipeline.event.provider_login` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -854,7 +981,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|For the user who triggered the push event, use `pipeline.event.github.sender.*`. For the checkout commit author, use `pipeline.git.commit.author_login`.
+|For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
