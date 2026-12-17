@@ -1,0 +1,71 @@
+= CircleCI plugin for JetBrains IDEs
+:page-platform: Cloud, Server
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:page-content-type: how-to
+:page-description: Install the CircleCI plugin for JetBrains IDEs, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the IDE.
+:experimental:
+
+The CircleCI plugin lets you follow your runs, debug jobs, and edit configuration from IntelliJ IDEA and other JetBrains IDEs, without switching to your browser.
+
+[#prerequisites]
+== Prerequisites
+
+* IntelliJ IDEA or another commercial JetBrains IDE, version 2026.1 or later. Android Studio and builds of the IDE from open source code are not supported.
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account.
+endif::server[]
+* A xref:getting-started:create-project.adoc[Project] that is building on CircleCI.
+
+[#install]
+== Install the plugin
+
+. In your JetBrains IDE, open the **Marketplace** tab of the **Plugins** settings.
+. Search for "CircleCI" and select **Install**. You can also install it from the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace].
+. Open the CircleCI tool window.
+
+[#log-in]
+== Log in to CircleCI
+
+In the CircleCI tool window, choose one of the following:
+
+* Select **Log In via CircleCI...**. The plugin signs you in through your browser.
+* Log in with a xref:managing-api-tokens.adoc#overview[Personal API Token]. You can create one in your cloudlink:personal-api-tokens[**User Settings > Personal API Tokens**].
+
+[#investigate-a-failed-run]
+== Investigate and rerun a failed job
+
+. In the CircleCI tool window, find the run you want. Filter the list by branch (current, default, all, or **My runs** across projects), by status, or by age.
+
+. Expand the run to see its workflows and jobs.
+
+. Open a job to see it in its own editor tab. The tab opens on the failed or running step. A job's tab also provides:
++
+* **Tests**: failed tests are listed first. You can filter tests by name and see each test's failure message.
+* **Artifacts**: a file tree you can browse. You can open an artifact in the IDE or download it.
+* **Resource usage**: CPU and memory charts shown against the resource class limits.
+
+. Rerun the job, or rerun the workflow from the start or from failed jobs.
+
+From the tool window you can also cancel a workflow, approve jobs that are on hold, and open a run, workflow, or job in the CircleCI web app.
+
+[#rerun-with-ssh]
+== Rerun a job with SSH
+
+To debug a job on the machine that ran it, rerun the job with SSH and connect from the IDE terminal. The plugin uses your existing SSH config, agent, and keys. For more about SSH reruns, see xref:execute:ssh-access-jobs.adoc[Rerun Jobs With SSH].
+
+[#edit-and-validate-config]
+== Edit and validate your config
+
+Open `.circleci/config.yml`. The plugin's language server checks the file as you type and provides completion and documentation. It can resolve private orbs.
+
+Validate your configuration before you commit, or try a change with a test run that needs no commit.
+
+[#environment-variables-and-contexts]
+== View and edit environment variables and contexts
+
+From the tool window you can view and edit project environment variables and organization contexts. Each context has its own page, which shows its variables and its group, project, and expression restrictions.

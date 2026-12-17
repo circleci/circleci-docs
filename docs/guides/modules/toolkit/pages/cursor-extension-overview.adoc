@@ -1,0 +1,31 @@
+= Cursor extension
+:page-platform: Cloud, Server
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-server-min-version: "4.7"
+:page-audience: developer
+:page-content-type: how-to
+:page-description: Install the CircleCI extension for Cursor, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the editor.
+:experimental:
+:ide: Cursor
+
+The official CircleCI extension lets you follow your runs, debug jobs, and edit configuration from Cursor, without switching to your browser. It is the same extension as the xref:vs-code-extension-overview.adoc[VS Code Extension], published to the Open VSX Registry that Cursor installs extensions from.
+
+[#prerequisites]
+== Prerequisites
+
+* Cursor, in a version based on VS Code `1.101` or above.
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account and your self-hosted CircleCI Server URL.
+endif::server[]
+* A xref:getting-started:create-project.adoc[Project] that is building on CircleCI.
+
+[#install]
+== Install the extension
+
+In Cursor, select the **Extensions** icon on the activity bar, search for "CircleCI", and install the extension published by CircleCI. You can also install it from the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry].
+
+include::ROOT:partial$ide-extension/extension-tasks.adoc[]

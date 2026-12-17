@@ -219,21 +219,10 @@ A pipeline can be triggered with specific `parameter` values using the API v2 or
 
 See the xref:pipeline-variables.adoc[Pipeline Values and Parameters] page for more information.
 
-[#visual-studio-code-extension]
-== VS Code extension
+[#ide-extensions]
+== IDE extensions
 
-If you use Visual Studio Code, you can also monitor and interact with your pipelines directly from VS Code with the official xref:toolkit:vs-code-extension-overview.adoc[CircleCI VS Code Extension]. The extension allows you to access to:
-
-* Customize which projects and pipelines you want to follow.
-* View job logs and test results.
-* Download artifacts.
-* Approve, re-run, and debug jobs with SSH.
-* Get notified when your workflows fail or need approval.
-
-.VS Code extension job details
-image::guides:ROOT:vs_code_extension_job-details.png[Screenshot showing the detailed view of a failed test]
-
-The CircleCI VS Code extension is available to download on the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[VS Code marketplace.]
+If you use VS Code, Cursor, or a JetBrains IDE, you can monitor and interact with your pipelines from your IDE with the official CircleCI extension. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin].
 
 [#troubleshooting]
 == Troubleshooting
