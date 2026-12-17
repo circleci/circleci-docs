@@ -73,7 +73,7 @@ workflows:
       - test
 ----
 
-To see a function's commands and flags, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <function-name>`.
+To see a function's commands, flags, and outputs, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <function-name>`.
 
 [#function-step-keys]
 === Function step keys
@@ -117,7 +117,7 @@ Published versions are immutable. After CircleCI publishes a version, its conten
 [#update-a-function-version]
 === Update a function version
 
-To see the published versions of a function, run:
+To see the published versions of a function and its outputs, run:
 
 [source,console]
 ----
