@@ -294,6 +294,13 @@ The command shows the latest version of the function. To show a different versio
 
 Add `--json` for machine-readable output. The `outputs` field holds an array with one entry for each output, and the array is empty when the function sets no outputs.
 
+The table lists the outputs of the whole function. It does not show which command sets each output, or when. A function's README in the Functions Catalog gives those details. For example, in `setup-docker`:
+
+* The `build` and `merge` commands set outputs. The default command and `login` do not.
+* The `build` command sets `digest` and `digest-ref` only when it pushes the image.
+
+A step that reads an output that was not set fails.
+
 Editors that use the CircleCI YAML language server complete step ids and output names inside `${{ steps.`. Hover over a reference to see the output's type and description.
 
 == Limitations
