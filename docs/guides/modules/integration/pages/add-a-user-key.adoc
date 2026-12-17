@@ -35,10 +35,10 @@ A user key bypasses these limitations.
 The trade-off with choosing a user key is that user keys grant broad access based on your GitHub account's permissions. User keys are a bigger security risk if compromised.
 
 ifndef::server[]
-We recommend using a dedicated machine user account with minimal necessary permissions for your user key, rather than your personal GitHub or Bitbucket account. Add the machine user's key to CircleCI. See <<controlling-access-via-a-machine-user>> for steps.
+We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. Give the machine user minimal necessary permissions, and add its key to CircleCI instead of the key of your personal GitHub or Bitbucket account. See <<controlling-access-via-a-machine-user>> for steps.
 endif::server[]
 ifdef::server[]
-We recommend using a dedicated machine user account with minimal necessary permissions for your user key, rather than your personal GitHub account. Add the machine user's key to CircleCI. See <<controlling-access-via-a-machine-user>> for steps.
+We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. Give the machine user minimal necessary permissions, and add its key to CircleCI instead of the key of your personal GitHub account. See <<controlling-access-via-a-machine-user>> for steps.
 endif::server[]
 
 To decide between a user key and an additional SSH key, see xref:integration:add-ssh-key.adoc#choose-a-key-type[Choose Between a User Key and an Additional SSH Key].

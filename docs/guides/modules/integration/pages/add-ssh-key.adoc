@@ -39,12 +39,12 @@ flowchart LR
 === Choose between a user key and an additional SSH key
 
 ifndef::server[]
-If you have a `github` or `bitbucket` organization and want to check out code from additional repositories in GitHub or Bitbucket Cloud, you can add a user key instead. A user key inherits the access of a VCS account. We recommend using a dedicated machine user account for a user key. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
+If you have a `github` or `bitbucket` organization and want to check out code from additional repositories in GitHub or Bitbucket Cloud, you can add a user key instead. A user key inherits the access of a VCS account. We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
 
 For all other cases, including `circleci` organizations, follow the steps on this page to add an additional SSH key. An additional SSH key can also be limited to one repository or one host.
 endif::server[]
 ifdef::server[]
-If you want to check out code from additional repositories in GitHub, you can add a user key instead. A user key inherits the access of a GitHub account. We recommend using a dedicated machine user account for a user key. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
+If you want to check out code from additional repositories in GitHub, you can add a user key instead. A user key inherits the access of a GitHub account. We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
 
 For all other cases, follow the steps on this page to add an additional SSH key. An additional SSH key can also be limited to one repository or one host.
 endif::server[]
