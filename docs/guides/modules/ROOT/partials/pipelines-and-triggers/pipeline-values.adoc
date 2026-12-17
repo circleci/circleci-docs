@@ -480,6 +480,30 @@ d| [.nowrap]#GitHub App# +
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
+| `pipeline.event.provider_actor_id`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The ID of the actor that triggered the pipeline: their VCS provider ID for VCS events, or a CircleCI ID for other triggers, such as schedules and API calls.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
+| `pipeline.event.provider_login`
+d| [.nowrap]#GitHub App# +
+[.nowrap]#GitHub Enterprise Server# +
+[.nowrap]#GitHub OAuth# +
+[.nowrap]#Bitbucket Cloud# +
+[.nowrap]#Cursor Origin# +
+[.nowrap]#Forgejo#
+| String
+| The login of the actor that triggered the pipeline: their VCS provider login for VCS events, or a CircleCI value for other triggers, such as schedules and API calls.
+| [.circle-green]#**Yes**#
+| [.circle-red]#**No**#
+
 ifndef::server[]
 | `pipeline.event.pull_request.base.ref`
 d| [.nowrap]#GitHub App# +
@@ -755,7 +779,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|No direct replacement is available. If this value is critical to your workflows, contact CircleCI Support.
+|Use `pipeline.event.provider_actor_id` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -764,7 +788,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.sender.login` instead.
+|Use `pipeline.event.provider_login` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -773,7 +797,7 @@ icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.sender.login` instead.
+|Use `pipeline.event.provider_login` instead.
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
