@@ -32,7 +32,7 @@ Step outputs make the hand-off part of your configuration:
 To read an output of a step:
 
 . Give the step that sets the output an `id`.
-. In a later step in the same job, write `${{ steps.<id>.outputs.<name> }}`, replacing `<id>` with the step's `id` and `<name>` with the output name.
+. In a later step in the same job, write `${{ steps.<id>.outputs.<output-name> }}`, replacing `<id>` with the step's `id` and `<output-name>` with the output name.
 
 The following example starts a PostgreSQL server with the `setup-postgres` function, and then prints the version and address the server step set:
 
@@ -71,11 +71,11 @@ A reference takes the following form:
 
 [source,text]
 ----
-${{ steps.<id>.outputs.<name> }}
+${{ steps.<id>.outputs.<output-name> }}
 ----
 
 * `<id>` is the `id` of an earlier function step in the same job. An `id` starts with a lowercase letter. It holds only lowercase letters, digits, `-`, and `_`.
-* `<name>` is the name of an output that the step's function declares.
+* `<output-name>` is the name of an output that the step's function declares.
 * To read one item of a list output, add a zero-based index after the name: `${{ steps.image.outputs.image-refs[0] }}`.
 * Spaces inside the braces are optional.
 
@@ -275,7 +275,7 @@ Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functio
 
 [source,console]
 ----
-$ circleci function get <name>
+$ circleci function get <function-name>
 ----
 
 Editors that use the CircleCI YAML language server complete step ids and output names inside `${{ steps.`. Hover over a reference to see the output's type and description.
@@ -317,16 +317,16 @@ The error names the job and the reference, followed by the problem:
 | `a step cannot read its own outputs.`
 | Read the output in a later step.
 
-| `'<name>' is not an output of <function>@<version>.`
+| `'<output-name>' is not an output of <function>@<version>.`
 | Use one of the output names the error lists.
 
-| `'<name>' is a <type>, so it cannot be indexed.`
+| `'<output-name>' is a <type>, so it cannot be indexed.`
 | Remove the index. Only a list output takes one.
 
-| `'<name>' is a list. Read one item, eg: [0].`
+| `'<output-name>' is a list. Read one item, eg: [0].`
 | Add an index, or pass the whole list as the only text in a function flag.
 
-| `'<name>' is a <type>, but flag '<flag>' takes a <type>.`
+| `'<output-name>' is a <type>, but flag '<flag>' takes a <type>.`
 | Pass the output to a flag of a suitable type.
 
 | `outputs can only be read in with, run commands and cache keys.`
@@ -345,13 +345,13 @@ If CircleCI cannot fill in a reference, the step that reads it fails:
 | Error
 | Cause
 
-| `step '<id>' did not set output '<name>'`
+| `step '<id>' did not set output '<output-name>'`
 | The function step did not set the output. The step did not run, it failed, or its function had no value to set.
 
-| `steps.<id>.outputs.<name>[<n>] is out of range, the list has <k> items`
+| `steps.<id>.outputs.<output-name>[<n>] is out of range, the list has <k> items`
 | The list has fewer items than the index needs.
 
-| `steps.<id>.outputs.<name> is a list. Read one item, eg: [0]`
+| `steps.<id>.outputs.<output-name> is a list. Read one item, eg: [0]`
 | A whole list is in text. Add an index.
 
 | `... cannot be read in a cmd.exe step` (or a `ruby` or `node` step)
