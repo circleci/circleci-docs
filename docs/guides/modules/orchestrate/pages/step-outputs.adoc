@@ -271,12 +271,28 @@ Secret outputs follow the same rules as xref:guides:security:env-vars.adoc#secre
 
 == Find the outputs a function sets
 
-Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functions Catalog] describes the outputs the function sets. To list a function's outputs with their types, run:
+Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functions Catalog] describes the outputs the function sets. To list a function's outputs, run `circleci function get` with the function's name:
 
 [source,console]
 ----
 $ circleci function get <function-name>
 ----
+
+Use the function's name, not the alias you chose in your configuration. A name on its own, such as `setup-docker`, resolves to `github.com/circleci-functions`. For a function published elsewhere, use the full name, such as `github.com/myorg/my-function`.
+
+The command shows the latest version of the function. To show a different version, such as the one your configuration pins, add `--version <version>`. The Outputs table lists each output's name, type, description, and whether it is secret. For example, `circleci function get setup-docker` prints:
+
+[source,text]
+----
+## Outputs
+| Output     | Type   | Secret | Description                                                                        |
+| ---------- | ------ | ------ | ---------------------------------------------------------------------------------- |
+| digest     | string | no     | Digest of the image that was pushed or merged.                                     |
+| digest-ref | string | no     | The pushed or merged image as repository@digest, such as registry/image@sha256:... |
+| image-refs | list   | no     | The image references that were tagged, such as registry/image:tag.                 |
+----
+
+Add `--json` for machine-readable output. The `outputs` field holds an array with one entry for each output, and the array is empty when the function sets no outputs.
 
 Editors that use the CircleCI YAML language server complete step ids and output names inside `${{ steps.`. Hover over a reference to see the output's type and description.
 
