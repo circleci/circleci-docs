@@ -147,7 +147,14 @@ The only *network traffic* that will result in billing is accrued through *resto
 Details about individual network and storage transfer usage can be found in the step output on the *Jobs* page as seen below.
 
 .Save cache step output
-image::guides:ROOT:job-output-save-cache.png[save-cache-job-output]
+[source,console]
+----
+Creating cache archive...
+Uploading cache archive...
+Stored Cache to rspec-4
+  * /root/project/rspec.xml
+Total size uploaded: 631 B
+----
 
 [#custom-storage-usage]
 === Custom storage usage
