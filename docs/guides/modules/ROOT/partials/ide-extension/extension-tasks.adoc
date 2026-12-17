@@ -38,7 +38,7 @@ ifdef::vscode[]
 The extension asks whether to open the SSH session in the terminal or in a link:https://code.visualstudio.com/docs/remote/ssh[remote {ide} window]. A remote window requires the link:https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh[Remote - SSH] extension.
 endif::vscode[]
 ifndef::vscode[]
-The extension opens the SSH session in the terminal.
+The extension opens a terminal and runs the `ssh` command for the job. The first time you connect, the terminal asks you to confirm the host fingerprint.
 endif::vscode[]
 
 The first time you rerun a job with SSH, the extension guides you to select the path of your GitHub or Bitbucket SSH key. To change the path later, update it in the **SSH** section of the extension settings.
