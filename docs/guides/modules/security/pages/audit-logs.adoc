@@ -333,6 +333,9 @@ The following list shows common and important events found in the audit log. Thi
 - `org.workflows.deleted`
 - `org_member.remove`
 - `organization.settings.update`
+- `pipeline-create`
+- `pipeline-delete`
+- `pipeline-update`
 - `project.add`
 - `project.api_token.create`
 - `project.create`
@@ -361,7 +364,6 @@ The following list shows common and important events found in the audit log. Thi
 - `schedule-delete`
 - `schedule-update`
 - `trigger-create`
-- `trigger-delete`
 - `trigger_event-create`
 - `webhook-create`
 - `webhook-delete`
