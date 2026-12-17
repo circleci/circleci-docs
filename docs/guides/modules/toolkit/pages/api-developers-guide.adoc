@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Make calls to CircleCI API v2 with guidance on authentication, API tokens, getting started for each integration type, rate limits and pagination.
 :experimental:
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.3"
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: Operate and configure jobs with CircleCI's container runner, including resource classes, custom task pods, Helm chart parameters, and permissions.
 :page-aliases: guides:execution-runner:container-runner.adoc
 :experimental:

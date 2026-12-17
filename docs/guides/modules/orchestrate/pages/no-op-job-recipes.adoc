@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Recipes for using no-op jobs to simplify workflow graphs and GitHub required status checks.
 :experimental:
 

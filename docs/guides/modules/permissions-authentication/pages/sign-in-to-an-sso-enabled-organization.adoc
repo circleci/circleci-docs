@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Join an SSO-enabled CircleCI organization and authenticate with your Identity Provider to access its projects as an SSO user.
 :experimental:
 

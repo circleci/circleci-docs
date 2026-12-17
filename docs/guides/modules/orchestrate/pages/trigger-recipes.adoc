@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Recipes for running pipelines and workflows in response to pull request events, schedule triggers and pipeline parameters.
 :experimental:
 

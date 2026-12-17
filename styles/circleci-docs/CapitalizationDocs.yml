@@ -10,7 +10,8 @@ match: $sentence
 # E.g.,
 #
 # a. This is my heading
-prefix: '^[a-z]{1,3}\.\s'
+# 1.4 This is my heading
+prefix: '^(?:[a-z]{1,3}\.|\d+(?:\.\d+)*\.?)\s'
 exceptions:
   - Artifact Registry
   - DEPRECATED

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Rename organizations and repositories connected to CircleCI, with steps for GitHub App, GitLab, Cursor Origin, Forgejo, GitHub OAuth app, and Bitbucket Cloud.
 :experimental:
 

@@ -3,7 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
-:page-content-type: how-to
+:page-content-type: how-to, explanation
 :page-description: Restrict code signing management to organization admins so only admins can manage certificates, signing bundles, and provisioning profiles.
 :experimental:
 

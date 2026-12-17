@@ -2,6 +2,7 @@
 :page-platform: Cloud
 :page-badge: Preview
 :page-audience: developer
+:page-content-type: how-to, reference, explanation
 :page-description: View the state of your self-hosted runner fleets with the CircleCI CLI or API v3, including agent counts, running tasks, and queued tasks.
 :experimental:
 

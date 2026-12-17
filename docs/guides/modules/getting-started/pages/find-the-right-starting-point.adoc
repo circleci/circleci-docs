@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference
 :page-description: Find the right CircleCI docs page for common tasks, such as writing configuration, triggering pipelines, installing runners, migrating, and using the API.
 :experimental:
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Learn how to configure your jobs to run in the Linux VM execution environment using the machine executor.
 :page-aliases: guides:execution-managed:using-linuxvm.adoc
 :experimental:

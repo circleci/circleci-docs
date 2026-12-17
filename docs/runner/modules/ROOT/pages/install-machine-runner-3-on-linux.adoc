@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Instructions on how to install CircleCI's self-hosted machine runner (3.0) on Linux.
 :page-aliases: guides:execution-runner:install-machine-runner-3-on-linux.adoc
 :experimental:

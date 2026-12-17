@@ -3,6 +3,7 @@
 :page-vcs: github
 :page-plan: Free, Performance, Scale
 :page-audience: admin
+:page-content-type: how-to, explanation
 :page-description: Move a CircleCI organization from the GitHub OAuth app integration to a new organization that uses only the CircleCI GitHub App.
 :experimental:
 

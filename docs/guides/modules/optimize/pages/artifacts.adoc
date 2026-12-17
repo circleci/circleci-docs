@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Upload, download and customize storage for build artifacts on CircleCI, including core files and tips for optimizing artifact uploads.
 :experimental:
 

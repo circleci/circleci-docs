@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Use schedule triggers to trigger pipeline runs in your CircleCI projects periodically, and configure them in the web app or with the API.
 :experimental:
 :page-aliases: scheduled-pipelines.adoc

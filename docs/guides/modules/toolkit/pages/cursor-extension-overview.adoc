@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Install the CircleCI extension for Cursor, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the editor.
 :experimental:
 :ide: Cursor

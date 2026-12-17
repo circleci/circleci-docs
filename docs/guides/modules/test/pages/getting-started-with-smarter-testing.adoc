@@ -1,4 +1,5 @@
 = Getting started with Smarter Testing
+:page-content-type: how-to
 :page-description: Set up circleci testsuite for Smarter Testing: detect your test runner with the doctor command, then run your tests locally and in CI.
 :page-platform: Cloud
 :page-vcs: all

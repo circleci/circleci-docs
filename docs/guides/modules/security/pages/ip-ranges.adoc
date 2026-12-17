@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Enable CircleCI jobs to go through a set of well-defined IP address ranges
 :experimental:
 

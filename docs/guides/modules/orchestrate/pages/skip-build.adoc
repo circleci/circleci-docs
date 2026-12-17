@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Skip CI builds, auto-cancel redundant workflows, and block new work for your CircleCI organization or project.
 :experimental:
 
