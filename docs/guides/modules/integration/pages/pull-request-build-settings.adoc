@@ -57,8 +57,6 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[Insert steps
 .Trigger page for GitLab Cloud
 image::guides:ROOT:triggers/gitlab-cloud-trigger-filter-only-mr.png[Set the Only Build Merge Requests option in GitLab Cloud trigger]
 
-.Trigger page for GitLab self-managed
-image::guides:ROOT:triggers/gitlab-self-managed-trigger-filter-only-mr.png[Set the Only Build Merge Requests option in GitLab self-managed trigger]
 --
 Cursor Origin::
 +

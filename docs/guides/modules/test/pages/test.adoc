@@ -109,9 +109,6 @@ The *Timing* tab in the *Job Details* UI shows how long each step of a job took.
 
 When a job runs with parallelism and test splitting, the *Timing* tab shows the timing of each parallel run.
 
-.Timing tab, parallel runs
-image::guides:ROOT:parallel-runs-timing-tests.png[Timing tab, parallel runs]
-
 [#test-uploads]
 == Test uploads
 

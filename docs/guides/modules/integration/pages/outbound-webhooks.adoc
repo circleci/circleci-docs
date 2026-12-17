@@ -245,9 +245,6 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . Select the name of the webhook to open its details page.
 . Select the **Deliveries** tab.
 
-.The Deliveries tab of a webhook
-image::guides:ROOT:webhooks/webhook-deliveries.png[Screenshot showing the Deliveries tab of a webhook in project settings, with a list of recent deliveries]
-
 The list shows the most recent deliveries first. CircleCI keeps deliveries for 14 days. While the tab is open, the list refreshes every 30 seconds. Use the refresh controls above the list to refresh it yourself or to turn off the automatic refresh.
 
 A delivery is one event sent to the webhook. When CircleCI retries an event, the retries belong to the same delivery. Test ping events show in the list with the event type *Ping*.

@@ -34,9 +34,6 @@ image::guides:ROOT:deploy/version-promotion-page-ready.png[Version promotion pag
 
 Version promotion is the act of deploying a specific version to the next environment in the hierarchy by triggering a deploy pipeline. The version promotion page provides a visual pipeline of environments so you can see the current state of every environment at a glance and promote forward with a single click.
 
-.Example of the version promotion page with simple hierarchy
-image::guides:ROOT:deploy/version-promotion-page.png[Version promotion page]
-
 == Prerequisites
 
 Before using environment hierarchy and version promotion, you need:
@@ -60,9 +57,6 @@ Before using environment hierarchy and version promotion, you need:
 . Order the levels to define the promotion sequence. The first level is the earliest environment (for example, dev) and the last level is the final environment (for example, production).
 
 . You can set the hierarchy as the organization default. This step is optional.
-
-.Example of the edit environment hierarchy modal
-image::guides:ROOT:deploy/edit-hierarchy-template.png[Environment hierarchy example]
 
 == 2. Promote a version
 

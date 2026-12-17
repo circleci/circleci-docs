@@ -42,8 +42,6 @@ include::guides:ROOT:partial$app-navigation/steps-to-job.adoc[]
 . On the job page, expand the menu:Preparing environment variables[] step.
 . Locate the relevant environment variable(s) and note the associated value(s).
 
-image::guides:ROOT:ids-from-env-vars.png[IDs available from built-in environment variables]
-
 == Find your user ID
 
 The user ID is a unique identifier for a user.

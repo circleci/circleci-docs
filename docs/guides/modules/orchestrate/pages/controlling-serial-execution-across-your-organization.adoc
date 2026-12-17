@@ -81,9 +81,6 @@ Serial group jobs are displayed in the CircleCI web app in workflow graphs with 
 * A job in a serial group is preceded by a block with a key icon (icon:key[Key icon]) to show the start of the serial group. A serial group end block follows the job.
 +
 TIP: Hover over the serial group start block to view additional information about the serial group status and the `serial-group` key.
-+
-.Screenshot showing a job in a serial group waiting for approval
-image::guides:ROOT:serial-groups/lock-block-tooltip.png[A block with a key icon indicating the job is part of a serial group]
 
 * Waiting jobs display a _queued_ status.
 +
@@ -137,9 +134,6 @@ If you are not sure which job currently holds the serial group lock, you can fin
 . Locate any pipeline with a job that is queued by the same serial group and select it to open its workflows in the sidebar.
 . Select the queued serial group job to open its side panel.
 . Select btn:[View job] to navigate directly to the job that is currently holding the lock.
-+
-.Screenshot showing the "View job" button in the new pipelines UI side panel
-image::guides:ROOT:serial-groups/serial-group-view-job.png[View job button in the new pipelines UI side panel]
 . From that job's side panel, select btn:[Release serial group].
 ****
 endif::server[]

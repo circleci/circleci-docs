@@ -4,9 +4,6 @@ To install self-hosted runners, you need to create a CircleCI namespace and reso
 TIP: If you already create orb in your organization you will already have a namespace configured. You must use this same namespace for runners. Each organization can only create a single namespace.
 
 . On the https://app.circleci.com/[CircleCI web app], navigate to *Runners* and select btn:[Create Resource Class].
-+
-.Runner set up, step one - Get started
-image::runner/runner-ui-step-one.png[Runner set up, step one - Get started]
 
 . Create a custom xref:guides:execute:resource-class-overview.adoc[Resource Class]. You will configure jobs to use this resource class when you want them to run on your self-hosted runner.
 +
@@ -25,9 +22,6 @@ image::runner/runner-ui-step-two.png[Runner set up, step two - Create a namespac
 . Copy and save the resource class token. Self-hosted runners use this token to claim work for the associated resource class.
 +
 CAUTION: The token is only displayed once, be sure to store it safely.
-+
-.Runner set up, step three - Create a resource class token
-image::runner/runner-ui-step-three.png[Runner set up, step three - Create a resource class token]
 
 ifdef::container[]
 +

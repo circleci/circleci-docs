@@ -34,9 +34,6 @@ include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
 . Enter your new email address, your password, and your one-time code from your MFA app.
 . CircleCI will send a verification email to your new email address. Select the verification link in the email to confirm the change.
 
-.Change email address
-image::guides:ROOT:change-email-address.png[Screenshot showing the email change option in user settings]
-
 NOTE: Until you verify your new email address, CircleCI will continue using your previous email address for notifications and communication.
 
 == Manage email addresses for social login accounts
