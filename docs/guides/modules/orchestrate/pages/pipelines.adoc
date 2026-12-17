@@ -221,7 +221,7 @@ See the xref:pipeline-variables.adoc[Pipeline Values and Parameters] page for mo
 [#ide-extensions]
 == IDE extensions
 
-If you use VS Code, Cursor, or a JetBrains IDE, you can monitor and interact with your pipelines from your IDE with the official CircleCI extension. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension Overview], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension Overview], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin Overview].
+If you use VS Code, Cursor, or a JetBrains IDE, you can monitor and interact with your pipelines from your IDE with the official CircleCI extension. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin].
 
 [#troubleshooting]
 == Troubleshooting

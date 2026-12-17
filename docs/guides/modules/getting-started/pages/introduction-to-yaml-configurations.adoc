@@ -136,7 +136,7 @@ If you would like a more complex configuration tutorial, visit the xref:config-i
 [#ide-extensions]
 ## IDE extensions
 
-If you use VS Code, Cursor, or a JetBrains IDE, the official CircleCI extension can help you write, edit, and troubleshoot your YAML config files. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension Overview], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension Overview], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin Overview].
+If you use VS Code, Cursor, or a JetBrains IDE, the official CircleCI extension can help you write, edit, and troubleshoot your YAML config files. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin].
 
 [#fun-with-yaml]
 == Fun with YAML

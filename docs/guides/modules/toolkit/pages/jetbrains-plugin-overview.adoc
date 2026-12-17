@@ -1,75 +1,70 @@
-= Overview of the JetBrains plugin
+= CircleCI plugin for JetBrains IDEs
 :page-platform: Cloud, Server
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
-:page-description: Learn how the CircleCI plugin for JetBrains IDEs helps you watch, debug, and manage your runs and configuration without leaving the IDE.
+:page-description: Install the CircleCI plugin for JetBrains IDEs, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the IDE.
 :experimental:
 
-The CircleCI plugin for JetBrains IDEs brings your CircleCI runs, jobs, and configuration into IntelliJ IDEA and other JetBrains IDEs. You can watch and debug runs, edit and validate configuration, and manage environment variables and contexts without leaving the IDE.
+The CircleCI plugin lets you follow your runs, debug jobs, and edit configuration from IntelliJ IDEA and other JetBrains IDEs, without switching to your browser.
 
-[#supported-ides]
-== Supported IDEs
+[#prerequisites]
+== Prerequisites
 
-The plugin requires IntelliJ IDEA or another commercial JetBrains IDE, version 2026.1 or later. It does not run in Android Studio or in builds of the IDE from open source code.
+* IntelliJ IDEA or another commercial JetBrains IDE, version 2026.1 or later. Android Studio and builds of the IDE from open source code are not supported.
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account.
+endif::server[]
+* A xref:getting-started:create-project.adoc[Project] that is building on CircleCI.
 
-[#install-the-plugin]
+[#install]
 == Install the plugin
 
-Install the CircleCI plugin from the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace]. For setup steps, see xref:get-started-with-the-jetbrains-plugin.adoc[Get Started With the JetBrains Plugin].
+. In your JetBrains IDE, open the **Marketplace** tab of the **Plugins** settings.
+. Search for "CircleCI" and select **Install**. You can also install it from the link:https://plugins.jetbrains.com/plugin/34719-circleci[JetBrains Marketplace].
+. Open the CircleCI tool window.
 
-[#runs-tool-window]
-== Runs tool window
+[#log-in]
+== Log in to CircleCI
 
-The CircleCI tool window sits next to the Commit and Pull Requests tools. It lists your runs, with their workflows and jobs underneath. Statuses update live.
+In the CircleCI tool window, choose one of the following:
 
-[#filters]
-=== Filters
+* Select **Log In via CircleCI...**. The plugin signs you in through your browser.
+* Log in with a xref:managing-api-tokens.adoc#overview[Personal API Token]. You can create one in your cloudlink:personal-api-tokens[**User Settings > Personal API Tokens**].
 
-Filter the list by:
+[#investigate-a-failed-run]
+== Investigate and rerun a failed job
 
-* Branch: the current branch, the default branch, all branches, or **My runs** across projects.
-* Status.
-* Age.
+. In the CircleCI tool window, find the run you want. Filter the list by branch (current, default, all, or **My runs** across projects), by status, or by age.
 
-The filters work the same way as the `circleci run get` command.
+. Expand the run to see its workflows and jobs.
 
-[#run-actions]
-=== Actions
+. Open a job to see it in its own editor tab. The tab opens on the failed or running step. A job's tab also provides:
++
+* **Tests**: failed tests are listed first. You can filter tests by name and see each test's failure message.
+* **Artifacts**: a file tree you can browse. You can open an artifact in the IDE or download it.
+* **Resource usage**: CPU and memory charts shown against the resource class limits.
 
-From the tool window you can:
+. Rerun the job, or rerun the workflow from the start or from failed jobs.
 
-* Rerun a workflow from the start or from failed jobs.
-* Cancel a workflow.
-* Approve jobs that are on hold.
-* Open a run, workflow, or job in the CircleCI web app.
+From the tool window you can also cancel a workflow, approve jobs that are on hold, and open a run, workflow, or job in the CircleCI web app.
 
-[#job-details]
-== Job details
+[#rerun-with-ssh]
+== Rerun a job with SSH
 
-Each job opens in its own editor tab. The tab shows the job's steps and opens on the failed or running step. Output from a running step streams in color.
+To debug a job on the machine that ran it, rerun the job with SSH and connect from the IDE terminal. The plugin uses your existing SSH config, agent, and keys. For more about SSH reruns, see xref:execute:ssh-access-jobs.adoc[Rerun Jobs With SSH].
 
-A job's tab also provides:
+[#edit-and-validate-config]
+== Edit and validate your config
 
-* **Tests**: failed tests are listed first. You can filter tests by name, sort by column, and see each test's failure message.
-* **Artifacts**: a file tree you can browse. You can open an artifact in the IDE or download it, including artifacts from private projects.
-* **Resource usage**: CPU and memory charts shown against the resource class limits, with a line for each parallel run.
+Open `.circleci/config.yml`. The plugin's language server checks the file as you type and provides completion and documentation. It can resolve private orbs.
 
-[#ssh]
-== Rerun with SSH
-
-Rerun a job with SSH and connect from the IDE terminal. The plugin uses your existing SSH config, agent, and keys. You can open multiple sessions. For more about SSH reruns, see xref:execute:ssh-access-jobs.adoc[Rerun Jobs With SSH].
-
-[#config-editing]
-== Config editing and validation
-
-A built-in language server checks `.circleci/config.yml` as you type. It provides completion and documentation, and it can resolve private orbs.
-
-You can validate your configuration before you commit. You can also try a change with a test run that needs no commit.
+Validate your configuration before you commit, or try a change with a test run that needs no commit.
 
 [#environment-variables-and-contexts]
-== Environment variables and contexts
+== View and edit environment variables and contexts
 
-From the tool window you can view and edit project environment variables and organization contexts.
-
-Each context has its own page, which shows its variables and its group, project, and expression restrictions. Expressions are completed and checked as you type.
+From the tool window you can view and edit project environment variables and organization contexts. Each context has its own page, which shows its variables and its group, project, and expression restrictions.

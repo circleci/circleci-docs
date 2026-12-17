@@ -58,7 +58,7 @@ If you are not making changes on your main branch, open a pull request on your V
 [#ide-extensions]
 == IDE extensions
 
-You can also write and troubleshoot configuration files in your IDE. CircleCI provides extensions for VS Code, Cursor, and JetBrains IDEs. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension Overview], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension Overview], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin Overview].
+You can also write and troubleshoot configuration files in your IDE. CircleCI provides extensions for VS Code, Cursor, and JetBrains IDEs. For more information, see the xref:toolkit:vs-code-extension-overview.adoc[VS Code Extension], xref:toolkit:cursor-extension-overview.adoc[Cursor Extension], and xref:toolkit:jetbrains-plugin-overview.adoc[JetBrains Plugin].
 
 [#see-also]
 == See also

@@ -1,27 +1,30 @@
-= Cursor extension overview
+= Cursor extension
 :page-platform: Cloud, Server
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-description: Learn about how the CircleCI extension for Cursor can help you manage your pipelines, workflows and jobs.
+:page-description: Install the CircleCI extension for Cursor, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the editor.
 :experimental:
 :ide: Cursor
 
-The official CircleCI extension enables you to manage your CircleCI pipelines directly from Cursor. It is the same extension as the xref:vs-code-extension-overview.adoc[VS Code Extension], published to the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry] that Cursor installs extensions from.
+The official CircleCI extension lets you follow your runs, debug jobs, and edit configuration from Cursor, without switching to your browser. It is the same extension as the xref:vs-code-extension-overview.adoc[VS Code Extension], published to the Open VSX Registry that Cursor installs extensions from.
 
-[#introduction]
-== Introduction
+[#prerequisites]
+== Prerequisites
 
-The extension includes:
+* Cursor, in a version based on VS Code `1.101` or above.
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account and your self-hosted CircleCI Server URL.
+endif::server[]
+* A xref:getting-started:create-project.adoc[Project] that is building on CircleCI.
 
-- The **Runs** panel, which lets you view and manage runs within the IDE (integrated development environment). The panel allows you to identify issues and take immediate action on your runs without switching between Cursor and your browser.
-- The **Project secrets** and **Org secrets** sections, which list your project's environment variables and your organization's contexts.
-- The **Config Helper**, which provides in-file help with navigating, writing, and editing configuration files.
+[#install]
+== Install the extension
 
-[#install-the-cursor-extension]
-== Install the extension in Cursor
+In Cursor, select the **Extensions** icon on the activity bar, search for "CircleCI", and install the extension published by CircleCI. You can also install it from the link:https://open-vsx.org/extension/circleci/circleci[Open VSX Registry].
 
-For installation and setup instructions, see xref:get-started-with-the-cursor-extension.adoc[Get Started With the Cursor Extension]. You can also open the link:https://open-vsx.org/extension/circleci/circleci[Open VSX page], or search for the official CircleCI extension on the Extensions tab in Cursor.
-
-include::ROOT:partial$ide-extension/extension-features.adoc[]
+include::ROOT:partial$ide-extension/extension-tasks.adoc[]

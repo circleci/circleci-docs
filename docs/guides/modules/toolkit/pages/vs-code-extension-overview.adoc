@@ -1,28 +1,31 @@
-= VS Code extension overview
+= VS Code extension
 :page-platform: Cloud, Server
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-description: Learn about how the CircleCI VS Code extension can help you manage your pipelines, workflows and jobs.
+:page-description: Install the CircleCI VS Code extension, then investigate failed runs, rerun jobs with SSH, and edit config without leaving the editor.
 :experimental:
 :ide: VS Code
 :vscode:
 
-The CircleCI Visual Studio Code extension enables you to manage your CircleCI pipelines directly from VS Code.
+The official CircleCI extension lets you follow your runs, debug jobs, and edit configuration from VS Code, without switching to your browser.
 
-[#introduction]
-== Introduction
+[#prerequisites]
+== Prerequisites
 
-The VS Code extension includes:
+* VS Code, version `1.101` or above.
+ifndef::server[]
+* A CircleCI account (you can link:https://circleci.com/signup/[sign up for free]).
+endif::server[]
+ifdef::server[]
+* A CircleCI Server account and your self-hosted CircleCI Server URL.
+endif::server[]
+* A xref:getting-started:create-project.adoc[Project] that is building on CircleCI.
 
-- The **Runs** panel, which lets you view and manage runs within the IDE (integrated development environment). The panel allows you to identify issues and take immediate action on your runs without switching between VS Code and your browser.
-- The **Project secrets** and **Org secrets** sections, which list your project's environment variables and your organization's contexts.
-- The **Config Helper**, which provides in-file help with navigating, writing, and editing configuration files.
+[#install]
+== Install the extension
 
-[#install-the-vs-code-extension]
-== Install the VS Code extension
+In VS Code, select the **Extensions** icon on the activity bar, search for "CircleCI", and install the extension published by CircleCI. You can also install it from the link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[Visual Studio Marketplace].
 
-For installation and setup instructions, visit the VS Code link:https://marketplace.visualstudio.com/items?itemName=circleci.circleci[Marketplace page], or search for the official CircleCI extension on the Extensions tab in the VS Code.
-
-include::ROOT:partial$ide-extension/extension-features.adoc[]
+include::ROOT:partial$ide-extension/extension-tasks.adoc[]
