@@ -114,6 +114,7 @@ antora:
       - shellscript
       - shellsession
       - sql
+      - ssh-config
       - typescript
       - xml
       - yaml
