@@ -161,6 +161,8 @@ Call a function in a job's `steps` by its alias. A step named `<alias>` runs the
 
 To rerun a function step if it fails, add `max_auto_reruns` and `auto_rerun_delay` beside `with:`, as described in xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns].
 
+To read the values a function step sets in later steps of the job, give the step an `id`, as described in xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
+
 *Example:*
 
 [,yaml]
