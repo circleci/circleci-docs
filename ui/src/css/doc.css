@@ -1412,6 +1412,18 @@
   white-space: nowrap;
 }
 
+/* Small inline callout for deprecation notices inside table cells. */
+.doc .deprecation-note {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border-left: 3px solid var(--warning-color);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--warning-color) 10%, transparent);
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
 .doc .nobreak {
   hyphens: none;
   overflow-wrap: normal;
