@@ -20,7 +20,7 @@
    overflowing the page horizontally. width:100% sizes it to the container instead
    (still capped/centred by max-width), and min-width:0 lets wide children be
    clipped/scrolled inside the article rather than widening it. */
-@media screen and (max-width: 1199.5px) {
+@media screen and (width <= 1199.5px) {
   .doc {
     width: 100%;
     min-width: 0;
@@ -34,7 +34,7 @@
    article stays full-width, so there is no capped column with an empty gutter
    where the TOC will later sit. Previously this block fired at 1024px, 176px
    before the TOC arrived, which left that dead gutter on the right. */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   .doc {
     flex: 1 1 0%;
     width: 0; /* Force flexbox to ignore content width */
@@ -46,13 +46,13 @@
 }
 
 /* Article expansion when TOC collapses */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   body.toc-collapsed .doc {
     max-width: calc(var(--doc-max-width--desktop) + var(--toc-width) - 50px);
   }
 }
 
-@media screen and (min-width: 1600px) {
+@media screen and (width >= 1600px) {
   body.toc-collapsed .doc {
     max-width: calc(var(--doc-max-width--desktop) + var(--toc-width--widescreen) - 50px);
   }
@@ -109,7 +109,7 @@
 /* Mobile heading sizes (below the tablet breakpoint). The 767.5px boundary keeps
    the whole type scale switching at one place; the root is a uniform 16px across
    breakpoints (see base.css). */
-@media screen and (max-width: 767.5px) {
+@media screen and (width <= 767.5px) {
   .doc h1 {
     font-size: 24px;
   }
@@ -134,7 +134,7 @@
 }
 
 /* Page title gets extra bottom margin on larger screens */
-@media screen and (min-width: 768px) {
+@media screen and (width >= 768px) {
   .doc h1.page {
     margin-bottom: calc(32 / var(--rem-base) * 1rem); /* 32px */
   }
@@ -414,6 +414,7 @@
   padding-left: 1.25rem;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc table.tableblock th,
 .doc table.tableblock td {
   padding: 1rem;
@@ -568,7 +569,6 @@
   align-items: center;
   border: 2px solid transparent;
   border-radius: 12px;
-  padding: 1rem;
   box-sizing: border-box;
   padding: 1rem 1rem 0.75rem;
 }
@@ -732,7 +732,7 @@
   border: none;
 }
 
-.doc .image:not(.left):not(.right) > img {
+.doc .image:not(.left, .right) > img {
   margin-top: -0.2em;
 }
 
@@ -956,7 +956,7 @@
 .doc details > summary::before {
   content: "";
   border: solid transparent;
-  border-left-color: currentColor;
+  border-left-color: currentcolor;
   border-width: 0.3em 0 0.3em 0.5em;
   position: absolute;
   top: calc((var(--doc-line-height) * 0.5 - 0.3) * 1em);
@@ -965,7 +965,7 @@
 }
 
 .doc details[open] > summary::before {
-  border-color: currentColor transparent transparent;
+  border-color: currentcolor transparent transparent;
   border-width: 0.5rem 0.3rem 0;
   transform: translateY(15%);
 }
@@ -1020,7 +1020,6 @@
   border: 2px solid transparent;
   border-radius: 12px;
   border-color: var(--note-color);
-  padding: 1rem;
   box-sizing: border-box;
   padding: 1rem 1rem 0.75rem;
 }
@@ -1177,6 +1176,7 @@
   display: none;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc .source-toolbox .copy-button {
   display: flex;
   align-items: center;
@@ -1308,7 +1308,7 @@
 }
 
 .doc .conum[data-value] {
-  border: 1px solid currentColor;
+  border: 1px solid currentcolor;
   border-radius: 100%;
   display: inline-block;
   font-family: var(--body-font-family);
@@ -1452,6 +1452,7 @@
 }
 
 /* inline links pick up the new blue */
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc a {
   color: var(--link-font-color);
 }
@@ -1636,7 +1637,7 @@ html[data-theme="dark"] .doc .olist.steps-with-thumbs .imageblock img {
   border-color: var(--dark-border-primary);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .doc .olist.steps-with-thumbs > ol > li {
     grid-template-columns: 1.2rem minmax(0, 1fr) 240px;
     column-gap: 0;

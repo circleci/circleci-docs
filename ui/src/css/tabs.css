@@ -80,7 +80,7 @@
 
 .tabpanel {
   background-color: var(--color-white);
-  padding: calc(40 / var(--rem-base) * 1rem) 0 calc(20 / var(--rem-base) * 1rem) 0;
+  padding: calc(40 / var(--rem-base) * 1rem) 0 calc(20 / var(--rem-base) * 1rem);
 }
 
 .tabs.is-loading .tabpanel + .tabpanel,

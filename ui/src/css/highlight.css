@@ -96,7 +96,7 @@
 }
 
 
-.hljs-ln-n:before {
+.hljs-ln-n::before {
   content: attr(data-line-number);
 }
 
