@@ -1412,16 +1412,29 @@
   white-space: nowrap;
 }
 
-/* Small inline callout for deprecation notices inside table cells. */
+/* Deprecation notice inside a table cell, styled to match the warning
+   admonition: same border, radius, padding, icon and gap. It is a span, not
+   an admonition, because an admonition renders as a nested table. */
 .doc .deprecation-note {
+  position: relative;
   display: block;
   margin-top: 0.5rem;
-  padding: 0.375rem 0.625rem;
-  border-left: 3px solid var(--warning-color);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--warning-color) 10%, transparent);
-  font-size: 0.875em;
-  line-height: 1.5;
+  padding: 1rem 1rem 0.75rem calc(1rem + 24px + 1rem);
+  border: 2px solid var(--warning-color);
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-size: var(--doc-font-size);
+}
+
+.doc .deprecation-note::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  background: url('../img/alert_icon.svg') no-repeat center / contain;
 }
 
 .doc .nobreak {
