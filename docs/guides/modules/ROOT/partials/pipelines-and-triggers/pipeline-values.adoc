@@ -39,6 +39,8 @@ Values prefixed with `+pipeline.deploy.*+` are only available for deployment pip
 --
 endif::server[]
 
+On CircleCI Server, the commit subject, body, author and committer values are empty for pipelines triggered by a tag push, the API or a schedule.
+
 [WARNING]
 ====
 Values with the *Deprecated* status are not guaranteed to be present after the support end date shown in their row. Use the replacement values listed in the table below.
@@ -166,7 +168,8 @@ Forgejo
 | Active
 | Pipeline and project
 d| *Platform:* +
-Cloud
+Cloud +
+Server 4.x
 
 *Pipeline type:* +
 GitHub App +
@@ -194,7 +197,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`, `forgejo`.
+| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`, `forgejo`. On CircleCI Server, GitHub Enterprise returns `github`.
 
 | `pipeline.parameters.*`
 | Active
@@ -370,7 +373,8 @@ Forgejo
 | Active
 | Checkout
 d| *Platform:* +
-Cloud
+Cloud +
+Server 4.x
 
 *Pipeline type:* +
 GitHub App +
@@ -387,7 +391,8 @@ Forgejo
 | Active
 | Checkout
 d| *Platform:* +
-Cloud
+Cloud +
+Server 4.x
 
 *Pipeline type:* +
 GitHub App +
@@ -480,7 +485,7 @@ Bitbucket Cloud +
 Cursor Origin +
 Forgejo
 | String
-| The author date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`.
+| The author date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_name`
 | Active
@@ -496,7 +501,7 @@ GitHub OAuth +
 Cursor Origin +
 Forgejo
 | String
-| The name of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| The name of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_email`
 | Active
@@ -512,7 +517,7 @@ GitHub OAuth +
 Cursor Origin +
 Forgejo
 | String
-| The email address of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| The email address of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_login`
 | Active
@@ -527,7 +532,7 @@ GitHub Enterprise Server +
 GitHub OAuth +
 Forgejo
 | String
-| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_provider_id`
 | Active
@@ -557,7 +562,7 @@ GitHub OAuth +
 Cursor Origin +
 Forgejo
 | String
-| The committer date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
+| The committer date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.base_revision`
 | Active
@@ -570,7 +575,7 @@ Server 4.x
 GitHub OAuth +
 Bitbucket Cloud
 | String
-| The long (40-character) git SHA of the build that ran before the current build. **Note:** While in most cases `pipeline.git.base_revision` will be the SHA of the commit that ran before your currently running pipeline, there are some caveats. When the build runs first for a branch, the variable will not appear. In addition, if you trigger the build via the API, the variable will not appear.
+| The long (40-character) git SHA that the checkout branch pointed to before the change that triggered the pipeline. Empty for the first build on a branch and for pipelines triggered through the API.
 
 | `pipeline.vcs.origin_repository_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -647,7 +652,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The SHA of the commit that CircleCI checks out.
+| The SHA of the commit that CircleCI checks out. On CircleCI Server, a 12-character short SHA.
 
 | `pipeline.vcs.target_repository_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -724,7 +729,8 @@ Forgejo
 | Active
 | Configuration source
 d| *Platform:* +
-Cloud
+Cloud +
+Server 4.x
 
 *Pipeline type:* +
 GitHub App +
@@ -752,7 +758,8 @@ Forgejo
 | Active
 | Configuration source
 d| *Platform:* +
-Cloud
+Cloud +
+Server 4.x
 
 *Pipeline type:* +
 GitHub App +
@@ -867,7 +874,7 @@ GitHub OAuth +
 Bitbucket Cloud +
 Cursor Origin
 | String
-| The name of the schedule trigger if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule.
+| The name of the schedule trigger if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule. On CircleCI Server, always empty.
 
 | `pipeline.schedule.id`
 | Active
@@ -881,7 +888,7 @@ GitHub OAuth +
 Bitbucket Cloud +
 Cursor Origin
 | String
-| The unique ID of the schedule if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule.
+| The unique ID of the schedule if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule. On CircleCI Server, always empty.
 
 | `pipeline.event.name`
 | Active
