@@ -1,8 +1,25 @@
 /* Simple DataTables integration with CircleCI theme */
 
-/* Add spacing above the top controls - this one we know works with lowercase */
+/* The search box lives in a header row, so the top bar is empty */
 .datatable-top {
-  @apply mt-6;
+  display: none;
+}
+
+/* Search row directly below the column headings */
+table.datatable thead tr.datatable-search-row th {
+  @apply px-4 py-2 border-b border-gray-200;
+}
+
+table.datatable thead tr.datatable-search-row th:hover {
+  background: transparent;
+}
+
+table.datatable thead tr.datatable-search-row .datatable-search {
+  @apply m-0;
+}
+
+table.datatable thead tr.datatable-search-row .datatable-input {
+  @apply ml-0;
 }
 
 /* Search box styling - matches header search exactly */
