@@ -1,8 +1,44 @@
 /* Simple DataTables integration with CircleCI theme */
 
-/* Add spacing above the top controls - this one we know works with lowercase */
+/* The search box lives in a header row, so the top bar is empty */
 .datatable-top {
-  @apply mt-6;
+  display: none;
+}
+
+/* Search row directly below the column headings */
+table.datatable thead tr.datatable-search-row th {
+  @apply px-4 py-3 border-b border-gray-200;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+table.datatable thead tr.datatable-search-row th:hover {
+  background: transparent;
+}
+
+table.datatable thead tr.datatable-search-row .datatable-search {
+  @apply m-0;
+}
+
+/* Hide the "Search" label text but keep it for screen readers. The input is
+   inside the label, so shrink the text instead of hiding the label. */
+table.datatable thead tr.datatable-search-row .datatable-search-label {
+  display: block;
+  font-size: 0;
+}
+
+/* Same line weight between the headings and the search row as between body rows */
+.doc table.datatable thead tr:not(.datatable-search-row) th {
+  border-bottom-width: 1px;
+}
+
+/* Match the docs search bar: pill with a magnifier icon on the left */
+table.datatable thead tr.datatable-search-row .datatable-input {
+  @apply w-full max-w-sm m-0 py-2 pr-4 border border-vapor rounded-full;
+  padding-left: 2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  background: url('data:image/svg+xml;utf8,<svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.65372" cy="7.15385" r="6.15385" stroke="%23767676" stroke-width="1.6"/><path d="M11.9614 12.0769L16.8845 17" stroke="%23767676" stroke-width="1.6"/></svg>') no-repeat 0.75rem center;
 }
 
 /* Search box styling - matches header search exactly */
