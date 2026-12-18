@@ -129,6 +129,24 @@ Forgejo
 | String
 | The URL where the current project is hosted. For example, `https://github.com/circleci/circleci-docs`.
 
+| `pipeline.project.url`
+| Active
+| Pipeline and project
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The URL of the project. In GitHub App pipelines, the value is `//circleci.com/<org-id>/<project-id>`. In GitHub OAuth pipelines and on CircleCI Server, the value is the URL of the repository.
+
 | `pipeline.project.type`
 | Active
 | Pipeline and project
@@ -287,6 +305,23 @@ Forgejo
 | String
 | The long (40-character) git SHA of the commit that CircleCI checks out.
 
+ifndef::server[]
+| `pipeline.git.ssh_checkout_url`
+| Active
+| Checkout
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The SSH URL of the repository, for example `git@github.com:<owner>/<repo>.git`.
+
+endif::server[]
+
 | `pipeline.git.repo_url`
 | Active
 | Checkout
@@ -421,6 +456,21 @@ Cursor Origin +
 Forgejo
 | String
 | The name of the author of the checkout commit.
+
+ifndef::server[]
+| `pipeline.git.commit.author_avatar_url`
+| Active
+| Checkout
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The URL of the avatar of the author of the checkout commit.
+
+endif::server[]
 
 | `pipeline.git.commit.author_email`
 | Active
@@ -736,6 +786,23 @@ Forgejo
 | String
 | The URL of the repository containing the CircleCI configuration file.
 
+| `pipeline.config_source`
+| Active
+| Configuration source
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
+| String
+| The source of the pipeline configuration. The value is `vcs` when CircleCI fetches the configuration from the repository.
+
 | `pipeline.config.file_path`
 | Active
 | Configuration source
@@ -969,6 +1036,25 @@ GitHub App +
 GitHub OAuth
 | String
 | The name of the branch the pull request's stack targets. Only populated when the pull request is in a stack. For GitHub App pipelines, populated for pull request, PR comment, and push events. For GitHub OAuth pipelines, populated for pull request events only.
+
+endif::server[]
+
+ifndef::server[]
+| `pipeline.event.circleci_actor_id`
+| Active
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
+| String
+| The CircleCI ID of the user who triggered the pipeline.
 
 endif::server[]
 
