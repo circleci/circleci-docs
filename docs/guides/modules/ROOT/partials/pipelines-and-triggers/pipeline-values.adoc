@@ -628,8 +628,8 @@ Bitbucket Cloud
 | The long (40-character) git SHA that the checkout branch pointed to before the change that triggered the pipeline. Empty for the first build on a branch and for pipelines triggered through the API.
 
 | `pipeline.vcs.origin_repository_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -644,8 +644,8 @@ GitLab
 | The VCS provider ID of the repository the change came from.
 
 | `pipeline.vcs.origin_repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -663,8 +663,8 @@ Forgejo
 | The URL of the repository the change came from.
 
 | `pipeline.vcs.repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.git.repo_url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -682,8 +682,8 @@ Forgejo
 | The VCS provider URL of the checkout repository.
 
 | `pipeline.vcs.revision` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.git.revision` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.revision` instead.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -702,8 +702,8 @@ Forgejo
 | The SHA of the commit that CircleCI checks out. The value is the first 12 characters of the SHA.
 
 | `pipeline.vcs.target_repository_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.git.repo_id` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_id` instead.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -718,8 +718,8 @@ GitLab
 | The VCS provider ID of the repository that CircleCI builds.
 
 | `pipeline.vcs.target_repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.git.repo_url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -737,8 +737,8 @@ Forgejo
 | The URL of the repository that CircleCI builds.
 
 | `pipeline.vcs.type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.project.type` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.project.type` instead.##
 | Deprecated
 | Checkout
 d| *Platform:* +
@@ -909,8 +909,8 @@ Forgejo
 | The type of trigger that initiated the pipeline. Possible values: `github_app`, `github_server`, `github_oauth`, `bitbucket_cloud`, `bitbucket_dc`, `forgejo`, `schedule`, `webhook`, `api`.
 
 | `pipeline.trigger_source` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.trigger.type` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.type` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1142,8 +1142,8 @@ GitHub Enterprise Server
 | The URL of the associated GitHub pull request, if one exists. If there are multiple associated pull requests, one URL is randomly chosen. This value matches environment variable `CIRCLE_PULL_REQUEST`.
 
 | `pipeline.event.context.github.sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1379,8 +1379,8 @@ Custom webhook
 
 endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.trigger.type` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.type` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1394,8 +1394,8 @@ GitLab
 | The type of trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_time` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.trigger.received_at` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.received_at` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1409,8 +1409,8 @@ GitLab
 | The time CircleCI received the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1424,8 +1424,8 @@ GitLab
 | The name of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.actor_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1441,8 +1441,8 @@ Forgejo
 | The ID of the CircleCI user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.config_source_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1454,8 +1454,8 @@ GitLab
 | The ID of the configuration source for the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.action` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1470,8 +1470,8 @@ Forgejo
 | The action of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_actor_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.provider_actor_id` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_actor_id` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1486,8 +1486,8 @@ Forgejo
 | The VCS provider ID of the actor that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_login` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.provider_login` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1500,8 +1500,8 @@ GitHub Enterprise Server
 | The VCS provider login of the actor that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1517,8 +1517,8 @@ Forgejo
 | The UUID of the VCS provider for the pipeline.
 
 | `pipeline.trigger_parameters.circleci.trigger_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1530,8 +1530,8 @@ GitLab
 | The ID of the trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.github_app.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1544,8 +1544,8 @@ GitHub Enterprise Server
 | The short name of the branch or tag from the GitHub event that triggered the pipeline. For the full ref, use `pipeline.trigger_parameters.github_app.full_ref`.
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.revision` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.revision` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1558,8 +1558,8 @@ GitHub Enterprise Server
 | The SHA of the commit that CircleCI checks out.
 
 | `pipeline.trigger_parameters.github_app.user_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.provider_actor_id` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_actor_id` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1572,8 +1572,8 @@ GitHub Enterprise Server
 | The GitHub ID of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.provider_login` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1586,8 +1586,8 @@ GitHub Enterprise Server
 | The GitHub username of the user who triggered the pipeline. The same value as `pipeline.trigger_parameters.github_app.user_username`.
 
 | `pipeline.trigger_parameters.github_app.user_username` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.provider_login` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1600,8 +1600,8 @@ GitHub Enterprise Server
 | The GitHub username of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_avatar` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.sender.avatar_url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.sender.avatar_url` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1614,8 +1614,8 @@ GitHub Enterprise Server
 | The avatar URL of the GitHub user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.repository.name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1628,8 +1628,8 @@ GitHub Enterprise Server
 | The name of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.repository.url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.url` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1642,8 +1642,8 @@ GitHub Enterprise Server
 | The URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.web_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.repository.url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.url` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1656,8 +1656,8 @@ GitHub Enterprise Server
 | The web URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.commit_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.after` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.after` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1670,8 +1670,8 @@ GitHub Enterprise Server
 | The SHA of the most recent commit on the branch after the push.
 
 | `pipeline.trigger_parameters.github_app.commit_title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.subject` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.subject` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1684,8 +1684,8 @@ GitHub Enterprise Server
 | The commit message. The value is the full message, not only the subject line.
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.body` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.body` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1698,8 +1698,8 @@ GitHub Enterprise Server
 | The commit message. The value is the full message, not only the body.
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.trigger.received_at` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.received_at` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1712,8 +1712,8 @@ GitHub Enterprise Server
 | The time of the commit.
 
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1726,8 +1726,8 @@ GitHub Enterprise Server
 | The name of the commit author.
 
 | `pipeline.trigger_parameters.github_app.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1740,8 +1740,8 @@ GitHub Enterprise Server
 | The branch name from the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.action` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1754,8 +1754,8 @@ GitHub Enterprise Server
 | The action of the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.commit_author_email` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.author_email` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1768,8 +1768,8 @@ GitHub Enterprise Server
 | The email address of the commit author.
 
 | `pipeline.trigger_parameters.github_app.default_branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1782,8 +1782,8 @@ GitHub Enterprise Server
 | The name of the repository's default branch.
 
 | `pipeline.trigger_parameters.github_app.forced` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1796,8 +1796,8 @@ GitHub Enterprise Server
 | Whether the push that triggered the pipeline was a force push.
 
 | `pipeline.trigger_parameters.github_app.full_ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-For push events, use `pipeline.event.github.ref`.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1810,8 +1810,8 @@ GitHub Enterprise Server
 | The full Git ref from the GitHub event that triggered the pipeline, for example `refs/heads/main`.
 
 | `pipeline.trigger_parameters.github_app.label_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.label.name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.label.name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1824,8 +1824,8 @@ GitHub Enterprise Server
 | The name of the label added to the pull request.
 
 | `pipeline.trigger_parameters.github_app.owner` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.repository.owner.login` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.owner.login` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1838,8 +1838,8 @@ GitHub Enterprise Server
 | The GitHub username of the repository owner.
 
 | `pipeline.trigger_parameters.github_app.pull_request_draft` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.pull_request.draft` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.draft` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1852,8 +1852,8 @@ GitHub Enterprise Server
 | Whether the pull request is a draft.
 
 | `pipeline.trigger_parameters.github_app.pull_request_head_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.pull_request.head.sha` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.head.sha` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1866,8 +1866,8 @@ GitHub Enterprise Server
 | The SHA of the most recent commit on the head branch of the pull request.
 
 | `pipeline.trigger_parameters.github_app.pull_request_merged` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.event.github.pull_request.merged` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.merged` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1880,8 +1880,8 @@ GitHub Enterprise Server
 | Whether the pull request has been merged.
 
 | `pipeline.trigger_parameters.github_app.repo_full_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1894,8 +1894,8 @@ GitHub Enterprise Server
 | The full name of the repository, in the format `owner/repo-name`.
 
 | `pipeline.trigger_parameters.github_app.repo_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.repo_id` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_id` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -1908,8 +1908,8 @@ GitHub Enterprise Server
 | The GitHub ID of the repository.
 
 | `pipeline.trigger_parameters.github_app.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.tag` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2142,8 +2142,8 @@ GitLab
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
 
 | `pipeline.trigger_parameters.event.description` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2158,8 +2158,8 @@ Forgejo
 | The description of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.event.title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2174,8 +2174,8 @@ Forgejo
 | The title of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.git.author_avatar_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2188,8 +2188,8 @@ GitHub Enterprise Server
 | The avatar URL of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.author_login` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.author_login` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_login` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2202,8 +2202,8 @@ GitHub Enterprise Server
 | The VCS username of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.branch` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.branch` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2219,8 +2219,8 @@ Forgejo
 | The name of the Git branch that CircleCI checks out.
 
 | `pipeline.trigger_parameters.git.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.revision` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.revision` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2236,8 +2236,8 @@ Forgejo
 | The SHA of the commit that CircleCI checks out.
 
 | `pipeline.trigger_parameters.git.checkout_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2253,8 +2253,8 @@ Forgejo
 | The URL that CircleCI uses to check out the repository.
 
 | `pipeline.trigger_parameters.git.commit_author_email` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.author_email` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2267,8 +2267,8 @@ GitHub Enterprise Server
 | The email address of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.author_name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2281,8 +2281,8 @@ GitHub Enterprise Server
 | The name of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.commit.subject` and `pipeline.git.commit.body` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.subject` and `pipeline.git.commit.body` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2295,8 +2295,8 @@ GitHub Enterprise Server
 | The message of the checkout commit.
 
 | `pipeline.trigger_parameters.git.default_branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2309,8 +2309,8 @@ GitHub Enterprise Server
 | The name of the repository's default branch.
 
 | `pipeline.trigger_parameters.git.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2324,8 +2324,8 @@ GitLab
 | The Git ref from the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.git.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.repo_name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2338,8 +2338,8 @@ GitHub Enterprise Server
 | The name of the checkout repository.
 
 | `pipeline.trigger_parameters.git.repo_owner` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.repo_owner` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_owner` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2352,8 +2352,8 @@ GitHub Enterprise Server
 | The owner of the checkout repository.
 
 | `pipeline.trigger_parameters.git.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.repo_url` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_url` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2366,8 +2366,8 @@ GitHub Enterprise Server
 | The URL of the checkout repository.
 
 | `pipeline.trigger_parameters.git.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.tag` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2383,8 +2383,8 @@ Forgejo
 | The name of the Git tag that CircleCI checks out.
 
 | `pipeline.trigger_parameters.gitlab.action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2396,8 +2396,8 @@ GitLab
 | The action of the GitLab event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.gitlab.project_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-No direct replacement is available.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2409,8 +2409,8 @@ GitLab
 | The ID of the GitLab project.
 
 | `pipeline.trigger_parameters.gitlab.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
-Use `pipeline.git.tag` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
@@ -2422,8 +2422,8 @@ GitLab
 | The name of the Git tag from the GitLab event that triggered the pipeline.
 
 | `pipeline.vcs.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
-Use `pipeline.event.name` instead.
+[.deprecation-note]##icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.event.name` instead.##
 | Deprecated
 | Trigger and event
 d| *Platform:* +
