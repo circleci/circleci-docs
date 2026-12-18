@@ -730,6 +730,7 @@ Server 4.x
 *Pipeline type:* +
 GitHub App +
 GitHub Enterprise Server +
+GitHub OAuth +
 Cursor Origin +
 Forgejo
 | String
@@ -759,6 +760,7 @@ Server 4.x
 *Pipeline type:* +
 GitHub App +
 GitHub Enterprise Server +
+GitHub OAuth +
 Cursor Origin +
 Forgejo
 | String
@@ -818,6 +820,7 @@ Cloud
 *Pipeline type:* +
 GitHub App +
 GitHub Enterprise Server +
+GitHub OAuth +
 Cursor Origin
 | String
 | The unique ID of the trigger that initiated the pipeline.
