@@ -73,9 +73,9 @@
   // Do Not Sell flag (WBCT-1842). cc_dns_optout on .circleci.com holds the latest Marketing
   // choice: 1 for an opt-out, 0 for an opt-in. It reaches hosts that keep their own
   // CookieConsent (brand): Cookiebot's sharing never carries a decline outside the banner
-  // regions. The latest choice wins, so every Marketing choice on any *.circleci.com host
-  // writes it, and only 1 turns Marketing off. No identifier; 12 months, like CookieConsent,
-  // rewritten on every load that finds it (Safari caps script-set cookies at 7 days).
+  // regions. Like GPC it only sets implied consent; a host's own explicit choice beats it.
+  // No identifier; 12 months, like CookieConsent, rewritten on every load that finds it
+  // (Safari caps script-set cookies at 7 days).
   // privacy-choices.js calls ccDnsFlag for our dialog, where Cookiebot.changed stays false.
   function ccDnsFlag(optedOut) {
     var host = location.hostname;
@@ -83,31 +83,33 @@
     document.cookie = 'cc_dns_optout=' + (optedOut ? 1 : 0) +
       '; max-age=31536000; domain=.circleci.com; path=/; SameSite=Lax; Secure';
   }
-  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences).
+  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences). Only a change
+  // to Marketing writes the flag, so a stale tab's Statistics-only save keeps a newer choice.
+  var lastMarketing;
   window.addEventListener('CookiebotOnConsentReady', function () {
-    var cb = window.Cookiebot;
-    if (cb.changed && cb.consent.method === 'explicit') ccDnsFlag(!cb.consent.marketing);
+    var cb = window.Cookiebot, mkt = cb.consent.marketing;
+    if (cb.changed && cb.consent.method === 'explicit' && mkt !== lastMarketing) ccDnsFlag(!mkt);
+    lastMarketing = mkt;
   });
-  // A set flag turns Marketing off in any region, over implied or explicit consent.
-  // GPC is a browser signal, not a choice made on the site, so it keeps the implied-only guard.
+  // Implied consent (no banner): Marketing off when GPC applies or the flag is 1, before
+  // Cookiebot releases any tag, and back on when the flag is 0 (a later opt-in elsewhere) and
+  // GPC is off (Cookiebot turns implied consent off itself for GPC). Explicit consent is left alone.
   window.addEventListener('CookiebotOnLoad', function () {
     var cb = window.Cookiebot, c = cb && cb.consent;
     if (!c) return;
-    // A choice made on this page beats the flag; CookiebotOnConsentReady has already synced it.
-    var dns = false;
-    if (!(cb.changed && c.method === 'explicit')) {
-      var m = /(?:^|;\s*)cc_dns_optout=([01])(?:;|$)/.exec(document.cookie);
-      dns = !!m && m[1] === '1';
-      // Refresh what is there. With no flag at all, back-fill a decline made before the flag
-      // existed; a 0 is a later opt-in, so it is never overwritten.
-      if (m) ccDnsFlag(dns);
-      else if (c.method === 'explicit' && !c.marketing) ccDnsFlag(true);
+    var m = /(?:^|;\s*)cc_dns_optout=([01])(?:;|$)/.exec(document.cookie);
+    // Refresh what is there. With no flag at all, back-fill a decline made before the flag
+    // existed; a 0 is a later opt-in, so it is never overwritten.
+    if (m) ccDnsFlag(m[1] === '1');
+    else if (c.method === 'explicit' && !c.marketing) ccDnsFlag(true);
+    if (c.method !== 'implied') return;
+    var gpc = navigator.globalPrivacyControl === true;
+    var off = (!!m && m[1] === '1') ||
+              (gpc && GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) !== -1);
+    if (c.marketing && off) cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+    else if (!c.marketing && !gpc && !!m && m[1] === '0') {
+      cb.submitCustomConsent(c.preferences, c.statistics, true, true);
     }
-    if (!c.marketing) return;
-    var gpc = c.method === 'implied' && navigator.globalPrivacyControl === true &&
-              GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) !== -1;
-    if (!gpc && !dns) return;
-    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
   });
 </script>
 {{#with site.keys.cookiebot}}
