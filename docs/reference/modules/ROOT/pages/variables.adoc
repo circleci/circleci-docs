@@ -20,7 +20,7 @@ NOTE: You cannot use a built-in environment variable to define another environme
 
 [.table-scroll]
 --
-[cols="2,2,1,2,1,1", options="header"]
+[.datatable,cols="2,2,1,2,1,1", options="header"]
 |===
 | Variable
 | VCS
