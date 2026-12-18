@@ -1531,6 +1531,14 @@
   white-space: nowrap;
 }
 
+/* Identifiers marked by 10-wrap-table-code.js may wrap at the <wbr> it adds
+   after each "." or "/". */
+.doc .tableblock code.wrap-identifier {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 /* Ensure code blocks in tables preserve formatting */
 .doc .tableblock .listingblock pre,
 .doc .tableblock .listingblock code,
