@@ -105,8 +105,9 @@ d| *Platform:* +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+[.nowrap]#Forgejo#
+
+Not populated for scheduled workflows.
 | String
 | The unique ID of the pipeline definition.
 
@@ -175,8 +176,9 @@ d| *Platform:* +
 [.nowrap]#GitHub OAuth# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+[.nowrap]#Forgejo#
+
+Not populated for scheduled workflows.
 | String
 | The name of the pipeline definition.
 
@@ -364,8 +366,9 @@ d| *Platform:* +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+[.nowrap]#Forgejo#
+
+Not populated for scheduled workflows.
 | String
 | The URL of the checkout commit.
 
