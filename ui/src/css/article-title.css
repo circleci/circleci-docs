@@ -25,7 +25,7 @@
 }
 
 /* Tablet and desktop: badges flow inline after the last word of the title */
-@media screen and (min-width: 768px) {
+@media screen and (width >= 768px) {
   /* Size the block's lines to the h1 (32px, line-height 1.3) so a line holding the
      badges is as tall as a title line. The space between the h1 and the badges
      renders at 32px (about 8px), which is the gap, so the badges need no margin.

@@ -544,6 +544,16 @@ CI is authoritative. If a local run disagrees with the `lint` job, compare `vale
 
 The build also catches broken xrefs, unlisted pages (not in `nav.adoc`), invalid attributes, and malformed code blocks or tables. `npm run start:dev` shows warnings and `npm run build:docs` catches all errors.
 
+### Linting UI CSS
+
+Stylelint checks the UI CSS in `ui/src/css/`. Run it before committing any change under `ui/src/css/`:
+
+```bash
+cd ui && npm ci && npx gulp lint:css
+```
+
+The `lint-css` CI job runs the same command and blocks the PR on errors. To fix what stylelint can fix automatically, run `npx stylelint --fix 'src/css/**/*.css'` from `ui/`. Configuration is in `ui/.stylelintrc`. It ignores `ui/src/css/vendor/` and the generated `typeface-*.css` files, and allows Tailwind's `@apply`, `@source` and `@theme`. To silence a single rule on one line, add a `stylelint-disable-next-line` comment that names the rule.
+
 ### Pre-commit Checklist
 
 Before committing documentation changes:
@@ -554,6 +564,7 @@ Before committing documentation changes:
 4. ✅ Verify all xrefs point to existing files, and that heading hashes use kebab-case of the heading (not `_underscore_ids`)
 5. ✅ Confirm the page is added to `nav.adoc` if new
 6. ✅ If you add or change code samples that pin an orb or `cimg` version, or name a resource class, machine image, or Xcode version, run `node scripts/check-code-versions.js <files>` and fix what it reports, unless the example needs it
+7. ✅ **REQUIRED** if you changed `ui/src/css/`: run `npx gulp lint:css` from `ui/` and fix all errors
 
 ## Documentation Architecture
 
