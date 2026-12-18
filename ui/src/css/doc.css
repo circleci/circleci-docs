@@ -1184,7 +1184,7 @@
   background-color: var(--code-comment-color);
   border: none;
   border-radius: 50%;
-  color: inherit;
+  color: var(--body-font-color);
   outline: none;
   padding: 0;
   font-size: inherit;
