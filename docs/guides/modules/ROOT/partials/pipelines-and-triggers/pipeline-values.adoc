@@ -593,7 +593,7 @@ d| *Platform:* +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab#
 | String
-|
+| The VCS provider ID of the repository the change came from.
 
 | `pipeline.vcs.origin_repository_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -613,7 +613,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The URL of the repository the change came from.
 
 | `pipeline.vcs.repository_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -633,7 +633,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The VCS provider URL of the checkout repository.
 
 | `pipeline.vcs.revision` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -653,7 +653,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The SHA of the commit that CircleCI checks out.
 
 | `pipeline.vcs.target_repository_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -670,7 +670,7 @@ d| *Platform:* +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab#
 | String
-|
+| The VCS provider ID of the repository that CircleCI builds.
 
 | `pipeline.vcs.target_repository_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -690,7 +690,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The URL of the repository that CircleCI builds.
 
 | `pipeline.vcs.type` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -710,7 +710,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The type of VCS provider, for example `github`.
 
 | `pipeline.config.repository.name`
 | Active
@@ -859,7 +859,7 @@ d| *Platform:* +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin#
 | String
-|
+| How the pipeline started: `webhook`, `api`, `scheduled_pipeline`, or `schedule` for schedule workflows.
 
 | `pipeline.schedule.name`
 | Active
@@ -1068,7 +1068,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The SHA of the commit that CircleCI sends pipeline status notifications to.
 
 | `pipeline.event.github.pull_request.base.ref`
 | Active
@@ -1306,7 +1306,7 @@ d| *Platform:* +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-|
+| The type of trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_time` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1321,7 +1321,7 @@ d| *Platform:* +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-|
+| The time CircleCI received the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_type` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1336,7 +1336,7 @@ d| *Platform:* +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-|
+| The name of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.actor_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1353,7 +1353,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The ID of the CircleCI user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.config_source_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1366,7 +1366,7 @@ d| *Platform:* +
 *Pipeline type:* +
 [.nowrap]#GitLab#
 | String
-|
+| The ID of the configuration source for the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_action` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1382,7 +1382,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The action of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_actor_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1398,7 +1398,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The VCS provider ID of the actor that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_login` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1412,7 +1412,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The VCS provider login of the actor that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.provider_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1429,7 +1429,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The name of the VCS provider for the pipeline.
 
 | `pipeline.trigger_parameters.circleci.trigger_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1442,7 +1442,7 @@ d| *Platform:* +
 *Pipeline type:* +
 [.nowrap]#GitLab#
 | String
-|
+| The ID of the trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.github_app.ref` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1456,7 +1456,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The Git ref from the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1470,7 +1470,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The SHA of the commit that CircleCI checks out.
 
 | `pipeline.trigger_parameters.github_app.user_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1484,7 +1484,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The GitHub ID of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1498,7 +1498,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the GitHub user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_username` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1512,7 +1512,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The GitHub username of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_avatar` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1526,7 +1526,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The avatar URL of the GitHub user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.repo_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1540,7 +1540,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.repo_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1554,7 +1554,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.web_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1568,7 +1568,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The web URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.commit_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1582,7 +1582,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The SHA of the most recent commit on the branch after the push.
 
 | `pipeline.trigger_parameters.github_app.commit_title` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1596,7 +1596,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The subject line of the commit message.
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1610,7 +1610,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The body of the commit message.
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1624,7 +1624,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The time of the commit.
 
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1638,7 +1638,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the commit author.
 
 | `pipeline.trigger_parameters.github_app.branch` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1652,7 +1652,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The branch name from the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.action` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1666,7 +1666,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The action of the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.commit_author_email` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1680,7 +1680,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The email address of the commit author.
 
 | `pipeline.trigger_parameters.github_app.default_branch` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1694,7 +1694,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the repository's default branch.
 
 | `pipeline.trigger_parameters.github_app.forced` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1708,7 +1708,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| Whether the push that triggered the pipeline was a force push.
 
 | `pipeline.trigger_parameters.github_app.full_ref` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1722,7 +1722,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The full Git ref from the GitHub event that triggered the pipeline, for example `refs/heads/main`.
 
 | `pipeline.trigger_parameters.github_app.label_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1736,7 +1736,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the label added to the pull request.
 
 | `pipeline.trigger_parameters.github_app.owner` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1750,7 +1750,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The GitHub username of the repository owner.
 
 | `pipeline.trigger_parameters.github_app.pull_request_draft` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1764,7 +1764,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| Whether the pull request is a draft.
 
 | `pipeline.trigger_parameters.github_app.pull_request_head_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1778,7 +1778,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The SHA of the most recent commit on the head branch of the pull request.
 
 | `pipeline.trigger_parameters.github_app.pull_request_merged` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1792,7 +1792,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| Whether the pull request has been merged.
 
 | `pipeline.trigger_parameters.github_app.repo_full_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1806,7 +1806,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The full name of the repository, in the format `owner/repo-name`.
 
 | `pipeline.trigger_parameters.github_app.repo_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1820,7 +1820,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The GitHub ID of the repository.
 
 | `pipeline.trigger_parameters.github_app.tag` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1834,7 +1834,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the Git tag from the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.gitlab.type`
 | Active
@@ -2070,7 +2070,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The description of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.event.title` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2086,7 +2086,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The title of the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.git.author_avatar_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2100,7 +2100,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The avatar URL of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.author_login` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2114,7 +2114,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The VCS username of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.branch` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2131,7 +2131,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The name of the Git branch that CircleCI checks out.
 
 | `pipeline.trigger_parameters.git.checkout_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2148,7 +2148,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The SHA of the commit that CircleCI checks out.
 
 | `pipeline.trigger_parameters.git.checkout_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2165,7 +2165,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The URL that CircleCI uses to check out the repository.
 
 | `pipeline.trigger_parameters.git.commit_author_email` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2179,7 +2179,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The email address of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.commit_author_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2193,7 +2193,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the author of the checkout commit.
 
 | `pipeline.trigger_parameters.git.commit_message` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2207,7 +2207,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The message of the checkout commit.
 
 | `pipeline.trigger_parameters.git.default_branch` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2221,7 +2221,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the repository's default branch.
 
 | `pipeline.trigger_parameters.git.ref` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2236,7 +2236,7 @@ d| *Platform:* +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-|
+| The Git ref from the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.git.repo_name` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2250,7 +2250,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The name of the checkout repository.
 
 | `pipeline.trigger_parameters.git.repo_owner` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2264,7 +2264,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The owner of the checkout repository.
 
 | `pipeline.trigger_parameters.git.repo_url` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2278,7 +2278,7 @@ d| *Platform:* +
 [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-|
+| The URL of the checkout repository.
 
 | `pipeline.trigger_parameters.git.tag` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2295,7 +2295,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The name of the Git tag that CircleCI checks out.
 
 | `pipeline.trigger_parameters.gitlab.action` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2308,7 +2308,7 @@ d| *Platform:* +
 *Pipeline type:* +
 [.nowrap]#GitLab#
 | String
-|
+| The action of the GitLab event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.gitlab.project_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2321,7 +2321,7 @@ d| *Platform:* +
 *Pipeline type:* +
 [.nowrap]#GitLab#
 | String
-|
+| The ID of the GitLab project.
 
 | `pipeline.trigger_parameters.gitlab.tag` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -2334,7 +2334,7 @@ d| *Platform:* +
 *Pipeline type:* +
 [.nowrap]#GitLab#
 | String
-|
+| The name of the Git tag from the GitLab event that triggered the pipeline.
 
 | `pipeline.vcs.event_type` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -2354,7 +2354,7 @@ d| *Platform:* +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-|
+| The type of VCS event that triggered the pipeline, for example `push`.
 
 ifndef::server[]
 | `pipeline.deploy.component_name`
