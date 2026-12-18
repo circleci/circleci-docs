@@ -718,7 +718,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_source` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
@@ -1086,7 +1086,7 @@ d| [.nowrap]#Custom webhook#
 
 endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
@@ -1099,7 +1099,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.event_time` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
@@ -1112,7 +1112,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.name` instead.
 | Deprecated
 | Trigger and event
@@ -1217,7 +1217,7 @@ d| [.nowrap]#GitLab#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
@@ -1229,7 +1229,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.git.revision` instead.
 | Deprecated
 | Trigger and event
@@ -1241,7 +1241,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.provider_actor_id` instead.
 | Deprecated
 | Trigger and event
@@ -1253,7 +1253,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
@@ -1265,7 +1265,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_username` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
@@ -1277,7 +1277,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_avatar` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.github.sender.avatar_url` instead.
 | Deprecated
 | Trigger and event
@@ -1289,7 +1289,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.github.repository.name` instead.
 | Deprecated
 | Trigger and event
@@ -1301,7 +1301,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
@@ -1313,7 +1313,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.web_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
@@ -1325,7 +1325,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.event.github.after` instead.
 | Deprecated
 | Trigger and event
@@ -1337,7 +1337,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.git.commit.subject` instead.
 | Deprecated
 | Trigger and event
@@ -1349,7 +1349,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.git.commit.body` instead.
 | Deprecated
 | Trigger and event
@@ -1361,7 +1361,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
@@ -1373,7 +1373,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
 | Deprecated
 | Trigger and event
@@ -1385,7 +1385,7 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
 For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
