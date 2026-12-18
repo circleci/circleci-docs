@@ -144,7 +144,7 @@ Bitbucket Cloud +
 GitLab +
 Cursor Origin
 | String
-| The lower-case name of the VCS provider, for example, `github`, `bitbucket`.
+| The lower-case type of the organization that owns the project: `github`, `bitbucket` or `circleci`.
 
 | `pipeline.project.slug`
 | Active
@@ -385,7 +385,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The subject line of the checkout commit message.
+| The subject line of the checkout commit message. In GitHub App pipelines, the value is the full commit message.
 
 | `pipeline.git.commit.body`
 | Active
@@ -403,7 +403,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The body of the checkout commit message.
+| The body of the checkout commit message. In GitHub App pipelines, the value is the full commit message.
 
 | `pipeline.git.commit.author_name`
 | Active
@@ -587,7 +587,6 @@ Cloud +
 Server 4.x
 
 *Pipeline type:* +
-GitHub App +
 GitHub OAuth +
 Bitbucket Cloud +
 GitLab
@@ -604,7 +603,6 @@ Cloud +
 Server 4.x
 
 *Pipeline type:* +
-GitHub App +
 GitHub Enterprise Server +
 GitHub OAuth +
 Bitbucket Cloud +
@@ -624,7 +622,6 @@ Cloud +
 Server 4.x
 
 *Pipeline type:* +
-GitHub App +
 GitHub Enterprise Server +
 GitHub OAuth +
 Bitbucket Cloud +
@@ -652,7 +649,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The SHA of the commit that CircleCI checks out. On CircleCI Server, a 12-character short SHA.
+| The SHA of the commit that CircleCI checks out. The value is the first 12 characters of the SHA.
 
 | `pipeline.vcs.target_repository_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
@@ -664,7 +661,6 @@ Cloud +
 Server 4.x
 
 *Pipeline type:* +
-GitHub App +
 GitHub OAuth +
 Bitbucket Cloud +
 GitLab
@@ -681,7 +677,6 @@ Cloud +
 Server 4.x
 
 *Pipeline type:* +
-GitHub App +
 GitHub Enterprise Server +
 GitHub OAuth +
 Bitbucket Cloud +
@@ -709,7 +704,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The type of VCS provider, for example `github`.
+| The type of the organization that owns the project: `github`, `bitbucket` or `circleci`.
 
 | `pipeline.config.repository.name`
 | Active
@@ -1177,7 +1172,7 @@ Cloud
 GitHub App +
 GitHub Enterprise Server
 | String
-| The URL of the pull request. Corresponds to the `pull_request.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
+| The URL of the pull request. Corresponds to the `pull_request.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. The value is the API URL of the pull request, for example `https://api.github.com/repos/<owner>/<repo>/pulls/<number>`. Only populated for pull request events.
 
 | `pipeline.event.github.label.name`
 | Active
@@ -1279,7 +1274,7 @@ GitHub App +
 GitHub Enterprise Server +
 GitHub OAuth
 | String
-| The URL of the repository that triggered the event. Corresponds to the `repository.url` field on repository-related GitHub event payloads.
+| The web URL of the repository that triggered the event, for example `https://github.com/<owner>/<repo>`. Corresponds to the `repository.html_url` field on repository-related GitHub event payloads.
 
 ifndef::server[]
 | `pipeline.trigger_parameters.webhook.body`
@@ -1291,7 +1286,7 @@ Cloud
 *Pipeline type:* +
 Custom webhook
 | String
-| The body of the payload that was sent with a xref:guides:orchestrate:triggers-overview.adoc#trigger-a-pipeline-from-a-custom-webhook[Custom Webhook].
+| The body of the payload that was sent with a xref:guides:orchestrate:triggers-overview.adoc#trigger-a-pipeline-from-a-custom-webhook[Custom Webhook]. In GitHub App pipelines, the value is `{}`.
 
 endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
@@ -1430,7 +1425,7 @@ GitLab +
 Cursor Origin +
 Forgejo
 | String
-| The name of the VCS provider for the pipeline.
+| The UUID of the VCS provider for the pipeline.
 
 | `pipeline.trigger_parameters.circleci.trigger_id` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1457,7 +1452,7 @@ Cloud
 GitHub App +
 GitHub Enterprise Server
 | String
-| The Git ref from the GitHub event that triggered the pipeline.
+| The short name of the branch or tag from the GitHub event that triggered the pipeline. For the full ref, use `pipeline.trigger_parameters.github_app.full_ref`.
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1499,7 +1494,7 @@ Cloud
 GitHub App +
 GitHub Enterprise Server
 | String
-| The name of the GitHub user who triggered the pipeline.
+| The GitHub username of the user who triggered the pipeline. The same value as `pipeline.trigger_parameters.github_app.user_username`.
 
 | `pipeline.trigger_parameters.github_app.user_username` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1597,7 +1592,7 @@ Cloud
 GitHub App +
 GitHub Enterprise Server
 | String
-| The subject line of the commit message.
+| The commit message. The value is the full message, not only the subject line.
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
@@ -1611,7 +1606,7 @@ Cloud
 GitHub App +
 GitHub Enterprise Server
 | String
-| The body of the commit message.
+| The commit message. The value is the full message, not only the body.
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
 icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
