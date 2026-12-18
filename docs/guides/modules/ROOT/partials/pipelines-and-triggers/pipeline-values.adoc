@@ -494,7 +494,8 @@ d| [.nowrap]#GitHub OAuth# +
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.origin_repository_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -502,12 +503,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.origin_repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -518,12 +520,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -534,12 +537,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.repo_url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.revision` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.revision` instead.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -550,12 +554,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.revision` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.target_repository_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_id` instead.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -563,12 +568,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Bitbucket Cloud# +
 [.nowrap]#GitLab#
 | String
-| Use `pipeline.git.repo_id` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.target_repository_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -579,12 +585,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.repo_url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
 | `pipeline.vcs.type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.project.type` instead.
 | Deprecated
 | Checkout
 d| [.nowrap]#GitHub App# +
@@ -595,7 +602,7 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.project.type` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
@@ -711,7 +718,8 @@ d| [.nowrap]#GitHub App# +
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_source` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -721,7 +729,7 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#GitLab# +
 [.nowrap]#Cursor Origin#
 | String
-| Use `pipeline.trigger.type` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
@@ -1078,43 +1086,47 @@ d| [.nowrap]#Custom webhook#
 
 endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-| Use `pipeline.trigger.type` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.event_time` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-| Use `pipeline.trigger.received_at` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-| Use `pipeline.event.name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.actor_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1123,22 +1135,24 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.config_source_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitLab#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.event_action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1146,12 +1160,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.event.action` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.provider_actor_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_actor_id` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1159,23 +1174,25 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.event.provider_actor_id` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.provider_login` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.provider_login` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.provider_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1184,325 +1201,354 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.circleci.trigger_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitLab#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.git.revision` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.git.revision` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.provider_actor_id` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.provider_actor_id` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.provider_login` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_username` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.provider_login` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.user_avatar` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.github.sender.avatar_url` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.sender.avatar_url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.github.repository.name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.repository.name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.repository.url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.web_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.repository.url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.event.github.after` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.event.github.after` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.git.commit.subject` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.git.commit.subject` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.git.commit.body` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.git.commit.body` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|Use `pipeline.trigger.received_at` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 |
-|For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.action` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.commit_author_email` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.commit.author_email` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.default_branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.forced` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.full_ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| For push events, use `pipeline.event.github.ref`.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.label_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.label.name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.github.label.name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.owner` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.owner.login` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.github.repository.owner.login` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.pull_request_draft` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.draft` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.github.pull_request.draft` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.pull_request_head_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.head.sha` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.github.pull_request.head.sha` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.pull_request_merged` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.merged` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.event.github.pull_request.merged` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_full_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.repo_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_id` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.repo_id` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.github_app.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.tag` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
@@ -1687,7 +1733,8 @@ d| [.nowrap]#GitLab#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.event.description` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1695,12 +1742,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.event.title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1708,34 +1756,37 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.author_avatar_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.author_login` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_login` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.commit.author_login` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.branch` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1744,12 +1795,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.branch` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.revision` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1758,12 +1810,13 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.revision` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.checkout_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1772,101 +1825,110 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.commit_author_email` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.commit.author_email` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.commit.author_name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.subject` and `pipeline.git.commit.body` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.commit.subject` and `pipeline.git.commit.body` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.default_branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server# +
 [.nowrap]#GitLab#
 | String
-| For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.repo_name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.repo_owner` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_owner` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.repo_owner` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_url` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
 [.nowrap]#GitHub Enterprise Server#
 | String
-| Use `pipeline.git.repo_url` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.git.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1875,42 +1937,46 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.git.tag` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.action` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitLab#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.project_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitLab#
 | String
-| No direct replacement is available.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.tag` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitLab#
 | String
-| Use `pipeline.git.tag` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | `pipeline.vcs.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.event.name` instead.
 | Deprecated
 | Trigger and event
 d| [.nowrap]#GitHub App# +
@@ -1921,7 +1987,7 @@ d| [.nowrap]#GitHub App# +
 [.nowrap]#Cursor Origin# +
 [.nowrap]#Forgejo#
 | String
-| Use `pipeline.event.name` instead.
+|
 | [.circle-green]#**Yes**#
 | [.circle-green]#**Yes**#
 
