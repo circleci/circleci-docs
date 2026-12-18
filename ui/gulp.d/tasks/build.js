@@ -59,7 +59,7 @@ module.exports = (src, dest, preview) => () => {
     autoprefixer,
     preview
       ? () => {}
-      : cssnano({ preset: ['default', { calc: false }] }),
+      : cssnano({ disable: ['calc'] }),
     preview
       ? () => {}
       : postcssPseudoElementFixer,
