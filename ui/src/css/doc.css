@@ -1399,6 +1399,19 @@
   white-space: nowrap;
 }
 
+/* Table role nowrap-col-N stops wrapping in column N (0-indexed, like no-sort-col-N).
+   Lines in those cells break only at hard line breaks. */
+.doc table.nowrap-col-0 td:nth-child(1),
+.doc table.nowrap-col-1 td:nth-child(2),
+.doc table.nowrap-col-2 td:nth-child(3),
+.doc table.nowrap-col-3 td:nth-child(4),
+.doc table.nowrap-col-4 td:nth-child(5),
+.doc table.nowrap-col-5 td:nth-child(6),
+.doc table.nowrap-col-6 td:nth-child(7),
+.doc table.nowrap-col-7 td:nth-child(8) {
+  white-space: nowrap;
+}
+
 .doc .nobreak {
   hyphens: none;
   overflow-wrap: normal;
