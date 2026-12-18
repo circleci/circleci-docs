@@ -20,14 +20,16 @@ table.datatable thead tr.datatable-search-row .datatable-search {
   @apply m-0;
 }
 
-/* Visually hide the "Search" label but keep it for screen readers */
+/* Hide the "Search" label text but keep it for screen readers. The input is
+   inside the label, so shrink the text instead of hiding the label. */
 table.datatable thead tr.datatable-search-row .datatable-search-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  display: block;
+  font-size: 0;
+}
+
+/* Same line weight between the headings and the search row as between body rows */
+.doc table.datatable thead tr:not(.datatable-search-row) th {
+  border-bottom-width: 1px;
 }
 
 /* Match the docs search bar: pill with a magnifier icon on the left */
