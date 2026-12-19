@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Invite teammates to your CircleCI organization and assign them roles so your whole team gets access.
 :experimental:
 

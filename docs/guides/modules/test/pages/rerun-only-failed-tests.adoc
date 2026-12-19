@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to
 :page-description: Rerun only the tests that failed when you rerun a workflow from failed. This free, built-in Smarter Testing capability needs no extra configuration.
 
 Rerunning only failed tests is built in to `circleci testsuite run` and is free, with no extra configuration. When you rerun a workflow from failed, `circleci testsuite run` reruns only the tests that failed in the previous run, instead of your entire test suite. This shortens time-to-feedback and avoids spending credits on tests that already passed.

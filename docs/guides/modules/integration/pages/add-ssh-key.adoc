@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Add additional SSH keys to your CircleCI project so jobs can deploy to servers, push commits, and check out other private repositories.
 :experimental:
 
@@ -39,12 +40,12 @@ flowchart LR
 === Choose between a user key and an additional SSH key
 
 ifndef::server[]
-If you have a `github` or `bitbucket` organization and want to check out code from additional repositories in GitHub or Bitbucket Cloud, you can add a user key instead. A user key inherits the access of a VCS account. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Create a User Key] section of the Users, Organizations, and Integrations Guide for steps.
+If you have a `github` or `bitbucket` organization and want to check out code from additional repositories in GitHub or Bitbucket Cloud, you can add a user key instead. A user key inherits the access of a VCS account. We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
 
 For all other cases, including `circleci` organizations, follow the steps on this page to add an additional SSH key. An additional SSH key can also be limited to one repository or one host.
 endif::server[]
 ifdef::server[]
-If you want to check out code from additional repositories in GitHub, you can add a user key instead. A user key inherits the access of a GitHub account. See the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#create-a-user-key[Create a User Key] section of the Users, Organizations, and Integrations Guide for steps.
+If you want to check out code from additional repositories in GitHub, you can add a user key instead. A user key inherits the access of a GitHub account. We strongly recommend creating a machine user for your user key, so builds do not depend on one person's access. See the xref:integration:add-a-user-key.adoc[Add a User Key] page for steps.
 
 For all other cases, follow the steps on this page to add an additional SSH key. An additional SSH key can also be limited to one repository or one host.
 endif::server[]
@@ -55,6 +56,14 @@ endif::server[]
 Before you add an additional SSH key, make sure you have the following:
 
 * A project set up in CircleCI.
+* A CircleCI user who can change the project settings.
+ifndef::server[]
+** In a `circleci` type organization, that is a user with the Organization Admin role.
+** In a GitHub OAuth or Bitbucket project, that user needs write access to the repository.
+endif::server[]
+ifdef::server[]
+** In a GitHub project, that user needs write access to the repository.
+endif::server[]
 * Access to the service the job connects to, so you can add the public key. For a deployment, that is the server's `~/.ssh/authorized_keys` file. For a repository, it is the repository or account settings on your VCS provider.
 * `ssh-keygen` installed on your local machine.
 
@@ -79,12 +88,13 @@ Replace `<your-email>` and `<key-name>` with your own values, and keep the doubl
 Add the public key (`~/.ssh/<key-name>.pub`) to the service the job connects to. The location depends on the service.
 
 * For a server you deploy to, append the public key to `~/.ssh/authorized_keys` for the user the job connects as.
-* For a repository, add the public key as a deploy key, or to a machine user account, on your VCS provider. For help generating and adding keys, see the following documentation:
-** link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent[GitHub]
+* For a repository, add the public key as a deploy key, or to a machine user account, on your VCS provider. If the job pushes to the repository, give the key write access. For help generating and adding keys, see the documentation for your provider:
+** GitHub: Add the public key as a deploy key on the repository. See the link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys[GitHub documentation].
 ifndef::server[]
-** link:https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/[Bitbucket]
-** link:https://docs.gitlab.com/ee/user/ssh.html[GitLab]
-* For a Cursor Origin repository, add the public key to your Origin account with the `origin ssh-key add ~/.ssh/<key-name>.pub -t <title>` command. See the link:https://cursor.com/docs/origin/cli/reference/commands#ssh-keys[Cursor Origin CLI reference] for details.
+** Bitbucket: A Bitbucket repository access key is a key that you add to a single repository. It gives read-only access, so a key that pushes must be an SSH key on a Bitbucket account instead. Use an account that has write access to the repository. See the link:https://support.atlassian.com/bitbucket-cloud/docs/set-up-personal-ssh-keys-on-linux/[Bitbucket documentation].
+** GitLab: Add the public key as a deploy key on the project. See the link:https://docs.gitlab.com/user/project/deploy_keys/[GitLab documentation].
+** Forgejo: Add the public key as a deploy key in the settings of the repository on your Forgejo instance.
+** For a Cursor Origin repository, add the public key to your Origin account with the `origin ssh-key add ~/.ssh/<key-name>.pub -t <title>` command. See the link:https://cursor.com/docs/origin/cli/reference/commands#ssh-keys[Cursor Origin CLI reference] for details.
 endif::server[]
 
 === 1.3 Add the private key to CircleCI
@@ -93,13 +103,18 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 [start=4]
 . In the sidebar menu, select *SSH Keys*.
-. Scroll down to the *Additional SSH Keys* section.
+. Scroll down to the *Additional SSH Keys* section. In a GitHub OAuth or Bitbucket project, it is below *Checkout SSH Keys*. Leave *Checkout SSH Keys* as it is.
 ifndef::server[]
 +
-If you have a GitLab integration, you will find that an additional SSH key already exists. This was created automatically by CircleCI during the project creation process. This key is used to check out your code. Do not remove it.
+If you have a GitLab integration, you will find that an additional SSH key already exists. This was created automatically by CircleCI during the project creation process. This key is used to check out your code. Do not remove it. Each configuration you create generates a new SSH key to access the code in the repository associated with that configuration. Only additional SSH keys are applicable to GitLab projects.
 endif::server[]
 . Select *Add SSH Key*.
-. In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts.
+ifndef::server[]
+. In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts. For a repository, enter the hostname of your VCS provider. See <<hostnames-and-remote-urls>> for the hostname of each provider.
+endif::server[]
+ifdef::server[]
+. In the *Hostname* field, enter the key's associated host (for example, `git.heroku.com`). If you do not specify a hostname, the key will be used for all hosts. For a repository, enter `github.com`. If you use GitHub Enterprise, enter your GitHub Enterprise hostname in place of `github.com`.
+endif::server[]
 . In the *Private Key* field, paste the private key you created.
 . Select *Add SSH Key*.
 
@@ -107,6 +122,8 @@ ifndef::server[]
 If you use GitHub Enterprise Server, see <<github-enterprise-server-ssh-keys>> for additional notes.
 
 endif::server[]
+You can add an additional SSH key in the web app only.
+
 Adding a key to your project does not give any job access to it. Next, add the key to each job that needs it. See <<add-ssh-keys-to-a-job>>.
 
 [#add-ssh-keys-to-a-job]
@@ -141,13 +158,56 @@ If the job cannot connect, or uses the wrong key, see the following sections:
 * <<adding-multiple-keys-with-blank-hostnames>>
 * <<using-specific-ssh-keys-for-a-job>>
 
+ifndef::server[]
+For the remote URL of your repository, see <<hostnames-and-remote-urls>>.
+
+[#hostnames-and-remote-urls]
+== Hostnames and remote URLs for repositories
+
+A hostname is the address of the server that hosts your repository, such as `github.com`. A remote URL is the SSH address that Git uses to clone and push to a repository.
+
+Use the hostname in the *Hostname* field when you add the private key to CircleCI in step 1.3. The job then uses the key for connections to that host only.
+
+Use the remote URL when a job pushes to a repository and CircleCI checked out your code over HTTPS. After an HTTPS checkout, Git pushes over HTTPS, which cannot use your SSH key. To push over SSH, run `git remote set-url --push origin <remote-url>` in the job. See <<how-checkout-credentials-differ-by-pipeline-type>> for the pipelines that check out over HTTPS.
+
+[.table-scroll]
+--
+[cols=3*, options="header"]
+|===
+| VCS provider
+| Hostname
+| Remote URL
+
+| GitHub
+| `github.com`, or the hostname of your GitHub Enterprise Server instance
+| `git@github.com:<owner>/<repo>.git`
+
+| Bitbucket Cloud
+| `bitbucket.org`
+| `git@bitbucket.org:<workspace>/<repo>.git`
+
+| GitLab
+| `gitlab.com`, or the hostname of your GitLab self-managed instance
+| `git@gitlab.com:<namespace>/<repo>.git`
+
+| Forgejo
+| The hostname of your Forgejo instance, for example `codeberg.org`
+| `ssh://git@<hostname>/<owner>/<repo>.git`
+
+| Cursor Origin
+| `origin.cursor.com`
+| `git@origin.cursor.com:<organization>/<repo>.git`
+|===
+--
+endif::server[]
+
 [#how-checkout-credentials-differ-by-pipeline-type]
 == How checkout credentials differ by pipeline type
 
 How much access a job already has depends on how your pipeline checks out code.
 
 ifndef::server[]
-* GitHub App, GitHub Enterprise Server (Preview), and Cursor Origin pipelines: CircleCI checks out code over HTTPS. CircleCI adds no SSH key or deploy key, so an additional SSH key is the way to give a job SSH access to other repositories or hosts.
+* GitHub App, GitHub Enterprise Server (Beta), Cursor Origin, and Forgejo pipelines: CircleCI checks out code over HTTPS. CircleCI adds no SSH key or deploy key, so an additional SSH key is the way to give a job SSH access to other repositories or hosts.
 * GitHub OAuth and Bitbucket Cloud pipelines: CircleCI creates a read-only deploy key for the single repository that triggered the pipeline.
 * GitLab pipelines: CircleCI creates an SSH key to check out the repository that triggered the pipeline.
 endif::server[]
@@ -158,7 +218,7 @@ endif::server[]
 For a full description of each pipeline type, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#how-circleci-checks-out-your-code[How CircleCI Checks Out Your Code] section of the Users, Organizations, and Integrations Guide.
 
 ifndef::server[]
-[badge="Preview"]
+[badge="Beta"]
 [#github-enterprise-server-ssh-keys]
 == Add SSH keys for GitHub Enterprise Server
 
@@ -174,15 +234,55 @@ endif::server[]
 [#add-the-host-to-known-hosts]
 == Add the host to known_hosts
 
-SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
+SSH refuses to connect to a host that is not in `~/.ssh/known_hosts`, unless you disable host key checking. To disable it, pass `-o StrictHostKeyChecking=no` to `ssh`, or add `StrictHostKeyChecking no` to `~/.ssh/config`. Using `known_hosts` allows the executor to verify that the host it is connecting to is authentic. The `checkout` step adds the host keys for GitHub.com and Bitbucket Cloud automatically. You must add the host key yourself in the following cases:
 
-* You use a custom checkout command instead of the `checkout` step.
+* You use a custom checkout command instead of the xref:reference:ROOT:configuration-reference.adoc#checkout[`checkout` step].
 ifndef::server[]
 * You use GitLab self-managed, GitHub Enterprise Server, or any other self-managed host.
 endif::server[]
 * Your job connects to any other host, such as a deployment target.
 
-To add a host key, run `ssh-keyscan <host> >> ~/.ssh/known_hosts` in your job before the SSH connection. For steps to verify a host key, see the xref:permissions-authentication:users-organizations-and-integrations-guide.adoc#establish-the-authenticity-of-an-ssh-host[Establish the Authenticity of an SSH Host] section of the Users, Organizations, and Integrations Guide.
+To add a host key, run `ssh-keyscan <host> >> ~/.ssh/known_hosts` in your job before the SSH connection. To confirm that a key is authentic, compare it with the keys and fingerprints that your VCS provider publishes. See the following section for each provider.
+
+[#establish-the-authenticity-of-an-ssh-host]
+=== Establish the authenticity of an SSH host
+
+Add the key prefixed with `ssh-rsa` to the `known_hosts` file of your job.
+
+==== GitHub
+
+When using a custom checkout command, add the GitHub host key to `known_hosts` by running the following commands:
+
+[source,shell]
+----
+mkdir -p ~/.ssh
+ssh-keyscan github.com >> ~/.ssh/known_hosts
+----
+
+To confirm that you have the correct key, compare its fingerprint with the fingerprints that GitHub publishes. See the link:https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints[GitHub SSH key fingerprints] page.
+
+ifdef::server[]
+If you use GitHub Enterprise, use your GitHub Enterprise hostname in place of `github.com` in these commands.
+endif::server[]
+ifndef::server[]
+==== Bitbucket
+
+Add the Bitbucket host key to `known_hosts` by running the following commands:
+
+[source,shell]
+----
+mkdir -p ~/.ssh
+ssh-keyscan bitbucket.org >> ~/.ssh/known_hosts
+----
+
+To confirm that you have the correct key, compare its fingerprint with the fingerprints that Bitbucket publishes. See the link:https://bitbucket.org/blog/ssh-host-key-changes[Bitbucket Cloud SSH host key announcement] for the current fingerprints.
+
+==== GitLab self-managed
+
+For GitLab self-managed instances, you need to add the SSH host keys to a "known hosts" file (`~/.ssh/known_hosts`). The *known_hosts* input stores your instance's public host keys so CircleCI jobs can verify the remote host's identity when checking out code.
+
+When retrieving the host keys, you can confirm that you have the correct key by checking its fingerprints. You can check the fingerprints found in the *Instance Configuration* section of your self-managed instance's Help pages (link:https://gitlab.com/help/instance_configuration#ssh-host-keys-fingerprints[this Instance Configuration page] shows an example).
+endif::server[]
 
 [#self-hosted-runner-ssh-keys]
 == Use SSH keys with a self-hosted runner

@@ -84,6 +84,7 @@ module.exports = exportTasks(
   bundleTask,
   cleanTask,
   lintTask,
+  lintCssTask,
   formatTask,
   buildTask,
   bundleTask,

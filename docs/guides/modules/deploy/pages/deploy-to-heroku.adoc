@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Configure CircleCI to deploy your application to Heroku, either with the Heroku orb or with a custom deploy job and environment variables.
 :experimental:
 

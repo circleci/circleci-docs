@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Run and debug Playwright, Selenium, and other browser tests on CircleCI. Connect to hosted browsers and collect test results.
 :experimental:
 

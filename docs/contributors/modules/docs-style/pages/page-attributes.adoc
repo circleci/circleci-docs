@@ -14,10 +14,18 @@ Every page starts with attributes that set its metadata. Start new pages from a 
 :experimental:
 ----
 
-* `:page-platform:` is the platform that supports the feature: `Cloud`, `Server`, or `Cloud, Server`.
+* `:page-platform:` is the platform that supports the feature: `Cloud`, `Server`, or `Cloud, Server`. It sets the Platform row of the availability panel under the page title.
 * `:page-audience:` is `admin` for Server operators, and `developer` for everyone else. Use both, comma-separated, when a page serves both audiences, for example `developer, admin`.
 * `:page-description:` is a clear summary of the page, between 70 and 160 characters. It must be unique across the site.
 * `:experimental:` enables the experimental AsciiDoc macros.
 
-Other attributes are optional, such as `:page-server-min-version:`, `:page-plan:`, `:page-vcs:`, and `:page-badge:`. The `check-metadata` job in CI validates every page against `schemas/docs-metadata.schema.json`. Run the same check locally with `npm run check:metadata`.
+Other attributes are optional:
+
+* `:page-server-min-version:` sets the Server version in the Platform row, for example `Server 4.9`.
+* `:page-plan:` sets the plan badge next to the page title on the Cloud build.
+* `:page-vcs:` sets the VCS row of the availability panel on guides and reference pages.
+* `:page-badge:` sets the Preview, Beta, or Deprecated badge next to the page title.
+* `:page-show-readtime:` shows the estimated read time in the row under the page title.
+
+The `check-metadata` job in CI validates every page against `schemas/docs-metadata.schema.json`. Run the same check locally with `npm run check:metadata`.
 pass:[<!-- vale on -->]

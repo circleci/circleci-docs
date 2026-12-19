@@ -10,14 +10,14 @@ parameters:
     description: "Force UI bundle rebuild regardless of changes detected"
 
 orbs:
-  aws-cli: circleci/aws-cli@5.4.3
+  aws-cli: circleci/aws-cli@5.5.0
   vale: circleci/vale@1.2.1
   go: circleci/go@4.0.4
 
 executors:
   node_executor:
     docker:
-      - image: cimg/node:24.22.3
+      - image: cimg/node:24.23.0
     resource_class: medium+.gen2
     working_directory: ~/project
 
@@ -48,7 +48,7 @@ commands:
 jobs:
   check-metadata:
     docker:
-      - image: cimg/node:24.22.3
+      - image: cimg/node:24.23.0
     resource_class: small
     steps:
       - checkout
@@ -56,8 +56,25 @@ jobs:
           name: Check page metadata against schema
           command: node scripts/check-metadata.js
 
+  lint-css:
+    docker:
+      - image: cimg/node:24.23.0
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Install UI dependencies
+          command: cd ui && npm ci
+      - run:
+          name: Lint UI CSS
+          command: cd ui && npx gulp lint:css
+
   test-vale-rules:
-    executor: vale/default
+    # Renovate updates this tag, the vale/lint tag below, and AGENTS.md together.
+    executor:
+      name: vale/default
+      # renovate: datasource=docker depName=jdkato/vale
+      tag: v3.32.0
     resource_class: small
     steps:
       - checkout
@@ -67,7 +84,7 @@ jobs:
 
   check-skills:
     docker:
-      - image: cimg/node:24.22.3
+      - image: cimg/node:24.23.0
     resource_class: small
     steps:
       - checkout
@@ -215,6 +232,7 @@ jobs:
             - run: task mod-download
             - run: task ci:diff
             - run: task ci:lint
+            - run: task ci:test
             - run: task validate-html
       - notify_error:
           message: "Validation job failed for branch ${CIRCLE_BRANCH}"
@@ -240,6 +258,11 @@ workflows:
   main:
     jobs:
       - vale/lint:
+          # Pinned so a new Vale release cannot change lint results without a change here.
+          executor:
+            name: vale/default
+            # renovate: datasource=docker depName=jdkato/vale
+            tag: v3.32.0
           reference_branch: main
           base_dir: docs
           filters: pipeline.git.branch != "main"
@@ -248,6 +271,9 @@ workflows:
           filters: pipeline.git.branch != "main"
 
       - check-skills:
+          filters: pipeline.git.branch != "main"
+
+      - lint-css:
           filters: pipeline.git.branch != "main"
 
       - test-vale-rules:

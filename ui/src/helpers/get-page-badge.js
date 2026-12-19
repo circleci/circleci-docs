@@ -47,26 +47,7 @@ module.exports = (url, options) => {
       return null
     }
 
-    // Build badge data object matching article.hbs pattern
-    const badgeData = {
-      text: badgeText,
-      classes: attrs['page-badge-classes'] || 'text-terminal-black border',
-    }
-
-    // Build inline style if hex colors provided
-    let styleArr = ['font-family: \'Roboto\', sans-serif', 'font-weight: 700']
-
-    if (attrs['page-badge-bg']) {
-      styleArr.push(`background-color: ${attrs['page-badge-bg']}`)
-    }
-
-    if (attrs['page-badge-border']) {
-      styleArr.push(`border: 1px solid ${attrs['page-badge-border']}`)
-    }
-
-    badgeData.style = styleArr.join('; ')
-
-    return badgeData
+    return { text: badgeText }
   } catch (err) {
     // Silently fail for URLs that don't correspond to pages
     // (e.g., external links, category headers without pages)

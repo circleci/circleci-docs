@@ -1,4 +1,5 @@
 = Managing URL orbs allow-lists
+:page-content-type: how-to, reference
 :page-description: Manage URL orb allow-lists to restrict orb URL references to approved prefixes. Add, view and delete allow-lists in the CircleCI web app or with the API.
 :experimental:
 :page-platform: Cloud

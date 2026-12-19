@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference, explanation, how-to
 :page-description: "Learn how to configure a your jobs to run in the macOS execution environment."
 :page-aliases: guides:execution-managed:using-macos.adoc
 :experimental:

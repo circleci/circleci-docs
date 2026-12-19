@@ -1,5 +1,3 @@
-NOTE: **Arm gen2 for the machine executor is currently in beta.** Performance and pricing are tentative and may change when this feature becomes generally available.
-
 [.table-scroll]
 --
 [cols=6*, options="header"]

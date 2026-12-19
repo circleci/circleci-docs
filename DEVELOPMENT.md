@@ -17,7 +17,10 @@ This document provides comprehensive guidance for developers working on the Circ
 
 - **Node.js**: v22 or later
 - **npm**: v8 or later
+- **Go**: 1.26.10 or later, for the local preview server. See [Download and install Go](https://go.dev/doc/install).
 - **Git**: Latest version recommended
+
+If you do not want to install Go, you can preview a pull request from its CI build instead. See [Preview your pull request](CONTRIBUTING.md#preview-your-pull-request).
 
 ### Initial Setup
 
@@ -55,11 +58,11 @@ npm run start:dev
 ```
 
 This command:
-1. Builds the UI bundle if necessary
-2. Starts a local server with live reload
-3. Watches for changes and rebuilds automatically
+1. Builds the UI bundle
+2. Builds the site and serves it at `http://localhost:3000`
+3. Watches `docs/` and `antora-playbook.yml`, rebuilds the site after each change, and reloads open browser tabs
 
-The site will be available at `http://localhost:3000` by default.
+The preview server is a Go command in `cmd/preview`. It only accepts connections from your own computer. If port 3000 is in use, the command stops with an error. To use a different port, run `npm run start:dev -- -port 3001`.
 
 ### Development Commands
 
@@ -72,7 +75,7 @@ The site will be available at `http://localhost:3000` by default.
   ```bash
   npm run preview:ui
   ```
-  This focuses on UI development with faster rebuilds.
+  This also watches `ui/src/`. After a UI change, it rebuilds the UI bundle and then the site.
 
 - **Build UI bundle only**:
   ```bash

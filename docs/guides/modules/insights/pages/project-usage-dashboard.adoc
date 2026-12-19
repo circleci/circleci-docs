@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference, explanation
 :page-description: Use the Project Usage dashboard to understand credit consumption by workflow and job within a specific project.
 :experimental:
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Install and configure Machine Runner Orchestrator to scale CircleCI runner VMs with KubeVirt, including optional rerun job with SSH.
 :experimental:
 :page-aliases: guides:execution-runner:runner-provisioner.adoc, guides:execution-runner:machine-runner-orchestrator.adoc

@@ -4,6 +4,7 @@
 :page-vcs: github
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn about Chunk by CircleCI and how it can automatically identify and fix flaky tests in your CI/CD pipelines.
 :experimental:
 :page-noindex: true

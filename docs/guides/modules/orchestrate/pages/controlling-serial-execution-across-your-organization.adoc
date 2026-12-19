@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.9"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Use serial groups to run CircleCI jobs one at a time across your organization, preventing conflicts when jobs access shared resources.
 :experimental:
 

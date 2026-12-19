@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: The CircleCI Config SDK is a JavaScript package library for generating CircleCI config YAML.
 :experimental:
 

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Test your registry orbs with validation, unit testing and integration testing, using the orb-tools pipeline to catch breaking changes before release.
 :experimental:
 
@@ -23,7 +24,7 @@ If you are following this guide and have created your orb using the orb developm
 [#configyml]
 === config.yml
 
-The first config file publishes a development version of our orb, so that you may run integration tests against it in the second workflow, `test-deploy`. At this point, because the orb is not yet published, you can not test the orb _directly_, but you can still lint, validate, review, and run unit tests against your scripts.
+The first config file publishes a development version of our orb, so that you may run integration tests against it in the second workflow, `test-deploy`. At this point, the orb is not yet published, so you can not test the orb _directly_. You can still lint, validate, review, and run unit tests against your scripts.
 
 After the development version of the orb has been published, the final `orb-tools/continue` job will trigger the second workflow, `test-deploy`.
 

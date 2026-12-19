@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Use compile-time config templating to insert pipeline values and parameters into your CircleCI configuration.
 :experimental:
 

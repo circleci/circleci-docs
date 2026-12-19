@@ -1,8 +1,9 @@
 = Set up a deploy pipeline
 :page-platform: Cloud
-:page-vcs: github, github-enterprise
+:page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Configure a CircleCI deploy pipeline to support manual deployment of a component to a target environment.
 :experimental:
 
@@ -17,7 +18,6 @@ CircleCI deploy pipelines allow you to deploy a specific version of your compone
 == Prerequisites
 
 - A CircleCI account connected to your code. You can link:https://circleci.com/signup/[sign up for free].
-- Your code must be stored in a *GitHub* repository to use the deploy pipeline feature. You will need to install the CircleCI GitHub App into your organization if you have not already done so.
 - A CircleCI project with a workflow configured to deploy your code.
 - Deploy markers *must* be configured in your project to use a deploy pipeline. You will be guided to configure deploy markers through the steps on this page or you can get set up manually by following the xref:configure-deploy-markers.adoc[Configure Deploy Markers] guide.
 - Familiarity with CircleCI deploys concepts. Find full details in the xref:deployment-overview.adoc[CircleCI Deploys Overview] guide.
@@ -42,9 +42,6 @@ To set up deploy pipelines you must install the CircleCI GitHub App into your or
 NOTE: Only organization administrators can install the GitHub App. If you are not an organization administrator, you can ask an administrator to install the GitHub App for you.
 
 If the GitHub App is *not* installed in your organization, install it now by selecting btn:[Install the GitHub App]. If the GitHub App is already installed in your organization, the **GitHub App Installation** step is automatically marked as completed.
-
-.Install the GitHub App
-image::guides:ROOT:deploy/install-github-app.png[Install GitHub App]
 
 === 3. Create a pipeline definition
 
@@ -88,18 +85,12 @@ Make the changes yourself::
 . In the **Component Name** field, select or type the name of the component you want to deploy. The component name sets the name that will be displayed in the Deploys UI.
 +
 The setup will auto-generate deploy marker commands based on your selections.
-+
-.Add deploy marker values
-image::guides:ROOT:deploy/add-deploy-markers-selection.png[Select deploy markers values]
 
 . Copy the generated commands using the btn:[Copy] button. Paste them into your existing config file where the deployment occurs, on the branch you selected in the guided setup.
 +
 Ensure the `circleci run release plan` step comes before the deployment step, followed by the `circleci run release update` step.
 +
 You will need to set the target version for these commands. See the xref:configure-deploy-markers#examples-for-target-version[Examples for Target Version] section for more details.
-+
-.Copy deploy marker commands to your config file
-image::guides:ROOT:deploy/auto-generated-commands.png[Generated markers commands]
 
 . Once you have updated your config file, select btn:[I've updated my config] to proceed to the next step.
 --
@@ -113,9 +104,6 @@ In this step you will configure your new deploy pipeline. You can then use this 
 . Select btn:[Commit config & create Pull Request] to create this deploy configuration template in your repository. The setup will open a pull request in a new tab with the suggested changes.
 +
 NOTE: The configuration will be committed to a new branch called `deploy-pipeline-setup`.
-+
-.Commit config button
-image::guides:ROOT:deploy/deploys-commit-config-button.png[Commit config button]
 +
 Alternatively, you can copy the suggested configuration into an existing or newly created deploy config file. Make sure the file is called `deploy.yml` and is located in the `.circleci` folder, for the system to detect and use this file. In this case, select btn:[I already have a deploy config] and skip to the next step. See the <<configuration-tips, Configuration tips>> section for more details on customizing your deploy configuration.
 
@@ -143,9 +131,6 @@ include::guides:ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 
 . Select the *Deploys* tab.
 . In the Deploy Pipeline section, choose the pipeline you want to be selected as the deploy pipeline from the dropdown. You can also choose to _unset_ the deploy pipeline at this point, which will enable you to use the guided setup again as described above.
-
-.Change deploy pipeline
-image::guides:ROOT:deploy/change-deploy-pipeline.png[Change deploy pipeline]
 
 == Configuration tips
 

@@ -20,7 +20,7 @@
    overflowing the page horizontally. width:100% sizes it to the container instead
    (still capped/centred by max-width), and min-width:0 lets wide children be
    clipped/scrolled inside the article rather than widening it. */
-@media screen and (max-width: 1199.5px) {
+@media screen and (width <= 1199.5px) {
   .doc {
     width: 100%;
     min-width: 0;
@@ -34,7 +34,7 @@
    article stays full-width, so there is no capped column with an empty gutter
    where the TOC will later sit. Previously this block fired at 1024px, 176px
    before the TOC arrived, which left that dead gutter on the right. */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   .doc {
     flex: 1 1 0%;
     width: 0; /* Force flexbox to ignore content width */
@@ -46,13 +46,13 @@
 }
 
 /* Article expansion when TOC collapses */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   body.toc-collapsed .doc {
     max-width: calc(var(--doc-max-width--desktop) + var(--toc-width) - 50px);
   }
 }
 
-@media screen and (min-width: 1600px) {
+@media screen and (width >= 1600px) {
   body.toc-collapsed .doc {
     max-width: calc(var(--doc-max-width--desktop) + var(--toc-width--widescreen) - 50px);
   }
@@ -109,7 +109,7 @@
 /* Mobile heading sizes (below the tablet breakpoint). The 767.5px boundary keeps
    the whole type scale switching at one place; the root is a uniform 16px across
    breakpoints (see base.css). */
-@media screen and (max-width: 767.5px) {
+@media screen and (width <= 767.5px) {
   .doc h1 {
     font-size: 24px;
   }
@@ -134,7 +134,7 @@
 }
 
 /* Page title gets extra bottom margin on larger screens */
-@media screen and (min-width: 768px) {
+@media screen and (width >= 768px) {
   .doc h1.page {
     margin-bottom: calc(32 / var(--rem-base) * 1rem); /* 32px */
   }
@@ -414,6 +414,7 @@
   padding-left: 1.25rem;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc table.tableblock th,
 .doc table.tableblock td {
   padding: 1rem;
@@ -568,7 +569,6 @@
   align-items: center;
   border: 2px solid transparent;
   border-radius: 12px;
-  padding: 1rem;
   box-sizing: border-box;
   padding: 1rem 1rem 0.75rem;
 }
@@ -732,7 +732,7 @@
   border: none;
 }
 
-.doc .image:not(.left):not(.right) > img {
+.doc .image:not(.left, .right) > img {
   margin-top: -0.2em;
 }
 
@@ -956,7 +956,7 @@
 .doc details > summary::before {
   content: "";
   border: solid transparent;
-  border-left-color: currentColor;
+  border-left-color: currentcolor;
   border-width: 0.3em 0 0.3em 0.5em;
   position: absolute;
   top: calc((var(--doc-line-height) * 0.5 - 0.3) * 1em);
@@ -965,7 +965,7 @@
 }
 
 .doc details[open] > summary::before {
-  border-color: currentColor transparent transparent;
+  border-color: currentcolor transparent transparent;
   border-width: 0.5rem 0.3rem 0;
   transform: translateY(15%);
 }
@@ -1020,7 +1020,6 @@
   border: 2px solid transparent;
   border-radius: 12px;
   border-color: var(--note-color);
-  padding: 1rem;
   box-sizing: border-box;
   padding: 1rem 1rem 0.75rem;
 }
@@ -1046,24 +1045,6 @@
 .doc .sidebarblock .listingblock {
   width: 100%;
   max-width: 100%;
-}
-
-/* Availability sidebar (page-availability-extension.js): plain text lines,
-   no title/list/code. Its lines are paragraph blocks, whose default
-   `margin: 1rem 0 0` (see the .paragraph rule above) sizes the gap *between*
-   lines but also left a visible bottom margin under the last line, unlike
-   the table-based admonitionblock's tighter, icon-row layout. Overridden
-   here with an explicit flex column + gap instead of relying on
-   :first-child/:last-child margin resets. */
-.doc .sidebarblock.page-availability > .content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.doc .sidebarblock.page-availability > .content .paragraph,
-.doc .sidebarblock.page-availability > .content p {
-  margin: 0;
 }
 
 /* NEEDS REVIEW prevent pre in table from causing article to exceed bounds */
@@ -1195,6 +1176,7 @@
   display: none;
 }
 
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc .source-toolbox .copy-button {
   display: flex;
   align-items: center;
@@ -1202,7 +1184,7 @@
   background-color: var(--code-comment-color);
   border: none;
   border-radius: 50%;
-  color: inherit;
+  color: var(--body-font-color);
   outline: none;
   padding: 0;
   font-size: inherit;
@@ -1326,7 +1308,7 @@
 }
 
 .doc .conum[data-value] {
-  border: 1px solid currentColor;
+  border: 1px solid currentcolor;
   border-radius: 100%;
   display: inline-block;
   font-family: var(--body-font-family);
@@ -1470,6 +1452,7 @@
 }
 
 /* inline links pick up the new blue */
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc a {
   color: var(--link-font-color);
 }
@@ -1549,6 +1532,14 @@
   white-space: nowrap;
 }
 
+/* Identifiers marked by 10-wrap-table-code.js may wrap at the <wbr> it adds
+   after each "." or "/". */
+.doc .tableblock code.wrap-identifier {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 /* Ensure code blocks in tables preserve formatting */
 .doc .tableblock .listingblock pre,
 .doc .tableblock .listingblock code,
@@ -1588,125 +1579,6 @@
 .doc .imageblock .content .mermaid + * {
   cursor: default !important;
 }
-
-/* Platform Badge Tooltips - CircleCI Web App Style */
-:root {
-  --tooltip-max-width: 300;
-  --tooltip-bg-light: #293548;
-  --tooltip-text-light: #ffffff;
-  --tooltip-bg-dark: #E5E7EB;
-  --tooltip-text-dark: #293548;
-}
-
-.platform-badge {
-  position: relative;
-  cursor: default;
-  flex-shrink: 0;
-}
-
-/* Light mode tooltip - dark background with white text */
-.platform-badge::before {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 10px 16px;
-  background: var(--tooltip-bg-light);
-  color: var(--tooltip-text-light);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.4;
-  white-space: normal;
-  max-width: calc(var(--tooltip-max-width) * 1px);
-  width: max-content;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.1s ease-in-out;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Left-aligned tooltip for left edge */
-.platform-badge[style*="--tooltip-align: left"]::before {
-  left: 0;
-  transform: translateX(0);
-}
-
-.platform-badge[style*="--tooltip-align: left"]::after {
-  left: 20px;
-  transform: translateX(0);
-}
-
-/* Right-aligned tooltip for right edge */
-.platform-badge[style*="--tooltip-align: right"]::before {
-  left: auto;
-  right: 0;
-  transform: translateX(0);
-}
-
-.platform-badge[style*="--tooltip-align: right"]::after {
-  left: auto;
-  right: 20px;
-  transform: translateX(0);
-}
-
-/* Ensure tooltip stays within viewport on mobile */
-@media (max-width: 640px) {
-  .platform-badge::before {
-    max-width: 250px;
-  }
-}
-
-/* Dark mode tooltip - light background with dark text (inverted) */
-[data-theme="dark"] .platform-badge::before {
-  background: var(--tooltip-bg-dark);
-  color: var(--tooltip-text-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Show tooltip only when visibility class is applied (after position calculated) */
-.platform-badge.tooltip-visible::before,
-.platform-badge.tooltip-visible::after {
-  opacity: 1;
-}
-
-/* Light mode arrow - dark color matching tooltip */
-.platform-badge::after {
-  content: '';
-  position: absolute;
-  bottom: calc(100% + 10px - 1px); /* Overlap with tooltip by 1px to hide gap */
-  left: 50%;
-  transform: translateX(-50%) translateY(50%);
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid var(--tooltip-bg-light); /* Points down */
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.05s ease-out; /* Faster than tooltip, appears first */
-  z-index: 999; /* Just below tooltip to render behind */
-}
-
-/* Dark mode arrow - light color matching inverted tooltip */
-[data-theme="dark"] .platform-badge::after {
-  border-top-color: var(--tooltip-bg-dark);
-}
-
-/* Focus outline for accessibility */
-.platform-badge:focus {
-  outline: 2px solid var(--tooltip-bg-light);
-  outline-offset: 2px;
-}
-
-[data-theme="dark"] .platform-badge:focus {
-  outline-color: var(--tooltip-bg-dark);
-}
-
-
 
 /* Page vote buttons - dark mode muted color for text and icons */
 [data-theme="dark"] #docs-vote-yes,
@@ -1765,7 +1637,7 @@ html[data-theme="dark"] .doc .olist.steps-with-thumbs .imageblock img {
   border-color: var(--dark-border-primary);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .doc .olist.steps-with-thumbs > ol > li {
     grid-template-columns: 1.2rem minmax(0, 1fr) 240px;
     column-gap: 0;

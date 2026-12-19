@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.3"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Install CircleCI's container runner on Kubernetes: create a namespace and resource class, then install the runner using the web app or the CLI.
 :page-aliases: guides:execution-runner:container-runner-installation.adoc
 :experimental:

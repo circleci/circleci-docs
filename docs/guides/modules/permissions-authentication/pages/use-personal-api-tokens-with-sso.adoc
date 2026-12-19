@@ -1,0 +1,37 @@
+= Use personal API tokens with SSO
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Performance, Scale
+:page-audience: developer
+:page-content-type: how-to
+:page-description: Authorize a personal API token for an SSO-enabled CircleCI organization so the token can access the organization's resources.
+:experimental:
+
+When your organization uses SSO, personal API tokens require SSO authentication to access your organization's resources. For an introduction to SSO, see the xref:sso-overview.adoc[SSO Overview] page.
+
+== Prerequisites
+
+* You belong to an SSO-enabled organization.
+* You have at least one personal API token. To create one, see the xref:toolkit:managing-api-tokens.adoc[Managing API Tokens] page.
+
+== Authorize a token for an SSO-enabled organization
+
+To use personal API tokens with SSO-protected resources:
+
+. Go to the link:https://app.circleci.com/home/[CircleCI web app].
+. Select your profile from the upper right corner, then select menu:User Settings[].
+. Select menu:Personal API Tokens[] from the sidebar.
+. For each token you want to use with your SSO-enabled organization, select the organization from the dropdown in the SSO column.
+. Once you select an organization, the token becomes SSO-authenticated and can access your organization's resources.
+
+**Important notes:**
+
+* The SSO column is always available. It lists all the SSO-enabled organizations you belong to.
+* SSO authentication is only required for tokens you intend to use with SSO-enabled organization resources.
+* Tokens without SSO authentication still work with non-SSO protected resources.
+
+[#next-steps]
+== Next steps
+
+* xref:toolkit:managing-api-tokens.adoc[Managing API Tokens]
+* xref:sso-overview.adoc[SSO Overview]

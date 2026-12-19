@@ -1,0 +1,389 @@
+= Use step outputs to share data between steps
+:page-badge: Beta
+:page-plan: Free, Performance, Scale
+:page-platform: Cloud
+:page-audience: developer
+:page-description: Pass values from one step to later steps in the same job, and read them in run commands, function flags, and cache keys.
+:experimental:
+
+A step output is a named value that a step sets while it runs. Later steps in the same job read the value with a reference, such as `${{ steps.image.outputs.digest }}`. CircleCI fills in the reference when the reading step starts.
+
+Use step outputs to:
+
+* Deploy, scan, or tag the exact image a build step pushed, by its digest.
+* Pass a URL or an ID from a deploy step to a test or notification step.
+* Key a cache on a value that is only known once the job is running.
+
+Only xref:functions:ROOT:functions-intro.adoc[Function] steps set outputs. A `run` step, or any other built-in step, cannot set outputs. Any later step can read them, in the places described in the <<where-you-can-read-outputs>> section.
+
+== Compare step outputs with files and BASH_ENV
+
+Steps in a job share a filesystem and an environment, so a step can already leave a value for later steps in a file or in `$BASH_ENV`. Each step then has to know which file or variable holds the value.
+
+Step outputs make the hand-off part of your configuration:
+
+* Your configuration names the step that sets a value and the steps that read it, so you can see where each value comes from.
+* A function declares the outputs it sets, with a name and a type. When your configuration compiles, CircleCI checks every reference against that declaration. A misspelled name fails the pipeline before any job runs.
+* A function can mark an output as secret, and CircleCI masks the value in the job output.
+* CircleCI passes each value to the reading step without pasting it into a script. Characters such as `;`, `$`, or quotes in a value are never run as part of a command.
+
+== Quickstart
+
+To read an output of a step:
+
+. Give the step that sets the output an `id`.
+. In a later step in the same job, write `${{ steps.<id>.outputs.<output-name> }}`, replacing `<id>` with the step's `id` and `<output-name>` with the output name.
+
+The following example starts a PostgreSQL server with the `setup-postgres` function, and then prints the version and address the server step set:
+
+.Read the outputs of a function step in a run step
+[source,yaml]
+----
+version: 2.1
+
+functions:
+  setup-postgres: github.com/circleci-functions/setup-postgres@v0.4.0
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - setup-postgres:
+          id: db # the id later steps use to read this step's outputs
+          with:
+            version: "17"
+      - run:
+          name: Print the server address
+          command: |
+            echo "PostgreSQL ${{ steps.db.outputs.version }}"
+            echo "Listening on ${{ steps.db.outputs.host }}:${{ steps.db.outputs.port }}"
+
+workflows:
+  main:
+    jobs:
+      - build
+----
+
+== Write a reference
+
+A reference takes the following form:
+
+[source,text]
+----
+${{ steps.<id>.outputs.<output-name> }}
+----
+
+* `<id>` is the `id` of an earlier function step in the same job. An `id` starts with a lowercase letter. It holds only lowercase letters, digits, `-`, and `_`.
+* `<output-name>` is the name of an output that the step's function declares.
+* To read one item of a list output, add a zero-based index after the name: `${{ steps.image.outputs.image-refs[0] }}`.
+* Spaces inside the braces are optional.
+
+Only this form is a reference. Any other text in `${{ }}`, such as `${{ step.image.output.digest }}`, stays as you wrote it.
+
+== Output types
+
+Each output has one of the following types. The function's declaration sets the type.
+
+[.table-scroll]
+--
+[cols="1,3", options="header"]
+|===
+| Type
+| How a reference reads it
+
+| `string`
+| As the text the step set.
+
+| `bool`
+| As `true` or `false`.
+
+| `int`
+| As the number, for example `3`.
+
+| `list`
+| A list of strings. Read one item with an index, for example `[0]`. Pass the whole list only as a function flag, as described in the <<pass-outputs-to-a-function-step>> section.
+|===
+--
+
+== Where you can read outputs
+
+You can read outputs in the following places:
+
+* The `with` values of a function step.
+* The `command` of a `run` step.
+* The `key` of a `save_cache` step.
+* The `key` or `keys` of a `restore_cache` step.
+
+A reference anywhere else fails compilation. This includes a step's `name` and `environment`. It also includes `when` conditions, executor images, and job keys.
+
+=== Read outputs in a run step
+
+CircleCI does not paste an output's value into your command. It replaces each reference with a shell variable that holds the value, and sets that variable for the step only. In a `bash` step, `${{ steps.image.outputs.digest }}` becomes a shell variable that holds the digest.
+
+Write a reference where you would write a shell variable:
+
+* Put the reference in double quotes, so a value with spaces stays one word.
+* Do not put the reference in single quotes. The shell does not expand variables in single quotes, so the step reads the variable name instead of the value.
+
+.Quote references the same way as shell variables
+[source,yaml]
+----
+version: 2.1
+
+functions:
+  setup-docker: github.com/circleci-functions/setup-docker@v0.7.0
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+      - setup_remote_docker
+      - setup-docker
+      - setup-docker/login
+      - setup-docker/build:
+          id: image
+          with:
+            image: myorg/app
+            tags: ${CIRCLE_SHA1}
+            push: true
+      - run:
+          name: Save the digest of the pushed image
+          command: |
+            # Expanded: the file holds the digest
+            echo "${{ steps.image.outputs.digest }}" > digest.txt
+            # Not expanded: the file holds the variable name, not the digest
+            echo '${{ steps.image.outputs.digest }}' > wrong.txt
+
+workflows:
+  main:
+    jobs:
+      - build
+----
+
+A `run` step reads outputs in `bash`, `sh`, and other POSIX shells, and in PowerShell. A `run` step whose `shell` is `cmd.exe`, `ruby`, or `node` fails if its command reads an output. Use `bash` or `powershell` for those steps. CircleCI treats any other shell, such as `python` or a custom path, as a POSIX shell. If that shell does not expand `+${VARIABLE}+`, the step does not fail, and the command receives the variable's text instead of the value.
+
+=== Pass outputs to a function step
+
+A reference in a function step's `with` value passes the output to the function as a flag. A reference can be the whole value or part of it.
+
+The following example builds a base image, and then builds a second image `FROM` it. The second build step reads the first step's `image-refs` output in its `build-args` flag:
+
+.Pass an output of one function step to another
+[source,yaml]
+----
+version: 2.1
+
+functions:
+  setup-docker: github.com/circleci-functions/setup-docker@v0.7.0
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+      - setup_remote_docker
+      - setup-docker
+      - setup-docker/login
+      - setup-docker/build:
+          id: base
+          with:
+            image: myorg/base
+            tags: ${CIRCLE_SHA1}
+            context: base
+            push: true
+      # app/Dockerfile starts with: ARG BASE and FROM $BASE
+      - setup-docker/build:
+          id: app
+          with:
+            image: myorg/app
+            tags: ${CIRCLE_SHA1}
+            context: app
+            build-args: BASE=${{ steps.base.outputs.image-refs[0] }}
+            push: true
+
+workflows:
+  main:
+    jobs:
+      - build
+----
+
+When a `with` value is one reference to a whole list and nothing else, the function receives the flag once for each item in the list. The value cannot hold any other characters, including spaces. A reference to a whole list in any other text fails the step.
+
+When your configuration compiles, CircleCI checks that the output's type suits the flag. For example, you cannot pass a list output whole to a flag that takes one value.
+
+=== Read outputs in cache keys
+
+A reference in a cache key lets you save and restore a cache under a value that a step sets. CircleCI fills in the references first, and then renders the key's template, such as `{{ checksum "go.sum" }}`. If an output's value contains `{{`, CircleCI keeps the value as literal text.
+
+.Save and restore a cache under the digest of a built image
+[source,yaml]
+----
+version: 2.1
+
+functions:
+  setup-docker: github.com/circleci-functions/setup-docker@v0.7.0
+
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+      - setup_remote_docker
+      - setup-docker
+      - setup-docker/login
+      - setup-docker/build:
+          id: image
+          with:
+            image: myorg/app
+            tags: ${CIRCLE_SHA1}
+            push: true
+      - restore_cache:
+          keys:
+            - scan-results-${{ steps.image.outputs.digest }}
+      - run:
+          name: Scan the image unless an earlier job scanned this digest
+          command: |
+            mkdir -p scan-results
+            if [ ! -f scan-results/report.json ]; then
+              ./scripts/scan-image.sh "${{ steps.image.outputs.digest-ref }}" > scan-results/report.json
+            fi
+      - save_cache:
+          key: scan-results-${{ steps.image.outputs.digest }}
+          paths:
+            - scan-results
+
+workflows:
+  main:
+    jobs:
+      - build
+----
+
+== Secret outputs
+
+A function can declare an output as secret. CircleCI masks a secret value in the job output once the function step sets it.
+
+Secret outputs follow the same rules as xref:guides:security:env-vars.adoc#secrets-masking[Secrets Masking] for environment variables. A value shorter than four characters, or a value of `true` or `false` in all lowercase or all uppercase, is not masked.
+
+== Find the outputs a function sets
+
+Each function's README in the xref:functions:ROOT:functions-catalog.adoc[Functions Catalog] describes the outputs the function sets. To list a function's outputs, run `circleci function get` with the function's name:
+
+[source,console]
+----
+$ circleci function get <function-name>
+----
+
+Use the function's name, not the alias you chose in your configuration. For example, use `setup-docker`.
+
+The command shows the latest version of the function. To show a different version, such as the one your configuration pins, add `--version <version>`. The Outputs table lists each output's name, type, description, and whether it is secret. For example, `circleci function get setup-docker` prints:
+
+[source,text]
+----
+## Outputs
+| Output     | Type   | Secret | Description                                                                        |
+| ---------- | ------ | ------ | ---------------------------------------------------------------------------------- |
+| digest     | string | no     | Digest of the image that was pushed or merged.                                     |
+| digest-ref | string | no     | The pushed or merged image as repository@digest, such as registry/image@sha256:... |
+| image-refs | list   | no     | The image references that were tagged, such as registry/image:tag.                 |
+----
+
+Add `--json` for machine-readable output. The `outputs` field holds an array with one entry for each output, and the array is empty when the function sets no outputs.
+
+The table lists the outputs of the whole function. It does not show which command sets each output, or when. A function's README in the Functions Catalog gives those details. For example, in `setup-docker`:
+
+* The `build` and `merge` commands set outputs. The default command and `login` do not.
+* The `build` command sets `digest` and `digest-ref` only when it pushes the image.
+
+A step that reads an output that was not set fails.
+
+Editors that use the CircleCI YAML language server complete step ids and output names inside `${{ steps.`. Hover over a reference to see the output's type and description.
+
+== Limitations
+
+* Only function steps set outputs. Steps can only read the outputs of function steps that have an `id`.
+* Outputs stay within a job. To pass data to other jobs, use xref:guides:orchestrate:workspaces.adoc[Workspaces].
+* A step reads only the outputs of steps before it. A step cannot read its own outputs.
+* A `run` step reads outputs only in POSIX shells and PowerShell. For the other shells, see <<read-outputs-in-a-run-step>>.
+* You can pass a whole list only to a function flag. Everywhere else, read one item with an index.
+* An index past the end of a list fails the reading step. The list's length is only known once the job runs, so compilation cannot catch it.
+* When a function step runs again because of xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns], each attempt starts with no outputs. Later steps read the outputs of the final attempt.
+* CircleCI fills in references only for jobs that have a function step. In any other job, it leaves text that looks like a reference as written.
+
+== Troubleshoot step outputs
+
+=== Errors when your configuration compiles
+
+When your configuration compiles, CircleCI checks every reference in jobs that have a function step. An invalid reference fails the pipeline with an error such as:
+
+[source,text]
+----
+The reference '${{ steps.image.outputs.digests }}' in job 'build' is invalid: 'digests' is not an output of github.com/circleci-functions/setup-docker@v0.7.0. Outputs: digest, digest-ref, image-refs.
+----
+
+The error names the job and the reference, followed by the problem:
+
+[.table-scroll]
+--
+[cols="1,1", options="header"]
+|===
+| Problem
+| Fix
+
+| `'<id>' is not a function step before this one in the job.`
+| Check the `id`. The step must be a function step, earlier in the same job. You cannot read a function step that has no `id`, so give it one.
+
+| `a step cannot read its own outputs.`
+| Read the output in a later step.
+
+| `'<output-name>' is not an output of <function>@<version>.`
+| Use one of the output names the error lists.
+
+| `'<output-name>' is a <type>, so it cannot be indexed.`
+| Remove the index. Only a list output takes one.
+
+| `'<output-name>' is a list. Read one item, eg: [0].`
+| Add an index, or pass the whole list as the only text in a function flag.
+
+| `'<output-name>' is a <type>, but flag '<flag>' takes a <type>.`
+| Pass the output to a flag of a suitable type.
+
+| `outputs can only be read in with, run commands and cache keys.`
+| Move the reference to one of the places listed in the <<where-you-can-read-outputs>> section.
+|===
+--
+
+=== Errors when a step runs
+
+If CircleCI cannot fill in a reference, the step that reads it fails:
+
+[.table-scroll]
+--
+[cols="1,1", options="header"]
+|===
+| Error
+| Cause
+
+| `step '<id>' did not set output '<output-name>'`
+| The function step did not set the output. The step did not run, it failed, or its function had no value to set.
+
+| `steps.<id>.outputs.<output-name>[<n>] is out of range, the list has <k> items`
+| The list has fewer items than the index needs.
+
+| `steps.<id>.outputs.<output-name> is a list. Read one item, eg: [0]`
+| A whole list is in text. Add an index.
+
+| `... cannot be read in a cmd.exe step` (or a `ruby` or `node` step)
+| The step's shell cannot read outputs. Use `bash` or `powershell`.
+|===
+--
+
+== See also
+
+* xref:functions:ROOT:functions-concepts.adoc[Functions Concepts]
+* xref:guides:orchestrate:workspaces.adoc[Using Workspaces to Share Data Between Jobs]
+* xref:guides:orchestrate:automatic-reruns.adoc[Automatic Reruns]

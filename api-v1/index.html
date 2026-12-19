@@ -3,6 +3,66 @@
 <html>
   <head>
     <meta charset="utf-8">
+<!-- Strip CircleCI API tokens from the URL before any other script reads it
+     (WBCT-1852). ?circle-token= is a supported way to pass a token on GET
+     requests, so visitors can land here with a live token in the URL, and
+     Segment, GTM tags, Kapa and every other script would record it.
+     This must stay the first script in <head>.
+     A piece of the query or the fragment (split on &) is dropped when its key
+     ends in circle-token or circle_token, its decoded key or value holds a
+     CircleCI token (CCIPAT_, CCIPRJ_, 40-hex), or its decoded value contains
+     circle-token= (a redirect URL). Other pieces and the path stay as they were.
+     A bare 40-hex value is dropped under any key, so a commit SHA in a campaign
+     param goes too: accepted, since a legacy token has the same shape.
+     Copies: circleci.com (src/ and chunkdotai/src/,
+     _includes/morph/base/strip-url-tokens.html), circleci.com-blog
+     (src/_includes/morph/base/strip-url-tokens.html) and circleci-docs
+     (ui/src/partials/head-strip-url-tokens.hbs, and inline in
+     api-v1/index.html); keep them in step. -->
+<script>
+(function () {
+  try {
+    var loc = window.location;
+    if ((!loc.search && !loc.hash) || !window.history || !window.history.replaceState) return;
+    var TOKEN = /CCIP(AT|RJ)_|(^|[^0-9a-f])[0-9a-f]{40}([^0-9a-f]|$)/i;
+    var NAME = /(^|[^a-z0-9_-])circle[-_]token$/i;
+    // A malformed or non-UTF-8 escape (a stray %, or %E9) makes
+    // decodeURIComponent throw; then decode just the ASCII escapes, so
+    // circle-token%3D and the hex after it are still seen.
+    var ascii = function (m, h) { return String.fromCharCode(parseInt(h, 16)); };
+    var decode = function (s) {
+      for (var i = 0; i < 4; i++) {
+        var d = s.replace(/\+/g, ' ');
+        try { d = decodeURIComponent(d); } catch (e) { d = d.replace(/%([0-7][0-9a-f])/gi, ascii); }
+        if (d === s) return s;
+        s = d;
+      }
+      return s;
+    };
+    // Keep the &-separated pieces of a query or fragment that hold no token.
+    var clean = function (part) {
+      var pieces = part.split('&');
+      var kept = [];
+      for (var i = 0; i < pieces.length; i++) {
+        var eq = pieces[i].indexOf('=');
+        var key = decode(eq === -1 ? pieces[i] : pieces[i].slice(0, eq));
+        var val = eq === -1 ? '' : decode(pieces[i].slice(eq + 1));
+        if (NAME.test(key) || TOKEN.test(key) || TOKEN.test(val) || /circle[-_]token=/i.test(val)) continue;
+        kept.push(pieces[i]);
+      }
+      return kept.join('&');
+    };
+    var search = clean(loc.search.slice(1));
+    var hash = clean(loc.hash.slice(1));
+    if (search === loc.search.slice(1) && hash === loc.hash.slice(1)) return;
+    // An absolute same-origin URL: a bare pathname such as //foo would be
+    // read as another origin and make replaceState throw.
+    window.history.replaceState(window.history.state, '',
+      loc.protocol + '//' + loc.host + loc.pathname +
+      (search ? '?' + search : '') + (hash ? '#' + hash : ''));
+  } catch (e) {}
+})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -45,8 +105,21 @@
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
   });
+
+  // GPC states (WBCT-1564). Visitors here arrive with implied consent (no banner).
+  // With GPC set, turn off Marketing only, before Cookiebot releases any tag.
+  // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
+  var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
+                     'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  window.addEventListener('CookiebotOnLoad', function () {
+    var cb = window.Cookiebot, c = cb && cb.consent;
+    if (!c || !c.marketing || c.method !== 'implied') return;
+    if (navigator.globalPrivacyControl !== true) return;
+    if (GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) === -1) return;
+    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+  });
 </script>
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="a28b71f3-4d2e-4eac-93bc-34929948dd7d" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="a28b71f3-4d2e-4eac-93bc-34929948dd7d" type="text/javascript"></script>
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="description" content="The CircleCI API is a full-featured RESTful API that allows you to access all information and trigger all actions in CircleCI.">

@@ -1,7 +1,15 @@
 {
   "extends": "stylelint-config-standard",
+  "ignoreFiles": ["src/css/vendor/**", "src/css/typeface-*.css"],
   "rules": {
+    "at-rule-no-vendor-prefix": null,
+    "at-rule-no-unknown": [true, { "ignoreAtRules": ["apply", "source", "theme"] }],
+    "at-rule-prelude-no-invalid": [true, { "ignoreAtRules": ["apply", "source", "theme"] }],
     "comment-empty-line-before": null,
+    "custom-property-pattern": null,
+    "import-notation": null,
     "no-descending-specificity": null,
+    "property-no-vendor-prefix": [true, { "ignoreProperties": ["-webkit-user-select", "-moz-user-select", "-ms-user-select"] }],
+    "selector-class-pattern": null
   }
 }

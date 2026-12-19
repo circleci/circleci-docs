@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn how to get CircleCI notifications through Slack, IRC and email notifications.
 :experimental:
 
@@ -49,9 +50,6 @@ include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
 ifndef::server[]
 At the top of the page you can select the default email address for your notifications.
 
-.Default email address for notifications
-image::guides:ROOT:default-email.png[Screenshot showing how to change default email address and choose notifications]
-
 endif::server[]
 ifdef::server[]
 At the top of the page, select *Change Email Address* to choose your default email address.
@@ -63,9 +61,6 @@ ifndef::server[]
 Under "Build notification preferences" you can select between your saved email addresses per organization. You can also select `Don't send email notifications` for a specific organization as required.
 
 If you are a member of multiple organizations, you can specify a different email address for each organization. Use the dropdown menus to select from your available email addresses.
-
-.Build notification email preferences
-image::guides:ROOT:email-notifications.png[Screenshot showing how to change default email address and choose notifications]
 
 === Notification categories
 
@@ -90,14 +85,6 @@ Available filters:
 .Notification categories my work
 image::guides:ROOT:categories-my-work.png[Screenshot showing how to change which notifications to receive]
 
-Email notifications appear as follows:
-
-.Success email
-image::guides:ROOT:notification-email-success.png[Example success email notification]
-
-.Failure email
-image::guides:ROOT:notification-email-failure.png[Example failure email notification]
-
 If you link your Slack identity, CircleCI also delivers My Work notifications as Slack direct messages. You can set different status filters for Slack and email. See xref:integration:slack-integration.adoc#receive-dms-for-workflows-you-trigger[Receive DMs for Workflows You Trigger] in the Slack Integration guide to set this up.
 
 ==== Deployment notifications
@@ -121,9 +108,6 @@ Available filters:
 * Cancelled
 * Unauthorized
 * Error
-
-.Notification categories followed projects
-image::guides:ROOT:categories-followed-projects.png[Screenshot showing how to change which notifications to receive]
 
 ==== Chunk notifications
 

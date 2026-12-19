@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: Performance benchmarks for the Machine Runner Orchestrator under increasing and burst load, covering queue times and throughput across resource classes.
 :page-aliases: guides:execution-runner:machine-runner-orchestrator-performance-benchmarks.adoc
 :experimental:

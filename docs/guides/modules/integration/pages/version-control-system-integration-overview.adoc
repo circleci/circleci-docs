@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: An overview guide to the version control systems you can integrate with CircleCI and the features available to each pipeline type and organization type.
 :experimental:
 
@@ -20,7 +21,7 @@ CircleCI supports various pipeline types which map directly to the version contr
 
 CircleCI Server has a single pipeline type, which uses GitHub OAuth and has no badge. It supports code hosted on GitHub.com, GitHub Enterprise Cloud, and GitHub Enterprise Server.
 
-If your code is hosted on GitHub Enterprise Server, the pipeline type depends on which CircleCI product you use. On CircleCI Cloud, GitHub Enterprise Server pipelines use the GitHub App integration (Preview). On CircleCI Server, the pipeline type uses GitHub OAuth.
+If your code is hosted on GitHub Enterprise Server, the pipeline type depends on which CircleCI product you use. On CircleCI Cloud, GitHub Enterprise Server pipelines use the GitHub App integration (Beta). On CircleCI Server, the pipeline type uses GitHub OAuth.
 
 This guide provides an overview of the VCS options, organization types, and pipeline types supported by CircleCI and the features available to each.
 
@@ -86,7 +87,7 @@ The table below is not a full list of CircleCI features. Only features where the
 --
 [.datatable,cols="11*", options="header"]
 |===
-| Feature | Category | GitHub App | GitHub Enterprise Server (CircleCI Cloud, Preview) | GitHub OAuth | GitLab.com | GitLab self-managed | Bitbucket Cloud | Cursor Origin (beta) | Forgejo (beta) | GitHub OAuth (CircleCI Server)
+| Feature | Category | GitHub App | GitHub Enterprise Server (CircleCI Cloud, Beta) | GitHub OAuth | GitLab.com | GitLab self-managed | Bitbucket Cloud | Cursor Origin (beta) | Forgejo (beta) | GitHub OAuth (CircleCI Server)
 
 | *The method used to check out your code when using the `checkout` step in your configuration file. See more in the xref:reference:ROOT:configuration-reference.adoc#checkout[Configuration Reference].*
 | Code checkout
@@ -354,8 +355,8 @@ endif::server[]
 | [.circle-red]#**No**#
 | [.circle-red]#**No**#
 | [.circle-red]#**No**#
-| [.circle-red]#**No**#
-| [.circle-red]#**No**#
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | *Set up xref:deploy:set-up-deploys.adoc[Deploy Pipelines] to automatically deploy your application to a target environment directly from the CircleCI web app*
@@ -366,8 +367,8 @@ endif::server[]
 | [.circle-red]#**No**#
 | [.circle-red]#**No**#
 | [.circle-red]#**No**#
-| [.circle-red]#**No**#
-| [.circle-red]#**No**#
+| [.circle-green]#**Yes**#
+| [.circle-green]#**Yes**#
 | [.circle-red]#**No**#
 
 | xref:pull-request-build-settings.adoc#build-pull-requests-from-forked-repositories[Build Pull Requests From Forked Repositories]

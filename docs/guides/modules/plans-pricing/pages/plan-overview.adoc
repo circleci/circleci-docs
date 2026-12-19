@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference, how-to
 :page-description: An overview of CircleCI's credit-based plans, including features available at each plan tier.
 :experimental:
 :page-aliases: plan-free.adoc, plan-performance.adoc, plan-scale.adoc, plan-server.adoc
@@ -42,6 +43,16 @@ The Free plan includes:
 
 For current network and storage allowances, refer to the link:https://circleci.com/pricing/[Pricing] page.
 
+[#free-plan-limits]
+=== Free plan limits
+
+The following limits are currently in place for the Free plan:
+
+* Each user can create up to three `circleci` organizations on the Free plan.
+* Each `circleci` organization under a Free plan can have up to 10 projects.
+
+If you need more organizations or projects, consider upgrading to a paid plan or link:https://support.circleci.com/hc/en-us/requests/new[contact our Support team].
+
 
 [#performance-plan]
 == Performance plan
@@ -58,6 +69,7 @@ In addition to everything in the Free plan, the Performance plan includes:
 * *Additional self-hosted runners*: Expand the number of jobs running on your own infrastructure.
 * *Unlimited flaky test detection*: No cap on the number of flaky tests detected. Refer to the xref:test:fix-flaky-tests.adoc[Fix Flaky Tests] page for details.
 * *Unregistered user spend prevention*: Control credit spend from unregistered users. Refer to the xref:prevent-unregistered-users-from-spending-credits.adoc[Prevent Unregistered Users From Spending Credits] page for details.
+* *Single sign-on (SSO)*: SAML-based SSO for your organization. Refer to the xref:permissions-authentication:sso-overview.adoc[SSO Overview] page for details.
 * *Standard support*: Support through SLAs with defined response times, plus access to the global link:https://support.circleci.com/hc/en-us/requests/new[ticket-based system].
 
 For current network and storage allowances, refer to the link:https://circleci.com/pricing/[Pricing] page.
@@ -96,7 +108,6 @@ In addition to everything in the Performance plan, the Scale plan includes:
 * *Custom user seat count*: Set user limits based on your organization's needs.
 * *Unlimited self-hosted runners*: No cap on the number of jobs running on your own infrastructure.
 * *Custom storage retention*: Full customization of retention periods for artifacts, workspaces, and caches.
-* *Single sign-on (SSO)*: SAML-based SSO for your organization. Refer to the xref:permissions-authentication:sso-overview.adoc[SSO Overview] page for details.
 * *Config policies*: Organization-level rules that govern which configuration elements are required, allowed, or disallowed in project configurations. Refer to the xref:config-policies:config-policy-management-overview.adoc[Config Policy Management Overview] page for details.
 * *Audit log streaming*: Stream audit log events to your own storage. Refer to the xref:security:audit-logs.adoc[Audit Logs] page for details.
 * *Budget controls*: Set and monitor spending budgets for your organization. Refer to the xref:manage-budgets.adoc[Manage Budgets] page for details.

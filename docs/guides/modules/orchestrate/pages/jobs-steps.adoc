@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Get an overview of CircleCI jobs and steps, including how to pass parameters to jobs and use jobs and commands from orbs.
 :experimental:
 
