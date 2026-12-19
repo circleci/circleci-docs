@@ -95,6 +95,234 @@
     <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
     <script>
         !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="{{this}}";;analytics.SNIPPET_VERSION="5.2.1";
+
+          // Redact credentials and personal data from URLs before any event is sent
+          // (WBCT-1829, WBCT-1848). This is the docs copy of the circleci.com and blog
+          // middleware (circleci.com src/_includes/morph/base/segment.html); keep the
+          // shared rules in step with it. Docs-only differences:
+          //   - KEEP also lists section and component (docs search facets). q and
+          //     highlight (search text) stay off it, so their values become REDACTED.
+          //   - The dd_docs_page properties fullPath and page are redacted as paths,
+          //     and hash (no leading #) as a fragment.
+          //   - The search box event sends no query text (see 07-search.js).
+          //   - A plain fragment may be up to 100 characters (40 elsewhere), because
+          //     docs heading IDs are long. Anchors hold only letters, digits, _, / and
+          //     -, so an email can't fit, and token shapes are still checked by isToken.
+          // This is an allowlist: a query value is kept only when its key
+          // is listed below, and every check fails closed.
+          //   Query: keys on the allowlist (ad and campaign IDs, utm_*, paging and
+          //     filter keys; not search text such as query) keep their value unless it
+          //     holds an @ or a token. Other keys keep their name and get REDACTED. A
+          //     key that isn't a short plain name, or that looks like a token, loses
+          //     the whole pair.
+          //   Fragment: kept only when it is a plain anchor (#faq, #/a/b).
+          //   Path: a segment with text before an @ (an email) or a CCIPAT_/CCIPRJ_
+          //     token is replaced. 40-hex is not checked in paths: SHAs and digests
+          //     appear there.
+          //   mailto: kept only for one plain @circleci.com address (anything encoded
+          //     is redacted).
+          //   Search text (properties.query) and UTM values (context.campaign): any @
+          //     or token replaces the whole value.
+          // Anything still encoded after 4 decoding passes counts as unsafe, in text
+          // and URLs alike. Each pass applies NFKC first, so fullwidth escapes decode. If
+          // redaction throws, the URL-like fields are blanked, and the event is
+          // dropped if they can't be.
+          // Accepted trade-offs: values of unlisted keys are lost (the key stays);
+          // any search containing @ is redacted (node@latest too); a path segment such
+          // as node@5.1.0 is redacted; non-ASCII anchors (ja, zh, ko headings) become
+          // #REDACTED; loose URL detection on event properties can rewrite plain text
+          // that starts with #, / or ? (kept: tightening could let a raw href skip
+          // redaction). Not covered: GTM tags and Segment device-mode destinations read
+          // the raw URL; Segment's ajs_ querystring traits; credentials inside an
+          // allowlisted value other than CircleCI token shapes.
+          // The allowlist comes from the parameter names seen on circleci.com page
+          // events (Omni, 90 days to 2026-12-08). Add a key here only if its value is
+          // never personal: per-person IDs (_gl, _ga, __hstc, _hsenc) stay out. 6si_*
+          // (6sense visitor and account IDs) is kept on purpose, for account attribution.
+          (function () {
+            var R = 'REDACTED';
+            var KEEP = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'msclkid',
+              'li_fat_id', 'rdt_cid', 'ttclid', 'campaign_id', 'ad_id', 'ad_group_id', 'ad_account_id',
+              'gh_jid', 'gh_src', 'lang', 'source-button', 'intent', 'hubs_content', 'hubs_content-cta',
+              'hubs_signup-cta', 'ref', 'coupon', 'page', 'pagesize', 'category', 'filter-categories',
+              'filterby', 'imagetype', 'status', 'view', 'vcs', 'version', 'section', 'component'];
+            var UTF8_SEQ = /%[0-7][0-9A-Fa-f]|%[CDcd][0-9A-Fa-f]%[89ABab][0-9A-Fa-f]|%[Ee][0-9A-Fa-f](%[89ABab][0-9A-Fa-f]){2}|%[Ff][0-7](%[89ABab][0-9A-Fa-f]){3}/g;
+            var KEEP_PREFIX = /^(utm_|hsa_|6si_)/;
+            // Algolia instantsearch routing writes <index>[query] and <index>[page].
+            // Routing is off on both sites, so <index>[query] values are redacted and
+            // only [page] is kept.
+            var KEEP_SEARCH = /^[a-z0-9._-]+\[page\]$/;
+            var PLAIN_KEY = /^[A-Za-z0-9_.\-\[\]]{1,32}$/;
+            var PLAIN_FRAG = /^[A-Za-z0-9_\/-]{0,100}$/;
+            // CircleCI token shapes: CCIPAT_/CCIPRJ_ personal and project tokens, and
+            // 40-hex legacy API tokens.
+            var CCI_TOKEN = /CCIP(AT|RJ)_/i;
+            var HEX_TOKEN = /(^|[^0-9a-f])[0-9a-f]{40}([^0-9a-f]|$)/i;
+            var MAILTO_OK = /^mailto:[a-z0-9._+-]+@circleci\.com$/;
+            var URL_FIELDS = ['url', 'search', 'referrer', 'path'];
+            var URL_LIKE = /^((https?:)?\/\/|[\/?#]|mailto:)/i;
+
+            function nfkc(s) {
+              return s.normalize ? s.normalize('NFKC') : s;
+            }
+
+            // Decode each run of valid escapes, leaving a stray % as text. When a run
+            // won't decode (e.g. %E9%40), decode each valid UTF-8 sequence in it one by
+            // one and leave only the bad bytes as text, so a bad byte can't hide an
+            // encoded @ (ASCII or fullwidth).
+            function decodeOnce(s) {
+              return s.replace(/\+/g, ' ').replace(/(%[0-9A-Fa-f]{2})+/g, function (m) {
+                try { return decodeURIComponent(m); } catch (e) {
+                  return m.replace(UTF8_SEQ, function (c) {
+                    try { return decodeURIComponent(c); } catch (e2) { return c; }
+                  });
+                }
+              });
+            }
+
+            // Decode until stable. null when still encoded after 4 passes.
+            function decode(s) {
+              for (var i = 0; i < 5; i++) {
+                s = nfkc(s);
+                var next = decodeOnce(s);
+                if (next === s) return s;
+                s = next;
+              }
+              return null;
+            }
+
+            function isToken(s) {
+              return CCI_TOKEN.test(s) || HEX_TOKEN.test(s);
+            }
+
+            function unsafeEncoded(s) {
+              var d = decode(s);
+              return d === null || d.indexOf('@') !== -1 || isToken(d);
+            }
+
+            // Plain text (search queries, parsed UTM values). Checked as typed and,
+            // when it decodes, decoded too, so "100% coverage" isn't flagged.
+            function unsafeText(s) {
+              var n = nfkc(s);
+              if (n.indexOf('@') !== -1 || isToken(n)) return true;
+              var d = decode(s);
+              return d === null || d.indexOf('@') !== -1 || isToken(d);
+            }
+
+            function keepKey(k) {
+              k = k.toLowerCase();
+              return KEEP.indexOf(k) !== -1 || KEEP_PREFIX.test(k) || KEEP_SEARCH.test(k);
+            }
+
+            function redactParams(str) {
+              var params = str.split('&');
+              for (var i = 0; i < params.length; i++) {
+                if (params[i] === '') continue;
+                var eq = params[i].indexOf('=');
+                var rawKey = eq === -1 ? params[i] : params[i].slice(0, eq);
+                var key = decode(rawKey);
+                if (key === null || !PLAIN_KEY.test(key) || isToken(key)) {
+                  params[i] = R;
+                } else if (eq !== -1 && (!keepKey(key) || unsafeEncoded(params[i].slice(eq + 1)))) {
+                  params[i] = rawKey + '=' + R;
+                }
+              }
+              return params.join('&');
+            }
+
+            function redactFrag(f) {
+              var d = decode(f);
+              return d !== null && PLAIN_FRAG.test(d) && !isToken(d) ? f : R;
+            }
+
+            function redactPath(path) {
+              var parts = path.split('/');
+              for (var i = 0; i < parts.length; i++) {
+                var d = decode(parts[i]);
+                if (d === null || /[^@]@/.test(d) || CCI_TOKEN.test(d)) parts[i] = R;
+              }
+              return parts.join('/');
+            }
+
+            function redactUrl(s) {
+              if (/^mailto:/i.test(s)) return MAILTO_OK.test(s.toLowerCase()) ? s : 'mailto:' + R;
+              var hash = s.indexOf('#');
+              var rest = hash === -1 ? s : s.slice(0, hash);
+              var q = rest.indexOf('?');
+              var out = redactPath(q === -1 ? rest : rest.slice(0, q));
+              if (q !== -1) out += '?' + redactParams(rest.slice(q + 1));
+              if (hash !== -1) out += '#' + redactFrag(s.slice(hash + 1));
+              return out;
+            }
+
+            // Named fields are always URLs; on event properties, so is any *_url key
+            // (destination_url) or URL-looking value.
+            function isUrlProp(k, v, loose) {
+              return URL_FIELDS.indexOf(k) !== -1 || (loose && (/url$/i.test(k) || URL_LIKE.test(v)));
+            }
+
+            function redactObject(obj, loose) {
+              if (!obj) return;
+              for (var k in obj) {
+                if (typeof obj[k] === 'string' && isUrlProp(k, obj[k], loose)) obj[k] = redactUrl(obj[k]);
+              }
+            }
+
+            function redactCampaign(campaign) {
+              if (!campaign) return;
+              for (var k in campaign) {
+                if (typeof campaign[k] === 'string' && unsafeText(campaign[k])) campaign[k] = R;
+              }
+            }
+
+            // Docs-only: dd_docs_page sends paths without a leading slash or origin
+            // (fullPath, page) and the URL hash without its #. redactUrl would skip
+            // them (not URL-like), so redact them by their own rules.
+            function redactDocsProps(p) {
+              if (!p) return;
+              if (typeof p.fullPath === 'string') p.fullPath = redactPath(p.fullPath);
+              if (typeof p.page === 'string') p.page = redactPath(p.page);
+              if (typeof p.hash === 'string') p.hash = redactFrag(p.hash);
+            }
+
+            function blank(obj, loose, all) {
+              if (!obj) return;
+              for (var k in obj) {
+                if (typeof obj[k] === 'string' && (all || isUrlProp(k, obj[k], loose))) obj[k] = '';
+              }
+            }
+
+            // Fail closed: the flag is set only once the middleware is registered, and
+            // the consent script below won't load Segment without it.
+            try { analytics.addSourceMiddleware(function (ctx) {
+              var obj = ctx.payload.obj;
+              try {
+                redactObject(obj.context && obj.context.page, false);
+                redactCampaign(obj.context && obj.context.campaign);
+                redactObject(obj.properties, true);
+                redactDocsProps(obj.properties);
+                if (obj.properties && typeof obj.properties.query === 'string' && unsafeText(obj.properties.query)) {
+                  obj.properties.query = R;
+                }
+              } catch (e) {
+                try {
+                  blank(obj.context && obj.context.page, false);
+                  blank(obj.context && obj.context.campaign, false, true);
+                  blank(obj.properties, true);
+                  if (obj.properties) {
+                    if (typeof obj.properties.fullPath === 'string') obj.properties.fullPath = '';
+                    if (typeof obj.properties.page === 'string') obj.properties.page = '';
+                    if (typeof obj.properties.hash === 'string') obj.properties.hash = '';
+                  }
+                  if (obj.properties && typeof obj.properties.query === 'string') obj.properties.query = '';
+                } catch (e2) {
+                  return;
+                }
+              }
+              ctx.next(ctx.payload);
+            }); window.__cciSegmentRedact = true; } catch (e) {}
+          })();
+
         const urlSearchParams = new URLSearchParams(window.location.search);
         const pathName = window.location.pathname.replace("docs/", "");
         // Pages excluded from dd_docs_page tracking because heavy automated/bot
@@ -118,7 +346,12 @@
         }
         }}();
     </script>
-    <script type="text/plain" data-cookieconsent="marketing">analytics.load("{{this}}");</script>
+    <script type="text/plain" data-cookieconsent="marketing">
+        // Fail closed: load Segment only once the redaction middleware registered.
+        if (window.__cciSegmentRedact) {
+            analytics.load("{{this}}");
+        }
+    </script>
 {{/with}}
 {{!-- Kapa loads Google reCAPTCHA (_GRECAPTCHA) on page load, so it waits for
      Statistics consent (WBCT-1564). --}}
