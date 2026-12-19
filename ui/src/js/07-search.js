@@ -16,6 +16,7 @@
   function setupSearch () {
     // State variables
     let query = ''
+    let lastTrackedQuery = '' // last query sent to dd_docs_search-box; a repeat isn't sent twice in a row
     let pathCounts = {}
     let paginationData = null
     let isMobileView = window.innerWidth < MOBILE_BREAKPOINT
@@ -145,6 +146,8 @@
       if (!skipUrlUpdate) {
         updateUrlWithSearchState(searchQuery, paginationData.page, paginationData.currentPath)
       }
+
+      return results.nbHits
     }
 
     // ===== DISPLAY FUNCTIONS =====
@@ -533,6 +536,7 @@
       updateKeyboardShortcutVisibility()
 
       if (query.length < MIN_QUERY_LENGTH) {
+        lastTrackedQuery = ''
         elements.searchContainer.classList.add('hidden')
         elements.header.classList.remove('h-dvh')
         if (elements.componentExplorerNav) elements.componentExplorerNav.classList.remove('hidden')
@@ -543,11 +547,17 @@
       }
 
       elements.searchTimeout = setTimeout(async () => {
-        await search(query)
+        const resultCount = await search(query)
 
-        if (typeof window.analytics === 'object') {
+        // Once per settled search: after Algolia answers, and not again for the same
+        // query. Search terms live in Algolia Analytics; never send the raw query text
+        // to Segment (WBCT-1802 pattern).
+        if (typeof window.analytics === 'object' && query !== lastTrackedQuery) {
+          lastTrackedQuery = query
           window.analytics.track('dd_docs_search-box', {
-            query: query,
+            query_length: [...query].length,
+            result_count: resultCount,
+            has_results: resultCount > 0,
             page: window.location.pathname,
           })
         }
