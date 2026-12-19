@@ -124,17 +124,16 @@
     document.cookie = 'cc_dns_optout=' + (optedOut ? 1 : 0) +
       '; max-age=31536000; domain=.circleci.com; path=/; SameSite=Lax; Secure';
   }
-  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences). Only a change
-  // to Marketing writes the flag, so a stale tab's Statistics-only save keeps a newer choice.
-  var lastMarketing;
+  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences). Every explicit
+  // save writes the flag, so it matches the Marketing value of the latest save on any host.
   window.addEventListener('CookiebotOnConsentReady', function () {
-    var cb = window.Cookiebot, mkt = cb.consent.marketing;
-    if (cb.changed && cb.consent.method === 'explicit' && mkt !== lastMarketing) ccDnsFlag(!mkt);
-    lastMarketing = mkt;
+    var cb = window.Cookiebot;
+    if (cb.changed && cb.consent.method === 'explicit') ccDnsFlag(!cb.consent.marketing);
   });
   // Implied consent (no banner): Marketing off when GPC applies or the flag is 1, before
-  // Cookiebot releases any tag, and back on when the flag is 0 (a later opt-in elsewhere) and
-  // GPC is off (Cookiebot turns implied consent off itself for GPC). Explicit consent is left alone.
+  // Cookiebot releases any tag, and back on when the flag is 0 (a later opt-in elsewhere).
+  // Never back on with GPC set, in any region: once our override stores consent, Cookiebot
+  // turns every category off for GPC itself. Explicit consent is left alone.
   window.addEventListener('CookiebotOnLoad', function () {
     var cb = window.Cookiebot, c = cb && cb.consent;
     if (!c) return;
