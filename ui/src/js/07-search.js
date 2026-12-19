@@ -547,15 +547,18 @@
       }
 
       elements.searchTimeout = setTimeout(async () => {
-        const resultCount = await search(query)
+        const searchedQuery = query
+        const resultCount = await search(searchedQuery)
 
         // Once per settled search: after Algolia answers, and not again for the same
-        // query. Search terms live in Algolia Analytics; never send the raw query text
-        // to Segment (WBCT-1802 pattern).
-        if (typeof window.analytics === 'object' && query !== lastTrackedQuery) {
-          lastTrackedQuery = query
+        // query. Use only searchedQuery after the await: the visitor may have typed
+        // more while the search was in flight, and then a newer debounced call tracks
+        // the current query. Search terms live in Algolia Analytics; never send the
+        // raw query text to Segment (WBCT-1802 pattern).
+        if (typeof window.analytics === 'object' && query === searchedQuery && searchedQuery !== lastTrackedQuery) {
+          lastTrackedQuery = searchedQuery
           window.analytics.track('dd_docs_search-box', {
-            query_length: [...query].length,
+            query_length: [...searchedQuery].length,
             result_count: resultCount,
             has_results: resultCount > 0,
             page: window.location.pathname,
@@ -694,6 +697,7 @@
     function handleClearSearchUI () {
       // Clear search inputs and state
       query = ''
+      lastTrackedQuery = ''
       elements.searchInput.value = ''
       if (elements.mobileSearchInput) elements.mobileSearchInput.value = ''
 

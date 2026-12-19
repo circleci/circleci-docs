@@ -105,6 +105,9 @@
           //   - The dd_docs_page properties fullPath and page are redacted as paths,
           //     and hash (no leading #) as a fragment.
           //   - The search box event sends no query text (see 07-search.js).
+          //   - A plain fragment may be up to 100 characters (40 elsewhere), because
+          //     docs heading IDs are long. Anchors hold only letters, digits, _, / and
+          //     -, so an email can't fit, and token shapes are still checked by isToken.
           // This is an allowlist: a query value is kept only when its key
           // is listed below, and every check fails closed.
           //   Query: keys on the allowlist (ad and campaign IDs, utm_*, paging and
@@ -112,7 +115,7 @@
           //     holds an @ or a token. Other keys keep their name and get REDACTED. A
           //     key that isn't a short plain name, or that looks like a token, loses
           //     the whole pair.
-          //   Fragment: kept only when it is a short plain anchor (#faq, #/a/b).
+          //   Fragment: kept only when it is a plain anchor (#faq, #/a/b).
           //   Path: a segment with text before an @ (an email) or a CCIPAT_/CCIPRJ_
           //     token is replaced. 40-hex is not checked in paths: SHAs and digests
           //     appear there.
@@ -150,7 +153,7 @@
             // only [page] is kept.
             var KEEP_SEARCH = /^[a-z0-9._-]+\[page\]$/;
             var PLAIN_KEY = /^[A-Za-z0-9_.\-\[\]]{1,32}$/;
-            var PLAIN_FRAG = /^[A-Za-z0-9_\/-]{0,40}$/;
+            var PLAIN_FRAG = /^[A-Za-z0-9_\/-]{0,100}$/;
             // CircleCI token shapes: CCIPAT_/CCIPRJ_ personal and project tokens, and
             // 40-hex legacy API tokens.
             var CCI_TOKEN = /CCIP(AT|RJ)_/i;
