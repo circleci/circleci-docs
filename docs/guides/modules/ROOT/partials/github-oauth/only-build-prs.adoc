@@ -2,8 +2,6 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[Insert steps
 . In the sidebar, click *Advanced*.
 . Enable the *Only build pull requests* option.
 
-image::guides:ROOT:triggers/advanced-only-build-prs.png[Enable the Only build pull requests option]
-
 The ability to override the *Only build pull requests* setting is also supported. Specifically, CircleCI will run validation on all commits from additional, non-default branches that are specified via regular expression (for example, `release.\*`).
 
 Override the *Only build pull requests* setting by utilizing the API and following the steps outlined in this link:https://support.circleci.com/hc/en-us/articles/15222074173723-How-to-allowlist-additional-branches-for-Only-Build-Pull-Requests[support article].

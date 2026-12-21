@@ -276,9 +276,6 @@ Container runner is now ready for rerunning jobs with SSH.
 Once you have installed container runner, select btn:[Continue] in the CircleCI web app.
 You will see an example configuration snippet showing a job configured to use your new self-hosted runner resource class.
 
-.Container runner configuration example
-image::runner/container-runner-config-example.png[Runner set up, copy code to config file]
-
 Once you have installed the container runner within your cluster, create and trigger a CircleCI job that uses the Docker executor to validate the installation. The fields you must set for a specific job to run using your container runners are:
 
 * `image:`

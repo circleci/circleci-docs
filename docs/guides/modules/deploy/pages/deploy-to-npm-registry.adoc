@@ -135,9 +135,6 @@ You can combine expressions to restrict the context to a specific branch and dis
 pipeline.git.branch == "main" and not job.ssh.enabled
 ```
 
-.Example publishing context with project and expression restrictions applied
-image::guides:ROOT:npm-trusted-publishing/context-restrictions-examples.png[CircleCI context settings showing a project restriction limiting the context to one project and an expression restriction combining a branch match with an SSH-rerun block]
-
 [#configure-your-circleci-pipeline]
 == 4. Configure your CircleCI pipeline
 

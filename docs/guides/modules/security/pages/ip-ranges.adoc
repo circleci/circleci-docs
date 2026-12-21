@@ -182,9 +182,6 @@ In addition to the *IP Ranges Usage* summary, you can select the *IP Ranges* tab
 
 On the *Resources* tab within the *Job Details* UI page, you can view approximations of network transfer for any Docker job, even those without the IP ranges feature enabled. This approximation can be used to predict the cost of enabling the IP ranges feature on a job without having to turn the feature on. Convert the value to GB if it is not already in GB and multiply by 450 credits to predict the approximate cost. You can also view whether or not the job has IP ranges enabled by viewing the IP Ranges badge.
 
-.Approximate network transfer on the Resources tab
-image::guides:ROOT:resources-network-transfer.png[Screenshot showing the approximate network transfer]
-
 [#known-limitations]
 == Known limitations
 

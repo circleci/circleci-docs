@@ -109,8 +109,6 @@ The CircleCI deploys UI is a powerful tool for visualising, monitoring and manag
 [#dashboard]
 === The dashboard
 
-image::guides:ROOT:releases/dashboard.png[Screenshot showing the deploys dashboard in the CircleCI web app]
-
 Select **Deploys** in the CircleCI web app sidebar to enter the deploys dashboard. The dashboard shows the following:
 
 * **Timeline**: A timeline of deploys across your organization's components and environments. You can use the filter dropdown menus at the top of the page to select a component and/or environment. You will see live status updates, deployment trigger source, deployment version version, deployment type (for example, _progressive_, when you are using an Argo Rollout). From here you can access the following:
@@ -143,9 +141,6 @@ Once you have added labels to your components and environments, you can use them
 ==== Add or edit labels
 
 To add or edit labels follow the steps below.
-
-.Add and Edit environment and component labels
-image::guides:ROOT:releases/edit-labels.png[Screenshot showing the location of the add/edit labels button]
 
 ===== Component labels
 
