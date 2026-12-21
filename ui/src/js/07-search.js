@@ -16,6 +16,7 @@
   function setupSearch () {
     // State variables
     let query = ''
+    let lastTrackedQuery = '' // last query sent to dd_docs_search-box; a repeat isn't sent twice in a row
     let pathCounts = {}
     let paginationData = null
     let isMobileView = window.innerWidth < MOBILE_BREAKPOINT
@@ -145,6 +146,8 @@
       if (!skipUrlUpdate) {
         updateUrlWithSearchState(searchQuery, paginationData.page, paginationData.currentPath)
       }
+
+      return results.nbHits
     }
 
     // ===== DISPLAY FUNCTIONS =====
@@ -533,6 +536,7 @@
       updateKeyboardShortcutVisibility()
 
       if (query.length < MIN_QUERY_LENGTH) {
+        lastTrackedQuery = ''
         elements.searchContainer.classList.add('hidden')
         elements.header.classList.remove('h-dvh')
         if (elements.componentExplorerNav) elements.componentExplorerNav.classList.remove('hidden')
@@ -543,11 +547,20 @@
       }
 
       elements.searchTimeout = setTimeout(async () => {
-        await search(query)
+        const searchedQuery = query
+        const resultCount = await search(searchedQuery)
 
-        if (typeof window.analytics === 'object') {
+        // Once per settled search: after Algolia answers, and not again for the same
+        // query. Use only searchedQuery after the await: the visitor may have typed
+        // more while the search was in flight, and then a newer debounced call tracks
+        // the current query. Search terms live in Algolia Analytics; never send the
+        // raw query text to Segment (WBCT-1802 pattern).
+        if (typeof window.analytics === 'object' && query === searchedQuery && searchedQuery !== lastTrackedQuery) {
+          lastTrackedQuery = searchedQuery
           window.analytics.track('dd_docs_search-box', {
-            query: query,
+            query_length: [...searchedQuery].length,
+            result_count: resultCount,
+            has_results: resultCount > 0,
             page: window.location.pathname,
           })
         }
@@ -684,6 +697,7 @@
     function handleClearSearchUI () {
       // Clear search inputs and state
       query = ''
+      lastTrackedQuery = ''
       elements.searchInput.value = ''
       if (elements.mobileSearchInput) elements.mobileSearchInput.value = ''
 
