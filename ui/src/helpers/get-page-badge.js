@@ -48,7 +48,7 @@ module.exports = (url, options) => {
     }
 
     return { text: badgeText }
-  } catch (err) {
+  } catch {
     // Silently fail for URLs that don't correspond to pages
     // (e.g., external links, category headers without pages)
     return null

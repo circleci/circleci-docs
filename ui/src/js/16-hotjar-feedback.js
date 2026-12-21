@@ -4,7 +4,7 @@
   var yesBtn = document.getElementById('docs-vote-yes')
   var noBtn = document.getElementById('docs-vote-no')
 
-  function onVote(vote, selectedBtn, otherBtn) {
+  function onVote (vote, selectedBtn, otherBtn) {
     if (typeof window.hj === 'function') {
       window.hj('event', 'docs_page_feedback')
     }

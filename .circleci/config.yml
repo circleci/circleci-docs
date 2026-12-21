@@ -56,7 +56,7 @@ jobs:
           name: Check page metadata against schema
           command: node scripts/check-metadata.js
 
-  lint-css:
+  lint-ui:
     docker:
       - image: cimg/node:24.23.0
     resource_class: small
@@ -66,8 +66,8 @@ jobs:
           name: Install UI dependencies
           command: cd ui && npm ci
       - run:
-          name: Lint UI CSS
-          command: cd ui && npx gulp lint:css
+          name: Lint UI CSS and JavaScript
+          command: cd ui && npx gulp lint
 
   test-vale-rules:
     # Renovate updates this tag, the vale/lint tag below, and AGENTS.md together.
@@ -273,7 +273,7 @@ workflows:
       - check-skills:
           filters: pipeline.git.branch != "main"
 
-      - lint-css:
+      - lint-ui:
           filters: pipeline.git.branch != "main"
 
       - test-vale-rules:

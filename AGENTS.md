@@ -552,7 +552,15 @@ Stylelint checks the UI CSS in `ui/src/css/`. Run it before committing any chang
 cd ui && npm ci && npx gulp lint:css
 ```
 
-The `lint-css` CI job runs the same command and blocks the PR on errors. To fix what stylelint can fix automatically, run `npx stylelint --fix 'src/css/**/*.css'` from `ui/`. Configuration is in `ui/.stylelintrc`. It ignores `ui/src/css/vendor/` and the generated `typeface-*.css` files, and allows Tailwind's `@apply`, `@source` and `@theme`. To silence a single rule on one line, add a `stylelint-disable-next-line` comment that names the rule.
+The `lint-ui` CI job runs `npx gulp lint`, which runs stylelint and ESLint together. It blocks the PR on errors. To fix what stylelint can fix automatically, run `npx stylelint --fix 'src/css/**/*.css'` from `ui/`. Configuration is in `ui/.stylelintrc`. It ignores `ui/src/css/vendor/` and the generated `typeface-*.css` files, and allows Tailwind's `@apply`, `@source` and `@theme`. To silence a single rule on one line, add a `stylelint-disable-next-line` comment that names the rule.
+
+ESLint checks the UI JavaScript in `ui/src/js/`, `ui/src/helpers/` and `ui/gulp.d/`. Run it before committing any change to those files:
+
+```bash
+cd ui && npx gulp lint:js
+```
+
+To fix what ESLint can fix automatically, run `npx eslint --fix <file>` from `ui/`. Configuration is in `ui/eslint.config.js`.
 
 ### Pre-commit Checklist
 

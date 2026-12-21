@@ -16,7 +16,6 @@ const postcssVar = require('postcss-custom-properties')
 const { PassThrough, Transform } = require('stream')
 const tailwindPlugin = require('@tailwindcss/postcss')
 const map = (transform) => new Transform({ objectMode: true, transform })
-const through = () => map((file, enc, next) => next(null, file))
 const uglify = require('gulp-uglify')
 const vinylFs = require('vinyl-fs')
 
@@ -121,7 +120,7 @@ function bundle ({ base: basedir, ext: bundleExt = '.bundle.js' }) {
   })
 }
 
-function postcssPseudoElementFixer (css, result) {
+function postcssPseudoElementFixer (css) {
   css.walkRules(/(?:^|[^:]):(?:before|after)/, (rule) => {
     rule.selector = rule.selectors.map((it) => it.replace(/(^|[^:]):(before|after)$/, '$1::$2')).join(',')
   })

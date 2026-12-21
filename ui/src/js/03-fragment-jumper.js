@@ -26,7 +26,7 @@
     instant ? window.scrollTo({ left: 0, top: y, behavior: 'instant' }) : window.scrollTo(0, y)
   }
 
-  window.addEventListener('load', function jumpOnLoad (e) {
+  window.addEventListener('load', function jumpOnLoad () {
     var fragment, target
     if ((fragment = decodeFragment(window.location.hash)) && (target = document.getElementById(fragment))) {
       jumpToAnchor.call(target, false)

@@ -112,7 +112,8 @@
   }
 
   function toggleHidden (el, state) {
-    el.classList[(el.hidden = state) ? 'add' : 'remove']('is-hidden')
+    el.hidden = state
+    el.classList[el.hidden ? 'add' : 'remove']('is-hidden')
   }
 
   function toggleSelected (el, state) {

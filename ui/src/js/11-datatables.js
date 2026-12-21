@@ -71,7 +71,7 @@
           const totalColumns = table.querySelector('thead tr').children.length
           const nonSortableColumns = noSortClasses.map((cls) => {
             const match = cls.match(/no-sort-col-(\d+)/)
-            return match ? parseInt(match[1]) : null
+            return match ? parseInt(match[1], 10) : null
           }).filter((col) => col !== null)
 
           console.log('Non-sortable columns:', nonSortableColumns)
