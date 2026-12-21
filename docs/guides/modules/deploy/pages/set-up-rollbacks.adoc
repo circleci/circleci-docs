@@ -1,4 +1,4 @@
-= Set up a rollback pipeline
+=Set up a rollback pipeline
 :page-platform: Cloud
 :page-vcs: github, github-enterprise, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
