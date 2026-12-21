@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Run and debug browser tests on CircleCI with Selenium, TestMu AI, Sauce Labs, BrowserStack, Appium or Cypress, using screenshots, artifacts and VNC.
 :experimental:
 

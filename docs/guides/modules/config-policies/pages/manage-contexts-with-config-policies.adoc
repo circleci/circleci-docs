@@ -4,6 +4,7 @@
 :page-plan: Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Write config policies that control context use in your organization by defining which contexts are allowed, blocked, or reserved by a project or branch.
 :experimental:
 

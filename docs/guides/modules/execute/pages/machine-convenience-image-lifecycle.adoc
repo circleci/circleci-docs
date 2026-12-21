@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Understand how CircleCI deprecates machine and convenience images, how image brownouts work, and how you can minimize their impact on your jobs.
 :page-aliases: guides:execution-managed:machine-convenience-image-lifecycle.adoc
 :experimental:

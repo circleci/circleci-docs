@@ -73,19 +73,23 @@ workflows:
       - test
 ----
 
-To see a function's commands and flags, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <name>`.
+To see a function's commands, flags, and outputs, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <function-name>`.
 
 [#function-step-keys]
 === Function step keys
 
 A function step takes the following keys:
 
-* `id`: An identifier for the step.
+* `id`: An identifier for the step. Later steps in the job use it to read the step's outputs, as described in xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 * `with`: The flags to pass to the command, as described in <<flags>>.
 * `max_auto_reruns`: The number of times to rerun the step if it fails.
 * `auto_rerun_delay`: The time to wait before each rerun.
 
 For the rules and an example, see xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns].
+
+== Outputs
+
+A function step can set _outputs_: named values that later steps in the same job read. Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<output-name> }}`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 
 [#aliases]
 == Aliases
@@ -113,11 +117,11 @@ Published versions are immutable. After CircleCI publishes a version, its conten
 [#update-a-function-version]
 === Update a function version
 
-To see the published versions of a function, run:
+To see the published versions of a function and its outputs, run:
 
 [source,console]
 ----
-$ circleci function get <name>
+$ circleci function get <function-name>
 ----
 
 To move a declared function to its latest release, run `circleci function update` with its alias. To pin a specific version, add `--version`:

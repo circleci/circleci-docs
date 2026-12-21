@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Enable CircleCI jobs to go through a set of well-defined IP address ranges
 :experimental:
 
@@ -161,7 +162,9 @@ To query these, you can use any DNS resolver. Here is an example using `dig` wit
 dig all.knownips.circleci.com A +short
 ----
 
-Notifications of a change to this list will be sent out by email to all customers who have at least one job opted into the IP ranges feature. *30 days notice* will be given before changes are made to the existing set of IP address ranges. This page and the machine-consumable list will also be updated when there are upcoming changes.
+CircleCI emails notifications of changes to this list to the technical and security contacts set under menu:Org[Overview] at the time of sending. If your organization has no contacts set, it does not receive these emails. CircleCI gives *30 days notice* before changing the existing set of IP address ranges. CircleCI also updates this page and the machine-consumable list when changes are coming.
+
+If you rely on IP ranges, add technical and security contacts for your organization, up to five of each. A shared team alias works better than individual addresses. For steps, see xref:integration:notifications.adoc#organization-level-contacts[Organization-Level Contacts].
 
 [#pricing]
 == IP ranges feature pricing

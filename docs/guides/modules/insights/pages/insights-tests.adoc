@@ -3,6 +3,7 @@
 :page-vcs: github, bitbucket
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference, explanation, how-to
 :page-description: Analyze your test performance with Test Insights. Review recent runs and find flaky, failing and slow tests to identify opportunities for optimization.
 :experimental:
 

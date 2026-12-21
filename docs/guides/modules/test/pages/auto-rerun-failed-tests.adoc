@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, explanation
 :page-description: Automatically detect and retry failed tests during a test run to reduce the impact of flaky tests. Enable the feature in your test-suites.yml file.
 :page-show-readtime: true
 

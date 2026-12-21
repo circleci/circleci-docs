@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Create and rotate personal and project API tokens for the CircleCI API, and see when CircleCI emails you about personal tokens that are about to expire.
 :experimental:
 

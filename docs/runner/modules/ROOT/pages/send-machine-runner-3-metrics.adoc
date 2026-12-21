@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Send machine runner 3 metrics to your OpenTelemetry collector over OTLP, and review the metric names, tags, and temporality settings.
 :experimental:
 

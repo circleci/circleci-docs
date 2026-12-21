@@ -518,10 +518,12 @@ Vale (rules in `styles/`, configuration in `.vale.ini`) and the build enforce mo
 
 ### Installing Vale
 
-CI runs the `jdkato/vale:latest` image, so install the latest Vale. On macOS, `brew install vale` (or `brew upgrade vale`). On Linux, including cloud agents:
+CI pins Vale to v3.32.0, set as the `tag` of the `vale/default` executor in `.circleci/config.yml`. Install the same version locally, because rule behavior can change between releases. Renovate opens a "Vale" PR for each new release that updates both CI tags and the versions on this page. It does not merge itself. Before you merge it, run `vale --minAlertLevel error docs` with the current version and then with the new one, and compare the error counts. CI lints only the pages a PR changes, so it cannot catch new errors on existing pages.
+
+On macOS, `brew install vale` (or `brew upgrade vale`) installs the latest release. Check that `vale --version` matches the CI pin. On Linux, including cloud agents:
 
 ```bash
-VALE_VERSION=$(curl -sL https://api.github.com/repos/vale-cli/vale/releases/latest | grep -o '"tag_name": *"v[^"]*' | cut -d'v' -f2)
+VALE_VERSION=3.32.0
 curl -sL "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" -o /tmp/vale.tar.gz
 tar -xzf /tmp/vale.tar.gz -C /tmp && sudo mv /tmp/vale /usr/local/bin/
 sudo apt-get update && sudo apt-get install -y asciidoctor   # Vale needs it to parse AsciiDoc
@@ -542,6 +544,24 @@ CI is authoritative. If a local run disagrees with the `lint` job, compare `vale
 
 The build also catches broken xrefs, unlisted pages (not in `nav.adoc`), invalid attributes, and malformed code blocks or tables. `npm run start:dev` shows warnings and `npm run build:docs` catches all errors.
 
+### Linting UI CSS
+
+Stylelint checks the UI CSS in `ui/src/css/`. Run it before committing any change under `ui/src/css/`:
+
+```bash
+cd ui && npm ci && npx gulp lint:css
+```
+
+The `lint-ui` CI job runs `npx gulp lint`, which runs stylelint and ESLint together. It blocks the PR on errors. To fix what stylelint can fix automatically, run `npx stylelint --fix 'src/css/**/*.css'` from `ui/`. Configuration is in `ui/.stylelintrc`. It ignores `ui/src/css/vendor/` and the generated `typeface-*.css` files, and allows Tailwind's `@apply`, `@source` and `@theme`. To silence a single rule on one line, add a `stylelint-disable-next-line` comment that names the rule.
+
+ESLint checks the UI JavaScript in `ui/src/js/`, `ui/src/helpers/` and `ui/gulp.d/`. Run it before committing any change to those files:
+
+```bash
+cd ui && npx gulp lint:js
+```
+
+To fix what ESLint can fix automatically, run `npx eslint --fix <file>` from `ui/`. Configuration is in `ui/eslint.config.js`.
+
 ### Pre-commit Checklist
 
 Before committing documentation changes:
@@ -552,6 +572,7 @@ Before committing documentation changes:
 4. ✅ Verify all xrefs point to existing files, and that heading hashes use kebab-case of the heading (not `_underscore_ids`)
 5. ✅ Confirm the page is added to `nav.adoc` if new
 6. ✅ If you add or change code samples that pin an orb or `cimg` version, or name a resource class, machine image, or Xcode version, run `node scripts/check-code-versions.js <files>` and fix what it reports, unless the example needs it
+7. ✅ **REQUIRED** if you changed `ui/src/css/`: run `npx gulp lint:css` from `ui/` and fix all errors
 
 ## Documentation Architecture
 

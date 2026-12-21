@@ -4,6 +4,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Publish packages to PyPI from CircleCI using OIDC trusted publishing, the recommended tokenless approach.
 :experimental:
 

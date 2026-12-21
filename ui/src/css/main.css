@@ -2,7 +2,7 @@ body.-toc aside.toc.sidebar {
   display: none;
 }
 
-@media screen and (max-width: 1023.5px) {
+@media screen and (width <= 1023.5px) {
   aside.toc.sidebar {
     display: none;
   }
@@ -17,7 +17,7 @@ body.-toc aside.toc.sidebar {
   }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (width >= 1024px) {
   main {
     flex: auto;
     min-width: 0; /* min-width: 0 required for flexbox to constrain overflowing elements */
@@ -29,14 +29,14 @@ body.-toc aside.toc.sidebar {
 }
 
 /* Tablet view (1024px - 1199px): hide sidebar TOC (page TOC lives in the floating dropdown) */
-@media screen and (min-width: 1024px) and (max-width: 1199.5px) {
+@media screen and (width >= 1024px) and (width <= 1199.5px) {
   aside.toc.sidebar {
     display: none;
   }
 }
 
 /* Desktop view (1200px+): show sidebar TOC */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   aside.toc.sidebar {
     flex: 0 0 var(--toc-width);
     order: 1;
@@ -84,14 +84,14 @@ body.-toc aside.toc.sidebar {
   }
 }
 
-@media screen and (min-width: 1280px) { /* Use xl breakpoint to match existing xl:items-center */
+@media screen and (width >= 1280px) { /* Use xl breakpoint to match existing xl:items-center */
   main {
     max-width: calc(var(--doc-max-width--desktop) + var(--toc-width)); /* Article + TOC */
     /* Let parent xl:items-center handle the centering */
   }
 }
 
-@media screen and (min-width: 1600px) {
+@media screen and (width >= 1600px) {
   aside.toc.sidebar {
     flex-basis: var(--toc-width--widescreen);
   }

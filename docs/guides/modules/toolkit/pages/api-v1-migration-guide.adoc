@@ -4,7 +4,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer, admin
-:page-content-type: how-to
+:page-content-type: how-to, reference
 :page-description: Migrate from deprecated CircleCI API v1 and API v1.1 trigger and rerun endpoints to API v2 or API v3 before the 1 February 2027 removal date.
 :experimental:
 

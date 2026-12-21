@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Choose the Cloud or Server version of the CircleCI guides, find out which CircleCI product you use, and send feedback on the Server version.
 :experimental:
 

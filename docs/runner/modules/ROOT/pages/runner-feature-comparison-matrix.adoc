@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference, explanation
 :page-description: Compare the features of CircleCI machine runner and container runner, see the key differences, and decide which runner to choose for your jobs.
 :page-aliases: guides:execution-runner:runner-feature-comparison-matrix.adoc
 :experimental:

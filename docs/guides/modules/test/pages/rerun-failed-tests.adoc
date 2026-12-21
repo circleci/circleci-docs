@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Rerun only the failed tests in a job with the legacy circleci tests run command to save time and credits, with examples for common test frameworks.
 :experimental:
 

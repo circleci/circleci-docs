@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.4"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Learn how to use OpenID Connect ID tokens for access to compatible cloud services.
 :experimental:
 
@@ -154,10 +155,10 @@ Orbs are reusable packages of YAML configuration that condense repeated pieces o
 version: 2.1
 
 orbs:
-  aws-cli: circleci/aws-cli@5.4.1
+  aws-cli: circleci/aws-cli@5.5.0
 ----
 
-. Configure your job to run the `aws-cli/setup` command before interacting with any AWS services. Provide the `aws-cli/setup` command with the `role_arn` associated with the role you have created in the step above along with your `region`, which is your AWS region.
+. Configure your job to run the `aws-cli/setup` command before interacting with any AWS services. Provide the `aws-cli/setup` command with the `role_arn` associated with the role you have created in the step above along with your `region`, which is your AWS region. Set `oidc_token_version` to `v3` so that the orb uses `$CIRCLE_OIDC_TOKEN_V3`. This parameter requires AWS CLI orb version 5.5.0 or later. Without it, the orb uses `$CIRCLE_OIDC_TOKEN_V2`. The trust policy of your role must accept the V3 `sub` format. See <<limit-role-access-based-on-branch>>.
 +
 [source,yaml]
 ----
@@ -173,6 +174,7 @@ jobs:
       - aws-cli/setup:
           role_arn: "arn:aws:iam::123456789012:role/OIDC-ROLE"
           region: ${AWS_REGION}
+          oidc_token_version: v3
           # optional parameters
           profile_name: "OIDC-PROFILE"
           role_session_name: ${CIRCLE_JOB}
@@ -190,7 +192,7 @@ Below is an example of a complete configuration with a job that configures a pro
 version: 2.1
 
 orbs:
-  aws-cli: circleci/aws-cli@5.4.1
+  aws-cli: circleci/aws-cli@5.5.0
 
 jobs:
   aws-example:
@@ -204,6 +206,7 @@ jobs:
       - aws-cli/setup:
           role_arn: "arn:aws:iam::123456789012:role/OIDC-ROLE"
           region: ${AWS_REGION}
+          oidc_token_version: v3
           # optional parameters
           profile_name: "OIDC-PROFILE"
           role_session_name: ${CIRCLE_JOB}
@@ -598,7 +601,9 @@ Add the following environment variables to a context. You will use this context 
 |===
 --
 
-Below is a full example configuration adding GCP to a job and demonstrating that authentication works with the `gcp-oidc-authenticate` command. This example uses the link:https://circleci.com/developer/orbs/orb/circleci/gcp-cli[`circleci/gcp-cli` orb]. Note that you can enable the use of OIDC token when using `circleci/gcp-cli` orb version 3.0.0 or later.
+If you authenticate with the `gcp-cli/setup` command instead, upgrade the link:https://circleci.com/developer/orbs/orb/circleci/gcp-cli[`circleci/gcp-cli` orb] to version 4.1.0 or later and set `use_oidc: true` and `oidc_token_version: v3`.
+
+Below is a full example configuration adding GCP to a job and demonstrating that authentication works with the `gcp-oidc-authenticate` command. This example uses the `circleci/gcp-cli` orb to install the gcloud CLI. Note that you can enable the use of OIDC token when using `circleci/gcp-cli` orb version 3.0.0 or later.
 
 .Full example configuration using the `gcp-cli` orb for OIDC authentication
 [source,yaml]
@@ -606,7 +611,7 @@ Below is a full example configuration adding GCP to a job and demonstrating that
 version: 2.1
 
 orbs:
-  gcp-cli: circleci/gcp-cli@4.0.1
+  gcp-cli: circleci/gcp-cli@4.1.0
 
 commands:
   gcp-oidc-generate-cred-config-file:
@@ -961,7 +966,9 @@ To move a trust policy from `$CIRCLE_OIDC_TOKEN_V2` to `$CIRCLE_OIDC_TOKEN_V3` w
 +
 These two steps do not apply to AWS. AWS trust policies cannot check these claims, so the V3 `sub` pattern covers them instead.
 ** For any condition on `pipeline-id`, add `run-id` as an alternative. For any condition on `pipeline-definition-id`, add `pipeline-id` as an alternative. This does not apply to AWS, because AWS trust policies cannot check these claims.
-. Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in each job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version].
+. Pass `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider in each job. If you use the CLI, see xref:oidc-tokens-with-custom-claims.adoc#select-a-token-version[Select a Token Version]. If you use an orb, set `oidc_token_version: v3` on its `setup` command:
+** AWS CLI orb (`circleci/aws-cli`): version 5.5.0 or later.
+** Google Cloud CLI orb (`circleci/gcp-cli`): version 4.1.0 or later, with `use_oidc: true`.
 . Confirm that each job passes `$CIRCLE_OIDC_TOKEN_V3` to your cloud provider. If a job fails, see <<troubleshoot-common-problems-with-the-v3-token>>.
 . Remove the V2 `sub` patterns and the V2 alternatives from your trust policy.
 

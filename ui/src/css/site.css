@@ -21,6 +21,7 @@
 
 @source inline("translate-x-0");
 @source inline("h-dvh");
+
 @theme {
   /* Reference colors from vars.css instead of redefining */
   --color-slime-green: var(--color-slime-green);
@@ -42,7 +43,6 @@
   --color-body-text: var(--body-font-color);
   --color-heading: var(--heading-font-color);
   --color-panel-border: var(--panel-border-color);
-
   --breakpoint-lg: 75rem;
 }
 

@@ -40,12 +40,6 @@ const lintTask = createTask({
   call: parallel(lintCssTask, lintJsTask),
 })
 
-const formatTask = createTask({
-  name: 'format',
-  desc: 'Format the JavaScript source files using prettify (JavaScript Standard Style)',
-  call: task.format(glob.js),
-})
-
 const buildTask = createTask({
   name: 'build',
   desc: 'Build and stage the UI assets for bundling',
@@ -84,7 +78,8 @@ module.exports = exportTasks(
   bundleTask,
   cleanTask,
   lintTask,
-  formatTask,
+  lintCssTask,
+  lintJsTask,
   buildTask,
   bundleTask,
   bundlePackTask,

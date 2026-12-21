@@ -287,6 +287,7 @@
    ============================================ */
 
 /* Define base dark mode color palette */
+/* stylelint-disable-next-line no-duplicate-selectors */
 :root {
   --dark-text-primary: #D7DBE3;
   --dark-text-muted: #A5AAB9;

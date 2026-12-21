@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Add deploy markers to your CircleCI configuration to log deployments, track their status, and roll back or promote versions from the web app.
 :experimental:
 :tabs-sync-option:
@@ -21,9 +22,6 @@ Deploy markers provide a lightweight way to log your deployments. Once you have 
 
 .Deploys timeline with failed deployment
 image::guides:ROOT:deploy/deploys-timeline-fail-banner.png[Deploy timeline with failed deployment]
-
-.Deploys timeline with no deployments requiring troubleshooting
-image::guides:ROOT:releases/dashboard.png[Deploys timeline with no deployments requiring troubleshooting]
 
 Deploy markers also enable you to use the rollback and deploy features:
 
@@ -75,8 +73,6 @@ include::guides:ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 . Select **Deploys** in the sidebar.
 . Select btn:[Configure deploy markers] in the Deploy Markers card.
 
-.Project Deploy Settings page with the option to configure deploy markers
-image::guides:ROOT:deploy/project-deploy-settings.png[Project Deploy Settings page showing the Deploy Markers card with Configure deploy markers button]
 --
 Multiple projects::
 +
@@ -84,14 +80,8 @@ Multiple projects::
 include::guides:ROOT:partial$app-navigation/steps-to-org-settings.adoc[]
 . Select *Deploys*.
 . Select btn:[Configure Deploy Markers].
-+
-.Organization Deploy Settings page with the option to configure deploy markers
-image::guides:ROOT:deploy/org-deploy-settings.png[Organization Deploy Settings page showing the Configure Deploy Markers button]
 
 . A modal displays a list of the projects you follow. Select the projects you want to add deploy markers to, or select the **Select all** checkbox, then select btn:[Continue].
-+
-.Select projects for deploy marker setup
-image::guides:ROOT:deploy/bulk-select-projects.png[Project selection modal showing a list of followed projects with checkboxes]
 
 NOTE: Only projects you follow are shown. To follow more projects, select the **Follow more projects** link at the top of the modal.
 --
@@ -111,9 +101,6 @@ Multiple projects::
 +
 --
 On the next page, you see a table of your selected projects with their repository and branch information. CircleCI auto-detects the branch where possible. If a branch is not auto-detected, select one from the dropdown menu.
-
-.Generate deploy marker configuration for selected projects
-image::guides:ROOT:deploy/bulk-generate-markers.png[Configuration generation page showing selected projects with repository and branch details and Generate buttons]
 
 You have two options for generating the configuration:
 

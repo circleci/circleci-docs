@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, reference
 :page-description: Configure CircleCI to export OpenTelemetry spans for your pipelines, workflows, jobs, and steps.
 
 CircleCI supports sending OpenTelemetry spans for your pipelines as they

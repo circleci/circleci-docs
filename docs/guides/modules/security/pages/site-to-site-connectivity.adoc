@@ -4,6 +4,7 @@
 :page-vcs: all
 :page-plan: Scale
 :page-audience: developer
+:page-content-type: explanation
 :page-description: Run CircleCI Cloud jobs that reach private infrastructure without opening your firewall to the internet.
 :experimental:
 

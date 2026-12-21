@@ -1,11 +1,11 @@
-@media screen and (min-width: 1024px) {
+@media screen and (width >= 1024px) {
   .body {
     display: flex;
   }
 }
 
 /* Apply sticky navigation with independent scrolling at 1200px+ */
-@media screen and (min-width: 1200px) {
+@media screen and (width >= 1200px) {
   /* Keep navigation sticky so it participates in page overscroll */
   [data-page-navigation] {
     position: sticky;

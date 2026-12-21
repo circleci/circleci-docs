@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, explanation
 :page-description: Set a test job's parallelism when the pipeline runs, from the selected tests or a target duration for each node, with dynamic parallelism.
 
 Dynamic parallelism sets the `parallelism` of a test job when your pipeline runs, instead of using a fixed value in your configuration. An upstream job lists the test atoms that the test job will run. CircleCI then sets the test job's parallelism from the test timings of those test atoms, within a minimum and maximum that you choose.

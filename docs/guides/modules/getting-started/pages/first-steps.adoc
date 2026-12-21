@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Sign up for CircleCI in the web app or with the CLI, then create an organization for your team or join teammates who already use CircleCI.
 :experimental:
 

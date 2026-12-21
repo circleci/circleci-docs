@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference, explanation
 :page-description: Build Docker images and run Docker commands within the Docker execution environment using remote Docker and the setup_remote_docker key.
 :page-aliases: guides:execution-managed:building-docker-images.adoc
 :experimental:

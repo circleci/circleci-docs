@@ -1,4 +1,5 @@
 = Test analytics
+:page-content-type: explanation, reference
 :page-description: Test analytics shows the health of a project's tests in one place: success rate, flaky tests, run times and time saved.
 :page-platform: Cloud
 :page-vcs: all

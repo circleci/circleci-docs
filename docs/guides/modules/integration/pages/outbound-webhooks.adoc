@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: Use outbound webhooks to integrate with third-party services and subscribe to CircleCI events
 :experimental:
 

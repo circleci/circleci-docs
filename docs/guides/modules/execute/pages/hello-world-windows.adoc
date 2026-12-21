@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: tutorial
 :page-description: Get started with continuous integration on the Windows execution environment by setting up your first Windows project with an example application.
 :page-aliases: guides:execution-managed:hello-world-windows.adoc
 :experimental:

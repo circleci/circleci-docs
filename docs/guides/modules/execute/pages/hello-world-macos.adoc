@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: tutorial
 :page-description: Get started with CI/CD on the macOS execution environment by walking through an example application and configuration file for your first macOS project.
 :page-aliases: guides:execution-managed:hello-world-macos.adoc
 :experimental:
