@@ -70,12 +70,45 @@
   // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
   var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
                      'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  // Do Not Sell flag (WBCT-1842). cc_dns_optout on .circleci.com holds the latest Marketing
+  // choice: 1 for an opt-out, 0 for an opt-in. It reaches hosts that keep their own
+  // CookieConsent (brand): Cookiebot's sharing never carries a decline outside the banner
+  // regions. Like GPC it only sets implied consent; a host's own explicit choice beats it.
+  // No identifier; 12 months, like CookieConsent, rewritten on every load that finds it
+  // (Safari caps script-set cookies at 7 days).
+  // privacy-choices.js calls ccDnsFlag for our dialog, where Cookiebot.changed stays false.
+  function ccDnsFlag(optedOut) {
+    var host = location.hostname;
+    if (host !== 'circleci.com' && !/\.circleci\.com$/.test(host)) return;
+    document.cookie = 'cc_dns_optout=' + (optedOut ? 1 : 0) +
+      '; max-age=31536000; domain=.circleci.com; path=/; SameSite=Lax; Secure';
+  }
+  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences). Every explicit
+  // save writes the flag, so it matches the Marketing value of the latest save on any host.
+  window.addEventListener('CookiebotOnConsentReady', function () {
+    var cb = window.Cookiebot;
+    if (cb.changed && cb.consent.method === 'explicit') ccDnsFlag(!cb.consent.marketing);
+  });
+  // Implied consent (no banner): Marketing off when GPC applies or the flag is 1, before
+  // Cookiebot releases any tag, and back on when the flag is 0 (a later opt-in elsewhere).
+  // Never back on with GPC set, in any region: once our override stores consent, Cookiebot
+  // turns every category off for GPC itself. Explicit consent is left alone.
   window.addEventListener('CookiebotOnLoad', function () {
     var cb = window.Cookiebot, c = cb && cb.consent;
-    if (!c || !c.marketing || c.method !== 'implied') return;
-    if (navigator.globalPrivacyControl !== true) return;
-    if (GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) === -1) return;
-    cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+    if (!c) return;
+    var m = /(?:^|;\s*)cc_dns_optout=([01])(?:;|$)/.exec(document.cookie);
+    // Refresh what is there. With no flag at all, back-fill a decline made before the flag
+    // existed; a 0 is a later opt-in, so it is never overwritten.
+    if (m) ccDnsFlag(m[1] === '1');
+    else if (c.method === 'explicit' && !c.marketing) ccDnsFlag(true);
+    if (c.method !== 'implied') return;
+    var gpc = navigator.globalPrivacyControl === true;
+    var off = (!!m && m[1] === '1') ||
+              (gpc && GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) !== -1);
+    if (c.marketing && off) cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+    else if (!c.marketing && !gpc && !!m && m[1] === '0') {
+      cb.submitCustomConsent(c.preferences, c.statistics, true, true);
+    }
   });
 </script>
 {{#with site.keys.cookiebot}}
