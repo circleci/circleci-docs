@@ -39,1353 +39,2480 @@ Values prefixed with `+pipeline.deploy.*+` are only available for deployment pip
 --
 endif::server[]
 
+On CircleCI Server, the commit subject, body, author and committer values are empty for pipelines triggered by a tag push, the API or a schedule.
+
 [WARNING]
 ====
-All `+pipeline.trigger_parameters.circleci.*+` and `+pipeline.trigger_parameters.github_app.*+` values are deprecated and their presence is not guaranteed after **2026-09-21**. Use the replacement values listed in the table below.
+Values with the *Deprecated* status are not guaranteed to be present after the support end date shown in their row. Use the replacement values listed in the table below.
 ====
 
 [.table-scroll]
 --
-[.datatable.no-sort-col-5,cols="8*", options="header"]
+[.datatable.no-sort-col-5.nowrap-col-3,cols="6*", options="header"]
 |===
 | Variable
 | Status
 | Category
-| Pipeline type
+| Supported on
 | Type
 | Value
-| Cloud
-| Server
 
 | `pipeline.id`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
 | A link:https://en.wikipedia.org/wiki/Universally_unique_identifier[globally unique identifier] for the pipeline.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.number`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | Integer
 | A project-scoped integer identifier for the pipeline.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.definition.id`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
-| The unique ID of the pipeline definition.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The unique ID of the pipeline definition. Not populated for scheduled workflows.
 
 | `pipeline.project.git_url`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
 | The URL where the current project is hosted. For example, `https://github.com/circleci/circleci-docs`.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+
+| `pipeline.project.url`
+| Active
+| Pipeline and project
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The URL of the project. In GitHub App pipelines, the value is `//circleci.com/<org-id>/<project-id>`. In GitHub OAuth pipelines and on CircleCI Server, the value is the URL of the repository.
 
 | `pipeline.project.type`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin
 | String
-| The lower-case name of the VCS provider, for example, `github`, `bitbucket`.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The lower-case type of the organization that owns the project: `github`, `bitbucket` or `circleci`.
 
 | `pipeline.project.slug`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
 | The slug of the project the pipeline definition belongs to.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.name`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
-| The name of the pipeline definition.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The name of the pipeline definition. Not populated for scheduled workflows.
 
 | `pipeline.integration_source`
 | Active
 | Pipeline and project
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
-| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`, `forgejo`.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The pipeline type, determined by the VCS integration used to check out code. Possible values: `github_app`, `github_server`, `github`, `bitbucket`, `bitbucket_dc`, `gitlab`, `forgejo`. On CircleCI Server, GitHub Enterprise returns `github`.
+
+| `pipeline.parameters.*`
+| Active
+| Pipeline and project
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
+| String, Integer, or Boolean
+| The value of a pipeline parameter, where `*` is the parameter name. See xref:guides:orchestrate:pipeline-variables.adoc#pipeline-parameters-in-configuration[Pipeline Parameters].
 
 | `pipeline.git.tag`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin
 | String
 | The name of the git tag that CircleCI checks out. Empty if the pipeline checks out from a branch.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.git.branch`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
 | The name of the git branch that CircleCI checks out. Empty if the pipeline checks out from a tag.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.git.branch.is_default`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.7 and later
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | Boolean
 | Whether CircleCI checks out the default branch.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**# (>= v4.7)
 
 | `pipeline.git.revision`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
 | The long (40-character) git SHA of the commit that CircleCI checks out.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+
+ifndef::server[]
+| `pipeline.git.ssh_checkout_url`
+| Active
+| Checkout
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The SSH URL of the repository, for example `git@github.com:<owner>/<repo>.git`.
+
+endif::server[]
 
 | `pipeline.git.repo_url`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The URL of the repository.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.repo_owner`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The VCS username of the repository owner.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.repo_name`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The name of the repository, without the owner prefix.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.repo_id`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The unique identifier of the repository.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.commit.url`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo# +
-_(except schedule workflows)_
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
-| The URL of the checkout commit.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The URL of the checkout commit. Not populated for scheduled workflows.
 
 | `pipeline.git.commit.subject`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
-| The subject line of the checkout commit message.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The subject line of the checkout commit message. In GitHub App pipelines, the value is the full commit message.
 
 | `pipeline.git.commit.body`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
 | String
-| The body of the checkout commit message.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The body of the checkout commit message. In GitHub App pipelines, the value is the full commit message.
 
 | `pipeline.git.commit.author_name`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The name of the author of the checkout commit.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+
+ifndef::server[]
+| `pipeline.git.commit.author_avatar_url`
+| Active
+| Checkout
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The URL of the avatar of the author of the checkout commit.
+
+endif::server[]
 
 | `pipeline.git.commit.author_email`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The email address of the author of the checkout commit.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.git.commit.author_login`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#GitLab# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+GitLab +
+Forgejo
 | String
 | The VCS username of the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket has link:https://developer.atlassian.com/cloud/bitbucket/bitbucket-api-changes-gdpr/[deprecated usernames].
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.git.commit.author_provider_id`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Forgejo
 | String
 | The VCS provider's ID for the author of the checkout commit. Absent when the author email is not linked to an account at the VCS provider.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.commit.author_date`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
-| The author date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The author date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_name`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin +
+Forgejo
 | String
-| The name of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The name of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_email`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin +
+Forgejo
 | String
-| The email address of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The email address of the committer of the checkout commit. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_login`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Forgejo
 | String
-| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The VCS username of the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.commit.committer_provider_id`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Forgejo
 | String
 | The VCS provider's ID for the committer of the checkout commit. Absent when the committer email is not linked to an account at the VCS provider. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.git.commit.committer_date`
 | Active
 | Checkout
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin +
+Forgejo
 | String
-| The committer date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available for Bitbucket Cloud because Bitbucket does not provide committer data.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The committer date of the checkout commit, in ISO 8601 format. For example, `2026-12-10T17:50:11.000Z`. Not available for Bitbucket Cloud because Bitbucket does not provide committer data. Not available in scheduled workflows on CircleCI Server.
 
 | `pipeline.git.base_revision`
 | Active
 | Checkout
-d| [.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub OAuth +
+Bitbucket Cloud
 | String
-| The long (40-character) git SHA of the build that ran before the current build. **Note:** While in most cases `pipeline.git.base_revision` will be the SHA of the commit that ran before your currently running pipeline, there are some caveats. When the build runs first for a branch, the variable will not appear. In addition, if you trigger the build via the API, the variable will not appear.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The long (40-character) git SHA that the checkout branch pointed to before the change that triggered the pipeline. Empty for the first build on a branch and for pipelines triggered through the API.
+
+| `pipeline.vcs.origin_repository_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab
+| String
+| The VCS provider ID of the repository the change came from.
+
+| `pipeline.vcs.origin_repository_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+No direct replacement is available.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The URL of the repository the change came from.
+
+| `pipeline.vcs.repository_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The VCS provider URL of the checkout repository.
+
+| `pipeline.vcs.revision` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.revision` instead.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The SHA of the commit that CircleCI checks out. The value is the first 12 characters of the SHA.
+
+| `pipeline.vcs.target_repository_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_id` instead.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab
+| String
+| The VCS provider ID of the repository that CircleCI builds.
+
+| `pipeline.vcs.target_repository_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.git.repo_url` instead.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The URL of the repository that CircleCI builds.
+
+| `pipeline.vcs.type` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.project.type` instead.
+| Deprecated
+| Checkout
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The type of the organization that owns the project: `github`, `bitbucket` or `circleci`.
 
 | `pipeline.config.repository.name`
 | Active
 | Configuration source
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
 | String
 | The name of the repository containing the CircleCI configuration file, in the format `owner/repo-name`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.config.repository.url`
 | Active
 | Configuration source
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin +
+Forgejo
 | String
 | The URL of the repository containing the CircleCI configuration file.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+
+| `pipeline.config_source`
+| Active
+| Configuration source
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
+| String
+| The source of the pipeline configuration. The value is `vcs` when CircleCI fetches the configuration from the repository.
 
 | `pipeline.config.file_path`
 | Active
 | Configuration source
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
 | String
 | The file path to the CircleCI configuration file used by the pipeline.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.config.ref`
 | Active
 | Configuration source
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin +
+Forgejo
 | String
 | The full Git ref used to fetch the CircleCI configuration file, for example `refs/heads/main` or `refs/tags/v1.0`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.config.sha`
 | Active
 | Configuration source
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
 | String
 | The long (40-character) git SHA of the commit used to fetch the CircleCI configuration file.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+
+| `pipeline.config.file_type`
+| Active
+| Configuration source
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The type of the configuration file. Defaults to `circleci`.
 
 | `pipeline.trigger.received_at`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin
 | String
 | The timestamp of when the pipeline was triggered, in ISO 8601 format.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
 
 | `pipeline.trigger.id`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Cursor Origin
 | String
 | The unique ID of the trigger that initiated the pipeline.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger.type`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The type of trigger that initiated the pipeline. Possible values: `github_app`, `github_server`, `github_oauth`, `bitbucket_cloud`, `bitbucket_dc`, `forgejo`, `schedule`, `webhook`, `api`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_source` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#GitLab# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin
 | String
-| Use `pipeline.trigger.type` instead.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| How the pipeline started: `webhook`, `api`, `scheduled_pipeline`, or `schedule` for schedule workflows.
 
 | `pipeline.schedule.name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin
 | String
-| The name of the schedule trigger if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The name of the schedule trigger if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule. On CircleCI Server, always empty.
 
 | `pipeline.schedule.id`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin#
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin
 | String
-| The unique ID of the schedule if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule.
-| [.circle-green]#**Yes**#
-| [.circle-green]#**Yes**#
+| The unique ID of the schedule if the pipeline was triggered via schedule. Empty if the pipeline was not triggered via schedule. On CircleCI Server, always empty.
 
 | `pipeline.event.name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The name of the event that triggered the pipeline. Possible values: `custom_webhook`, `api`, `push`, `pull_request`, `schedule`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.action`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The action associated with the event. This value is the same as `pipeline.event.name` except for events that have an `action` subtype: link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub `pull_request`] events and link:https://support.atlassian.com/bitbucket-cloud/docs/event-payloads/#Pull-request-events[Bitbucket Cloud `pullrequest:*`] events. Possible values: `custom_webhook`, `api`, `push`, `schedule`, `opened`, `synchronize`, `reopened`, `closed`, `ready_for_review`, `labeled`, `created`, `updated`, `fulfilled`, `rejected`. Read more about xref:guides:orchestrate:github-trigger-event-options.adoc#supported-trigger-options[GitHub Trigger Event Options].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 ifndef::server[]
 | `pipeline.event.pull_request.base.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The name of the branch the pull request targets. In a stack, this is the branch of the pull request below it, or the base branch of the stack for the bottom pull request. Set on pull request and PR comment pipelines, and unset on push pipelines.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.context.stack.position`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub OAuth
 | Integer
 | The position of the pull request in its stack, counting from 1 at the bottom. Only populated when the pull request is in a stack. For GitHub App pipelines, populated for pull request, PR comment, and push events. For GitHub OAuth pipelines, populated for pull request events only.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.context.stack.size`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub OAuth
 | Integer
 | The number of pull requests in the stack. Only populated when the pull request is in a stack. For GitHub App pipelines, populated for pull request, PR comment, and push events. For GitHub OAuth pipelines, populated for pull request events only.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.context.stack.base.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub OAuth
 | String
 | The name of the branch the pull request's stack targets. Only populated when the pull request is in a stack. For GitHub App pipelines, populated for pull request, PR comment, and push events. For GitHub OAuth pipelines, populated for pull request events only.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+
+endif::server[]
+
+ifndef::server[]
+| `pipeline.event.circleci_actor_id`
+| Active
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
+| String
+| The CircleCI ID of the user who triggered the pipeline.
 
 endif::server[]
 
 | `pipeline.event.provider_actor_id`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The ID of the actor that triggered the pipeline run. For VCS events, this is the event sender's VCS provider ID. For API and scheduled runs, it identifies the CircleCI user. For custom webhooks, it is a fixed ID that does not identify a user.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.provider_login`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth# +
-[.nowrap]#Bitbucket Cloud# +
-[.nowrap]#Cursor Origin# +
-[.nowrap]#Forgejo#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+Cursor Origin +
+Forgejo
 | String
 | The login of the actor that triggered the pipeline run. For VCS events, this is the event sender's login. For API and scheduled runs, it is the CircleCI user's login, or `Scheduled` for system schedules. For custom webhooks, it is `inbound-webhook`. For Bitbucket Cloud, it is the Bitbucket username if the actor has a CircleCI account, otherwise their nickname or display name. For Cursor Origin push and pull request events, it is the app's slug for apps, and is absent for users and service accounts.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.after`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The SHA of the most recent commit on the branch after the push. Corresponds to the `after` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.head_commit.url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The URL of the most recent commit on the branch. Corresponds to the `head_commit.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The full Git ref that was pushed. Corresponds to the `ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#push[GitHub push event payload]. Only populated for push events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.context.github.pr_url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The URL of the associated GitHub pull request, if one exists. If there are multiple associated pull requests, one URL is randomly chosen. This value matches environment variable `CIRCLE_PULL_REQUEST`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+
+| `pipeline.event.context.github.sha` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The SHA of the commit that CircleCI sends pipeline status notifications to.
 
 | `pipeline.event.github.pull_request.base.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The name of the base (or target) branch of the pull request. Corresponds to the `pull_request.base.ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.base.sha`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The SHA of the base branch of the pull request. Corresponds to the `pull_request.base.sha` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.head.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The name of the head branch of the pull request. Corresponds to the `pull_request.head.ref` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.head.sha`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The SHA of the head branch of the pull request. Corresponds to the `pull_request.head.sha` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.draft`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | Boolean
 | A boolean value indicating whether the pull request is a draft. Corresponds to the `pull_request.draft` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.title`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The title of the pull request. Corresponds to the `pull_request.title` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.number`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | Integer
 | The numeric identifier of the pull request. Corresponds to the `pull_request.number` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.merged`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | Boolean
 | A boolean value indicating whether the pull request has been merged. Corresponds to the `pull_request.merged` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.pull_request.url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
-| The URL of the pull request. Corresponds to the `pull_request.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The URL of the pull request. Corresponds to the `pull_request.url` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. The value is the API URL of the pull request, for example `https://api.github.com/repos/<owner>/<repo>/pulls/<number>`. Only populated for pull request events.
 
 | `pipeline.event.github.label.name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The name of the label applied to the pull request. Corresponds to the `label.name` field on the link:https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request[GitHub pull request event payload]. Only populated for pull request events with the `labeled` action.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.comment.body`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The body of the comment that triggered the pipeline, with leading and trailing whitespace removed. Corresponds to the `comment.body` field on `issue_comment` and `pull_request_review_comment` GitHub event payloads. Only populated for pipelines triggered by a PR comment.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.sender.type`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The type of GitHub user that triggered the event. Corresponds to the `sender.type` field on GitHub event payloads. Possible values are `User`, `Organization`, and `Bot`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.sender.avatar_url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The avatar URL of the GitHub user who triggered the event. Corresponds to the `sender.avatar_url` field on GitHub event payloads.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.sender.login`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The VCS username of the GitHub user who triggered the event. Corresponds to the `sender.login` field on GitHub event payloads.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.repository.name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The name of the repository that triggered the event, without the owner prefix. Corresponds to the `repository.name` field on repository-related GitHub event payloads.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.repository.owner.login`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
 | The VCS username of the repository owner. Corresponds to the `repository.owner.login` field on repository-related GitHub event payloads.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.event.github.repository.url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitHub OAuth#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth
 | String
-| The URL of the repository that triggered the event. Corresponds to the `repository.url` field on repository-related GitHub event payloads.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The web URL of the repository that triggered the event, for example `https://github.com/<owner>/<repo>`. Corresponds to the `repository.html_url` field on repository-related GitHub event payloads.
 
 ifndef::server[]
 | `pipeline.trigger_parameters.webhook.body`
 | Active
 | Trigger and event
-d| [.nowrap]#Custom webhook#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+Custom webhook
 | String
-| The body of the payload that was sent with a xref:guides:orchestrate:triggers-overview.adoc#trigger-a-pipeline-from-a-custom-webhook[Custom Webhook].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The body of the payload that was sent with a xref:guides:orchestrate:triggers-overview.adoc#trigger-a-pipeline-from-a-custom-webhook[Custom Webhook]. In GitHub App pipelines, the value is `{}`.
 
 endif::server[]
 | `pipeline.trigger_parameters.circleci.trigger_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.type` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitLab#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab
 | String
-| Use `pipeline.trigger.type` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The type of trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_time` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitLab#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab
 | String
-| Use `pipeline.trigger.received_at` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The time CircleCI received the event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.circleci.event_type` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.name` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server# +
-[.nowrap]#GitLab#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab
 | String
-| Use `pipeline.event.name` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+| The name of the event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.circleci.actor_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The ID of the CircleCI user who triggered the pipeline.
+
+| `pipeline.trigger_parameters.circleci.config_source_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
+| The ID of the configuration source for the pipeline.
+
+| `pipeline.trigger_parameters.circleci.event_action` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The action of the event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.circleci.provider_actor_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_actor_id` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The VCS provider ID of the actor that triggered the pipeline.
+
+| `pipeline.trigger_parameters.circleci.provider_login` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The VCS provider login of the actor that triggered the pipeline.
+
+| `pipeline.trigger_parameters.circleci.provider_name` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The UUID of the VCS provider for the pipeline.
+
+| `pipeline.trigger_parameters.circleci.trigger_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
+| The ID of the trigger that started the pipeline.
 
 | `pipeline.trigger_parameters.github_app.ref` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The short name of the branch or tag from the GitHub event that triggered the pipeline. For the full ref, use `pipeline.trigger_parameters.github_app.full_ref`.
 
 | `pipeline.trigger_parameters.github_app.checkout_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.revision` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.git.revision` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The SHA of the commit that CircleCI checks out.
 
 | `pipeline.trigger_parameters.github_app.user_id` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_actor_id` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.provider_actor_id` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The GitHub ID of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.provider_login` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The GitHub username of the user who triggered the pipeline. The same value as `pipeline.trigger_parameters.github_app.user_username`.
 
 | `pipeline.trigger_parameters.github_app.user_username` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.provider_login` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.provider_login` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The GitHub username of the user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.user_avatar` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.sender.avatar_url` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.github.sender.avatar_url` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The avatar URL of the GitHub user who triggered the pipeline.
 
 | `pipeline.trigger_parameters.github_app.repo_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.name` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.github.repository.name` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.repo_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.github.repository.url` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.web_url` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.url` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.github.repository.url` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The web URL of the repository that sent the event.
 
 | `pipeline.trigger_parameters.github_app.commit_sha` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.after` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.event.github.after` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The SHA of the most recent commit on the branch after the push.
 
 | `pipeline.trigger_parameters.github_app.commit_title` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.subject` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.git.commit.subject` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The commit message. The value is the full message, not only the subject line.
 
 | `pipeline.trigger_parameters.github_app.commit_message` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.body` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.git.commit.body` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The commit message. The value is the full message, not only the body.
 
 | `pipeline.trigger_parameters.github_app.commit_timestamp` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.trigger.received_at` instead.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|Use `pipeline.trigger.received_at` instead.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The time of the commit.
 
 | `pipeline.trigger_parameters.github_app.commit_author_name` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|For the checkout commit author, use `pipeline.git.commit.author_name`. For the user who triggered the event, use `pipeline.event.provider_login`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the commit author.
 
 | `pipeline.trigger_parameters.github_app.branch` +
-icon:warning[Warning icon] *Deprecated* - support ends on 2026-08-01.
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
 | Deprecated
 | Trigger and event
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
-|
-|For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The branch name from the GitHub event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.github_app.action` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.action` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The action of the GitHub event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.github_app.commit_author_email` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The email address of the commit author.
+
+| `pipeline.trigger_parameters.github_app.default_branch` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the repository's default branch.
+
+| `pipeline.trigger_parameters.github_app.forced` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| Whether the push that triggered the pipeline was a force push.
+
+| `pipeline.trigger_parameters.github_app.full_ref` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The full Git ref from the GitHub event that triggered the pipeline, for example `refs/heads/main`.
+
+| `pipeline.trigger_parameters.github_app.label_name` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.label.name` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the label added to the pull request.
+
+| `pipeline.trigger_parameters.github_app.owner` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.repository.owner.login` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The GitHub username of the repository owner.
+
+| `pipeline.trigger_parameters.github_app.pull_request_draft` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.draft` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| Whether the pull request is a draft.
+
+| `pipeline.trigger_parameters.github_app.pull_request_head_sha` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.head.sha` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The SHA of the most recent commit on the head branch of the pull request.
+
+| `pipeline.trigger_parameters.github_app.pull_request_merged` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.event.github.pull_request.merged` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| Whether the pull request has been merged.
+
+| `pipeline.trigger_parameters.github_app.repo_full_name` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The full name of the repository, in the format `owner/repo-name`.
+
+| `pipeline.trigger_parameters.github_app.repo_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_id` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The GitHub ID of the repository.
+
+| `pipeline.trigger_parameters.github_app.tag` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the Git tag from the GitHub event that triggered the pipeline.
 
 | `pipeline.trigger_parameters.gitlab.type`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.ref`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.checkout_sha`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.user_id`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.user_name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.user_username`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.user_avatar`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.repo_name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.repo_url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.web_url`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_sha`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_title`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_message`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_timestamp`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_author_name`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.commit_author_email`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.branch`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.default_branch`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.x_gitlab_event_id`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.trigger_parameters.gitlab.is_fork_merge_request`
 | Active
 | Trigger and event
-d| [.nowrap]#GitLab#
-|
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
 | See GitLab documentation for link:https://docs.gitlab.com/ee/user/project/integrations/webhooks.html[webhooks] and link:https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html[webhook events].
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
+
+| `pipeline.trigger_parameters.event.description` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The description of the event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.event.title` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+Cursor Origin +
+Forgejo
+| String
+| The title of the event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.git.author_avatar_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The avatar URL of the author of the checkout commit.
+
+| `pipeline.trigger_parameters.git.author_login` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_login` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The VCS username of the author of the checkout commit.
+
+| `pipeline.trigger_parameters.git.branch` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.branch` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The name of the Git branch that CircleCI checks out.
+
+| `pipeline.trigger_parameters.git.checkout_sha` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.revision` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The SHA of the commit that CircleCI checks out.
+
+| `pipeline.trigger_parameters.git.checkout_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The URL that CircleCI uses to check out the repository.
+
+| `pipeline.trigger_parameters.git.commit_author_email` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_email` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The email address of the author of the checkout commit.
+
+| `pipeline.trigger_parameters.git.commit_author_name` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.author_name` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the author of the checkout commit.
+
+| `pipeline.trigger_parameters.git.commit_message` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.commit.subject` and `pipeline.git.commit.body` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The message of the checkout commit.
+
+| `pipeline.trigger_parameters.git.default_branch` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the repository's default branch.
+
+| `pipeline.trigger_parameters.git.ref` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+For push events, use `pipeline.event.github.ref`. For pull request events, use `pipeline.event.github.pull_request.head.ref`.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab
+| String
+| The Git ref from the event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.git.repo_name` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_name` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The name of the checkout repository.
+
+| `pipeline.trigger_parameters.git.repo_owner` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_owner` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The owner of the checkout repository.
+
+| `pipeline.trigger_parameters.git.repo_url` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.repo_url` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
+| String
+| The URL of the checkout repository.
+
+| `pipeline.trigger_parameters.git.tag` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The name of the Git tag that CircleCI checks out.
+
+| `pipeline.trigger_parameters.gitlab.action` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
+| The action of the GitLab event that triggered the pipeline.
+
+| `pipeline.trigger_parameters.gitlab.project_id` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+No direct replacement is available.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
+| The ID of the GitLab project.
+
+| `pipeline.trigger_parameters.gitlab.tag` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2026-09-21. +
+Use `pipeline.git.tag` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitLab
+| String
+| The name of the Git tag from the GitLab event that triggered the pipeline.
+
+| `pipeline.vcs.event_type` +
+icon:warning[Warning icon] *Deprecated* - support ends on 2027-07-01. +
+Use `pipeline.event.name` instead.
+| Deprecated
+| Trigger and event
+d| *Platform:* +
+Cloud +
+Server 4.x
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server +
+GitHub OAuth +
+Bitbucket Cloud +
+GitLab +
+Cursor Origin +
+Forgejo
+| String
+| The type of VCS event that triggered the pipeline, for example `push`.
 
 ifndef::server[]
 | `pipeline.deploy.component_name`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The name of the component that will be rolled back or deployed.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.deploy.environment_name`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The name of the environment in which the rollback or deploy will be performed.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.deploy.target_version`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The version of the component that needs to be rolled back to or deployed.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.deploy.current_version`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The current version of the component that CircleCI will roll back or deploy. Use this to verify that the component status matches expectations.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.deploy.namespace`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The namespace of the environment that was deployed to.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 
 | `pipeline.deploy.reason`
 | Active
 | Deploy
-d| [.nowrap]#GitHub App# +
-[.nowrap]#GitHub Enterprise Server#
+d| *Platform:* +
+Cloud
+
+*Pipeline type:* +
+GitHub App +
+GitHub Enterprise Server
 | String
 | The reason for the deployment or rollback.
-| [.circle-green]#**Yes**#
-| [.circle-red]#**No**#
 endif::server[]
 
 |===
