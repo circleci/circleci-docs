@@ -33,7 +33,7 @@
 
     // Add click event to each image block
     imageBlocks.forEach(function (imageBlock) {
-      imageBlock.addEventListener('click', function (event) {
+      imageBlock.addEventListener('click', function () {
         // Find the image and title within this imageblock
         const img = imageBlock.querySelector('img')
         const titleElement = imageBlock.closest('.imageblock').querySelector('.title')

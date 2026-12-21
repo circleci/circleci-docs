@@ -378,7 +378,7 @@
     }
 
     function generatePaginationDisplay (currentPage, totalPages) {
-      let pagesToShow = []
+      let pagesToShow
 
       if (totalPages <= PAGINATION_MAX_VISIBLE_PAGES) {
         // Show all pages if there are PAGINATION_MAX_VISIBLE_PAGES or fewer
@@ -576,14 +576,14 @@
       updateKeyboardShortcutVisibility()
     }
 
-    function handlePrevPage (e) {
+    function handlePrevPage () {
       if (paginationData && paginationData.page > 0) {
         paginationData.page -= 1
         search(query, paginationData.currentPath)
       }
     }
 
-    function handleNextPage (e) {
+    function handleNextPage () {
       if (paginationData && paginationData.page < paginationData.totalPages - 1) {
         paginationData.page += 1
         search(query, paginationData.currentPath)
