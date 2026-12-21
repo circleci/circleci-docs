@@ -2,6 +2,7 @@
 :page-platform: Cloud
 :page-vcs: all
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Cut a release branch or tag from a CircleCI job, push it to your repository with write credentials, and record the run, workflow, and job IDs.
 :experimental:
 :page-show-readtime: true
