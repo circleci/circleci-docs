@@ -141,6 +141,8 @@
           //   - A plain fragment may be up to 100 characters (40 elsewhere), because
           //     docs heading IDs are long. Anchors hold only letters, digits, _, / and
           //     -, so an email can't fit, and token shapes are still checked by isToken.
+          //   - Click IDs, ad parameters and UTMs are kept only with Marketing consent,
+          //     because Segment loads under Statistics.
           // This is an allowlist: a query value is kept only when its key
           // is listed below, and every check fails closed.
           //   Query: keys on the allowlist (ad and campaign IDs, utm_*, paging and
@@ -166,21 +168,24 @@
           // #REDACTED; loose URL detection on event properties can rewrite plain text
           // that starts with #, / or ? (kept: tightening could let a raw href skip
           // redaction). Not covered: GTM tags and Segment device-mode destinations read
-          // the raw URL; Segment's ajs_ querystring traits; credentials inside an
-          // allowlisted value other than CircleCI token shapes.
+          // the raw URL (Amplitude only with Marketing consent); Segment's ajs_
+          // querystring traits; credentials inside an allowlisted value other than
+          // CircleCI token shapes.
           // The allowlist comes from the parameter names seen on circleci.com page
           // events (Omni, 90 days to 2026-12-08). Add a key here only if its value is
           // never personal: per-person IDs (_gl, _ga, __hstc, _hsenc) stay out. 6si_*
           // (6sense visitor and account IDs) is kept on purpose, for account attribution.
           (function () {
             var R = 'REDACTED';
-            var KEEP = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'msclkid',
-              'li_fat_id', 'rdt_cid', 'ttclid', 'campaign_id', 'ad_id', 'ad_group_id', 'ad_account_id',
-              'gh_jid', 'gh_src', 'lang', 'source-button', 'intent', 'hubs_content', 'hubs_content-cta',
+            var KEEP_MARKETING = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'msclkid',
+              'li_fat_id', 'rdt_cid', 'ttclid', 'campaign_id', 'ad_id', 'ad_group_id', 'ad_account_id'];
+            var KEEP = ['gh_jid', 'gh_src', 'lang', 'source-button', 'intent', 'hubs_content', 'hubs_content-cta',
               'hubs_signup-cta', 'ref', 'coupon', 'page', 'pagesize', 'category', 'filter-categories',
               'filterby', 'imagetype', 'status', 'view', 'vcs', 'version', 'section', 'component'];
             var UTF8_SEQ = /%[0-7][0-9A-Fa-f]|%[CDcd][0-9A-Fa-f]%[89ABab][0-9A-Fa-f]|%[Ee][0-9A-Fa-f](%[89ABab][0-9A-Fa-f]){2}|%[Ff][0-7](%[89ABab][0-9A-Fa-f]){3}/g;
-            var KEEP_PREFIX = /^(utm_|hsa_|6si_)/;
+            var KEEP_MARKETING_PREFIX = /^(utm_|hsa_|6si_)/;
+            var MARKETING_PAIR = new RegExp('(^|[^a-z0-9])(' + KEEP_MARKETING.join('|') + '|' +
+              KEEP_MARKETING_PREFIX.source.slice(1) + '[a-z0-9_.\\-\\[\\]]*)=', 'i');
             // Algolia instantsearch routing writes <index>[query] and <index>[page].
             // Routing is off on both sites, so <index>[query] values are redacted and
             // only [page] is kept.
@@ -194,6 +199,8 @@
             var MAILTO_OK = /^mailto:[a-z0-9._+-]+@circleci\.com$/;
             var URL_FIELDS = ['url', 'search', 'referrer', 'path'];
             var URL_LIKE = /^((https?:)?\/\/|[\/?#]|mailto:)/i;
+            // Set for each event, because consent can change after Segment loads.
+            var marketing = false;
 
             function nfkc(s) {
               return s.normalize ? s.normalize('NFKC') : s;
@@ -244,7 +251,16 @@
 
             function keepKey(k) {
               k = k.toLowerCase();
-              return KEEP.indexOf(k) !== -1 || KEEP_PREFIX.test(k) || KEEP_SEARCH.test(k);
+              if (KEEP.indexOf(k) !== -1 || KEEP_SEARCH.test(k)) return true;
+              return marketing && (KEEP_MARKETING.indexOf(k) !== -1 || KEEP_MARKETING_PREFIX.test(k));
+            }
+
+            // Malformed ad links put click IDs in a path (/a/&gclid=1) or inside a kept
+            // value (?ref=a?gclid=1).
+            function hidesMarketing(s) {
+              if (marketing) return false;
+              var d = decode(s);
+              return d === null || MARKETING_PAIR.test(d);
             }
 
             function redactParams(str) {
@@ -256,7 +272,8 @@
                 var key = decode(rawKey);
                 if (key === null || !PLAIN_KEY.test(key) || isToken(key)) {
                   params[i] = R;
-                } else if (eq !== -1 && (!keepKey(key) || unsafeEncoded(params[i].slice(eq + 1)))) {
+                } else if (eq !== -1 && (!keepKey(key) || unsafeEncoded(params[i].slice(eq + 1)) ||
+                    hidesMarketing(params[i].slice(eq + 1)))) {
                   params[i] = rawKey + '=' + R;
                 }
               }
@@ -272,7 +289,7 @@
               var parts = path.split('/');
               for (var i = 0; i < parts.length; i++) {
                 var d = decode(parts[i]);
-                if (d === null || /[^@]@/.test(d) || CCI_TOKEN.test(d)) parts[i] = R;
+                if (d === null || /[^@]@/.test(d) || CCI_TOKEN.test(d) || hidesMarketing(parts[i])) parts[i] = R;
               }
               return parts.join('/');
             }
@@ -325,10 +342,28 @@
               }
             }
 
+            // The campaign is deleted, not REDACTED, so reports don't show a campaign with
+            // that name. context.referrer is Segment's ad referrer ID (from ?urid= or
+            // ?btid=), not the page referrer in context.page.
+            function removeAdFields(obj) {
+              if (obj.context) {
+                delete obj.context.campaign;
+                delete obj.context.referrer;
+              }
+              var p = obj.properties;
+              if (!p) return;
+              if ('gclid' in p) p.gclid = null;
+              if ('fbclid' in p) p.fbclid = null;
+            }
+
             // Fail closed: the flag is set only once the middleware is registered, and
             // the consent script below won't load Segment without it.
             try { analytics.addSourceMiddleware(function (ctx) {
               var obj = ctx.payload.obj;
+              marketing = false;
+              try {
+                marketing = !!window.Cookiebot.consent.marketing;
+              } catch (e) {}
               try {
                 redactObject(obj.context && obj.context.page, false);
                 redactCampaign(obj.context && obj.context.campaign);
@@ -349,6 +384,13 @@
                   }
                   if (obj.properties && typeof obj.properties.query === 'string') obj.properties.query = '';
                 } catch (e2) {
+                  return;
+                }
+              }
+              if (!marketing) {
+                try {
+                  removeAdFields(obj);
+                } catch (e) {
                   return;
                 }
               }
@@ -379,10 +421,23 @@
         }
         }}();
     </script>
-    <script type="text/plain" data-cookieconsent="marketing">
+    <script type="text/plain" data-cookieconsent="statistics">
+        // Amplitude reads the URL and referrer itself, so the middleware can't filter
+        // them. Segment reads `integrations` once at load, so a Marketing grant
+        // mid-page applies from the next page load.
         // Fail closed: load Segment only once the redaction middleware registered.
         if (window.__cciSegmentRedact) {
-            analytics.load("{{this}}");
+            var integrations = { AdWords: !!(window.Cookiebot && window.Cookiebot.consent.marketing) };
+            if (!integrations.AdWords) {
+                integrations.Amplitude = {
+                    trackGclid: false,
+                    trackUtmProperties: false,
+                    trackReferrer: false,
+                    useAmplitudeReferral: false,
+                    deviceIdFromUrlParam: false
+                };
+            }
+            analytics.load("{{this}}", { integrations: integrations });
         }
     </script>
 {{/with}}
