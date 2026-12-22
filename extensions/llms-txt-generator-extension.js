@@ -133,7 +133,7 @@ function generateLlmsTxt (playbook, contentCatalog) {
   sections.push('   - HTML: https://circleci.com/docs/guides/getting-started/first-steps/')
   sections.push('   - Markdown: https://circleci.com/docs/guides/getting-started/first-steps/index.md\n')
   sections.push('2. **Inline links in this file**: Each page listing below includes a [md] link')
-  sections.push('   - Example: Page Title (https://circleci.com/docs/page/) [md](https://circleci.com/docs/page/index.md)\n')
+  sections.push('   - Example: Sign up and try CircleCI (https://circleci.com/docs/guides/getting-started/first-steps/) [md](https://circleci.com/docs/guides/getting-started/first-steps/index.md)\n')
   sections.push('3. **HTML metadata**: Each page includes `<link rel="alternate" type="text/markdown" href="index.md">` in the HTML head\n')
   sections.push('### About This File (llms.txt)\n')
   sections.push('- **Location**: https://circleci.com/docs/llms.txt')
