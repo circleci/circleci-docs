@@ -3,6 +3,7 @@
 :page-vcs: gitlab, gitlab-self-hosted
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference
 :page-description: Use GitLab trigger filters to decide when a trigger starts a build, choosing from common options or building your own rules with a custom filter.
 :experimental:
 
@@ -30,9 +31,6 @@ image::guides:ROOT:triggers/gitlab-cloud-trigger-filter-only-mr.png[Trigger deta
 * **Customize Trigger Filters**: Pipelines start when the event matches the custom filters.
 
 == Custom trigger filters
-
-.Custom Trigger Filters
-image::guides:ROOT:triggers/gitlab-trigger-customize-edit.png[Custom trigger filters]
 
 Each filter follows a specific format:
 

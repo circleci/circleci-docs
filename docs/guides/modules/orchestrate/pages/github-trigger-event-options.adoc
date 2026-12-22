@@ -3,6 +3,7 @@
 :page-vcs: github, github-enterprise
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: reference, explanation, how-to
 :page-description: A guide to the options available for triggering GitHub App pipelines. Trigger pipelines on non-push events.
 :experimental:
 
@@ -29,9 +30,6 @@ When you create or set up a project in CircleCI you will set up your first pipel
 include::ROOT:partial$tips/check-github-type-org.adoc[]
 
 If your CircleCI organization is integrated with GitHub only through the **GitHub App**, you will see trigger options when creating a project in the CircleCI web app. You have the option to change the trigger options for your first trigger when setting the project up. You can also set up additional triggers during project creation, or setup/edit later in your menu:Project settings[Project Setup].
-
-.Trigger options during project creation
-image::guides:ROOT:triggers/create-project-run-on.png[Create a project trigger and access trigger options]
 
 If your CircleCI org is integrated via **GitHub OAuth** (see tip above), you can configure new triggers and optionally remove the existing OAuth trigger through menu:Project settings[Project Setup].
 
@@ -206,11 +204,9 @@ image::guides:ROOT:triggers/select-when-to-run.png[Set a trigger option for a pr
 
 To verify your trigger is set up correctly, trigger an event (open a PR) from your repository.
 
-== FAQs
+== Combine trigger options
 
-=== Can I combine multiple trigger options?
-
-No, different trigger event options cannot be combined in a single trigger. However, you can create multiple triggers for the same pipeline that listen for events from the same repository, with each trigger using a different trigger event option.
+Different trigger event options cannot be combined in a single trigger. However, you can create multiple triggers for the same pipeline that listen for events from the same repository, with each trigger using a different trigger event option.
 
 For example, by having the following:
 

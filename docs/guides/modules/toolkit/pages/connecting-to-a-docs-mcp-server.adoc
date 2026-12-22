@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Connect your AI assistant to CircleCI's documentation MCP server to search CircleCI docs and knowledge sources directly from your development environment.
 :experimental:
 
@@ -95,7 +96,7 @@ The CircleCI docs MCP server exposes the following tools to AI assistants:
 |===
 |Tool |Description
 
-|`search_circleci_knowledge_sources`
+|`search_circle_ci_knowledge_sources`
 |Searches CircleCI documentation and knowledge sources. Returns the most relevant content chunks in descending order of relevance. Each chunk includes the source URL and content in Markdown.
 
 |`give_feedback`

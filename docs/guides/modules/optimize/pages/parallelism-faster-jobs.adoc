@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to, reference
 :page-description: A guide for test splitting and running tests across parallel compute environments to optimize your CircleCI pipelines.
 :experimental:
 :page-aliases: test-splitting-tutorial.adoc

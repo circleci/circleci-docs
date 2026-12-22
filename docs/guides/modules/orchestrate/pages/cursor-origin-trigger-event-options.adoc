@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :page-badge: Beta
+:page-content-type: reference, explanation
 :page-description: A guide to the options available for triggering Cursor Origin pipelines. Trigger pipelines on pushes, tags, and pull request events.
 :experimental:
 

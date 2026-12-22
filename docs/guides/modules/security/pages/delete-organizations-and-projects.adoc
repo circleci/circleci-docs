@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Steps for deleting an organization or a project connected to CircleCI, and what to do if you only want to stop building a project.
 :experimental:
 
@@ -41,20 +42,22 @@ If you only want to stop builds for a project and keep the complete build histor
 | [.circle-green]#Yes#
 | The organization will remain visible for several hours before disappearing.
 
+| Forgejo
+| [.circle-green]#Yes#
+| [.circle-green]#Yes#
+| The organization will remain visible for several hours before disappearing.
+
 |===
 --
-
 
 [#delete-an-organization]
 == Delete an organization
 
-[NOTE]
-====
 You can only delete an organization when both the below conditions are met:
 
 - The organization is on a Free Plan.
 - The user performing the action has an admin role in the organization.
-====
+
 You can delete your organization from the CircleCI web app or via the CircleCI API:
 
 CAUTION: This action will permanently delete the organization for you and all organization members.

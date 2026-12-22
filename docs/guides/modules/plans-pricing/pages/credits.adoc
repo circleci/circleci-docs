@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference, how-to
 :page-description: Understand how credits work on CircleCI Free, Performance and Scale plans, how to manage your credit usage, and what limits apply on the Free plan.
 :experimental:
 

@@ -1341,6 +1341,11 @@ The secret must be named 'signing-keys' and have the keys; signing-key, encrypti
 | `{}`
 | NodeSelector override for this deployment. Merged with global.nodeSelector; matching keys here take priority.
 
+| legacy_notifier.pusherEnabled
+| bool
+| `true`
+| Set to false to stop legacy-notifier publishing pipeline refresh events to Soketi. The UI then needs a manual refresh to show pipeline updates.
+
 | legacy_notifier.replicas
 | int
 | `1`
@@ -1862,7 +1867,7 @@ Throughput can range from 125 to 1,000 MiB/s for gp3 volumes.
 
 | mongodb.image.tag
 | string
-| `"7.0.5967-e68a9d5"`
+| `"7.0.6631-7db6cf5"`
 |
 
 | mongodb.internal
@@ -2806,6 +2811,43 @@ The secret must be named 'nomad-mtls', be in the same namespace, and have the ke
 | `[]`
 | Tolerations override for this deployment. Merged with global.tolerations (both apply).
 
+| partman_maintenance
+| object
+| `{"drainBudgetSeconds":2700,"enabled":true,"nodeAffinity":{},"nodeSelector":{},"schedule":"17 * * * *","tolerations":[]}`
+| CronJob that keeps pg_partman partitions healthy on the PostgreSQL that Server uses (internal or external). It runs on `partman_maintenance.schedule`. +
+It creates upcoming partitions, applies retention, and empties any `*_default` partition that built up while nothing was maintaining partitions. +
+It is safe to leave enabled if you already run your own scheduler, for example pg_cron.
+
+| partman_maintenance.drainBudgetSeconds
+| int
+| `2700`
+| Maximum time in seconds a single run spends moving rows out of `*_default` partitions. Unfinished work resumes on the next run.
+
+| partman_maintenance.enabled
+| bool
+| `true`
+| Set to false to disable the partition maintenance CronJob.
+
+| partman_maintenance.nodeAffinity
+| object
+| `{}`
+| NodeAffinity override for this job. Takes priority over global.nodeAffinity when set (not merged).
+
+| partman_maintenance.nodeSelector
+| object
+| `{}`
+| NodeSelector override for this job. Merged with global.nodeSelector; matching keys here take priority.
+
+| partman_maintenance.schedule
+| string
+| `"17 * * * *"`
+| Cron schedule for the partition maintenance job.
+
+| partman_maintenance.tolerations
+| list
+| `[]`
+| Tolerations override for this job. Merged with global.tolerations (both apply).
+
 | permissions_service.nodeAffinity
 | object
 | `{}`
@@ -3163,7 +3205,7 @@ The secret must be named 'nomad-mtls', be in the same namespace, and have the ke
 
 | rabbitmq.image.tag
 | string
-| `"3.12.5969-e68a9d5"`
+| `"3.12.6634-7db6cf5"`
 |
 
 | rabbitmq.internal
@@ -3283,7 +3325,7 @@ The secret must be named 'nomad-mtls', be in the same namespace, and have the ke
 
 | redis.image.tag
 | string
-| `"6.2.5966-e68a9d5"`
+| `"6.2.6633-7db6cf5"`
 |
 
 | redis.master.extraEnvVars[0].name
@@ -3490,6 +3532,11 @@ The secret must be named 'nomad-mtls', be in the same namespace, and have the ke
 | bool
 | `true`
 | StartTLS is used to encrypt mail by default. Only disable this if you can otherwise guarantee the confidentiality of traffic.
+
+| soketi.debug
+| bool
+| `false`
+| Enable Soketi debug logging, which logs every published event.
 
 | soketi.image.repository
 | string

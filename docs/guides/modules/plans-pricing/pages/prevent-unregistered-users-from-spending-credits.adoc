@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: A how-to guide to configuring your org so that unregistered users will not be able to perform actions that spend credits.
 :experimental:
 
@@ -19,7 +20,7 @@ For detailed information about user types, how to register, and why registration
 
 * A CircleCI account connected to your code. You can link:https://circleci.com/signup/[sign up for free].
 * You must be on the link:https://circleci.com/pricing/[Performance or Scale Plan].
-* You must be an org admin.
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
 
 [#steps]
 == Steps

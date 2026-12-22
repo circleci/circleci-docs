@@ -27,10 +27,6 @@ a {
 }
 
 
-a:active {
-  background-color: none;
-}
-
 code,
 kbd,
 pre {
@@ -142,6 +138,7 @@ object[type="image/svg+xml"]:not([width]) {
 }
 
 /* Firefox-specific CSS to fix flexbox shrinking issue */
+/* stylelint-disable-next-line at-rule-prelude-no-invalid */
 @-moz-document url-prefix() {
   main > div .doc,
   article.doc {
@@ -187,10 +184,6 @@ html[data-theme="dark"] .search-input {
 html[data-theme="dark"] .search-input::placeholder {
   color: var(--dark-text-muted);
   opacity: 1;
-}
-
-html[data-theme="dark"] .search-input:focus {
-  ring-color: var(--dark-text-secondary);
 }
 
 html[data-theme="dark"] .search-icon {
@@ -349,12 +342,12 @@ html[data-theme="dark"] [data-page-navigation] [data-navigation-tree-toggle] but
   color: var(--dark-text-muted);
 }
 
-/* Article info bar calendar icon color in dark mode */
+/* Icon color for .text-link-on-light links in dark mode */
 html[data-theme="dark"] .text-link-on-light svg {
   color: var(--dark-text-primary);
 }
 
-/* Article info bar markdown dropdown arrow color in dark mode */
+/* Markdown dropdown arrow color in dark mode */
 [data-dropdown-button] svg {
   color: var(--color-terminal-black);
 }
@@ -364,7 +357,7 @@ html[data-theme="dark"] [data-dropdown-button] svg {
 }
 
 /* Home page guide card icons - set color for inline SVGs to inherit */
-html[data-theme="dark"] .landing-page a[href*="/guides/getting-started/getting-started/"] svg,
+html[data-theme="dark"] .landing-page a[href*="/guides/getting-started/quickstart/"] svg,
 html[data-theme="dark"] .landing-page a[href*="/guides/getting-started/hello-world/"] svg,
 html[data-theme="dark"] .landing-page a[href*="/guides/getting-started/slack-orb-tutorial/"] svg {
   color: var(--dark-text-muted);
@@ -406,7 +399,7 @@ html[data-theme="dark"] table.datatable tbody tr:nth-child(odd):hover {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0, 0, 0, 0); /* stylelint-disable-line property-no-deprecated */
   white-space: nowrap;
   border-width: 0;
 }

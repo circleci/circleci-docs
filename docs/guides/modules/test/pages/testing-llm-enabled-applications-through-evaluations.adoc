@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Test applications powered by large language models (LLMs) with evaluations, and automate evals in your CircleCI pipelines with the CircleCI Evals orb.
 :experimental:
 
@@ -77,9 +78,6 @@ With the CircleCI evals orb, evaluations:
 * Job step details can include direct links to your evaluation results stored on your third-party evaluation provider. When you need to further review the evaluation results in detail, this link enables you to navigate to and view your evaluation results.
 * Your evaluation results can be saved to a `.json` file, for evaluation testing.
 
-.Evaluations Job Step Details: Task Evals
-image::guides:ROOT:llmops/eval-job-run-eval-step.png[Evaluations Job Step Details: Task Evals]
-
 ==== Test evaluation results in CircleCI
 
 Evaluation testing enables you to determine if your evaluation results meet specified conditions. CircleCI evaluation testing uses a suite of test cases. Each test case represents a scenario with an assertion to check if a specified condition is true or false. If any test case fails, the evaluation test fails.
@@ -137,14 +135,8 @@ Evaluation testing results determine whether a job stops or continues, as follow
 Evaluation testing determines if your evaluation results meet specified conditions. Evaluation testing results are presented in the CircleCI web app in two locations:
 
 * In the step details
-+
-.Evaluation testing: Job Step Details
-image::guides:ROOT:llmops/eval-job-eval-test-step.png[Evaluation testing: Job Step Details]
 
 * In the tests tab. Additionally, when a test case has failed, its details are displayed.
-+
-.Evaluation testing: Test Failure Details
-image::guides:ROOT:llmops/eval-test-fail-detail.png[Evaluation testing: Test Failure Details]
 
 == Store credentials for your evaluations
 Store your credentials for LLM providers and LLMOps tools in CircleCI. Storing credentials in this way allows you to access them directly when configuring your pipeline.
@@ -154,11 +146,6 @@ To store your LLM provider credentials, follow these steps:
 . Navigate to menu:Project Settings[LLMOps]
 . Select btn:[Set Up] next to your chosen provider, and follow the in-app instructions.
 * When connecting an OpenAI account, you can also save the credentials for your evaluation platform, such as Braintrust and LangSmith. These credentials can then be used when setting up a pipeline that uses the CircleCI evals orb.
-
-.Project Settings > LLMOps: Create Context Modal Window in CircleCI
-image::guides:ROOT:llmops/create-context.png[Project Settings > LLMOps: Create Context Modal Window in CircleCI]
-.Project Settings > LLMOps: View contexts in CircleCI
-image::guides:ROOT:llmops/openai-context.png[Project Settings > LLMOps: View contexts in CircleCI]
 
 == Next steps
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, explanation
 :page-description: Split your tests across parallel nodes with the free, built-in static test splitting in Smarter Testing.
 
 Static test splitting reduces overall job time by dividing your tests across parallel execution nodes. It is built in to `circleci testsuite run` and is free, with no extra configuration in `test-suites.yml`.
@@ -18,9 +19,10 @@ Because the split is assigned before the tests run, it cannot account for fixed 
 
 Before using static test splitting, ensure you have completed the xref:getting-started-with-smarter-testing.adoc[Getting Started With Smarter Testing] guide and have:
 
-* Configured your `.circleci/test-suites.yml` with `discover` and `run` commands.
 * Verified your tests run successfully with the `testsuite` command.
-* Added a `store_test_results` step to your job, so CircleCI has the JUnit timing data it uses to split your tests. See xref:collect-test-data.adoc[Upload Test Results].
+* Uploaded your test results, so CircleCI has the JUnit timing data it uses to split your tests:
+** If you are using a built-in test suite (using `circleci testsuite run` without a `test-suites.yml` file) your test results are uploaded to CircleCI automatically because the `store-test-results` option is enabled.
+** If you are maintaining your own `test-suites.yml` file, set the `store-test-results` config option to `true` or add a `store_test_results` step to your pipeline configuration. See the xref:reference:ROOT:testsuite-configuration-reference.adoc#store-test-results[Testsuite Configuration Reference] and the xref:collect-test-data.adoc[Upload Test Results] guide.
 
 == 1. Set parallelism on your job
 
@@ -37,9 +39,6 @@ jobs:
       - run:
           name: Run tests
           command: circleci testsuite run "ci tests"
-      - store_test_results:
-          # Must match outputs.junit in test-suites.yml
-          path: test-reports
 ----
 
 == 2. Verify the split

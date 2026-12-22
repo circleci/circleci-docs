@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to, reference, explanation
 :page-description: Use the CircleCI Insights dashboard to track the health and usage of your projects, including credit usage, success rates and pipeline duration.
 :experimental:
 
@@ -47,8 +48,6 @@ Access from a pipeline::
 --
 Accessing Insights from a specific workflow or the pipelines dashboard opens the Insights dashboard at the workflow Insights level. From here you can use the breadcrumbs and job/test tabs to view Insights at other levels or get back to the Insights dashboard to select a different project.
 
-.Access insights from a pipeline in the CircleCI web app
-image::guides:ROOT:insights/insights-pipeline.png[Access insights from a pipeline in the CircleCI web app]
 --
 ====
 

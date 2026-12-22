@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, reference
 :page-description: Enable CircleCI jobs to go through a set of well-defined IP address ranges
 :experimental:
 
@@ -88,7 +89,7 @@ workflows:
 [#list-of-ip-address-ranges]
 == List of IP address ranges associated with the IP ranges feature
 
-_Last updated_: 2026-10-28
+_Last updated_: 2026-11-30
 
 Jobs that have been opted into the IP ranges feature will have one of the following IP address ranges associated with them:
 
@@ -96,22 +97,38 @@ Jobs that have been opted into the IP ranges feature will have one of the follow
 * 3.228.39.90
 * 13.216.76.60
 * 18.213.67.41
+* 32.188.157.58
+* 32.188.171.127
+* 32.190.109.147
 * 32.199.15.111
 * 34.194.94.201
 * 34.194.144.202
 * 34.197.6.234
 * 34.203.182.179
+* 34.208.87.244
+* 34.214.119.110
 * 34.231.217.224
 * 34.233.141.181
+* 35.80.140.147
+* 35.80.151.158
 * 35.169.17.173
 * 35.174.253.146
 * 44.214.209.165
+* 44.225.54.69
+* 44.233.104.141
+* 44.237.139.100
+* 44.245.197.95
+* 44.253.2.147
 * 52.3.128.216
 * 52.4.195.249
 * 52.5.58.121
 * 52.21.153.129
+* 52.32.4.119
+* 52.39.30.235
 * 52.72.72.233
+* 52.88.100.253
 * 52.203.234.139
+* 54.69.225.204
 * 54.80.154.85
 * 54.92.235.88
 * 54.92.251.216
@@ -145,7 +162,9 @@ To query these, you can use any DNS resolver. Here is an example using `dig` wit
 dig all.knownips.circleci.com A +short
 ----
 
-Notifications of a change to this list will be sent out by email to all customers who have at least one job opted into the IP ranges feature. *30 days notice* will be given before changes are made to the existing set of IP address ranges. This page and the machine-consumable list will also be updated when there are upcoming changes.
+CircleCI emails notifications of changes to this list to the technical and security contacts set under menu:Org[Overview] at the time of sending. If your organization has no contacts set, it does not receive these emails. CircleCI gives *30 days notice* before changing the existing set of IP address ranges. CircleCI also updates this page and the machine-consumable list when changes are coming.
+
+If you rely on IP ranges, add technical and security contacts for your organization, up to five of each. A shared team alias works better than individual addresses. For steps, see xref:integration:notifications.adoc#organization-level-contacts[Organization-Level Contacts].
 
 [#pricing]
 == IP ranges feature pricing
@@ -162,9 +181,6 @@ image::guides:ROOT:ip-ranges.png[Screenshot showing the location of the IP range
 In addition to the *IP Ranges Usage* summary, you can select the *IP Ranges* tab to find more details about your data usage. In this tab, the IP ranges usage value represents the raw number of bytes in or out of the Docker container during execution of a job with IP ranges enabled. This number includes the job's overall network transfer _and_ any other bytes that go in or out of the Docker container.
 
 On the *Resources* tab within the *Job Details* UI page, you can view approximations of network transfer for any Docker job, even those without the IP ranges feature enabled. This approximation can be used to predict the cost of enabling the IP ranges feature on a job without having to turn the feature on. Convert the value to GB if it is not already in GB and multiply by 450 credits to predict the approximate cost. You can also view whether or not the job has IP ranges enabled by viewing the IP Ranges badge.
-
-.Approximate network transfer on the Resources tab
-image::guides:ROOT:resources-network-transfer.png[Screenshot showing the approximate network transfer]
 
 [#known-limitations]
 == Known limitations
@@ -202,7 +218,7 @@ The machines that execute all jobs on CircleCI's platform, not just jobs opted i
 
 An exhaustive list of IP addresses that CircleCI's traffic may come from can be found by looking up each cloud provider's IP address ranges. AWS and GCP offer endpoints to find this information:
 
-* link:https://ip-ranges.amazonaws.com/ip-ranges.json[AWS]: CircleCI uses the _us-east-1_ and _us-east-2_ regions.
+* link:https://ip-ranges.amazonaws.com/ip-ranges.json[AWS]: CircleCI uses the _us-east-1_, _us-east-2_, _us-west-1_, and _us-west-2_ regions.
 * link:https://www.gstatic.com/ipranges/cloud.json[GCP]: CircleCI uses the _us-east1_ and _us-central1_ regions.
 
 CAUTION: CircleCI _does not recommend_ configuring an IP-based firewall using the AWS or GCP IP addresses. The vast majority are not CircleCI's machines. CircleCI can _not guarantee_ that the addresses in the AWS or GCP endpoints persist from day-to-day, as these addresses are reassigned continuously.

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Configure CircleCI to deploy to Firebase by installing firebase-tools as a dev dependency and authenticating with a service account.
 :experimental:
 

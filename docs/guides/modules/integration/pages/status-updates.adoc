@@ -4,7 +4,8 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
-:page-description: See how CircleCI reports pipeline status to your VCS with commit statuses, GitHub Checks, and Cursor Origin checks, and how to set up each.
+:page-content-type: explanation, how-to
+:page-description: See how CircleCI reports pipeline status to your VCS with commit statuses, GitHub Checks, Cursor Origin checks, and Forgejo statuses, and how to set up each.
 :experimental:
 
 ifndef::server[]
@@ -38,6 +39,11 @@ CircleCI reports status updates to your VCS at the job level or the workflow lev
 | <<cursor-origin-checks,Cursor Origin Checks>>
 | Workflow
 | Cursor Origin
+| On by default.
+
+| <<forgejo-commit-statuses,Forgejo Commit Statuses>>
+| Job
+| Forgejo
 | On by default.
 
 | <<gitlab-status-updates,GitLab Status Updates>>
@@ -117,6 +123,7 @@ The workflow name prefix for approval and no-op jobs provides additional context
 
 NOTE: **Need to find the workflow for a regular job?** Click through to the CircleCI dashboard. The full workflow context is visible there.
 
+[#disable-commit-status-updates]
 === Disable commit status updates
 
 ifndef::server[]
@@ -132,7 +139,7 @@ include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 You can re-enable commit status updates by setting **VCS Status Updates** to `on`.
 
 ifndef::server[]
-NOTE: The **VCS Status Updates** setting affects GitHub and Bitbucket Cloud commit status updates. It does not affect GitLab status updates, which you cannot disable, or Cursor Origin checks.
+NOTE: The **VCS Status Updates** setting affects GitHub, Bitbucket Cloud, and Forgejo commit status updates. It does not affect GitLab status updates, which you cannot disable, or Cursor Origin checks.
 endif::server[]
 ifdef::server[]
 NOTE: The **VCS Status Updates** setting affects GitHub commit status updates.
@@ -182,6 +189,16 @@ Your project continues to receive commit status updates after you turn on GitHub
 
 To show workflow status only, see <<disable-commit-status-updates,Disable Commit Status Updates>>.
 
+GitHub Checks and GitHub App commit status updates use separate GitHub rate limits. See <<github-rate-limits,GitHub Rate Limits>>.
+
+[#github-oauth-saml-sso]
+=== GitHub OAuth SAML SSO
+
+If you use SAML SSO with a `github` type organization, be aware that it can affect settings that control how CircleCI reports build status back to GitHub. Enabling SAML protection on a GitHub org can cause changes to CircleCI's settings related to GitHub Checks and GitHub status updates. Ensure these settings are configured for their desired state after enabling SAML for your organization. You can find these settings at:
+
+* GitHub Checks: in the CircleCI web app, select menu:Org[VCS Connections > Manage GitHub Checks]
+* GitHub status updates: in the CircleCI web app, select menu:Project Settings[Advanced > GitHub Status Updates]
+
 === Disable GitHub Checks for a project
 
 . In the CircleCI web app, select **Org** in the sidebar.
@@ -216,6 +233,49 @@ To fix this, deselect the `ci/circleci:build` status key in your branch protecti
 . In GitHub, go to menu:Settings[Branches].
 . Select **Edit** on the protected branch.
 . Deselect the `ci/circleci:build` status key.
+
+If a workflow completes in CircleCI but its check run in GitHub does not show success or failure, a GitHub rate limit can be the cause. See <<github-rate-limits,GitHub Rate Limits>>.
+endif::server[]
+
+ifndef::server[]
+[#github-rate-limits]
+== GitHub rate limits
+
+GitHub limits the number of API requests an app installation can make each hour. CircleCI uses these requests to report status to GitHub. When an installation gets close to its limit, CircleCI sends fewer of the less important updates, so that the final results of your jobs and workflows can still reach GitHub.
+
+This section applies to GitHub App commit status updates and GitHub Checks (check runs). It does not apply to GitHub OAuth integrations.
+
+[#github-app-commit-status-rate-limits]
+=== GitHub App commit status updates
+
+GitHub App commit status updates use the rate limit of the CircleCI GitHub App installation for your organization. Other CircleCI activity for your organization also counts toward this limit.
+
+When usage is high and on pace to exceed the limit before it resets, CircleCI stops sending job started (pending) statuses until the limit resets. CircleCI still sends a status when each job completes.
+
+[#github-checks-rate-limits]
+=== GitHub Checks (check runs)
+
+GitHub Checks uses the rate limit of the CircleCI Checks app installation. Only check runs count toward this limit, so commit status updates and other CircleCI activity do not affect it.
+
+When usage is on pace to exceed the limit, CircleCI reduces check run updates in two levels:
+
+* First level: CircleCI stops updating check runs as each job progresses. CircleCI updates a check run only when the workflow is created and when the workflow completes. This level lasts until the limit resets.
+* Second level: At higher usage, CircleCI also delays creating the check run when the workflow is created. The check run can first appear in GitHub when the workflow completes. This level ends when usage slows down.
+
+[#github-rate-limit-reached]
+=== Updates after a rate limit is reached
+
+When usage reaches the GitHub App or GitHub Checks rate limit, CircleCI stops sending updates to GitHub until the limit resets. After the limit resets, CircleCI makes a best effort to send the updates it held back. CircleCI might not send some of these updates if they risk affecting the following rate limit window.
+
+[#github-rate-limit-missing-status]
+=== Fix a missing final status in GitHub
+
+A GitHub rate limit can stop a final status from reaching GitHub after a job or workflow completes in CircleCI:
+
+* Commit status updates: A job completes in CircleCI, but its commit status in GitHub does not show success or failure.
+* GitHub Checks: A workflow completes in CircleCI, but its check run in GitHub does not show success or failure.
+
+To fix a missing final status, rerun the workflow to send new updates to GitHub. If the status still does not update, link:https://support.circleci.com/hc/en-us/requests/new[Contact CircleCI Support].
 endif::server[]
 
 ifndef::server[]
@@ -231,6 +291,22 @@ Each check is named `CircleCI / <workflow_name>`, for example `CircleCI / my-wor
 * On a pull request, in the merge box on the **Activity** tab and in the **Checks** tab.
 
 Select **Details** on a commit, or select the check in the **Checks** tab of a pull request, to see the workflow's jobs and their results. Each job links to the job in the CircleCI web app, and **View on CircleCI** opens the workflow.
+endif::server[]
+
+ifndef::server[]
+[#forgejo-commit-statuses]
+== Forgejo commit statuses
+
+NOTE: The Forgejo integration is in beta.
+
+For Forgejo projects, CircleCI reports a commit status for each job. Forgejo has no checks, so CircleCI uses commit statuses only. Commit statuses are on by default. To turn them off, see <<disable-commit-status-updates>>.
+
+Each status is named `ci/circleci: <job_name>`, for example `ci/circleci: build`. Statuses appear in the following locations in Forgejo:
+
+* On a pull request, next to each commit.
+* On a pull request, in the merge box above the merge button.
+
+Select **Details** on a status to open the job in the CircleCI web app.
 endif::server[]
 
 ifndef::server[]

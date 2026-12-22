@@ -6,7 +6,7 @@
     try {
       const stored = localStorage.getItem('theme')
       if (stored === 'light' || stored === 'dark' || stored === 'auto') return stored
-    } catch (e) {
+    } catch {
       // localStorage may be unavailable
     }
     return 'auto' // Default to auto (follow system)
@@ -32,15 +32,15 @@
 
     try {
       localStorage.setItem('theme', preference)
-    } catch (e) {
+    } catch {
       // localStorage may be unavailable in private browsing
     }
 
-    updateUI(preference, resolvedTheme)
+    updateUI(preference)
   }
 
   // Update button icon and menu checkmarks
-  function updateUI (preference, resolvedTheme) {
+  function updateUI (preference) {
     const button = document.getElementById('theme-toggle-button')
     const menu = document.getElementById('theme-toggle-menu')
     const lightIcon = document.getElementById('theme-icon-light')
@@ -135,7 +135,7 @@
         const resolvedTheme = e.matches ? 'dark' : 'light'
         document.documentElement.setAttribute('data-theme', resolvedTheme)
         document.documentElement.style.colorScheme = resolvedTheme
-        updateUI(preference, resolvedTheme)
+        updateUI(preference)
       }
     })
   }
@@ -170,8 +170,7 @@
 
     if (button && menu) {
       const preference = getThemePreference()
-      const resolvedTheme = getResolvedTheme(preference)
-      updateUI(preference, resolvedTheme)
+      updateUI(preference)
 
       // Button click toggles menu
       button.addEventListener('click', toggleMenu)

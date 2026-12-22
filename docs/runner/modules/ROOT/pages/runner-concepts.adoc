@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Understand the core concepts behind CircleCI's self-hosted runner, including namespaces, resource classes, task-agent, container-agent, and concurrency.
 :page-aliases: guides:execution-runner:runner-concepts.adoc
 :experimental:

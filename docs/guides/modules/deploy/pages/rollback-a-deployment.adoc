@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: Roll back a deployment to a previous stable version using a CircleCI rollback pipeline or workflow re-run.
 :experimental:
 :page-show-readtime: true
@@ -62,9 +63,6 @@ To perform a rollback using the rollback pipeline you can select the btn:[Rollba
 . Select the *Overview* link for your project.
 . Select btn:[Rollback].
 . Select btn:[Rollback by running rollback pipeline]. This opens the rollback execution modal.
-+
-.Rollback modal
-image::guides:ROOT:deploy/rollback-execution-modal.png[Rollback execution modal]
 +
 The modal displays several configuration options with parameters auto-filled based on your rollback configuration. The following sections explain each required property:
 +

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Install and authorize the Google Cloud SDK in your primary container, create a service account, and authenticate to Google Container Registry.
 :experimental:
 

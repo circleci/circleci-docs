@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: tutorial, how-to, reference
 :page-description: Tutorial outlining how to set up the CircleCI release agent, covering creating an environment integration, installing the release agent and creating components.
 :experimental:
 :page-aliases: set-up-circleci-deploys.adoc, set-up-the-release-agent.adoc
@@ -135,9 +136,6 @@ image::guides:ROOT:releases/release-agent-setup.png[Screenshot showing the relea
 *** Add CircleCI's release agent Helm repository.
 *** Install CircleCI's release agent into your Kubernetes cluster with Helm.
 ** *Component setup*, which has the following steps:
-+
-.Component setup
-image::guides:ROOT:releases/component-setup.png[Screenshot showing the component setup page]
 +
 *** Add CircleCI components and enable deployment tracking.
 *** Display component deployment trigger (optional).

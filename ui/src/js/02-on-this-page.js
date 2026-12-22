@@ -23,13 +23,13 @@
   }
   var headings = find(headingsSelector.join(','), article.parentNode)
   if (!headings.length) {
-    var menu = sidebar.querySelector('.toc-menu')
-    if (!menu) {
-      menu = document.createElement('div')
-      menu.className = 'toc-menu'
-      sidebar.appendChild(menu)
+    var emptyMenu = sidebar.querySelector('.toc-menu')
+    if (!emptyMenu) {
+      emptyMenu = document.createElement('div')
+      emptyMenu.className = 'toc-menu'
+      sidebar.appendChild(emptyMenu)
     }
-    menu.innerHTML = '' // No title, no placeholder, just empty
+    emptyMenu.innerHTML = '' // No title, no placeholder, just empty
     return
   }
 

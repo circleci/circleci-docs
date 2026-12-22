@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-audience: developer
 :experimental:
+:page-content-type: how-to, explanation
 :page-description: Automatically detect and retry failed tests during a test run to reduce the impact of flaky tests. Enable the feature in your test-suites.yml file.
 :page-show-readtime: true
 
@@ -80,7 +81,7 @@ flowchart LR
 
 Before enabling auto rerun failed tests, ensure you have completed the xref:getting-started-with-smarter-testing.adoc[Getting Started With Smarter Testing] guide and have:
 
-* Configured your `.circleci/test-suites.yml` with `discover` and `run` commands.
+include::ROOT:partial$shared-sections/testsuite-define-suite-prerequisite.adoc[]
 * Verified your tests run successfully with the `testsuite` command.
 * Correctly configured JUnit XML output in `.circleci/test-suites.yml`.
 

@@ -53,7 +53,7 @@ Flags change what a command does. Pass flags under `with:` in the step, without 
 version: 2.1
 
 functions:
-  go: github.com/circleci-functions/setup-go@v0.7.0
+  go: github.com/circleci-functions/setup-go@v0.8.0
 
 jobs:
   test:
@@ -73,7 +73,23 @@ workflows:
       - test
 ----
 
-To see a function's commands and flags, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <name>`.
+To see a function's commands, flags, and outputs, read its README in the xref:functions-catalog.adoc[Functions Catalog] or run `circleci function get <function-name>`.
+
+[#function-step-keys]
+=== Function step keys
+
+A function step takes the following keys:
+
+* `id`: An identifier for the step. Later steps in the job use it to read the step's outputs, as described in xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
+* `with`: The flags to pass to the command, as described in <<flags>>.
+* `max_auto_reruns`: The number of times to rerun the step if it fails.
+* `auto_rerun_delay`: The time to wait before each rerun.
+
+For the rules and an example, see xref:guides:orchestrate:automatic-reruns.adoc#automatic-function-step-reruns[Automatic Function Step Reruns].
+
+== Outputs
+
+A function step can set _outputs_: named values that later steps in the same job read. Give the step an `id`, and read an output with a reference in the form `${{ steps.<id>.outputs.<output-name> }}`. For the full rules, see xref:guides:orchestrate:step-outputs.adoc[Use Step Outputs to Share Data Between Steps].
 
 [#aliases]
 == Aliases
@@ -83,8 +99,8 @@ The key you give a function under `functions` is its _alias_. Steps call the fun
 [,yaml]
 ----
 functions:
-  go: github.com/circleci-functions/setup-go@v0.7.0
-  aws: github.com/circleci-functions/setup-aws@v0.4.0
+  go: github.com/circleci-functions/setup-go@v0.8.0
+  aws: github.com/circleci-functions/setup-aws@v0.5.0
 ----
 
 You choose the alias. When you add a function with `circleci function add`, the alias defaults to the function's name, and `--as` sets a different one. If the default alias clashes with an orb or command in your configuration, the CLI appends `-fn` to the alias.
@@ -92,18 +108,20 @@ You choose the alias. When you add a function with `circleci function add`, the 
 [#versioning]
 == Versioning
 
-Functions use semantic versioning. Each release has a version led by `v`, in `vMAJOR.MINOR.PATCH` format, for example `v0.7.0`.
+Functions use semantic versioning. Each release has a version led by `v`, in `vMAJOR.MINOR.PATCH` format, for example `v0.8.0`.
 
 You pin each function to an exact version. Partial versions such as `v0` and labels such as `latest` are not accepted, so your jobs use the same function version until you change the pin.
+
+Published versions are immutable. After CircleCI publishes a version, its contents never change. To fix a problem, CircleCI publishes a new version, and you update your pin when you are ready.
 
 [#update-a-function-version]
 === Update a function version
 
-To see the published versions of a function, run:
+To see the published versions of a function and its outputs, run:
 
 [source,console]
 ----
-$ circleci function get <name>
+$ circleci function get <function-name>
 ----
 
 To move a declared function to its latest release, run `circleci function update` with its alias. To pin a specific version, add `--version`:
@@ -111,10 +129,31 @@ To move a declared function to its latest release, run `circleci function update
 [source,console]
 ----
 $ circleci function update go
-$ circleci function update go --version v0.7.0
+$ circleci function update go --version v0.8.0
 ----
 
 To list the functions your configuration declares and the versions they are pinned to, run `circleci function list --pinned`.
+
+[#update-functions-automatically]
+=== Update functions automatically
+
+link:https://docs.renovatebot.com/[Renovate] updates the functions in your configuration the same way it updates orbs and Docker images. Its link:https://docs.renovatebot.com/modules/manager/circleci/[CircleCI manager] reads the `functions` key and opens a pull request that moves each function to its latest release.
+
+Renovate looks up function releases on GitHub. A release reaches CircleCI a few minutes after it appears on GitHub, so delay updates with `minimumReleaseAge`:
+
+.A Renovate rule that waits an hour before updating functions
+[source,json]
+----
+{
+  "packageRules": [
+    {
+      "matchManagers": ["circleci"],
+      "matchDepTypes": ["function"],
+      "minimumReleaseAge": "1 hour"
+    }
+  ]
+}
+----
 
 [#configuration-validation]
 == Configuration validation
@@ -167,7 +206,7 @@ Orbs and functions both help you reuse work across pipelines, and you can use bo
 
 | Versions
 | Pinned to a full or partial semantic version.
-| Pinned to an exact semantic version.
+| Pinned to an exact semantic version. Published versions are immutable.
 |===
 --
 
@@ -176,4 +215,3 @@ Orbs and functions both help you reuse work across pipelines, and you can use bo
 
 * Refer to xref:functions-intro.adoc[Functions Overview] for a starting point on using functions.
 * Refer to xref:functions-catalog.adoc[Functions Catalog] for the full list of functions, with a link to each function's README.
-* Refer to xref:functions-faq.adoc[Functions FAQ] for answers to common questions about using functions.

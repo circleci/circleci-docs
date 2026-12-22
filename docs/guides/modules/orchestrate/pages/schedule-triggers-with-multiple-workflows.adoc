@@ -1,8 +1,9 @@
 = Schedule triggers with multiple workflows
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, bitbucket, cursor-origin
+:page-vcs: github, github-enterprise, bitbucket, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: "Learn how to set conditionals for schedule triggers in multiple workflows."
 :experimental:
 :page-aliases: schedule-pipelines-with-multiple-workflows.adoc

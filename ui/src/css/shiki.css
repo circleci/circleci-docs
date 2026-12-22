@@ -8,6 +8,7 @@
 
 /* Ensure Shiki code blocks get the same padding and display treatment */
 /* Note: !important needed to override Shiki's inline styles from Dracula theme */
+/* stylelint-disable-next-line no-duplicate-selectors */
 .doc pre.shiki.highlight {
   background: var(--dark-surface-tertiary) !important;
   display: block;

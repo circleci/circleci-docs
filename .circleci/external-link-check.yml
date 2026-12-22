@@ -14,12 +14,12 @@ version: 2.1
 #   this pipeline only runs on the schedule.
 
 orbs:
-  go: circleci/go@4.0.3
+  go: circleci/go@4.0.4
 
 executors:
   node_executor:
     docker:
-      - image: cimg/node:24.22.2
+      - image: cimg/node:24.23.0
     resource_class: medium+.gen2
     working_directory: ~/project
 

@@ -4,6 +4,7 @@
 :page-vcs: github
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn about Chunk by CircleCI and how it can automatically identify and fix flaky tests in your CI/CD pipelines.
 :experimental:
 :page-noindex: true
@@ -66,9 +67,6 @@ To set up a "Fix flaky tests" task follow these steps:
 . Select btn:[Start task] to complete the setup.
 
 When you select btn:[Start task] Chunk starts running immediately and follows the schedule you set up.
-
-.Chunk Assign Task modal
-image::guides:ROOT:chunk/assign-task.png[Chunk assign task modal]
 
 === Chunk environment setup
 
@@ -156,9 +154,6 @@ Chunk tasks can be one of two types:
 *Manual tasks*:: Created by prompting Chunk from the chat interface. Manual tasks appear in the list view immediately after first message to Chunk.
 *Schedule tasks*:: Created via the btn:[Schedule a task] button. Schedule tasks appear once the task runs on the selected schedule and if Chunk was able to open a fixPR.
 
-.See Chunk tasks listed below chat interface
-image::guides:ROOT:chunk/chunk-chat.png[Chunk tasks listed in chat view]
-
 Once a fix is available the row is marked as "PR opened". Select a row to view the task overview. This includes the following information:
 
 * Summary of the fix.
@@ -239,7 +234,3 @@ If you get the following error inside a Chunk task, this indicates that your Ope
 [source,shell]
 Action required - agent execution error
 The agent ran into an error while executing this task. See our community forum for how to solve this error.
-
-== Frequently asked questions
-
-include::guides:ROOT:partial$faq/chunk.adoc[]

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: reference, explanation, how-to
 :page-description: Find pre-built Docker convenience images maintained by CircleCI, with best practices for pinning images and a listing by language, service, and tag.
 :page-aliases: guides:execution-managed:circleci-images.adoc
 :experimental:

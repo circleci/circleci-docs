@@ -2,6 +2,29 @@
 ;(function () {
   'use strict'
 
+  // Put the search box in its own row directly below the header row. The library
+  // redraws the table on search and sort, so re-attach the row after each redraw.
+  function moveSearchIntoHeader (dataTable, table) {
+    const search = dataTable.wrapperDOM && dataTable.wrapperDOM.querySelector('.datatable-search')
+    const thead = table.querySelector('thead')
+    if (!search || !thead) return
+
+    const row = document.createElement('tr')
+    row.className = 'datatable-search-row'
+    const cell = document.createElement('th')
+    cell.colSpan = thead.querySelector('tr').children.length
+    cell.appendChild(search)
+    row.appendChild(cell)
+
+    const place = () => {
+      if (row.parentNode !== thead) thead.appendChild(row)
+    }
+    place()
+    dataTable.on('datatable.update', place)
+    dataTable.on('datatable.sort', place)
+    dataTable.on('datatable.search', place)
+  }
+
   // Initialize Simple DataTables on tables with specific class
   function initializeDataTables () {
     const tables = document.querySelectorAll('table.datatable')
@@ -48,7 +71,7 @@
           const totalColumns = table.querySelector('thead tr').children.length
           const nonSortableColumns = noSortClasses.map((cls) => {
             const match = cls.match(/no-sort-col-(\d+)/)
-            return match ? parseInt(match[1]) : null
+            return match ? parseInt(match[1], 10) : null
           }).filter((col) => col !== null)
 
           console.log('Non-sortable columns:', nonSortableColumns)
@@ -80,7 +103,7 @@
           }
         }
 
-        new DataTable(table, {
+        const dataTable = new DataTable(table, {
           searchable: true,
           sortable: true,
           paging: false,
@@ -94,6 +117,8 @@
           },
           columns: columnConfig,
         })
+
+        moveSearchIntoHeader(dataTable, table)
 
         console.log(`Simple DataTable initialized successfully for table ${index + 1}`)
       } catch (error) {

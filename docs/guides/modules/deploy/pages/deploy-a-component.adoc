@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Deploy a component to a target environment using a CircleCI deploy pipeline.
 :experimental:
 :page-show-readtime: true
@@ -25,9 +26,6 @@ To deploy a component using the deploy pipeline you can select the btn:[Deploy] 
 . Select **Projects** from the sidebar and locate your project from the list. You can use the search to help.
 . Select the *Overview* link for your project.
 . Select btn:[Deploy]. This opens the deploy execution modal.
-+
-.Deploy execution modal
-image::guides:ROOT:deploy/deploy-execution-modal.png[Deploy execution modal]
 +
 The modal displays several configuration options with parameters auto-filled based on your deploy configuration. The following sections explain each required property:
 +

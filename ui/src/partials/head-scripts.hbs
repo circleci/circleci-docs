@@ -22,18 +22,382 @@
     document.documentElement.style.colorScheme = resolvedTheme
   })()
 </script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('consent', 'default', {
+    'ad_personalization': 'granted',
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'analytics_storage': 'granted',
+    'functionality_storage': 'granted',
+    'personalization_storage': 'granted',
+    'wait_for_update': 500
+  });
+
+  gtag('consent', 'default', {
+    'ad_personalization': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'analytics_storage': 'denied',
+    'functionality_storage': 'denied',
+    'personalization_storage': 'denied',
+    'wait_for_update': 500,
+    'region': [
+      'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
+      'FI', 'FR', 'GB', 'GG', 'GR', 'HR', 'HU', 'IE', 'IM', 'IS',
+      'IT', 'JE', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL',
+      'PT', 'RO', 'SE', 'SI', 'SK', 'BR', 'CA-QC', 'MX'
+    ]
+  });
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+
+  // Cookiebot deletes declined cookies only when consent changes, and a 6sense
+  // script still on the page re-sets its first-party cookies right after
+  // (WBCT-1465). Clear them on every page load without marketing consent.
+  window.addEventListener('CookiebotOnConsentReady', function () {
+    if (window.Cookiebot.consent.marketing) return;
+    ['_gd_visitor', '_gd_session', '_gd_svisitor'].forEach(function (name) {
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    });
+  });
+
+  // GPC states (WBCT-1564). Visitors here arrive with implied consent (no banner).
+  // With GPC set, turn off Marketing only, before Cookiebot releases any tag.
+  // Codes match Cookiebot.userCountry. Keep in sync with the Manager's geotargeting.
+  var GPC_REGIONS = ['US-06', 'US-08', 'US-09', 'US-10', 'US-24', 'US-27',
+                     'US-30', 'US-31', 'US-33', 'US-34', 'US-41', 'US-48'];
+  // Do Not Sell flag (WBCT-1842). cc_dns_optout on .circleci.com holds the latest Marketing
+  // choice: 1 for an opt-out, 0 for an opt-in. It reaches hosts that keep their own
+  // CookieConsent (brand): Cookiebot's sharing never carries a decline outside the banner
+  // regions. Like GPC it only sets implied consent; a host's own explicit choice beats it.
+  // No identifier; 12 months, like CookieConsent, rewritten on every load that finds it
+  // (Safari caps script-set cookies at 7 days).
+  // privacy-choices.js calls ccDnsFlag for our dialog, where Cookiebot.changed stays false.
+  function ccDnsFlag(optedOut) {
+    var host = location.hostname;
+    if (host !== 'circleci.com' && !/\.circleci\.com$/.test(host)) return;
+    document.cookie = 'cc_dns_optout=' + (optedOut ? 1 : 0) +
+      '; max-age=31536000; domain=.circleci.com; path=/; SameSite=Lax; Secure';
+  }
+  // Choices made in Cookiebot's own dialog (the banner, and Cookie Preferences). Every explicit
+  // save writes the flag, so it matches the Marketing value of the latest save on any host.
+  window.addEventListener('CookiebotOnConsentReady', function () {
+    var cb = window.Cookiebot;
+    if (cb.changed && cb.consent.method === 'explicit') ccDnsFlag(!cb.consent.marketing);
+  });
+  // Implied consent (no banner): Marketing off when GPC applies or the flag is 1, before
+  // Cookiebot releases any tag, and back on when the flag is 0 (a later opt-in elsewhere).
+  // Never back on with GPC set, in any region: once our override stores consent, Cookiebot
+  // turns every category off for GPC itself. Explicit consent is left alone.
+  window.addEventListener('CookiebotOnLoad', function () {
+    var cb = window.Cookiebot, c = cb && cb.consent;
+    if (!c) return;
+    var m = /(?:^|;\s*)cc_dns_optout=([01])(?:;|$)/.exec(document.cookie);
+    // Refresh what is there. With no flag at all, back-fill a decline made before the flag
+    // existed; a 0 is a later opt-in, so it is never overwritten.
+    if (m) ccDnsFlag(m[1] === '1');
+    else if (c.method === 'explicit' && !c.marketing) ccDnsFlag(true);
+    if (c.method !== 'implied') return;
+    var gpc = navigator.globalPrivacyControl === true;
+    var off = (!!m && m[1] === '1') ||
+              (gpc && GPC_REGIONS.indexOf(String(cb.userCountry).toUpperCase()) !== -1);
+    if (c.marketing && off) cb.submitCustomConsent(c.preferences, c.statistics, false, true);
+    else if (!c.marketing && !gpc && !!m && m[1] === '0') {
+      cb.submitCustomConsent(c.preferences, c.statistics, true, true);
+    }
+  });
+</script>
 {{#with site.keys.cookiebot}}
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{this}}" data-blockingmode="auto" type="text/javascript"></script>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{this}}" type="text/javascript"></script>
 {{/with}}
 {{#with site.keys.googleAnalytics}}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{this}}"></script>
-    <script>function gtag(){dataLayer.push(arguments)};window.dataLayer=window.dataLayer||[];gtag('js',new Date());gtag('config','{{this}}')</script>
+    <script type="text/plain" data-cookieconsent="marketing">
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','{{this}}');
+    </script>
 {{/with}}
 <script src="https://cdn.jsdelivr.net/npm/algoliasearch@4/dist/algoliasearch-lite.umd.js"></script>
 {{#with site.keys.segmentWrite }}
     <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
     <script>
         !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="{{this}}";;analytics.SNIPPET_VERSION="5.2.1";
+
+          // Redact credentials and personal data from URLs before any event is sent
+          // (WBCT-1829, WBCT-1848). This is the docs copy of the circleci.com and blog
+          // middleware (circleci.com src/_includes/morph/base/segment.html); keep the
+          // shared rules in step with it. Docs-only differences:
+          //   - KEEP also lists section and component (docs search facets). q and
+          //     highlight (search text) stay off it, so their values become REDACTED.
+          //   - The dd_docs_page properties fullPath and page are redacted as paths,
+          //     and hash (no leading #) as a fragment.
+          //   - The search box event sends no query text (see 07-search.js).
+          //   - A plain fragment may be up to 100 characters (40 elsewhere), because
+          //     docs heading IDs are long. Anchors hold only letters, digits, _, / and
+          //     -, so an email can't fit, and token shapes are still checked by isToken.
+          //   - Click IDs, ad parameters and UTMs are kept only with Marketing consent,
+          //     because Segment loads under Statistics.
+          // This is an allowlist: a query value is kept only when its key
+          // is listed below, and every check fails closed.
+          //   Query: keys on the allowlist (ad and campaign IDs, utm_*, paging and
+          //     filter keys; not search text such as query) keep their value unless it
+          //     holds an @ or a token. Other keys keep their name and get REDACTED. A
+          //     key that isn't a short plain name, or that looks like a token, loses
+          //     the whole pair.
+          //   Fragment: kept only when it is a plain anchor (#faq, #/a/b).
+          //   Path: a segment with text before an @ (an email) or a CCIPAT_/CCIPRJ_
+          //     token is replaced. 40-hex is not checked in paths: SHAs and digests
+          //     appear there.
+          //   mailto: kept only for one plain @circleci.com address (anything encoded
+          //     is redacted).
+          //   Search text (properties.query) and UTM values (context.campaign): any @
+          //     or token replaces the whole value.
+          // Anything still encoded after 4 decoding passes counts as unsafe, in text
+          // and URLs alike. Each pass applies NFKC first, so fullwidth escapes decode. If
+          // redaction throws, the URL-like fields are blanked, and the event is
+          // dropped if they can't be.
+          // Accepted trade-offs: values of unlisted keys are lost (the key stays);
+          // any search containing @ is redacted (node@latest too); a path segment such
+          // as node@5.1.0 is redacted; non-ASCII anchors (ja, zh, ko headings) become
+          // #REDACTED; loose URL detection on event properties can rewrite plain text
+          // that starts with #, / or ? (kept: tightening could let a raw href skip
+          // redaction). Not covered: GTM tags and Segment device-mode destinations read
+          // the raw URL (Amplitude only with Marketing consent); Segment's ajs_
+          // querystring traits; credentials inside an allowlisted value other than
+          // CircleCI token shapes.
+          // The allowlist comes from the parameter names seen on circleci.com page
+          // events (Omni, 90 days to 2026-12-08). Add a key here only if its value is
+          // never personal: per-person IDs (_gl, _ga, __hstc, _hsenc) stay out. 6si_*
+          // (6sense visitor and account IDs) is kept on purpose, for account attribution.
+          (function () {
+            var R = 'REDACTED';
+            var KEEP_MARKETING = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'fbclid', 'msclkid',
+              'li_fat_id', 'rdt_cid', 'ttclid', 'campaign_id', 'ad_id', 'ad_group_id', 'ad_account_id'];
+            var KEEP = ['gh_jid', 'gh_src', 'lang', 'source-button', 'intent', 'hubs_content', 'hubs_content-cta',
+              'hubs_signup-cta', 'ref', 'coupon', 'page', 'pagesize', 'category', 'filter-categories',
+              'filterby', 'imagetype', 'status', 'view', 'vcs', 'version', 'section', 'component'];
+            var UTF8_SEQ = /%[0-7][0-9A-Fa-f]|%[CDcd][0-9A-Fa-f]%[89ABab][0-9A-Fa-f]|%[Ee][0-9A-Fa-f](%[89ABab][0-9A-Fa-f]){2}|%[Ff][0-7](%[89ABab][0-9A-Fa-f]){3}/g;
+            var KEEP_MARKETING_PREFIX = /^(utm_|hsa_|6si_)/;
+            var MARKETING_PAIR = new RegExp('(^|[^a-z0-9])(' + KEEP_MARKETING.join('|') + '|' +
+              KEEP_MARKETING_PREFIX.source.slice(1) + '[a-z0-9_.\\-\\[\\]]*)=', 'i');
+            // Algolia instantsearch routing writes <index>[query] and <index>[page].
+            // Routing is off on both sites, so <index>[query] values are redacted and
+            // only [page] is kept.
+            var KEEP_SEARCH = /^[a-z0-9._-]+\[page\]$/;
+            var PLAIN_KEY = /^[A-Za-z0-9_.\-\[\]]{1,32}$/;
+            var PLAIN_FRAG = /^[A-Za-z0-9_\/-]{0,100}$/;
+            // CircleCI token shapes: CCIPAT_/CCIPRJ_ personal and project tokens, and
+            // 40-hex legacy API tokens.
+            var CCI_TOKEN = /CCIP(AT|RJ)_/i;
+            var HEX_TOKEN = /(^|[^0-9a-f])[0-9a-f]{40}([^0-9a-f]|$)/i;
+            var MAILTO_OK = /^mailto:[a-z0-9._+-]+@circleci\.com$/;
+            var URL_FIELDS = ['url', 'search', 'referrer', 'path'];
+            var URL_LIKE = /^((https?:)?\/\/|[\/?#]|mailto:)/i;
+            // Set for each event, because consent can change after Segment loads.
+            var marketing = false;
+
+            function nfkc(s) {
+              return s.normalize ? s.normalize('NFKC') : s;
+            }
+
+            // Decode each run of valid escapes, leaving a stray % as text. When a run
+            // won't decode (e.g. %E9%40), decode each valid UTF-8 sequence in it one by
+            // one and leave only the bad bytes as text, so a bad byte can't hide an
+            // encoded @ (ASCII or fullwidth).
+            function decodeOnce(s) {
+              return s.replace(/\+/g, ' ').replace(/(%[0-9A-Fa-f]{2})+/g, function (m) {
+                try { return decodeURIComponent(m); } catch (e) {
+                  return m.replace(UTF8_SEQ, function (c) {
+                    try { return decodeURIComponent(c); } catch (e2) { return c; }
+                  });
+                }
+              });
+            }
+
+            // Decode until stable. null when still encoded after 4 passes.
+            function decode(s) {
+              for (var i = 0; i < 5; i++) {
+                s = nfkc(s);
+                var next = decodeOnce(s);
+                if (next === s) return s;
+                s = next;
+              }
+              return null;
+            }
+
+            function isToken(s) {
+              return CCI_TOKEN.test(s) || HEX_TOKEN.test(s);
+            }
+
+            function unsafeEncoded(s) {
+              var d = decode(s);
+              return d === null || d.indexOf('@') !== -1 || isToken(d);
+            }
+
+            // Plain text (search queries, parsed UTM values). Checked as typed and,
+            // when it decodes, decoded too, so "100% coverage" isn't flagged.
+            function unsafeText(s) {
+              var n = nfkc(s);
+              if (n.indexOf('@') !== -1 || isToken(n)) return true;
+              var d = decode(s);
+              return d === null || d.indexOf('@') !== -1 || isToken(d);
+            }
+
+            function keepKey(k) {
+              k = k.toLowerCase();
+              if (KEEP.indexOf(k) !== -1 || KEEP_SEARCH.test(k)) return true;
+              return marketing && (KEEP_MARKETING.indexOf(k) !== -1 || KEEP_MARKETING_PREFIX.test(k));
+            }
+
+            // Malformed ad links put click IDs in a path (/a/&gclid=1) or inside a kept
+            // value (?ref=a?gclid=1).
+            function hidesMarketing(s) {
+              if (marketing) return false;
+              var d = decode(s);
+              return d === null || MARKETING_PAIR.test(d);
+            }
+
+            function redactParams(str) {
+              var params = str.split('&');
+              for (var i = 0; i < params.length; i++) {
+                if (params[i] === '') continue;
+                var eq = params[i].indexOf('=');
+                var rawKey = eq === -1 ? params[i] : params[i].slice(0, eq);
+                var key = decode(rawKey);
+                if (key === null || !PLAIN_KEY.test(key) || isToken(key)) {
+                  params[i] = R;
+                } else if (eq !== -1 && (!keepKey(key) || unsafeEncoded(params[i].slice(eq + 1)) ||
+                    hidesMarketing(params[i].slice(eq + 1)))) {
+                  params[i] = rawKey + '=' + R;
+                }
+              }
+              return params.join('&');
+            }
+
+            function redactFrag(f) {
+              var d = decode(f);
+              return d !== null && PLAIN_FRAG.test(d) && !isToken(d) ? f : R;
+            }
+
+            function redactPath(path) {
+              var parts = path.split('/');
+              for (var i = 0; i < parts.length; i++) {
+                var d = decode(parts[i]);
+                if (d === null || /[^@]@/.test(d) || CCI_TOKEN.test(d) || hidesMarketing(parts[i])) parts[i] = R;
+              }
+              return parts.join('/');
+            }
+
+            function redactUrl(s) {
+              if (/^mailto:/i.test(s)) return MAILTO_OK.test(s.toLowerCase()) ? s : 'mailto:' + R;
+              var hash = s.indexOf('#');
+              var rest = hash === -1 ? s : s.slice(0, hash);
+              var q = rest.indexOf('?');
+              var out = redactPath(q === -1 ? rest : rest.slice(0, q));
+              if (q !== -1) out += '?' + redactParams(rest.slice(q + 1));
+              if (hash !== -1) out += '#' + redactFrag(s.slice(hash + 1));
+              return out;
+            }
+
+            // Named fields are always URLs; on event properties, so is any *_url key
+            // (destination_url) or URL-looking value.
+            function isUrlProp(k, v, loose) {
+              return URL_FIELDS.indexOf(k) !== -1 || (loose && (/url$/i.test(k) || URL_LIKE.test(v)));
+            }
+
+            function redactObject(obj, loose) {
+              if (!obj) return;
+              for (var k in obj) {
+                if (typeof obj[k] === 'string' && isUrlProp(k, obj[k], loose)) obj[k] = redactUrl(obj[k]);
+              }
+            }
+
+            function redactCampaign(campaign) {
+              if (!campaign) return;
+              for (var k in campaign) {
+                if (typeof campaign[k] === 'string' && unsafeText(campaign[k])) campaign[k] = R;
+              }
+            }
+
+            // Docs-only: dd_docs_page sends paths without a leading slash or origin
+            // (fullPath, page) and the URL hash without its #. redactUrl would skip
+            // them (not URL-like), so redact them by their own rules.
+            function redactDocsProps(p) {
+              if (!p) return;
+              if (typeof p.fullPath === 'string') p.fullPath = redactPath(p.fullPath);
+              if (typeof p.page === 'string') p.page = redactPath(p.page);
+              if (typeof p.hash === 'string') p.hash = redactFrag(p.hash);
+            }
+
+            function blank(obj, loose, all) {
+              if (!obj) return;
+              for (var k in obj) {
+                if (typeof obj[k] === 'string' && (all || isUrlProp(k, obj[k], loose))) obj[k] = '';
+              }
+            }
+
+            // The campaign is deleted, not REDACTED, so reports don't show a campaign with
+            // that name. context.referrer is Segment's ad referrer ID (from ?urid= or
+            // ?btid=), not the page referrer in context.page.
+            function removeAdFields(obj) {
+              if (obj.context) {
+                delete obj.context.campaign;
+                delete obj.context.referrer;
+              }
+              var p = obj.properties;
+              if (!p) return;
+              if ('gclid' in p) p.gclid = null;
+              if ('fbclid' in p) p.fbclid = null;
+            }
+
+            // Fail closed: the flag is set only once the middleware is registered, and
+            // the consent script below won't load Segment without it.
+            try { analytics.addSourceMiddleware(function (ctx) {
+              var obj = ctx.payload.obj;
+              marketing = false;
+              try {
+                marketing = !!window.Cookiebot.consent.marketing;
+              } catch (e) {}
+              try {
+                redactObject(obj.context && obj.context.page, false);
+                redactCampaign(obj.context && obj.context.campaign);
+                redactObject(obj.properties, true);
+                redactDocsProps(obj.properties);
+                if (obj.properties && typeof obj.properties.query === 'string' && unsafeText(obj.properties.query)) {
+                  obj.properties.query = R;
+                }
+              } catch (e) {
+                try {
+                  blank(obj.context && obj.context.page, false);
+                  blank(obj.context && obj.context.campaign, false, true);
+                  blank(obj.properties, true);
+                  if (obj.properties) {
+                    if (typeof obj.properties.fullPath === 'string') obj.properties.fullPath = '';
+                    if (typeof obj.properties.page === 'string') obj.properties.page = '';
+                    if (typeof obj.properties.hash === 'string') obj.properties.hash = '';
+                  }
+                  if (obj.properties && typeof obj.properties.query === 'string') obj.properties.query = '';
+                } catch (e2) {
+                  return;
+                }
+              }
+              if (!marketing) {
+                try {
+                  removeAdFields(obj);
+                } catch (e) {
+                  return;
+                }
+              }
+              ctx.next(ctx.payload);
+            }); window.__cciSegmentRedact = true; } catch (e) {}
+          })();
+
         const urlSearchParams = new URLSearchParams(window.location.search);
         const pathName = window.location.pathname.replace("docs/", "");
         // Pages excluded from dd_docs_page tracking because heavy automated/bot
@@ -57,16 +421,36 @@
         }
         }}();
     </script>
-    <script type="text/plain" data-cookieconsent="marketing">analytics.load("{{this}}");</script>
+    <script type="text/plain" data-cookieconsent="statistics">
+        // Amplitude reads the URL and referrer itself, so the middleware can't filter
+        // them. Segment reads `integrations` once at load, so a Marketing grant
+        // mid-page applies from the next page load.
+        // Fail closed: load Segment only once the redaction middleware registered.
+        if (window.__cciSegmentRedact) {
+            var integrations = { AdWords: !!(window.Cookiebot && window.Cookiebot.consent.marketing) };
+            if (!integrations.AdWords) {
+                integrations.Amplitude = {
+                    trackGclid: false,
+                    trackUtmProperties: false,
+                    trackReferrer: false,
+                    useAmplitudeReferral: false,
+                    deviceIdFromUrlParam: false
+                };
+            }
+            analytics.load("{{this}}", { integrations: integrations });
+        }
+    </script>
 {{/with}}
-<script defer src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="06cd008c-32ae-46d3-946b-211d1afd443c" data-project-name="CircleCI" data-project-color="#161616" data-project-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI7jLeuu2k66svJDmHxYKlP7Ysf7FvNbkuvzAhHEPCsvLbhcpVRnoJCm538OSv6o5uzlQ&usqp=CAU"
+{{!-- Kapa loads Google reCAPTCHA (_GRECAPTCHA) on page load, so it waits for
+     Statistics consent (WBCT-1564). --}}
+<script type="text/plain" data-cookieconsent="statistics" defer src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="06cd008c-32ae-46d3-946b-211d1afd443c" data-project-name="CircleCI" data-project-color="#161616" data-project-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI7jLeuu2k66svJDmHxYKlP7Ysf7FvNbkuvzAhHEPCsvLbhcpVRnoJCm538OSv6o5uzlQ&usqp=CAU"
     data-mcp-enabled="true"
     data-webmcp-enabled="true"
     data-mcp-server-url="https://circleci.mcp.kapa.ai"
     data-button-hide="true"
 ></script>
 <!-- Hotjar Tracking Code for www.circleci.com -->
-<script>
+<script type="text/plain" data-cookieconsent="statistics">
     (function(h,o,t,j,a,r){
         h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
         h._hjSettings={hjid:413720,hjsv:6};
@@ -77,7 +461,7 @@
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
 </script>
 <!-- Start of Reo Javascript -->
-<script type="text/javascript">
+<script type="text/plain" data-cookieconsent="marketing">
     !function(){var e,t,n;e="596def3e1965719",t=function(){Reo.init({clientID:"596def3e1965719"})},(n=document.createElement("script")).src="https://static.reo.dev/"+e+"/reo.js",n.defer=!0,n.onload=t,document.head.appendChild(n)}();
 </script>
 <!-- End of Reo Javascript -->

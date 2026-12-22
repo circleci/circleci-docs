@@ -1,0 +1,40 @@
+- name: flags a title-case heading
+  rule: CapitalizationDocs.yml
+  format: adoc
+  input: |
+    = Page
+
+    == Get Job Details
+  contains: circleci-docs.CapitalizationDocs
+- name: allows a sentence-case heading
+  rule: CapitalizationDocs.yml
+  format: adoc
+  input: |
+    = Page
+
+    == Get job details
+  absent: circleci-docs.CapitalizationDocs
+- name: allows a numbered prefix on a sentence-case heading
+  rule: CapitalizationDocs.yml
+  format: adoc
+  input: |
+    = Page
+
+    == 1.4 Get job details
+  absent: circleci-docs.CapitalizationDocs
+- name: allows a letter prefix on a sentence-case heading
+  rule: CapitalizationDocs.yml
+  format: adoc
+  input: |
+    = Page
+
+    == a. Get job details
+  absent: circleci-docs.CapitalizationDocs
+- name: flags a title-case heading after a numbered prefix
+  rule: CapitalizationDocs.yml
+  format: adoc
+  input: |
+    = Page
+
+    == 1.4 Get Job Details
+  contains: circleci-docs.CapitalizationDocs

@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation, reference
 :page-description: "This page describes the ways CircleCI customers can request and stream audit logs."
 :experimental:
 
@@ -11,6 +12,8 @@ CircleCI logs important events in the system for audit and forensic analysis pur
 == Request audit logs
 
 All CircleCI organizations can request audit logs. You need to be an organization admin to access the **Request audit logs** feature from the link:https://app.circleci.com/[CircleCI web app].
+
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
 
 === How to request audit logs
 
@@ -50,9 +53,6 @@ Once your request is successfully processed, select btn:[Download logs] to downl
 
 NOTE: Audit log fields with nested data contain JSON blobs.
 
-.Audit log requests
-image::guides:ROOT:audit-log-request.png[Audit log requests]
-
 
 === Frequency limits
 
@@ -78,7 +78,7 @@ Audit log streaming provides the following benefits to your organization:
 * Meet compliance requirements.
 * Integrate CircleCI audit data with your existing security monitoring infrastructure.
 
-=== Set up audit log streaming
+=== Set up audit log streaming to Amazon S3
 
 Before setting up audit log streaming, ensure you have the following:
 
@@ -171,30 +171,18 @@ Replace `<bucket-name>` with the name of your S3 bucket.
 
 . Go to the link:https://app.circleci.com/[CircleCI web app].
 . Navigate to menu:Org[Security].
-. Scroll down to the menu:Audit Logs[Streaming audit logs] section and select btn:[Stream audit logs].
-+
-.Stream audit logs section
-image::guides:ROOT:stream-audit-logs.png[Stream audit logs section]
-
+. Scroll down to the menu:Audit Logs[Streaming audit logs] section and select btn:[Set up streaming], then select **Amazon S3**.
 . Confirm that you have completed the prerequisites by selecting btn:[Continue].
-+
-.Confirm prerequisites completion
-image::guides:ROOT:confirm-prerequisites.png[Confirm prerequisites completion]
-
 . In the configuration dialog, specify the following fields:
 .. **Region**: The AWS region where you created your S3 bucket.
 .. **S3 Bucket Name**: The name of the S3 bucket to receive the streamed audit logs.
 .. **Role ARN**: The Amazon Resource Name (ARN) for the IAM role CircleCI uses to access your S3 bucket.
 
-+
-.Connect CircleCI to AWS
-image::guides:ROOT:connect-circleci-aws.png[Connect CircleCI to AWS]
-
 . Select btn:[Connect CircleCI to AWS].
 . When the connection to your S3 bucket is successfully validated, image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected** appears under **Status**.
 +
 .S3 connection successful
-image::guides:ROOT:s3bucket-connected.png[S3 Connection successful]
+image::guides:ROOT:audit-log-stream-actions.png[S3 Connection successful shown in Actions column]
 
 Creating a streaming configuration pushes an empty file named `circleci_connectivity_test_<timestamp>` to the configured bucket. This verifies that the system has enough permissions to start the stream.
 
@@ -209,9 +197,6 @@ After setting up audit log streaming, follow these steps to validate the setup w
 
 
 === Stream to S3-compatible storage
-
-TIP: Select btn:[Other S3-compatible service] in the streaming dialog to connect to an S3-compatible endpoint.
-
 
 The setup steps vary by provider. Follow these high-level steps:
 
@@ -267,21 +252,14 @@ NOTE: Ensure your **AWS S3 compatible server's** network configuration allows ne
 ==== 3. Configure CircleCI to stream to your S3-compatible service
 
 . Go to the link:https://app.circleci.com/[CircleCI web app] and navigate to menu:Organization Settings[Security].
-. In menu:Audit Logs[Streaming audit logs], select btn:[Stream audit logs].
+. In menu:Audit Logs[Streaming audit logs], select btn:[Set up streaming].
 . Choose btn:[Other S3-compatible service].
 . Confirm that you have completed the prerequisites by selecting btn:[Continue].
-+
-.Set up S3-compatible storage for streaming
-image::guides:ROOT:setup-s3-compatible-audit-logs.png[Set up S3-compatible storage for streaming]
 . Fill out the fields as follows:
 .. **Region**: Optional. S3-compatible providers often default to `us-east-1` if not set.
 .. **S3 Bucket Name**: The exact name of the bucket you created.
 .. **Role ARN**: The role identifier recognized by your provider (for example, a provider-specific role ID/ARN).
 .. **Endpoint**: The HTTPS endpoint of your S3-compatible API (for example, `\https://s3.<region>.<provider-domain>` or your custom host and port).
-. The configuration form appears as follows:
-+
-.Connect CircleCI to S3-compatible storage
-image::guides:ROOT:form-s3-compatible-audit-logs.png[Connect CircleCI to S3-compatible storage]
 . Select btn:[Connect CircleCI to S3-compatible service].
 
 When CircleCI validates the connection, the **Status** shows image:guides:ROOT:icons/passed.svg[passed icon, role="no-border"] **Connected**. Creating a streaming configuration pushes an empty file named `circleci_connectivity_test_<timestamp>` to the configured bucket to verify permissions.
@@ -292,12 +270,9 @@ Once configured, you can view and manage audit log streams. The following option
 
 - Pause streaming: Use the toggle switch under **Actions** to temporarily disable log streaming. **Status** changes to **Disabled**.
 - Monitor delivery: Check the **Last delivery** field to verify recent successful deliveries.
+- View destination details: Select the details icon icon:panel-right-open[Details icon] under **Actions** to open the **Configuration details** panel. The panel shows the storage type, bucket name, bucket prefix, region, endpoint, and role ARN of the stream. Fields that the stream does not use do not show. For example, an Amazon S3 stream has no endpoint.
 - Delete configuration: Select the trash icon under **Actions** to remove the streaming setup. In the popup warning, select btn:[Delete] to confirm.
 - Restart streaming: Toggle the switch to resume paused streams.
-
-.Audit log stream actions
-image::guides:ROOT:audit-log-stream-actions.png[Audit log stream actions]
-
 
 === Limitations
 
@@ -308,7 +283,7 @@ image::guides:ROOT:audit-log-stream-actions.png[Audit log stream actions]
 === Troubleshooting
 
 * **Configuration Issues**: Most problems relate to AWS IAM permissions or S3 bucket configuration.
-* **Connection Failures**: If **Status** shows **Disconnected**, verify AWS credentials and permissions before contacting support. Use the toggle switch to restart streaming after resolving issues.
+* **Connection Failures**: If **Status** shows **Disconnected**, verify AWS credentials and permissions before contacting support. To see the values that CircleCI uses, open the **Configuration details** panel and compare the role ARN, bucket name, and region with your AWS setup. Use the toggle switch to restart streaming after resolving issues.
 * **Missing Logs**: Ensure that your S3 bucket policies allow write access from CircleCI's service accounts.
 
 == Audit log events
@@ -351,6 +326,9 @@ The following list shows common and important events found in the audit log. Thi
 - `org.workflows.deleted`
 - `org_member.remove`
 - `organization.settings.update`
+- `pipeline-create`
+- `pipeline-delete`
+- `pipeline-update`
 - `project.add`
 - `project.api_token.create`
 - `project.create`
@@ -379,7 +357,6 @@ The following list shows common and important events found in the audit log. Thi
 - `schedule-delete`
 - `schedule-update`
 - `trigger-create`
-- `trigger-delete`
 - `trigger_event-create`
 - `webhook-create`
 - `webhook-delete`

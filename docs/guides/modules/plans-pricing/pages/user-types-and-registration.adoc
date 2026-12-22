@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Learn about registered users, active users, and unregistered users in CircleCI, and how to register for an account.
 :experimental:
 

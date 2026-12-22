@@ -1,8 +1,9 @@
 = Manage roles and permissions
 :page-platform: Cloud
-:page-vcs: github, github-enterprise, gitlab, gitlab-self-hosted, cursor-origin
+:page-vcs: github, github-enterprise, gitlab, gitlab-self-hosted, cursor-origin, forgejo
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Add and remove people in your CircleCI organization and projects, change their org-level and project-level permissions, and assign project roles.
 :experimental:
 
@@ -64,9 +65,6 @@ NOTE: To do this, you must have the _Organization Admin_ role.
 
 [#assign-a-project-role]
 == Assign a project role
-
-.Project roles setup page
-image::guides:ROOT:gl-ga/gitlab-project-settings-project-roles.png[Project roles setup page]
 
 include::ROOT:partial$app-navigation/steps-to-project-settings.adoc[]
 

@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Tips and common errors to help troubleshoot your CircleCI test splitting implementation.
 :experimental:
 
@@ -121,7 +122,7 @@ NOTE: To follow along with the commands in the video below you will need to be x
 
 ++++
 <div class="video-wrapper">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/fq-on5AUinE" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/fq-on5AUinE" title="Troubleshooting test splitting globbing" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 ++++
 

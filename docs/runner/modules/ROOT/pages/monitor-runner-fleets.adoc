@@ -2,6 +2,7 @@
 :page-platform: Cloud
 :page-badge: Preview
 :page-audience: developer
+:page-content-type: how-to, reference, explanation
 :page-description: View the state of your self-hosted runner fleets with the CircleCI CLI or API v3, including agent counts, running tasks, and queued tasks.
 :experimental:
 
@@ -171,3 +172,4 @@ List and filter responses from `GET /api/v3/runner/fleets` include `running_task
 
 * Use fleet data to build a scaling solution. Refer to xref:runner-scaling.adoc[Scaling Self-hosted Runners].
 * Learn how resource classes and agents relate. Refer to xref:runner-concepts.adoc[Self-hosted Runner Concepts].
+* Send machine runner 3 metrics to your own monitoring tool. Refer to xref:send-machine-runner-3-metrics.adoc[Send Machine Runner 3 Metrics to OpenTelemetry].

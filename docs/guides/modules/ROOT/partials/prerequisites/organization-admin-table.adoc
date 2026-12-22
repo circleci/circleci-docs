@@ -1,0 +1,19 @@
+[.table-scroll]
+--
+[cols="1,2,3",options="header"]
+|===
+| Organization type | Organization slug | Organization admin
+
+| `circleci`
+| `circleci/<UUID>`
+| The Organization Admin role in CircleCI. See the xref:guides:permissions-authentication:roles-and-permissions-overview.adoc[Roles and Permissions Overview] page.
+
+| `github`
+| `github/<your-org-name>`
+| A GitHub organization owner.
+
+| `bitbucket`
+| `bitbucket/<your-org-name>`
+| A Bitbucket workspace admin.
+|===
+--

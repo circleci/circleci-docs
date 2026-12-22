@@ -34,7 +34,7 @@
   })
 
   // Remember the guides version picked in the version switcher, so
-  // head-version-redirect.hbs can bring the reader back to it.
+  // 17-version-redirect.js can bring the reader back to it.
   document.querySelectorAll('[data-version-switcher] [data-dropdown-option]').forEach((option) => {
     option.addEventListener('click', () => {
       try {

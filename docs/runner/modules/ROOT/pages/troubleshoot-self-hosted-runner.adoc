@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, reference
 :page-description: Find common errors for CircleCI container and machine runners, along with the troubleshooting steps you can use to diagnose and fix them.
 :page-aliases: guides:execution-runner:troubleshoot-self-hosted-runner.adoc
 :experimental:

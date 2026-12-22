@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Enable AI features in CircleCI including natural language to cron translation, deploy markers, and AI pipeline editor
 :experimental:
 :page-show-readtime: true
@@ -11,7 +12,7 @@ Enable AI-powered convenience features in your CircleCI organization to access t
 
 == Prerequisites
 
-You must have organization administrator permissions to enable AI-powered features.
+include::ROOT:partial$prerequisites/organization-admin.adoc[]
 
 == Enable AI-powered features
 

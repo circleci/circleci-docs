@@ -4,6 +4,7 @@
 :page-vcs: github
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: An overview of Chunk by CircleCI, an AI agent for CI/CD tasks, and a guide to setting it up with your chosen model provider.
 :experimental:
 
@@ -125,6 +126,8 @@ CircleCI (Powered by Anthropic)::
 No additional setup is required. CircleCI provides the API key. Select **CircleCI (Powered by Anthropic)** from the dropdown and then select **Next**.
 
 Your free beta allowance includes 400,000 tokens per day. The token limit resets at 12:00 UTC.
+
+If you need more tokens, switch to a provider that requires your own API key, such as Anthropic, OpenAI, or Amazon Bedrock.
 --
 
 Anthropic::
@@ -132,8 +135,6 @@ Anthropic::
 --
 Enter your Anthropic API key. You can generate a key in the link:https://console.anthropic.com/settings/keys[Anthropic console, window=_blank].
 
-.Set up your model provider API key
-image::guides:ROOT:chunk/chunk-setup-model-provider.png[Set up your model provider API key]
 --
 
 OpenAI::
@@ -191,6 +192,8 @@ Not all Claude models are available in all AWS regions. Check model-to-region av
 * `eu-west-1` Europe (Ireland).
 * `ap-southeast-1` Asia Pacific (Singapore).
 
+Chunk supports all Anthropic Claude models available on Amazon Bedrock. Other Bedrock providers such as Amazon Titan, Meta Llama, and Mistral are not supported. For the full list of supported model IDs, see the link:https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html[Supported foundation models in Amazon Bedrock, window=_blank] page in the AWS documentation.
+
 **Request model access**:
 
 Amazon Bedrock requires you to explicitly request access to each model before you can invoke it. If you skip this step, Chunk will fail when calling the model.
@@ -239,8 +242,6 @@ Fix error (Beta)::
 --
 btn:[Fix error (Beta)] appears in the step output header on the job page, next to btn:[Explain error].
 
-.Fix error (Beta) button in step output
-image::guides:ROOT:chunk/fix-error-job-page.png[Fix error (Beta) button in step output]
 --
 Fix job (Beta)::
 +
@@ -248,13 +249,7 @@ Fix job (Beta)::
 btn:[Fix job (Beta)] appears:
 
 * In the job header on the job page.
-+
-.Fix job (Beta) button in the job header
-image::guides:ROOT:chunk/fix-job-job-page.png[Fix job (Beta) button in the job header]
 * On hover, next to a failed job in the pipeline list.
-+
-.Fix job (Beta) button in the pipeline list
-image::guides:ROOT:chunk/fix-job-pipeline-page.png[Fix job (Beta) button on hover in the pipeline list]
 --
 Fix workflow (Beta)::
 +
@@ -262,14 +257,8 @@ Fix workflow (Beta)::
 btn:[Fix workflow (Beta)] appears:
 
 * Next to a failed pipeline row in the pipeline list, to the left of the ellipsis icon (icon:more[Ellipsis icon]).
-+
-.Fix workflow (Beta) button in the pipeline list
-image::guides:ROOT:chunk/fix-workflow-pipeline-page.png[Fix workflow (Beta) button on the pipeline list]
 
 * In the workflow header on the workflow page.
-+
-.Fix workflow (Beta) button in the workflow header
-image::guides:ROOT:chunk/fix-workflow-workflow-page.png[Fix workflow (Beta) button in the workflow header]
 --
 ====
 
@@ -328,9 +317,6 @@ When scheduling a task, store your `cci-agent-setup.yml` in your repository and 
 When using the chat interface, use the environment selector below the chat text field to set up your environment. If you keep the **Default** environment selected, Chunk will look for a `cci-agent-setup.yml` file in the root of your repository. If you want to name this file differently, create a custom environment and provide Chunk with the name of the file.
 
 You can also add secrets (environment variables) to Chunk's environment here if needed. These secrets will be added to a context named `chunk-<your-environment-name>`.
-
-.Creating an environment for Chunk to use
-image::guides:ROOT:chunk/chunk-create-environment.png[Create an environment for Chunk to use]
 
 === Example cci-agent-setup.yml files
 
@@ -506,9 +492,6 @@ For the full list of IP addresses and information on credit usage, see the xref:
 . In the CircleCI web app, select **Organization Settings** from the sidebar.
 . Select **Chunk** from the left menu.
 . Scroll to the bottom of the page and enable the **Enable IP Ranges in Chunk Tasks** toggle.
-+
-.Enable IP Ranges in Chunk Tasks toggle
-image::guides:ROOT:chunk/chunk-ip-ranges-toggle.png[Enable IP Ranges in Chunk Tasks toggle]
 
 Once enabled, the setup stage (stage 1) will automatically route traffic through CircleCI's known IP addresses.
 
@@ -573,9 +556,6 @@ Chunk sends an email digest at 09:00 UTC every Monday summarizing your team's Ch
 * Failed tasks.
 * Most recent tasks that resulted in an open PR, ready for your review.
 
-.Chunk tasks weekly digest email
-image::guides:ROOT:chunk/chunk-weekly-email-digest.png[Chunk tasks weekly digest email]
-
 Select **Review tasks** in the digest email to open Chunk tasks that resulted in a pull request being opened. These tasks may not still have an open pull request.
 
 To disable the digest:
@@ -585,14 +565,18 @@ include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
 . Scroll to the Chunk section.
 . Toggle off **Digest**.
 
+[#data-and-privacy]
+== Data and privacy
+
+CircleCI does not store your source code or use it for training purposes. Chunk processes your code temporarily to generate fixes but does not retain or share this information with model providers for training.
+
+Chunk's logs are stored by CircleCI for 90 days. The 90-day retention period applies to all organizations, regardless of your plan's standard data retention policy. After 90 days, logs are automatically deleted.
+
 == Troubleshooting
 
 === I cannot see the Chunk option in the sidebar
 
 If you do not see Chunk image:guides:ROOT:icons/chunk.svg[Chunk icon, role="no-border"] in the sidebar, you may not have the **Allow Chunk tasks** option enabled. Navigate to menu:Org[Advanced] and toggle on **Allow Chunk tasks**.
-
-.Org > Advanced > Allow Chunk tasks
-image::guides:ROOT:chunk/allow-chunk-tasks.png[Allow Chunk tasks]
 
 === I cannot get my OpenAI organization verified
 
@@ -637,24 +621,6 @@ The IAM credentials attached to your AWS API key may lack the `bedrock:InvokeMod
 === High latency or timeouts when using Amazon Bedrock
 
 Consider using a different region prefix in your inference profile ID to route requests to a less congested region. See the <<provider-setup-details,Provider setup details>> section for guidance on supported regions.
-
-== Frequently asked questions
-
-=== Does CircleCI use my data to train AI models?
-
-No. CircleCI does not store your source code or use it for training purposes. Chunk processes your code temporarily to generate fixes but does not retain or share this information with model providers for training.
-
-=== How long are Chunk's logs stored?
-
-Chunk's logs are stored by CircleCI for 90 days. The 90-day retention period applies to all organizations, regardless of your plan's standard data retention policy. After 90 days, logs are automatically deleted.
-
-=== Can I use any Anthropic Claude model on Amazon Bedrock?
-
-Chunk supports all Anthropic Claude models available on Amazon Bedrock. Other Bedrock providers such as Amazon Titan, Meta Llama, and Mistral are not supported. For the full list of supported model IDs, see the link:https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html[Supported foundation models in Amazon Bedrock, window=_blank] page in the AWS documentation.
-
-=== What happens when I reach the 400,000 token daily limit for CircleCI (Powered by Anthropic)?
-
-The token limit resets at 12:00 UTC each day. If you need more tokens, switch to a provider that requires your own API key, such as Anthropic, OpenAI, or Amazon Bedrock.
 
 == Next steps
 

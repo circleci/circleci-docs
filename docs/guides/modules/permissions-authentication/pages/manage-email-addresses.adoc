@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Learn how to add, update, or remove email addresses associated with your CircleCI account.
 :experimental:
 
@@ -32,9 +33,6 @@ include::ROOT:partial$app-navigation/steps-to-user-settings.adoc[]
 . Select btn:[Change email].
 . Enter your new email address, your password, and your one-time code from your MFA app.
 . CircleCI will send a verification email to your new email address. Select the verification link in the email to confirm the change.
-
-.Change email address
-image::guides:ROOT:change-email-address.png[Screenshot showing the email change option in user settings]
 
 NOTE: Until you verify your new email address, CircleCI will continue using your previous email address for notifications and communication.
 

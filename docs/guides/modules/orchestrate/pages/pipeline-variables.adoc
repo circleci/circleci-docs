@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, reference, how-to
 :page-description: Learn about pipeline values and pipeline parameters, and how to use them in your CircleCI configuration.
 :experimental:
 
@@ -104,7 +105,7 @@ The `parameters` key passed in this `POST` request is *NOT* secret.
 The example below triggers a pipeline with the parameters described in the above configuration example. If you run a command to trigger a pipeline, and the parameter has not been declared in the configuration file, you will receive an error response message, such as `Project not found`.
 
 ifndef::server[]
-CAUTION: For GitHub App, GitLab, or Cursor Origin pipelines, use the link:https://circleci.com/docs/api/v2/index.html#tag/Pipeline/operation/triggerPipelineRun[Trigger a new pipeline endpoint] rather than the endpoint used in this example.
+CAUTION: For GitHub App, GitLab, Cursor Origin, or Forgejo pipelines, use the link:https://circleci.com/docs/api/v2/index.html#tag/Pipeline/operation/triggerPipelineRun[Trigger a new pipeline endpoint] rather than the endpoint used in this example.
 endif::server[]
 
 ```shell

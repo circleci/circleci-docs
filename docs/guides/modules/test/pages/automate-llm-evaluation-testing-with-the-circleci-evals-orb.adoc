@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Use the CircleCI Evals orb to automate LLM evaluations in your pipeline, define test cases and review evaluation results in the CircleCI web app.
 :experimental:
 
@@ -154,21 +155,12 @@ Here is an overview of the information you can expect to see in CircleCI’s web
 *Evaluation results*
 
 * Your evaluation step details can display a link to the results on your 3rd party LLM evaluations provider. If you need to review them, you can navigate to them directly.
-+
-.Evaluations Job Step Details: Task Evals
-image::guides:ROOT:llmops/eval-job-run-eval-step.png[Evaluations Job Step Details: Task Evals]
 
 *Evaluation test results*
 
 * The step details will display results for all assertions.
-+
-.Evaluation testing: Job Step Details
-image::guides:ROOT:llmops/eval-job-eval-test-step.png[Evaluation testing: Job Step Details]
 
 * The tests tab will surface failed evaluation tests.
-+
-.Evaluation testing: Test Failure Details
-image::guides:ROOT:llmops/eval-test-fail-detail.png[Evaluation testing: Test Failure Details]
 
 == Examples
 

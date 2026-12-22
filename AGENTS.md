@@ -16,7 +16,21 @@ One other file serves a different audience and must not be confused with this on
 
 - `docs/agent-guide.md` is published verbatim as `AGENTS.md` at the site root (`https://circleci.com/docs/AGENTS.md`), for AI agents and humans using the CircleCI product. It carries current defaults, deprecated patterns, and Cloud/Server differences. Update it, not this file, when you change API versioning, MCP offerings, runner install paths, or a deprecated pattern.
 
-The human-facing "find the right starting point" table lives as a section in `docs/guides/modules/getting-started/pages/getting-started.adoc` (Quickstart guide), not on a dedicated page.
+The human-facing "find the right starting point" table lives on its own page, `docs/guides/modules/getting-started/pages/find-the-right-starting-point.adoc`.
+
+## Skills
+
+Skills are task instructions in `skills/<name>/SKILL.md`. Before you start docs work, check this table. If your task matches a row, read that `SKILL.md` and follow it. Claude Code loads these skills automatically from `.claude/skills/`. Other agents must open the file.
+
+| When you | Read first |
+|---|---|
+| Write or edit any `.adoc` page, or touch shared content such as partials, examples, or repeated steps | `skills/partials/SKILL.md` |
+| Write or restructure a how-to page | `skills/write-how-to/SKILL.md` |
+| Run Vale or fix Vale errors | `skills/vale-linter/SKILL.md` |
+
+Ignore the skills in `skills/team/`. They are for the docs team's internal workflows (reviews, reports, and the docs bot).
+
+When you add a contributor skill, add a row here and link it in `skills/README.md`.
 
 ## Git worktrees
 
@@ -33,6 +47,8 @@ See [Agent Environment Context](#agent-environment-context) for the two environm
 - `template-tutorial.adoc` - Learning-oriented tutorials
 
 All pages require standard attributes (`:page-platform:`, `:page-audience:`, `:page-description:`, `:experimental:`) at the top. See the "Working with the Docs Site" section for complete details on templates and page attributes.
+
+**Reuse before you write.** Follow `skills/partials/SKILL.md` while drafting. Check whether an existing partial or shared example already covers a step, note, or snippet you need, and include it instead of writing it again. If other pages need the content you write, propose a new partial. See [Reusable Partials](#reusable-partials).
 
 ## Voice and Style
 
@@ -173,16 +189,32 @@ Select the icon:more[Ellipsis menu icon] to open the menu.
 - To add one, add `name.svg` (light theme, dark icon color, typically `#161616`) and `name-dark.svg` (dark theme, light icon color, typically `#D7DBE3`)
 
 ### Page Badges
-Set `:page-badge:` to `Beta`, `Preview`, or `Deprecated` to show a badge next to the page title and its navigation entry. Never use `New`, because it goes stale. A closed preview page has the `Preview` badge and is **not** listed in the navigation. An open preview page has the `Preview` badge and **is** listed. For optional styling attributes, see xref:contributors:docs-style:title-badges.adoc[Page Title Badges].
+Set `:page-badge:` to `Beta`, `Preview`, or `Deprecated` to show a badge next to the page title and its navigation entry. Never use `New`, because it goes stale. A closed preview page has the `Preview` badge and is **not** listed in the navigation. An open preview page has the `Preview` badge and **is** listed. For details, see xref:contributors:docs-style:title-badges.adoc[Page Title Badges].
 
 ### Subsection Badges
-Put `[badge="Beta"]` on the line above a heading (h2-h6) to badge it. Common badges: `Preview`, `Beta`, `Deprecated`, `Cloud only`, `Server v4+`. Badges do not appear in xref link text. For styling attributes, see xref:contributors:docs-style:title-badges.adoc#subsection-badges[Subsection Badges].
+Put `[badge="Beta"]` on the line above a heading (h2-h6) to badge it. Common badges: `Preview`, `Beta`, `Deprecated`, `Cloud only`, `Server v4+`. Badges do not appear in xref link text. For details, see xref:contributors:docs-style:title-badges.adoc#subsection-badges[Subsection Badges].
+
+### Page structure
+Readers and agents often reach a page, a section, or a single code block without the rest of the page. Structure content so each piece makes sense alone.
+
+- **Open with the why.** The first paragraph says what the page covers and why the reader would use it: the problem it solves or the use case. Cover both why (value, when to use it) and how (steps) on the page.
+- **Open each major section with context that stands alone.** One or two sentences say what the section covers and why it matters, before any detail or subheading.
+- **Put essential information in the main text.** Steps, prerequisites, limitations, and anything the reader must know to succeed do not go in an admonition. Agents and skimming readers often miss admonitions. Use an admonition only for supplementary information.
+- **Make each tab complete.** Use tabs for alternatives, such as one tab per VCS. Each tab holds the full steps for its option. Required information never appears in only one tab.
+- **Make code blocks self-contained.** Put the key explanation in comments inside the block, not only in the text around it. Show the full job or workflow, not fragments.
+- **Put a Prerequisites section before the first step** on a how-to page.
+- **Order how-to steps as the reader does them.** A step uses only what the prerequisites and earlier steps gave the reader. Give information before the decision that needs it, for example list the options before you ask the reader to choose one.
+- **Start each how-to step heading with a verb and state the outcome.** Open the step with what the reader does and what they have at the end of it.
+- **Keep the procedure and the reference apart.** A how-to has one goal. Put long tables of fields or options in a reference section and link to them from the step. Put update and delete tasks after the steps. End the steps with a check that the result worked. The full rules are in `docs/contributors/modules/templates/pages/template-how-to.adoc`.
+- **Do not repeat an explanation** without a purpose. Link to it, or use a partial if it must appear in more than one place. See [Reusable Partials](#reusable-partials).
+- **Match tone to the audience in `:page-audience:`.** Pages for `admin` readers, such as Server administration, use a professional, technical tone. All other pages use a friendly, authoritative tone for a junior engineer.
 
 ### Headings
 - Write headings in **logical sequence** that tells a story
 - **Do not skip heading levels** (for example, h2 to h4)
 - Antora creates the `h1` from the page title, so use only `h2` and below in the body
 - Include at least an intro paragraph before subheadings
+- Do not use vague headings such as "Overview" or "Details". The heading says what the section contains
 - Headings are in **sentence case**. Only xref link text is title case, so an xref to a heading does not match the heading's capitalization
 - **Start headings with verbs** where possible:
   - **Good**: "Grooming cats"
@@ -292,6 +324,7 @@ some code
 - **Capitalize first word** of each list item
 - **Use periods** if item is a full sentence or completes the intro stem
 - **Split literal-heavy paragraphs into lists**: a paragraph with three or more inline code spans or literal values is hard to read. Use a bulleted or description list where it fits, for example one item per format or variant
+- **Use a bulleted list for an inline series that is hard to read**: when a sentence lists three or more items that are links, long names, or items with their own detail, use a bulleted list instead. For example, a sentence that points to one xref per integration reads better as an intro line followed by one bullet per xref
 
 ### Tables
 - Wrap tables in scrollable container:
@@ -431,7 +464,7 @@ endif::server[]
 **Rules:**
 
 - Use `ifndef::server[]` for Cloud-only content and `ifdef::server[]` for Server-only content. Never test for a `cloud` attribute, because partials are shared with the `reference` component. Vale (`ServerConditionals`) enforces some of these rules.
-- **Cloud output must not change** when you add conditionals to an existing page. Keep the original Cloud text byte-for-byte inside `ifndef::server[]`. Put wanted Cloud wording changes in a separate commit or pull request.
+- **Cloud output must not change** when you add conditionals to an existing page. Keep the original Cloud text byte-for-byte inside `ifndef::server[]`. Put wanted Cloud wording changes in a separate commit or pull request. See "Commit order" below.
 - Whole-page availability comes from metadata (`:page-platform:`, `:page-server-min-version:`, `:page-server-deprecated-in:`), not conditionals. Never wrap page attributes, such as `:page-description:`, in conditionals.
 - In a `[tabs]` block, a conditional may wrap a complete tab, from its `Label::` line to the end of its body. Do not put a conditional inside a tab body or around part of a tab. When only part of a tab differs, move the tab body into a partial and include it in the tab and in an `ifdef::server[]` block.
 - Do not put a directive mid-sentence. Write two complete sentences.
@@ -440,6 +473,13 @@ endif::server[]
 - Wrap an xref to a Cloud-only page (`:page-platform: Cloud`) in `ifndef::server[]`. The Server build replaces unwrapped links with plain text and lists them in `extensions/.temp/guides-server-unlinked.md`. The `maxunlinkedxrefs` setting in `antora-playbook.yml` fails the build if the count rises.
 - On Server, name the web app without a link. Link to `app.circleci.com` only on Cloud. When an example uses `circleci.com`, add a Server note to replace it with the Server hostname.
 - The pipeline type table in `docs/guides/modules/integration/pages/version-control-system-integration-overview.adoc` ("GitHub OAuth on Server" column) is the source of truth for Server support. If unsure, ask rather than guess.
+
+**Commit order.** Some tasks need both a conditional and a Cloud wording change on the same page. Make two commits in this order. Never put both changes in one commit. factory-bot fails a pull request that does.
+
+1. Add only the directive lines and the Server variant. Do not edit Cloud text. The diff shows added lines only, or moved lines that are unchanged.
+2. Change the Cloud wording.
+
+Check the diff of the first commit before you commit. A pushed history cannot be split, because force-push is not allowed. Decide the split before the first commit.
 
 **Verify.** Build `main` and your branch with `npm run build:docs`, then diff the HTML in `build/`. Ignore `edit/<branch>/` URLs and timestamps in the sitemap and `llms.txt`. Treat any other difference as a real change to Cloud output. To preview the Server build, set `enabled: true` on the `guides-versions-extension.js` entry in `antora-playbook.yml`, and do not commit that change.
 
@@ -454,7 +494,7 @@ Vale (rules in `styles/`) catches most wording and punctuation problems. Watch f
 5. Underscore heading IDs (`<<_install_circleci_agent_skills>>`) instead of the site kebab-case ID (`<<install-circleci-agent-skills>>`)
 6. Semicolons, en dashes, or dashes that separate an item from its description
 7. Documenting planned or future behavior, such as "will be supported from v5.0"
-8. Paragraphs dense with inline code or literal values that should be a bulleted list
+8. Paragraphs dense with inline code, literal values, or xrefs that should be a bulleted list
 9. A date at the end of a sentence about a change, so it reads as when the action happens
 10. A numbered list for alternatives the reader chooses between
 11. `TODO` notes, or descriptions of history such as "previously" or "now supports", left in a page or schema
@@ -478,10 +518,12 @@ Vale (rules in `styles/`, configuration in `.vale.ini`) and the build enforce mo
 
 ### Installing Vale
 
-CI runs the `jdkato/vale:latest` image, so install the latest Vale. On macOS, `brew install vale` (or `brew upgrade vale`). On Linux, including cloud agents:
+CI pins Vale to v3.32.0, set as the `tag` of the `vale/default` executor in `.circleci/config.yml`. Install the same version locally, because rule behavior can change between releases. Renovate opens a "Vale" PR for each new release that updates both CI tags and the versions on this page. It does not merge itself. Before you merge it, run `vale --minAlertLevel error docs` with the current version and then with the new one, and compare the error counts. CI lints only the pages a PR changes, so it cannot catch new errors on existing pages.
+
+On macOS, `brew install vale` (or `brew upgrade vale`) installs the latest release. Check that `vale --version` matches the CI pin. On Linux, including cloud agents:
 
 ```bash
-VALE_VERSION=$(curl -sL https://api.github.com/repos/vale-cli/vale/releases/latest | grep -o '"tag_name": *"v[^"]*' | cut -d'v' -f2)
+VALE_VERSION=3.32.0
 curl -sL "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" -o /tmp/vale.tar.gz
 tar -xzf /tmp/vale.tar.gz -C /tmp && sudo mv /tmp/vale /usr/local/bin/
 sudo apt-get update && sudo apt-get install -y asciidoctor   # Vale needs it to parse AsciiDoc
@@ -502,6 +544,24 @@ CI is authoritative. If a local run disagrees with the `lint` job, compare `vale
 
 The build also catches broken xrefs, unlisted pages (not in `nav.adoc`), invalid attributes, and malformed code blocks or tables. `npm run start:dev` shows warnings and `npm run build:docs` catches all errors.
 
+### Linting UI CSS
+
+Stylelint checks the UI CSS in `ui/src/css/`. Run it before committing any change under `ui/src/css/`:
+
+```bash
+cd ui && npm ci && npx gulp lint:css
+```
+
+The `lint-ui` CI job runs `npx gulp lint`, which runs stylelint and ESLint together. It blocks the PR on errors. To fix what stylelint can fix automatically, run `npx stylelint --fix 'src/css/**/*.css'` from `ui/`. Configuration is in `ui/.stylelintrc`. It ignores `ui/src/css/vendor/` and the generated `typeface-*.css` files, and allows Tailwind's `@apply`, `@source` and `@theme`. To silence a single rule on one line, add a `stylelint-disable-next-line` comment that names the rule.
+
+ESLint checks the UI JavaScript in `ui/src/js/`, `ui/src/helpers/` and `ui/gulp.d/`. Run it before committing any change to those files:
+
+```bash
+cd ui && npx gulp lint:js
+```
+
+To fix what ESLint can fix automatically, run `npx eslint --fix <file>` from `ui/`. Configuration is in `ui/eslint.config.js`.
+
 ### Pre-commit Checklist
 
 Before committing documentation changes:
@@ -512,6 +572,7 @@ Before committing documentation changes:
 4. ✅ Verify all xrefs point to existing files, and that heading hashes use kebab-case of the heading (not `_underscore_ids`)
 5. ✅ Confirm the page is added to `nav.adoc` if new
 6. ✅ If you add or change code samples that pin an orb or `cimg` version, or name a resource class, machine image, or Xcode version, run `node scripts/check-code-versions.js <files>` and fix what it reports, unless the example needs it
+7. ✅ **REQUIRED** if you changed `ui/src/css/`: run `npx gulp lint:css` from `ui/` and fix all errors
 
 ## Documentation Architecture
 
@@ -578,7 +639,7 @@ xref:reference:configuration-reference.adoc[Config Reference]
 npm run start:dev
 ```
 
-Opens http://localhost:5000 with live reload
+Serves the site at http://localhost:3000 and reloads open tabs after each rebuild
 
 ### Build Commands
 
@@ -639,7 +700,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
 
 - `:page-content-type:` - Optional. One or more Diátaxis types, comma-separated: `tutorial`, `how-to`, `reference`, `explanation`. A page can legitimately carry more than one.
 
-- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`. Use `all` on its own — never combine it with specific providers.
+- `:page-vcs:` - Optional. Comma-separated VCS providers the feature supports: `all`, `github`, `github-enterprise`, `gitlab`, `gitlab-self-hosted`, `bitbucket`, `cursor-origin`, `forgejo`. Use `all` on its own — never combine it with specific providers.
 
 - `:page-badge:` - Optional. One of `Beta`, `Preview`, `Deprecated`. Never `New` — it's date-relative and goes stale as soon as someone forgets to remove it.
 
@@ -648,7 +709,7 @@ The `check-metadata` CI job validates every page against the schema. Run the sam
   - No `all` shorthand — a page available on every plan lists all three: `Free, Performance, Scale`.
   - Not used on Server-only pages (`:page-platform: server` with no `cloud`); Server is a separate plan covered by `page-platform`, not by `page-plan`.
   - A page gets a plan if the feature is available on it at all, even at a lower limit (for example capped flaky test detection). If only a section of the page is gated, the page still lists all three plans and the gated section carries its own inline note.
-  - On `guides` and `reference` pages, `page-plan` and `page-vcs` drive a generated availability sidebar (Cloud plans / Version control) — don't write one by hand as a `****` sidebar or NOTE. It's built at build time from these attributes; see `extensions/page-availability-extension.js`.
+  - On the Cloud build, `page-plan` drives a plan badge next to the page title (see xref:contributors:docs-style:title-badges.adoc#plan-badge[Plan badge]). On `guides` and `reference` pages, `page-vcs` drives the VCS row of the availability panel under the title. Don't write a plan or VCS sidebar by hand as a `****` sidebar or NOTE. The attributes are built at build time by `extensions/page-availability-data-extension.js`.
 
 - `:page-description:` - Used for SEO meta descriptions and page previews
   - **Must be between 70-160 characters** (enforced by `check-metadata`)
@@ -680,3 +741,4 @@ head -10 docs/guides/modules/toolkit/pages/existing-page.adoc
 - Follow these guidelines for new content
 - When touching existing sections, update them to meet current standards
 - Help maintain consistency across the documentation
+- Follow `skills/partials/SKILL.md` on every edit. Replace hand-written content that duplicates a partial or example with an include. Propose a new partial for content that now repeats across pages. Ask before extracting, because a partial change affects every page that includes it.

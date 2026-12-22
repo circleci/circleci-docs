@@ -4,13 +4,14 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: tutorial
 :page-description: Get started with continuous integration on the Windows execution environment by setting up your first Windows project with an example application.
 :page-aliases: guides:execution-managed:hello-world-windows.adoc
 :experimental:
 
 This document describes how to get started with continuous integration on *Windows execution environments* on CircleCI.
 ifndef::server[]
-If this is your first time setting up CircleCI, we recommend checking out the xref:getting-started:getting-started.adoc[Getting Started Guide].
+If this is your first time setting up CircleCI, we recommend checking out the xref:getting-started:quickstart.adoc[Getting Started Guide].
 endif::server[]
 
 ifndef::server[]

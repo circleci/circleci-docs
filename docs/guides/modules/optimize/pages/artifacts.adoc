@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: explanation, how-to
 :page-description: Upload, download and customize storage for build artifacts on CircleCI, including core files and tips for optimizing artifact uploads.
 :experimental:
 
@@ -144,9 +145,6 @@ jobs:
 The `ulimit -c unlimited` removes the file size limit on core dump files. With the limit removed, every program crash creates a core dump file in the current working directory. The core dump file is named `core.%p.%E` where `%p` is the process id and `%E` is the pathname of the executable. See the specification in `/proc/sys/kernel/core_pattern` for details.
 
 Finally, the core dump files are stored to the artifacts service with `store_artifacts` in the `/tmp/core_dumps` directory.
-
-.Core dump file in Artifacts page
-image::guides:ROOT:core_dumps.png[Core dump file in Artifacts page]
 
 When CircleCI runs a job, a link to the core dump file appears in the *Artifacts* tab of the *Job* page.
 

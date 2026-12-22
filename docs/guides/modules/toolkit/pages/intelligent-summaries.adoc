@@ -3,6 +3,7 @@
 :page-vcs: all
 :page-plan: Free, Performance, Scale
 :page-audience: developer
+:page-content-type: how-to, explanation
 :page-description: An overview of the intelligent summaries feature, an AI enabled helper feature in CircleCI that provides help with build failures
 :experimental:
 
@@ -12,7 +13,9 @@ CircleCI's intelligent summaries provide contextual help with build failures. Se
 
 The intelligent summaries feature is **disabled** by default. You can opt-in to the feature, as follows:
 
-NOTE: Only organization administrators can enable or disable intelligent summaries.
+Only organization administrators can enable or disable intelligent summaries.
+
+include::ROOT:partial$prerequisites/organization-admin-inline.adoc[]
 
 . From the link:https://app.circleci.com/home/[CircleCI web app] select your organization card.
 . Select **Org** from the sidebar.

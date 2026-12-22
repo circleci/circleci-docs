@@ -57,7 +57,10 @@ function collectPages(contentCatalog, siteUrl) {
   ];
 
   // Contributor guidance is for people writing docs, not for readers searching them.
-  const excludedComponents = ['contributors'];
+  // Services is internal field engineering content, also not for readers searching public docs.
+  // Functions is intentionally included — it was added to the playbook after this exclusion list
+  // was introduced and is correctly absent from the excluded set.
+  const excludedComponents = ['contributors', 'services'];
 
   contentCatalog.getComponents().forEach(({ name: comp, versions }) => {
     if (excludedComponents.includes(comp)) {
@@ -117,12 +120,6 @@ function collectPages(contentCatalog, siteUrl) {
  * AsciiDoc with idprefix="" and idseparator="-" generates IDs like "pipeline-states".
  */
 function extractSections(html, pageTitle, pageRelUrl) {
-  // Strip the generated availability sidebar (page-availability-extension.js)
-  // before splitting into sections, so its text doesn't pollute search results.
-  const withoutAvailability = parseHTML(html);
-  withoutAvailability.querySelectorAll('.page-availability').forEach(el => el.remove());
-  html = withoutAvailability.toString();
-
   const parts = html.split(/(?=<h[2-4][\s>])/i);
   const sections = [];
 

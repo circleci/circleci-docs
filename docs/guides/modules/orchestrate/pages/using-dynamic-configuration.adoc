@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: how-to
 :page-description: Follow examples of CircleCI dynamic configuration, such as passing parameters to a continuation workflow and running work based on modified files.
 :experimental:
 

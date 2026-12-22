@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: tutorial
 :page-description: Get started with the CircleCI config.yml file by using the shell, running code from your repository, creating workflows, and adding a manual approval.
 :experimental:
 

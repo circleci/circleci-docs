@@ -4,6 +4,7 @@
 :page-plan: Free, Performance, Scale
 :page-server-min-version: "4.7"
 :page-audience: developer
+:page-content-type: tutorial
 :page-description: Set up continuous integration for a Python application on CircleCI. Follow a configuration walkthrough to create a basic config.yml file.
 :experimental:
 
@@ -79,14 +80,25 @@ jobs:
       - checkout # checkout source code
       - python/install-packages:
           pkg-manager: pip
+ifndef::server[]
+      - run:
+          name: Run tests
+          command: circleci testsuite run "ci tests" --runner=pytest
+endif::server[]
+ifdef::server[]
       - run:
           name: Run tests
           command: python -m pytest
+endif::server[]
       - persist_to_workspace:
           root: ~/project
           paths:
             - .
 ----
+
+ifndef::server[]
+include::ROOT:partial$shared-sections/testsuite-zero-config.adoc[]
+endif::server[]
 
 [#deploy-the-app]
 ==== b. Deploy the app
@@ -169,9 +181,16 @@ jobs:
       - checkout
       - python/install-packages:
           pkg-manager: pip
+ifndef::server[]
+      - run:
+          name: Run tests
+          command: circleci testsuite run "ci tests" --runner=pytest
+endif::server[]
+ifdef::server[]
       - run:
           name: Run tests
           command: python -m pytest
+endif::server[]
       - persist_to_workspace:
           root: ~/project
           paths:
