@@ -23,6 +23,23 @@ You need a repository with an existing test suite. Most projects need no configu
 
 You can complete local steps (setup and run locally) without a CircleCI account. A CircleCI account with a project connected to your VCS is only required when you run tests in CI.
 
+=== Check your test runner
+
+`circleci testsuite` detects the following test runners:
+
+* *JavaScript and TypeScript*: Jest, Mocha, and Vitest.
+* *Browser tests in JavaScript and TypeScript*: Cypress and Playwright.
+* *Python*: Django and pytest.
+* *Ruby*: Cucumber, minitest, and RSpec.
+* *PHP*: Codeception and PHPUnit.
+* *Go*: `go test`, through gotestsum.
+* *Java and Kotlin*: Gradle.
+* *Elixir*: ExUnit.
+
+Some test runners also need a JUnit reporter, for example `jest-junit` for Jest. The `doctor` command shows whether your tests run and return results.
+
+If your test runner is not in this list, or `doctor` does not find your tests, define your own test suite. For the keys to set in `.circleci/test-suites.yml`, see the xref:reference:ROOT:testsuite-configuration-reference.adoc[Testsuite Configuration Reference].
+
 === Terminology
 
 This guide uses Smarter Testing terms such as test atom and test suite. For definitions, see the xref:smarter-testing-overview.adoc#glossary[Smarter Testing Glossary].
@@ -40,6 +57,8 @@ If your jobs already use the `circleci tests glob`, `circleci tests split`, or `
 == 1. Setup
 
 `circleci testsuite` detects your test runner from your project files and uses a built-in test suite for it, so you do not need a configuration file. For how detection works, see xref:reference:ROOT:testsuite-configuration-reference.adoc#zero-config[Run With a Built-In Test Suite].
+
+If the CLI asks you to choose a test runner, add a flag such as `--runner=vitest` to both the `doctor` and `run` commands.
 
 Use the `doctor` command to check your setup. The CLI runs through a series of checks, detecting your test runner, executing tests, and validating the output. If any results look incorrect, action items are provided to resolve them.
 
