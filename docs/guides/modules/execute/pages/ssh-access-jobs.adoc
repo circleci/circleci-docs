@@ -77,7 +77,10 @@ endif::server[]
 
 If your job has parallel steps, CircleCI launches more than one VM to perform them. You will see more than one 'Enable SSH' and 'Wait for SSH' section in the job output.
 
-NOTE: If you rerun a workflow containing a job that was previously rerun with SSH, the new job run will have SSH enabled. The job will have SSH enabled even if the SSH capability is link:https://support.circleci.com/hc/en-us/articles/13936711308827-Disable-re-run-job-with-SSH-[disabled at the project level].
+NOTE: Rerunning a workflow does not keep SSH access from a job that was previously rerun with SSH. To connect to a job again, select *Rerun job with SSH* for that job. This option is not available when SSH reruns are link:https://support.circleci.com/hc/en-us/articles/13936711308827-Disable-re-run-job-with-SSH-[disabled at the project level].
+ifdef::server[]
+On CircleCI Server 4.7 and earlier, SSH access carries over. Rerunning a workflow that contains a job previously rerun with SSH gives the new job SSH access, even when SSH reruns are disabled.
+endif::server[]
 
 ifndef::server[]
 [#choose-the-ssh-key-for-ssh-circleci-com]
