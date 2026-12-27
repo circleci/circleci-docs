@@ -1,0 +1,74 @@
+// The identifier list comes from docs/vocabularies/project_charges.md in circleci/query. Regenerate this table from there.
+
+pass:[<!-- vale off -->]
+
+[cols="2,1,4",options="header"]
+|===
+| Identifier | Type | Description
+
+| `actor.external_slug`
+| String
+| Slug of the actor that incurred the charge, in the VCS provider.
+
+| `actor.id`
+| UUID
+| ID of the actor that incurred the charge.
+
+| `charge.amount`
+| Number
+| Amount of the charge. The unit depends on `charge.type`.
+
+| `charge.credits`
+| Number
+| Credits charged.
+
+| `charge.type`
+| String
+| Type of the charge. CircleCI stores the value as the owning service sends it, so this page lists no values.
+
+| `job.id`
+| UUID
+| ID of the job.
+
+| `job.name`
+| String
+| Name of the job.
+
+| `job.number`
+| Number
+| Number of the job within its project.
+
+| `resource.class`
+| String
+| Resource class of the job.
+
+| `resource.cpu`
+| Number
+| Number of CPUs allocated to the run.
+
+| `resource.executor`
+| String
+| Executor of the run. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `resource.fleet`
+| String
+| Fleet that ran the work.
+
+| `resource.ram`
+| Number
+| Amount of memory allocated to the run.
+
+| `resource.region`
+| String
+| Region where the work ran.
+
+| `workflow.id`
+| UUID
+| ID of the workflow that contains the job.
+
+| `workflow.name`
+| String
+| Name of the workflow that contains the job.
+|===
+
+pass:[<!-- vale on -->]

@@ -1,0 +1,179 @@
+= API v3 vocabularies reference
+:page-platform: Cloud
+:page-vcs: all
+:page-plan: Free, Performance, Scale
+:page-audience: developer
+:page-description: Reference for the vocabularies of the CircleCI API v3, with every identifier you can use in a filter or group_by expression and its type.
+:experimental:
+
+A vocabulary is the set of identifiers that an API v3 operation accepts in its `filter` and `group_by` expressions. A vocabulary identifier is a name, such as `job.name` or `test.duration_ms`, that refers to a value on each record the operation reads. Use this page to find the identifiers for an operation and their types.
+
+To learn how to write `filter` and `group_by` expressions, refer to xref:guides:toolkit:filter-expressions.adoc[Filter and Group API v3 Data With Expressions]. For the operators you can use, refer to xref:expressions-reference.adoc[Expressions Reference]. The operations are in the link:https://circleci.com/docs/api/v3/[API v3 reference].
+
+[#operations]
+== Operations and vocabularies
+
+Each operation that takes an expression uses one vocabulary. The metrics endpoints use the vocabulary of the metric you request.
+
+[.table-scroll]
+--
+[cols="2,3,2", options="header"]
+|===
+| Operation | Field | Vocabulary
+
+| `POST /api/v3/runs/search`
+| `filter`
+| <<pipeline-search>>
+
+| `POST /api/v3/runs/facet-values/search`
+| `filter`, and `facet` as a bare identifier
+| <<pipeline-search>>
+
+| `POST /api/v3/test-results/search`
+| `filter`
+| <<test-result>>
+
+| `POST /api/v3/test-flakes/search`
+| `filter`
+| <<test-result>>
+
+| `POST /api/v3/analysis/tests`
+| `filter`
+| <<test-result>>
+
+| `POST /api/v3/analysis/test-jobs`
+| `filter`
+| <<test-job-run>>
+
+| `POST /api/v3/analysis/charges`
+| `filter`
+| <<project-charges>>
+
+| `POST /api/v3/analysis/usage`
+| `filter`
+| <<job-resource-usage>>
+
+| `POST /api/v3/metric/counts` with `test_result.count`, `test_flake.count`, or `test_flake.pipeline`
+| `filter`, `group_by`
+| <<test-result>>
+
+| `POST /api/v3/metric/counts` with `test_job.result_count`
+| `filter`, `group_by`
+| <<test-job-result>>
+
+| `POST /api/v3/metric/counts` with `pipeline.count`
+| `filter`, `group_by`
+| <<pipeline-search>>
+
+| `POST /api/v3/metric/distributions` with a `test_job.*` metric
+| `filter`, `group_by`
+| <<test-job-run>>
+
+| `POST /api/v3/metric/distributions` with a `test_suite.*` metric
+| `filter`, `group_by`
+| <<test-suite-run>>
+
+| `POST /api/v3/metric/distributions` with `test_result.duration_ms`
+| `filter`, `group_by`
+| <<test-result>>
+
+| `POST /api/v3/metric/distributions` with `project_charge.credits` or `project_charge.amount`
+| `filter`, `group_by`
+| <<project-charges>>
+|===
+--
+
+[#types]
+== Identifier types
+
+Each identifier has a type. Write a literal of that type to compare against it. A literal of the wrong type returns a 400 error, for example `Value "x" is not a valid UUID for job.id`. The API is stricter than the expression language, where `==` with operands of different types evaluates to `false`. <<pipeline-parameters>> follow the language rule and do not return an error. An identifier name that is not in the vocabulary returns a 400 error, `Unknown identifier: <name>`.
+
+[.table-scroll]
+--
+[cols="1,3,3", options="header"]
+|===
+| Type | How to write a literal | Example
+
+| String
+| Enclose the value in double quotes.
+| `job.name == "build"`
+
+| Number
+| Write a whole integer, with no quotes.
+| `job.number > 100`
+
+| Boolean
+| Write `true` or `false`.
+| `resource.remote_docker == true`
+
+| UUID
+| Enclose the UUID in double quotes.
+| `job.id == "5034460f-c7c4-4c43-9457-de07e2029e7b"`
+|===
+--
+
+[#pipeline-search]
+== Pipeline search
+
+One record is a pipeline run. The `runs/search` and `runs/facet-values/search` operations and the `pipeline.count` metric use this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/pipeline-search.adoc[]
+
+[#test-result]
+== Test result
+
+One record is a single result of a test, from one execution of a job. The `test-results/search`, `test-flakes/search`, and `analysis/tests` operations and the metrics listed in <<operations>> use this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/test-result.adoc[]
+
+[#test-job-run]
+== Test job run
+
+One record is a job run that reported test results. The `analysis/test-jobs` operation and the `test_job.*` distribution metrics use this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/test-job-run.adoc[]
+
+[#test-job-result]
+== Test job result
+
+One record is a test result within a job run. The `test_job.result_count` metric uses this vocabulary. It has every identifier of <<test-job-run>>, plus `test.result`. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/test-job-result.adoc[]
+
+[#test-suite-run]
+== Test suite run
+
+One record is a run of one test suite within a job. The `test_suite.*` distribution metrics use this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/test-suite-run.adoc[]
+
+[#project-charges]
+== Project charges
+
+One record is a charge attributed to a project. A job can incur more than one charge. The `analysis/charges` operation and the `project_charge.credits` and `project_charge.amount` metrics use this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/project-charges.adoc[]
+
+[#job-resource-usage]
+== Job resource usage
+
+One record is a resource usage sample for one execution of a job. The `analysis/usage` operation uses this vocabulary. It also accepts <<pipeline-values>> and <<pipeline-parameters>>.
+
+include::partial$api-v3-vocabularies/job-resource-usage.adoc[]
+
+[#pipeline-values]
+== Pipeline values
+
+Every vocabulary accepts the following pipeline values. All are strings except `pipeline.number`, which is a number, and `pipeline.git.branch.is_default`, which is a boolean. For the meaning of each value, see xref:variables.adoc#pipeline-values[Pipeline Values].
+
+include::partial$api-v3-vocabularies/pipeline-values.adoc[]
+
+[#pipeline-parameters]
+== Pipeline parameters
+
+Every vocabulary accepts pipeline parameters as `pipeline.parameters.<name>`, where `<name>` is the name of a parameter that a run set. The bare `pipeline.parameters` is not an identifier.
+
+* Compare a pipeline parameter only with a literal. The values `5` and `"5"` are different, so write the literal in the type the run used.
+* A comparison with a literal of another type follows the expression language. It evaluates to `false`, or `true` for `!=`, and does not return an error.
+* If a run did not set the parameter, its value is undefined. Every comparison is false, including `!=`, and the `not` of that comparison is true. These are the xref:expressions-reference.adoc#undefined-values[Undefined Values] rules of the expression language.
+* As a bare `group_by` entry, the parameter keeps its JSON type. Runs that did not set it share a null key.

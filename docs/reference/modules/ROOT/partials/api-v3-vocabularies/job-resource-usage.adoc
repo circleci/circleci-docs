@@ -1,0 +1,62 @@
+// The identifier list comes from docs/vocabularies/job_resource_usage.md in circleci/query. Regenerate this table from there.
+
+pass:[<!-- vale off -->]
+
+[cols="2,1,4",options="header"]
+|===
+| Identifier | Type | Description
+
+| `execution`
+| Number
+| Index of the parallel execution of the job.
+
+| `job.id`
+| UUID
+| ID of the job.
+
+| `job.name`
+| String
+| Name of the job.
+
+| `job.number`
+| Number
+| Number of the job within its project.
+
+| `resource.class`
+| String
+| Resource class of the job.
+
+| `resource.cpu`
+| Number
+| Number of CPUs allocated to the job.
+
+| `resource.executor`
+| String
+| Executor of the job. CircleCI stores the value as the job's owning service sends it, so this page lists no values.
+
+| `resource.image`
+| String
+| Image the job ran on.
+
+| `resource.name`
+| String
+| Name of the resource allocation.
+
+| `resource.ram`
+| Number
+| Memory allocated to the job in mebibytes.
+
+| `resource.remote_docker`
+| Boolean
+| Whether the job used remote Docker.
+
+| `workflow.id`
+| UUID
+| ID of the workflow that contains the job.
+
+| `workflow.name`
+| String
+| Name of the workflow that contains the job.
+|===
+
+pass:[<!-- vale on -->]
