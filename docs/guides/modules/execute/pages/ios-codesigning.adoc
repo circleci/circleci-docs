@@ -44,13 +44,31 @@ The same endpoints and configuration are used for both iOS and macOS.
 
 Send a `POST` request to upload your certificate.
 
+The `.p12` file must contain one certificate and its private key, without the certificate chain. Export the file from the Keychain Access app on macOS, or create it with OpenSSL.
+
+If you use OpenSSL, set the encryption and digest options as follows. With the OpenSSL 3 defaults, the file can upload successfully and then fail to import when your job runs:
+
+[,shell]
+----
+# Create a .p12 file that the macOS executor can import
+openssl pkcs12 -export \
+  -inkey <private-key-file> \
+  -in <certificate-file> \
+  -out <.p12-file> \
+  -certpbe PBE-SHA1-3DES \
+  -keypbe PBE-SHA1-3DES \
+  -macalg sha1
+----
+
+These options use an older encryption format. Set a strong password and store the file securely.
+
 You will need to provide the following:
 
 * Your personal API token.
 * `<org-id>`: Your CircleCI organization ID. See xref:guides:toolkit:how-to-find-ids.adoc#find-an-organization-id[How to Find IDs].
 * `<.p12-base64-encoded-blob>`: The raw binary content of your `.p12` certificate file converted into a Base64-encoded string. On macOS, generate it with `base64 -i <.p12-file> -o -`.
-* `<.p12-file>`: This is the filename of your Apple signing certificate (iOS or macOS), exported from the Keychain Access app on macOS as a `.p12` file. Max 40 characters.
-* `<your-cert-password>`: The password created when the `.p12` file was exported from Keychain Access.
+* `<.p12-file>`: This is the filename of your Apple signing certificate (iOS or macOS), in `.p12` format. Max 40 characters.
+* `<your-cert-password>`: The password you set when you created the `.p12` file.
 
 [,shell]
 ----
@@ -71,6 +89,8 @@ The response returns the certificate ID. The certificate ID is the unique identi
 ----
 {"id":"<cert-id>"}
 ----
+
+If your organization already has the same certificate, the response returns the existing certificate ID. CircleCI keeps the original file and password, even if you upload a different `.p12` file. To use a different file, see <<replace-certificate>>.
 
 [#api-create-signing-bundle]
 === 2. Create a signing bundle
@@ -210,6 +230,29 @@ curl -X DELETE -H "Circle-Token: <your-circleci-api-token>" \
 curl -X DELETE -H "Circle-Token: <your-circleci-api-token>" \
   https://circleci.com/api/v2/signing-configs/<signing-bundle-id>
 ----
+
+[#replace-certificate]
+=== Replace a certificate file
+
+To replace the `.p12` file or password for a certificate you already uploaded, delete the certificate and upload it again. Jobs that use the signing bundle fail until you finish these steps.
+
+. Check that you have a copy of each provisioning profile in the signing bundle. Deleting the bundle also deletes its profiles from CircleCI.
+. Delete every signing bundle that uses the certificate.
+. Delete the certificate.
+. <<api-upload-certificate,Upload the new `.p12` file>>. The response returns a new certificate ID.
+. <<api-create-signing-bundle,Create the signing bundle>> with the new certificate ID and your provisioning profiles. Use the same bundle name to avoid changing your configuration.
+
+[#troubleshoot-certificate-import]
+=== Troubleshoot certificate import errors
+
+The `install_signing_bundle` step can fail with the following error, even if the certificate uploaded successfully:
+
+[,text]
+----
+failed to install signing bundle "<signing-bundle-name>": certificate import: security import: exit status 1
+----
+
+This error means that macOS did not import the `.p12` file. One cause is a file created with the OpenSSL 3 defaults. Create the file again using the options in <<api-upload-certificate,Upload a Certificate>>, then follow the steps in <<replace-certificate>>. Uploading the new file without deleting the certificate first does not replace the original.
 
 [#fastlane-match]
 == Alternative: code signing with Fastlane Match
