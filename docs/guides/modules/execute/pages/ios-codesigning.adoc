@@ -44,6 +44,14 @@ The same endpoints and configuration are used for both iOS and macOS.
 
 Send a `POST` request to upload your certificate.
 
+If you create the `.p12` file with OpenSSL instead of Keychain Access, use the following options. A file created with the OpenSSL 3 defaults can upload successfully and then fail in the job with `security import: exit status 1`.
+
+[,shell]
+----
+openssl pkcs12 -export -inkey <private-key-file> -in <certificate-file> -out <.p12-file> \
+  -certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg sha1
+----
+
 You will need to provide the following:
 
 * Your personal API token.
@@ -71,6 +79,8 @@ The response returns the certificate ID. The certificate ID is the unique identi
 ----
 {"id":"<cert-id>"}
 ----
+
+Uploading a certificate that your organization already has returns the existing ID and does not replace the stored file or password. To replace them, <<api-manage-assets,delete the signing bundle and then the certificate>>, and repeat steps 1 and 2. Deleting a bundle also deletes its provisioning profiles, so keep a copy.
 
 [#api-create-signing-bundle]
 === 2. Create a signing bundle
