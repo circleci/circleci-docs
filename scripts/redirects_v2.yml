@@ -287,7 +287,7 @@
   new: /guides/getting-started/first-steps/
 
 - old: /get-started-with-the-vs-code-extension/
-  new: /guides/toolkit/get-started-with-the-vs-code-extension/
+  new: /guides/toolkit/vs-code-extension-overview/
 
 - old: /getting-started/
   new: /guides/getting-started/quickstart/
@@ -1195,3 +1195,6 @@
 
 - old: /guides/getting-started/getting-started/
   new: /guides/getting-started/quickstart/
+
+- old: /guides/toolkit/get-started-with-the-vs-code-extension/
+  new: /guides/toolkit/vs-code-extension-overview/

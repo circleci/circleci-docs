@@ -1,0 +1,67 @@
+[#log-in]
+== Log in to CircleCI
+
+. In {ide}, open the CircleCI panel by selecting the CircleCI icon on the activity bar, then select **Log in**.
+
+. Enter a xref:managing-api-tokens.adoc#overview[Personal API Token]. You can create one in your cloudlink:personal-api-tokens[**User Settings > Personal API Tokens**].
+ifdef::server[Select **I'm a CircleCI Server customer**, then enter your self-hosted server URL.]
+
+[#choose-a-project]
+== Choose a project
+
+Select the **Choose project for runs** icon at the top of the Runs panel, then select your project. The Runs panel lists the latest runs for that project.
+
+[#investigate-a-failed-run]
+== Investigate and rerun a failed job
+
+. In the Runs panel, find the run you want. Use the **Filter runs by branch**, **Filter runs by status**, and **Filter runs by creation time** icons in the toolbar to narrow the list.
+
+. Expand the run to see its workflows and jobs.
+
+. Select a job to open its details in an editor tab. The tab has the following sections:
++
+* **Steps**: each step of the job with its duration. Select a step to see its output.
+* **Tests**: xref:test:test.adoc[Test Results], if you have configured test metadata.
+* **Artifacts**: xref:optimize:artifacts.adoc[Artifacts] created by the job. Select an artifact to download it.
+* **Resource usage**: the job's resource class, with CPU and memory charts that show the peak as a percentage of the resource class limit.
+
+. Hover over the job and select **Rerun job**. To rerun every job, hover over the workflow and select **Rerun workflow from start**.
+
+To see a run in the CircleCI web app, hover over it and select **Open in browser**. To see the configuration file that the run used, hover over it and select **Open run in YAML**.
+
+[#re-run-with-ssh]
+== Rerun a job with SSH
+
+To debug a job on the machine that ran it, hover over the job in the Runs panel and select **Rerun job with SSH**. For more about SSH reruns, see xref:execute:ssh-access-jobs.adoc[Rerun Jobs With SSH].
+
+ifdef::vscode[]
+The extension asks whether to open the SSH session in the terminal or in a link:https://code.visualstudio.com/docs/remote/ssh[remote {ide} window]. A remote window requires the link:https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh[Remote - SSH] extension.
+endif::vscode[]
+ifndef::vscode[]
+The extension opens a terminal and runs the `ssh` command for the job. The first time you connect, the terminal asks you to confirm the host fingerprint.
+endif::vscode[]
+
+The first time you rerun a job with SSH, the extension guides you to select the path of your GitHub or Bitbucket SSH key. To change the path later, update it in the **SSH** section of the extension settings.
+
+If the job uses parallelism, you can select which parallel run to connect to.
+
+[#edit-and-validate-config]
+== Edit and validate your config
+
+Open a `.yml` file in your `.circleci` directory. The extension's language server checks the file as you type:
+
+* Hover over a key to see its documentation, with a link to the CircleCI docs. Hover over an orb to see its description, commands, and executors, with a link to the orb registry.
+* Syntax errors are underlined. Hover over an error to see its message, with **View Problem** and **Quick Fix** actions. The errors are also listed in the **Problems** panel.
+
+[#view-secrets]
+== View project and org secrets
+
+* **Project secrets** lists the environment variables of the selected project. Values are masked, so only the end of each value is shown.
+* **Org secrets** lists the contexts in your organization. Select **Load more contexts** to show more. You can also add a context, or open Contexts in the CircleCI web app.
+
+[#notifications]
+== Manage notifications
+
+Open the more actions menu (**...**) in the Runs panel toolbar. Select **Open settings** to choose which workflow status changes notify you, or select **Disable workflow status notifications** to turn them off.
+
+You are only notified about workflows that appear in the Runs panel. If you filter the panel to the current branch, you are not notified about other branches.
